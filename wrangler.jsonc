@@ -1,0 +1,18 @@
+// Cloudflare Workers: serve the static export in out/ (no server code).
+// Built and deployed by Workers Builds on every push to main: `npm run build`, then `npx wrangler deploy`.
+// out/_redirects and out/_headers (from public/) are applied by Cloudflare, like on Pages.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "norskalkulator",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // /tabelltrekk-kalkulator -> /tabelltrekk-kalkulator/ (WordPress URL structure)
+    "html_handling": "auto-trailing-slash",
+    // unknown URLs -> out/404.html with HTTP status 404
+    "not_found_handling": "404-page"
+  },
+  // the staging address <name>.<account>.workers.dev; the real domain is added only at launch (DEPLOY.md)
+  "workers_dev": true,
+  "preview_urls": true
+}
