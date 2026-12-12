@@ -46,6 +46,14 @@ function facts(html) {
   };
 }
 
+// Any kind of <head> tag WordPress has and the new site lacks, except tags for WordPress-only features that
+// don't exist on a static site (oEmbed, REST API, RSD, pingback, ?p= shortlinks, comment/category feeds, generator, preload).
+const WP_ONLY = /oembed|api\.w\.org|application\/json|edituri|pingback|shortlink|generator|rel=preload/;
+const kinds = (html) => {
+  const $ = cheerio.load(html);
+  return new Set($('head meta, head link').map((_, e) => e.tagName + ' ' + ['name', 'property', 'rel', 'type'].filter((k) => e.attribs[k]).map((k) => `${k}=${e.attribs[k].toLowerCase()}`).join(' ')).get().filter((k) => !WP_ONLY.test(k)));
+};
+
 // ---- pages
 const pages = crawl.filter((r) => r.status === 200 && r.file && /\.html$/.test(r.file));
 await pool(pages, async (r) => {
@@ -54,8 +62,13 @@ await pool(pages, async (r) => {
   const entry = { path, status: res.status, diffs: [] };
   if (res.status !== 200) entry.diffs.push(`status ${res.status}`);
   else {
-    const a = facts(await fs.readFile(`baseline/html/${r.file}`, 'utf8'));
-    const b = facts(await res.text());
+    const wpHtml = await fs.readFile(`baseline/html/${r.file}`, 'utf8');
+    const newHtml = await res.text();
+    const a = facts(wpHtml);
+    const b = facts(newHtml);
+    const have = kinds(newHtml);
+    a.missingHeadTags = '';
+    b.missingHeadTags = [...kinds(wpHtml)].filter((k) => !have.has(k)).join('; ');
     for (const k of Object.keys(a)) if (a[k] !== b[k]) entry.diffs.push(k);
     if (entry.diffs.length) entry.detail = Object.fromEntries(entry.diffs.map((k) => [k, { wp: String(a[k]).slice(0, 300), next: String(b[k]).slice(0, 300) }]));
   }

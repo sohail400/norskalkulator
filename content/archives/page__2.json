@@ -79,6 +79,14 @@
       {
         "name": "twitter:data2",
         "content": "15 minutes"
+      },
+      {
+        "name": "google-site-verification",
+        "content": "sunM-jSxqG2qoJT4tPM8yGoHnIaJb63dhWJodYPnNPY"
+      },
+      {
+        "name": "msvalidate.01",
+        "content": "08DE0DC1D2DDCA9BBDE2E47D530D7ED4"
       }
     ],
     "jsonld": [

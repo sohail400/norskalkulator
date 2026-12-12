@@ -424,3 +424,16 @@ Staging: Cloudflare Workers (static assets), built from GitHub `main`, `X-Robots
 - Limits: 2 generic input sets per calculator, not every possible combination. The calculator code itself is byte-identical (except the approved fix), which covers the rest.
 
 **Can only be checked on the real domain:** ads showing, consent banner, uppercase/www/http redirects, and that `noindex` is absent.
+
+---
+
+## 16. Missed head tags found before launch (2026-12-13)
+A check of every kind of `<head>` tag found three that the earlier comparison did not look at:
+- **Google Search Console and Bing verification tags** (homepage and `/page/2/`): were missing, now copied. Without them, Search Console/Bing access could have been lost after launch.
+- **Main RSS feed link** (all pages): was missing, now copied.
+
+`compare.mjs` now fails if WordPress has any kind of head tag that the new site lacks, apart from a fixed list of WordPress-only ones: oEmbed, REST API, RSD, pingback, shortlink, generator, preload.
+
+**Not carried over (WordPress-only, none appear in the Search Console export):** comment, category, post and author feeds (`/<slug>/feed/`, `/comments/feed/`; now 404) and short links (`/?p=<id>`; show the homepage instead of redirecting to the post).
+
+**DNS:** no DNSSEC (DS) record, no CAA, MX or TXT records found, so changing nameservers is safe. Records: A and AAAA for the main name, CNAME `www`, A `ftp` (212.85.28.155).

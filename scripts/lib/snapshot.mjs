@@ -35,7 +35,7 @@ export function unDefer($, root) {
 // <head> SEO tags, verbatim.
 export function headTags($) {
   const meta = [];
-  $('head meta[property^="og:"], head meta[property^="article:"], head meta[name^="twitter:"]').each((_, m) => {
+  $('head meta[property^="og:"], head meta[property^="article:"], head meta[name^="twitter:"], head meta[name="google-site-verification"], head meta[name="msvalidate.01"]').each((_, m) => {
     const a = m.attribs;
     meta.push(a.property ? { property: a.property, content: a.content } : { name: a.name, content: a.content });
   });
