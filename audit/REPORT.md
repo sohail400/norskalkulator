@@ -365,3 +365,8 @@ Manual checks (same inputs on both sites): ufoeretrygd-kalkulator **451 977 kr**
 **Conclusion: no calculator behaves differently because of the migration.** The live recording is kept in `tests/golden/live.json` for future regression checks (`node tests/calculators.mjs check`).
 
 After the CSS change and fixes, the full URL comparison still shows **317/317 pages, 726/726 redirects, 7/7 files** identical.
+
+---
+
+## 12. Contact form decision (2026-12-12)
+**Owner decision: no contact form on the new site.** The Contact Form 7 block (name, email, subject, message, send button) is removed from `/kontakt-oss/` by `scripts/export-content.mjs`. Everything else on the page stays unchanged: title, URL, intro text, the "Kontakt oss" and "Kontaktinformasjon" headings, and the email address. The URL comparison ignores only that block; all 317 pages still match.

@@ -20,6 +20,7 @@ const norm = (u) => (u || '').replace(/^https?:\/\/(www\.)?norskalkulator\.com/,
 function facts(html) {
   const $ = cheerio.load(html);
   const main = $('main#main').first();
+  main.find('.wpcf7').remove(); // approved: no contact form on the static site (audit/REPORT.md §12)
   unLazy($, main);
   unDefer($, main);
   const h = headTags($);
