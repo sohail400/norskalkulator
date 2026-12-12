@@ -12,7 +12,7 @@ SEO preservation is the highest priority. The site already ranks in Google and e
 5. **Redirects:** every URL that redirects on WordPress keeps the same redirect (tag URLs `/kategori/<tag>/` → homepage, missing pages → homepage as listed in audit data, no-slash → slash). Only genuinely unknown URLs get the real 404 page. No new redirects without approval.
 6. **Calculators:** the original Custom HTML (HTML/CSS/JS) is output byte-for-byte. Never edit, reformat, minify or "fix" calculator code. Golden tests compare outputs with the live site. Only exception, approved by the owner: `&#038;` → `&` inside `<script>` of the 9 calculators in `SCRIPT_AMP_FIX` (scripts/export-content.mjs, audit/REPORT.md §11).
 7. **AdSense/tracking:** same publisher `ca-pub-2643830947802944` (Auto Ads + Google consent message), Google tag `GT-PJWL4FBM`, Ahrefs analytics, `ads.txt` byte-for-byte.
-8. **Never deploy to the production domain or change DNS.** Those steps are the site owner's (see `DEPLOY.md`). Cloudflare Pages builds `main` automatically to the `*.pages.dev` staging address, which sends `X-Robots-Tag: noindex` (public/_headers).
+8. **Never deploy to the production domain or change DNS.** Those steps are the site owner's (see `DEPLOY.md`). Cloudflare Workers (static assets, `wrangler.jsonc`) builds `main` automatically to the `*.workers.dev` staging address, which sends `X-Robots-Tag: noindex` (public/_headers). After launch a push to `main` goes live, so verify before pushing.
 
 The only approved differences from WordPress: a real 404 page for unknown URLs, uppercase page URLs → 301 lowercase, AdSense script loaded once instead of twice, the 9-calculator `&#038;` fix (rule 6), no contact form on `/kontakt-oss/` (REPORT §12), no comment form under posts (REPORT §13). Side effect, no code change: 2 calculators that LiteSpeed's JS minifier breaks on WordPress work on the new site.
 
@@ -27,6 +27,7 @@ The only approved differences from WordPress: a real 404 page for unknown URLs, 
 - `scripts/build-static.mjs`: robots.txt, ads.txt, sitemaps, feed (byte-for-byte) and `_redirects` into `public/`.
 - `scripts/postbuild.mjs`: runs after `next build`; writes each page's exact WordPress `<body>` tag and menu highlight into `out/`.
 - `scripts/compare.mjs`: compares every URL with the snapshot (run with the preview server on). Must show 0 differences.
+- `scripts/check-staging.mjs`: checks a deployed host (code byte-for-byte, no-slash 301s, noindex only on staging, files).
 - `components/RawHtml.jsx`: renders WordPress HTML without wrappers and without React touching the inner HTML, so calculator `<script>`s run exactly as on WordPress.
 
 ## Commands

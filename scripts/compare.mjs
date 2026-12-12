@@ -14,6 +14,10 @@ import { unLazy, unDefer, headTags, visibleText } from './lib/snapshot.mjs';
 const BASE = process.argv[2] || 'http://localhost:3000';
 const crawl = JSON.parse(await fs.readFile('baseline/crawl.json', 'utf8')).records;
 const results = { pages: [], redirects: [], files: [] };
+// run a task over a list, a few at a time (staging is remote, so one by one is slow)
+async function pool(list, fn, size = 8) { const q = [...list]; await Promise.all(Array.from({ length: size }, async () => { while (q.length) await fn(q.shift()); })); }
+// retry on network errors only
+async function get(url, opts, tries = 3) { try { return await fetch(url, opts); } catch (e) { if (tries <= 1) throw e; await new Promise((r) => setTimeout(r, 1000)); return get(url, opts, tries - 1); } }
 const failures = [];
 
 const norm = (u) => (u || '').replace(/^https?:\/\/(www\.)?norskalkulator\.com/, '');
@@ -44,9 +48,9 @@ function facts(html) {
 
 // ---- pages
 const pages = crawl.filter((r) => r.status === 200 && r.file && /\.html$/.test(r.file));
-for (const r of pages) {
+await pool(pages, async (r) => {
   const path = new URL(r.url).pathname;
-  const res = await fetch(BASE + path, { redirect: 'manual' });
+  const res = await get(BASE + path, { redirect: 'manual' });
   const entry = { path, status: res.status, diffs: [] };
   if (res.status !== 200) entry.diffs.push(`status ${res.status}`);
   else {
@@ -57,42 +61,42 @@ for (const r of pages) {
   }
   results.pages.push(entry);
   if (entry.diffs.length) failures.push(`${path}: ${entry.diffs.join(', ')}`);
-}
+});
 
 // ---- redirects
 async function finalHop(url) {
   let u = url;
   for (let i = 0; i < 5; i++) {
-    const res = await fetch(u, { redirect: 'manual' });
+    const res = await get(u, { redirect: 'manual' });
     if (res.status < 300 || res.status >= 400) return { status: res.status, url: new URL(u).pathname };
     u = new URL(res.headers.get('location'), u).href;
   }
   return { status: 'loop', url: u };
 }
-for (const r of crawl.filter((x) => x.status === 301)) {
+await pool(crawl.filter((x) => x.status === 301), async (r) => {
   const u = new URL(r.url);
-  if (u.hostname !== 'norskalkulator.com' || u.protocol !== 'https:') continue; // host/http variants: Cloudflare settings (Phase 6)
+  if (u.hostname !== 'norskalkulator.com' || u.protocol !== 'https:') return; // host/http variants: Cloudflare settings (Phase 6)
   const want = new URL(r.location, r.url).pathname.replace(/^$/, '/');
   const wantPath = want === '' ? '/' : want;
-  const first = await fetch(BASE + u.pathname, { redirect: 'manual' });
+  const first = await get(BASE + u.pathname, { redirect: 'manual' });
   const got = await finalHop(BASE + u.pathname);
   const ok = first.status === 301 && got.status === 200 && got.url === (wantPath.endsWith('/') ? wantPath : wantPath + '/');
   const isProbe = u.pathname === '/this-page-should-404-xyz/';
   const entry = { from: u.pathname, wp: wantPath, firstStatus: first.status, final: got, ok: isProbe ? first.status === 404 : ok };
   results.redirects.push(entry);
   if (!entry.ok) failures.push(`redirect ${u.pathname}: got ${first.status} → ${got.url} (${got.status}), WordPress → ${wantPath}`);
-}
+});
 
 // ---- files
 for (const [f, p] of [['robots.txt', '/robots.txt'], ['ads.txt', '/ads.txt'], ['sitemap_index.xml', '/sitemap_index.xml'], ['post-sitemap.xml', '/post-sitemap.xml'], ['page-sitemap.xml', '/page-sitemap.xml'], ['category-sitemap.xml', '/category-sitemap.xml'], ['feed.txt', '/feed/']]) {
-  const res = await fetch(BASE + p);
+  const res = await get(BASE + p);
   const same = res.status === 200 && Buffer.compare(Buffer.from(await res.arrayBuffer()), await fs.readFile(`baseline/files/${f}`)) === 0;
   results.files.push({ path: p, identical: same });
   if (!same) failures.push(`file ${p} differs`);
 }
 
 // ---- unknown URL → real 404 (approved change)
-const unk = await fetch(BASE + '/finnes-ikke-' + Date.now() + '/', { redirect: 'manual' });
+const unk = await get(BASE + '/finnes-ikke-' + Date.now() + '/', { redirect: 'manual' });
 if (unk.status !== 404) failures.push(`unknown URL returned ${unk.status}, expected 404`);
 
 await fs.writeFile('audit/compare.json', JSON.stringify(results, null, 2));

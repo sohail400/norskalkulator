@@ -16,7 +16,7 @@ const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ?
 if (!['record', 'check'].includes(mode)) { console.error('usage: record|check [--base URL] [--only a,b]'); process.exit(2); }
 const BASE = arg('base', mode === 'record' ? 'https://norskalkulator.com' : 'http://localhost:3000');
 const ONLY = arg('only', '')?.split(',').filter(Boolean);
-const CONCURRENCY = Number(arg('concurrency', 2));
+const CONCURRENCY = Number(arg('concurrency', 3));
 const FIXED_TIME = new Date('2026-06-15T10:30:00+02:00');
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
@@ -34,9 +34,11 @@ const calcs = JSON.parse(await fs.readFile('audit/calculators.json', 'utf8'))
 const browser = await chromium.launch({ executablePath: CHROME, headless: true });
 const context = await browser.newContext({ locale: 'nb-NO', timezoneId: 'Europe/Oslo', viewport: { width: 1280, height: 900 } });
 await context.addInitScript(() => {
-  // seeded Math.random (mulberry32) so "random" calculators give the same sequence on both sites
   let s = 12345;
-  Math.random = () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const rnd = () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  Math.random = rnd;
+  crypto.getRandomValues = (arr) => { for (let i = 0; i < arr.length; i++) arr[i] = Math.floor(rnd() * 4294967296); return arr; };
+  window.__reseed = () => { s = 12345; };
   try { localStorage.clear(); } catch {}
 });
 await context.route('**/*', (route) => {
@@ -58,76 +60,77 @@ function snapshot() {
   return { text: (root.innerText || '').replace(/\s+/g, ''), fields: fields.join(' | '), canvases: canvases.join(',') };
 }
 
-// Wait until the calculator stops changing the page (no DOM mutations for 400 ms, at most 4 s).
-async function settle(page) {
-  await page.evaluate(() => new Promise((resolve) => {
-    let t = setTimeout(done, 400);
-    const stop = setTimeout(done, 4000);
-    const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(done, 400); });
-    mo.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true });
-    function done() { mo.disconnect(); clearTimeout(stop); resolve(); }
-  }), null).catch(() => {});
+// Wait until the visible state is the same 3 times in a row, 250 ms apart (max 8 s): count-up animations finish.
+async function stableSnapshot(page) {
+  let prev = null, same = 0, snap = null;
+  for (let i = 0; i < 32; i++) {
+    snap = await page.evaluate(snapshot);
+    const k = JSON.stringify(snap);
+    same = k === prev ? same + 1 : 0;
+    prev = k;
+    if (same >= 2) return snap;
+    await page.waitForTimeout(250);
+  }
+  return snap;
 }
 
-async function fill(page, scenario) {
-  const root = page.locator('.entry-content').first();
-  const inputs = await root.locator('input:visible, select:visible, textarea:visible').all();
+// Runs inside the page: fill every visible field, then click the calculate button(s). The element list is taken
+// once, values are set directly and clicks are dispatched directly, so the sequence is the same on every run.
+async function drive({ scenario, calcRe, skipRe }) {
+  window.__reseed();
+  const root = document.querySelector('.entry-content') || document.querySelector('main');
+  const shown = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  const num = (x) => { const t = String(x ?? '').replace(/\s/g, '').replace(',', '.'); return t !== '' && !Number.isNaN(Number(t)) ? Number(t) : null; };
+  const set = (e, v) => {
+    const proto = e.tagName === 'SELECT' ? HTMLSelectElement : e.tagName === 'TEXTAREA' ? HTMLTextAreaElement : HTMLInputElement;
+    Object.getOwnPropertyDescriptor(proto.prototype, 'value').set.call(e, v);
+    for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true }));
+  };
+  // original values, so scenario 2 does not depend on what scenario 1 left behind
+  if (!window.__orig) window.__orig = new Map();
+  const fields = [...root.querySelectorAll('input, select, textarea')].filter(shown);
   let i = 0;
-  for (const el of inputs) {
+  for (const e of fields) {
     i++;
-    const info = await el.evaluate((e) => ({ tag: e.tagName.toLowerCase(), type: (e.type || '').toLowerCase(), min: e.min, max: e.max, step: e.step, ph: e.placeholder, val: e.value, disabled: e.disabled || e.readOnly, name: e.name, options: e.tagName === 'SELECT' ? e.options.length : 0 }), null, { timeout: 2000 }).catch(() => null);
-    if (!info) continue;
-    if (info.disabled) continue;
-    try {
-      if (info.tag === 'select') {
-        if (info.options > 1) await el.selectOption({ index: scenario === 0 ? 1 : info.options - 1 }, { timeout: 1000 });
-      } else if (info.type === 'checkbox') {
-        if (scenario === 1) await el.click({ timeout: 1000 });
-      } else if (info.type === 'radio') {
-        if (scenario === 1) await el.check({ timeout: 1000 });
-      } else if (info.type === 'date') {
-        await el.fill(scenario === 0 ? '2025-03-15' : '1990-11-02', { timeout: 1000 });
-      } else if (info.type === 'time') {
-        await el.fill(scenario === 0 ? '08:30' : '17:45', { timeout: 1000 });
-      } else if (info.type === 'month') {
-        await el.fill(scenario === 0 ? '2025-03' : '2024-11', { timeout: 1000 });
-      } else if (['number', 'range', 'text', 'tel', ''].includes(info.type) || info.tag === 'textarea') {
-        const v = valueFor(info, scenario, i);
-        if (v !== null) await el.fill(String(v), { timeout: 1000 });
+    if (!e.isConnected || !shown(e) || e.disabled || e.readOnly) continue;
+    if (!window.__orig.has(e)) window.__orig.set(e, e.value);
+    const type = (e.type || '').toLowerCase();
+    if (e.tagName === 'SELECT') { if (e.options.length > 1) { e.selectedIndex = scenario === 0 ? 1 : e.options.length - 1; for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true })); } }
+    else if (type === 'checkbox') { if (scenario === 1) e.click(); }
+    else if (type === 'radio') { if (scenario === 1) e.click(); }
+    else if (type === 'date') set(e, scenario === 0 ? '2025-03-15' : '1990-11-02');
+    else if (type === 'time') set(e, scenario === 0 ? '08:30' : '17:45');
+    else if (type === 'month') set(e, scenario === 0 ? '2025-03' : '2024-11');
+    else if (['number', 'range', 'text', 'tel', ''].includes(type) || e.tagName === 'TEXTAREA') {
+      const min = num(e.min), max = num(e.max), step = num(e.step);
+      let v;
+      if (min !== null && max !== null && max > min) v = min + (max - min) * (scenario === 0 ? 0.3 : 0.7);
+      else {
+        const base = num(window.__orig.get(e)) ?? num(e.placeholder);
+        if (base === null && type === 'text' && e.placeholder && !/\d/.test(e.placeholder)) continue; // names etc.
+        v = base ? base * (scenario === 0 ? 1 : 2.5) : [25, 12, 180, 75, 4, 50000][i % 6] * (scenario === 0 ? 1 : 3);
+        if (min !== null && v < min) v = min;
+        if (max !== null && v > max) v = max;
       }
-      await settle(page);
-    } catch { /* element not fillable (hidden by an earlier choice etc.): skip, same on both sites */ }
+      if (step && step > 0) v = Math.round((v - (min ?? 0)) / step) * step + (min ?? 0);
+      set(e, String(Math.round(v * 1000) / 1000));
+    } else continue;
+    await pause(40);
   }
+  const label = (e) => (e.innerText || e.value || e.getAttribute('aria-label') || '').trim();
+  const calc = new RegExp(calcRe, 'i'), skip = new RegExp(skipRe, 'i');
+  const buttons = [...root.querySelectorAll('button, input[type=button], input[type=submit], [role=button]')].filter((e) => shown(e) && !skip.test(label(e)));
+  let picks = buttons.filter((e) => calc.test(label(e)));
+  if (!picks.length) picks = buttons.slice(0, 1);
+  picks = picks.slice(0, 3);
+  const clicked = picks.map(label);
+  for (const e of picks) { if (e.isConnected) e.click(); await pause(400); }
+  return clicked;
 }
 
-function valueFor(info, scenario, i) {
-  const num = (x) => (x !== '' && x != null && !Number.isNaN(Number(String(x).replace(/\s/g, '').replace(',', '.'))) ? Number(String(x).replace(/\s/g, '').replace(',', '.')) : null);
-  const min = num(info.min), max = num(info.max), step = num(info.step) || null;
-  let v;
-  if (min !== null && max !== null && max > min) v = min + (max - min) * (scenario === 0 ? 0.3 : 0.7);
-  else {
-    const base = num(info.val) ?? num(info.ph);
-    if (base === null && info.type === 'text' && info.ph && !/\d/.test(info.ph)) return null; // free text (names etc.): leave as is
-    v = base !== null && base !== 0 ? base * (scenario === 0 ? 1 : 2.5) : [25, 12, 180, 75, 4, 50000][i % 6] * (scenario === 0 ? 1 : 3);
-    if (min !== null && v < min) v = min;
-    if (max !== null && v > max) v = max;
-  }
-  if (step && step > 0) v = Math.round((v - (min ?? 0)) / step) * step + (min ?? 0);
-  return Math.round(v * 1000) / 1000;
-}
-
-const CALC_BTN = /beregn|regn ut|regn|kalkul|calculate|sjekk|finn|konverter|vis|oppdater|start|generer|løs|test|sammenlign|estimer|anslå|få/i;
-const SKIP_BTN = /nullstill|reset|tøm|slett|kopier|copy|skriv ut|print|pdf|last ned|download|del\b|share/i;
-
-async function clickCalc(page) {
-  const root = page.locator('.entry-content').first();
-  const buttons = await root.locator('button:visible, input[type=button]:visible, input[type=submit]:visible, a.button:visible, [role=button]:visible').all();
-  const labels = await Promise.all(buttons.map((b) => b.evaluate((e) => (e.innerText || e.value || e.getAttribute('aria-label') || '').trim(), null, { timeout: 2000 }).catch(() => '')));
-  let picks = buttons.filter((_, k) => CALC_BTN.test(labels[k]) && !SKIP_BTN.test(labels[k]));
-  if (!picks.length) picks = buttons.filter((_, k) => !SKIP_BTN.test(labels[k])).slice(0, 1);
-  for (const b of picks.slice(0, 3)) { try { await b.click({ timeout: 1500 }); await settle(page); } catch {} }
-  return picks.length;
-}
+const CALC_BTN = 'beregn|regn ut|regn|kalkul|calculate|sjekk|finn|konverter|vis|oppdater|start|generer|løs|test|sammenlign|estimer|anslå|få';
+const SKIP_BTN = 'nullstill|reset|tøm|slett|kopier|copy|skriv ut|print|pdf|last ned|download|del\\b|share';
 
 async function testOne(c, attempt = 1) {
   const page = await context.newPage();
@@ -142,15 +145,12 @@ async function testOne(c, attempt = 1) {
     const path = new URL(c.url).pathname;
     const res = await page.goto(BASE + path, { waitUntil: 'load', timeout: 45000 });
     out.status = res?.status();
-    await page.waitForTimeout(800);
-    await settle(page);
-    out.states.push(await page.evaluate(snapshot));
+    await page.waitForTimeout(1200); // deferred scripts on the live site
+    out.states.push(await stableSnapshot(page));
     for (const scenario of [0, 1]) {
-      await fill(page, scenario);
-      out.clicked = await clickCalc(page);
-      await settle(page);
+      (out.clicked ||= []).push(await page.evaluate(drive, { scenario, calcRe: CALC_BTN, skipRe: SKIP_BTN }));
       if (new URL(page.url()).pathname !== path) { out.navigated = new URL(page.url()).pathname + new URL(page.url()).search; break; }
-      out.states.push(await page.evaluate(snapshot));
+      out.states.push(await stableSnapshot(page));
     }
   } catch (e) {
     out.failure = String(e.message).split('\n')[0];

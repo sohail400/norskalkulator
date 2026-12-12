@@ -402,3 +402,25 @@ After the CSS change and fixes, the full URL comparison still shows **317/317 pa
 - **`read_article` event:** only fires after real reading time; same script and settings as live.
 
 **Not copied (WordPress-only):** Contact Form 7 event tracking (form removed), comment-reply script (form removed), LiteSpeed lazy-load, WordPress i18n scripts, speculation rules.
+
+---
+
+## 15. Phases 6–7: Cloudflare staging verified (2026-12-13)
+
+Staging: Cloudflare Workers (static assets), built from GitHub `main`, `X-Robots-Tag: noindex` on every page.
+
+| Check on staging | Result |
+|---|---|
+| `scripts/compare.mjs`: pages / redirects / files | 317/317, 726/726, 7/7 |
+| `scripts/check-staging.mjs`: content and calculator code byte-for-byte | 317/317 |
+| URLs without trailing slash → 301 | 317/317 (explicit rules in `_redirects`, because Cloudflare's own redirect is a 307) |
+| Images, CSS, JS files identical | 289/289 |
+| `tests/tracking.mjs` (Google tag, Analytics events, Site Kit, Ahrefs, AdSense library) | no differences on 4 page types |
+| `tests/calculators.mjs`: all 250 calculators, live vs staging | **239 identical, 10 differ because they work only on the new site, 1 console-only difference** |
+
+**Calculator test rewritten.** The first version (section 11) clicked through Playwright and was not repeatable: about 28 calculators varied between runs. It now fills fields and clicks directly in the page in a fixed order, with fixed time and fixed random numbers. These results replace the table in section 11.
+- The 10 that differ all throw a JavaScript error on the live site and none on the new one: hastighetskalkulator, ned-i-vekt, klarna-delbetaling, energimerking, kaffekalkulator, solcelle, folt-temperatur, alderskalkulator (`&#038;` fix), refinansiere, skattefradragskalkulator (broken by LiteSpeed on live). The ninth `&#038;` calculator, biologisk-alder, shows the same text for the generic inputs because it is a step-by-step test.
+- `anstallningskostnad-kalkylator`: same results. Its Google Charts code logs an error when the chart library loads late; seen on the live site too in earlier runs.
+- Limits: 2 generic input sets per calculator, not every possible combination. The calculator code itself is byte-identical (except the approved fix), which covers the rest.
+
+**Can only be checked on the real domain:** ads showing, consent banner, uppercase/www/http redirects, and that `noindex` is absent.

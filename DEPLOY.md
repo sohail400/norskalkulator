@@ -1,43 +1,40 @@
 # Deploying norskalkulator.com to Cloudflare
 
 Two stages:
-1. **Staging (Phase 6, now):** Cloudflare builds the site from GitHub and publishes it on a private test address (`*.pages.dev`). Google is told not to index it. **The live site and the domain are not touched.**
+1. **Staging (Phase 6, now):** Cloudflare builds the site from GitHub and publishes it on a test address (`*.workers.dev`). Google is told not to index it. **The live site and the domain are not touched.**
 2. **Launch (Phase 8, later):** the domain is moved to Cloudflare. Only the site owner does this, using the checklist below.
 
 Every push to `main` on GitHub rebuilds the site automatically (about 2–3 minutes).
 
 ---
 
-## 1. Staging: connect Cloudflare to GitHub (you, about 10 minutes)
+## 1. Staging (done 2026-12-12)
 
-1. Log in to **dash.cloudflare.com** (create a free account if you don't have one).
-2. In the left menu open **Workers & Pages**, then click **Create** (or **Create application**).
-3. Choose the **Pages** tab, then **Import an existing Git repository** (may be labelled **Connect to Git**).
-4. Click **Connect GitHub**. When GitHub asks which repositories Cloudflare may access, choose **Only select repositories** → `sohail400/norskalkulator`. Click **Install & Authorize**.
-5. Select `norskalkulator` and click **Begin setup**.
-6. Fill in exactly:
+Cloudflare **Workers** project `norskalkulator`, connected to GitHub `sohail400/norskalkulator`, branch `main`. It serves the static files in `out/` (config: `wrangler.jsonc`, no server code).
 
-   | Setting | Value |
-   |---|---|
-   | Project name | `norskalkulator` (the test address becomes `norskalkulator.pages.dev`; any free name is fine) |
-   | Production branch | `main` |
-   | Framework preset | **None** (do *not* pick "Next.js"; this site is plain static files) |
-   | Build command | `npm run build` |
-   | Build output directory | `out` |
-   | Root directory | *(leave empty)* |
-   | Environment variable | `NODE_VERSION` = `22` (under *Environment variables (advanced)*) |
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Node version | 22 (`.node-version`) |
+| Staging address | the project's `*.workers.dev` address (sends `X-Robots-Tag: noindex`) |
 
-7. Click **Save and Deploy**. Wait until the build shows **Success**.
-8. **Do not add a custom domain yet.**
-9. Send Claude the address Cloudflare shows (e.g. `https://norskalkulator.pages.dev`).
+Check a deployment: `node scripts/compare.mjs https://<host>` and `node scripts/check-staging.mjs https://<host>`.
 
-Claude then checks every URL on staging against the live site (Phase 7).
-
-**Note:** pages on the staging address still contain the Google tag, Ahrefs and AdSense code. AdSense does not serve ads there (not an approved domain). If you browse staging yourself, a few visits from the hostname `norskalkulator.pages.dev` can appear in Google Analytics; Claude's tests block all such hits.
+**Note:** staging contains the Google tag, Ahrefs and AdSense code. AdSense serves no ads there. If you browse staging yourself, those visits can appear in Google Analytics under the workers.dev hostname; the automated tests block all such hits.
 
 ---
 
 ## 2. Launch checklist (Phase 8: the site owner, with Claude's help)
+
+**Current DNS (public lookup, 2026-12-13)**, for rollback:
+| Record | Value |
+|---|---|
+| Nameservers | `ns1.dns-parking.com`, `ns2.dns-parking.com` (Hostinger) |
+| A `norskalkulator.com` | `212.85.28.155` |
+| AAAA `norskalkulator.com` | `2a02:4780:1:549:0:1248:f08e:8` |
+| CNAME `www` | `norskalkulator.com` |
+| MX / TXT on the main name | none found, so no email on this domain to protect (still compare with Hostinger's own list, which can hold subdomain records a lookup doesn't show) |
 
 **Before launch day**
 - [ ] Phase 7 report shows zero unexplained differences on staging.
@@ -62,11 +59,11 @@ Claude then checks every URL on staging against the live site (Phase 7).
      → dynamic redirect to `concat("https://norskalkulator.com", lower(http.request.uri.path))`, status **301**, preserve query string.
 
 **Switch (about 5 minutes)**
-5. Workers & Pages → the `norskalkulator` project → **Custom domains** → **Set up a custom domain** → `norskalkulator.com`, then again for `www.norskalkulator.com`. Cloudflare replaces the A/CNAME records for these two names with the Pages site. Email records are not affected.
+5. Compute → Workers & Pages → `norskalkulator` → **Settings → Domains & Routes → Add → Custom domain** → `norskalkulator.com`, then again for `www.norskalkulator.com`. If Cloudflare says a DNS record already exists for that name, note its value (Hostinger IP, needed for rollback), delete only that A/AAAA/CNAME record, and add the custom domain again. Email records (MX/TXT) are not affected.
 6. Wait 1–5 minutes, then open https://norskalkulator.com/tabelltrekk-kalkulator/ in a private window.
 
 **Right after switching (with Claude)**
-- [ ] Claude runs the full URL comparison against the real domain: pages, redirects, sitemaps, robots.txt, ads.txt.
+- [ ] Claude runs `compare.mjs` and `check-staging.mjs` against the real domain: pages, redirects, sitemaps, robots.txt, ads.txt, and **no `X-Robots-Tag: noindex`** on the real domain.
 - [ ] Ads visible on a few pages; AdSense shows impressions within a few hours.
 - [ ] Consent banner appears on first visit from Norway (private window).
 - [ ] Google Analytics Realtime shows visits.
@@ -74,6 +71,6 @@ Claude then checks every URL on staging against the live site (Phase 7).
 - [ ] Email still works (send a test email to and from the domain address).
 
 **Rollback (if something is badly wrong)**
-In Cloudflare DNS, change the `norskalkulator.com` and `www` records back to the Hostinger IP address from your screenshot (or remove the custom domains from the Pages project and re-add those records). The WordPress site is back within minutes. Nothing on Hostinger is changed by the migration.
+In Cloudflare DNS, point `norskalkulator.com` and `www` back to the Hostinger IP address from your screenshot (remove the two custom domains from the Workers project, then re-add those records). The WordPress site is back within minutes. Nothing on Hostinger is changed by the migration.
 
 **After launch (Phase 9, 2–4 weeks):** daily check of Search Console (coverage, clicks), AdSense (RPM, impressions) and Analytics against the baseline.
