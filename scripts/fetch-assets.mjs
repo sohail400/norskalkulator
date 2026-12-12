@@ -17,7 +17,7 @@ const scan = (text) => {
 for (const dir of ['content/posts', 'content/pages', 'content/archives', 'content/site']) {
   for (const f of await fs.readdir(dir)) scan(await fs.readFile(path.join(dir, f), 'utf8'));
 }
-scan(await fs.readFile('styles/wp/site.css', 'utf8'));
+for (const f of await fs.readdir('public/css')) scan(await fs.readFile(path.join('public/css', f), 'utf8'));
 for (const m of JSON.parse(await fs.readFile('baseline/wp/media.json', 'utf8'))) {
   urls.add(new URL(m.source_url).pathname);
   for (const s of Object.values(m.media_details?.sizes || {})) if (s.source_url) urls.add(new URL(s.source_url).pathname);
@@ -25,6 +25,8 @@ for (const m of JSON.parse(await fs.readFile('baseline/wp/media.json', 'utf8')))
 for (const s of ['32x32', '192x192', '180x180', '270x270']) urls.add(`/wp-content/uploads/2025/12/cropped-norskalkulator-${s}.jpg`);
 for (const f of ['menu', 'dropdown-click', 'back-to-top']) urls.add(`/wp-content/themes/generatepress/assets/js/${f}.min.js`);
 urls.add('/main-sitemap.xsl');
+// Site Kit content-events provider (Google Analytics events: read_article, outbound/contact link clicks, pagination)
+urls.add('/wp-content/litespeed/js/162e8674d8f53ce0f718c5fa410669f1.js');
 
 let ok = 0;
 const failed = [];

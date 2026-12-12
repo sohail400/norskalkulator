@@ -375,3 +375,30 @@ After the CSS change and fixes, the full URL comparison still shows **317/317 pa
 
 ## 13. Comment form decision (2026-12-12)
 **Owner decision: no comment form on the new site.** No post has any comments (checked on all 272: the comment area holds only the "Legg igjen en kommentar" form), so the whole comment area is left out of every post by `scripts/export-content.mjs`. The export stops with an error if a post ever has real comments, so existing comments can never be dropped by accident. Everything above it (article, author box, categories/tags, next/previous links) is unchanged. The URL comparison ignores only the comment area; all 317 pages still match.
+
+---
+
+## 14. Phase 5: AdSense and tracking (2026-12-12)
+
+**Site Kit content events added.** Site Kit sends extra Google Analytics events from every page: `read_article`, `outbound_link_click`, `contact_link_click`, `pagination_click`. The new site now has the same script (byte-identical copy, same path) and each page's own settings (post ID, word count, reading time), copied from WordPress. So Analytics reports continue without a gap.
+
+**Browser comparison** (`tests/tracking.mjs`; 4 page types: calculator, homepage, category, info page). Every request that would count as a visit or an ad impression was recorded and **blocked** on both sites, so testing added nothing to Analytics and caused no invalid AdSense traffic.
+
+| Check | Live | New |
+|---|---|---|
+| Google tag config | `GT-PJWL4FBM` | same |
+| Analytics property receiving hits | `G-0FE38DS47C` | same |
+| Events | page_view, scroll | same |
+| Page title in Analytics | e.g. "Tabelltrekk kalkulator måned 2026 Nettolønn, Tabell 8000–8230" | same |
+| Site Kit content-events settings | per page | same |
+| Ahrefs key | `nAeS7/tk2+JC97jgYCEwFQ` | same |
+| AdSense library and ad request | loads, requests ads | same |
+| AdSense `<script>` tags | 2 (theme + Site Kit `host=` copy) | 1 (approved) |
+| `ads.txt` | | byte-identical |
+
+**What cannot be tested before launch**
+- **Ads actually showing:** AdSense serves Auto Ads only on domains approved in your AdSense account (norskalkulator.com), not on localhost or a staging address. Check on launch day: ads visible on a few pages, and AdSense reports impressions within hours.
+- **Consent banner (EEA/Norway):** Google shows it based on the visitor's IP location, through the AdSense script on the approved domain. Already verified on the live site (Phase 1). Check on launch day from Norway: the banner appears on first visit.
+- **`read_article` event:** only fires after real reading time; same script and settings as live.
+
+**Not copied (WordPress-only):** Contact Form 7 event tracking (form removed), comment-reply script (form removed), LiteSpeed lazy-load, WordPress i18n scripts, speculation rules.

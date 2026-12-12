@@ -5,7 +5,7 @@
 // Output: content/archives/<path with __>.json
 import fs from 'node:fs/promises';
 import * as cheerio from 'cheerio';
-import { unLazy, unDefer, headTags, visibleText, menuState, sidebarHtml, loadLayout } from './lib/snapshot.mjs';
+import { unLazy, unDefer, headTags, visibleText, menuState, sidebarHtml, loadLayout, siteKitContentEvents } from './lib/snapshot.mjs';
 
 const layout = await loadLayout();
 const crawl = JSON.parse(await fs.readFile('baseline/crawl.json', 'utf8')).records;
@@ -40,6 +40,7 @@ for (const rec of crawl) {
     mainHtml,
     sidebarHtml: sidebarHtml($),
     menuState: menuState($, layout),
+    siteKitContentEvents: siteKitContentEvents($),
     contentTextMatchesLive: textOk,
   };
   await fs.writeFile(`content/archives/${p.replace(/^\/|\/$/g, '').replace(/\//g, '__')}.json`, JSON.stringify(out, null, 2));

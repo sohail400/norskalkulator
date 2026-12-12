@@ -33,7 +33,7 @@ The only approved differences from WordPress: a real 404 page for unknown URLs, 
 - `npm run build`: static export to `out/` (+ postbuild)
 - `node scripts/serve.mjs 3000`: preview `out/` like Cloudflare (slash redirects, 404 status)
 - Re-crawl/re-export: `node scripts/crawl.mjs && node scripts/export-wp.mjs && node scripts/extract-layout.mjs && node scripts/export-content.mjs && node scripts/export-archives.mjs && node scripts/fetch-assets.mjs && node scripts/build-static.mjs`
-- Verify: `npm run build`, then `node scripts/serve.mjs 3000` and `node scripts/compare.mjs`
+- Verify: `npm run build`, then `node scripts/serve.mjs 3000`, `node scripts/compare.mjs`, `node tests/calculators.mjs check` and `node tests/tracking.mjs` (tracking test blocks all hits/ad requests: never remove that)
 
 ## Conventions
 - JavaScript only (no TypeScript). React components in `components/`, build-time data access in `lib/`.

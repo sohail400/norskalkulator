@@ -128,5 +128,6 @@
   "commentsHtml": null,
   "sidebarHtml": null,
   "menuState": [],
+  "siteKitContentEvents": "window._googlesitekit=window._googlesitekit||{};window._googlesitekit.contentEvents={\"postID\":665,\"isReadableSinglePost\":!0,\"hasVimeoEmbed\":!1,\"wordCount\":696,\"estimatedReadTimeSeconds\":175,\"isLastPageOfMultiPagePost\":!0,\"readTimeThresholdPercent\":85,\"minimumReadTimeSeconds\":5}",
   "contentTextMatchesLive": true
 }

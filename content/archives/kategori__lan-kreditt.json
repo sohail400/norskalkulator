@@ -72,5 +72,6 @@
       "to": "<li id=\"menu-item-3342\" class=\"menu-item menu-item-type-taxonomy menu-item-object-category current-menu-item menu-item-3342\"><a href=\"https://norskalkulator.com/kategori/lan-kreditt/\" aria-current=\"page\">"
     }
   ],
+  "siteKitContentEvents": "window._googlesitekit=window._googlesitekit||{};window._googlesitekit.contentEvents={\"postID\":1,\"isReadableSinglePost\":!1,\"hasVimeoEmbed\":!1,\"wordCount\":0,\"estimatedReadTimeSeconds\":0,\"isLastPageOfMultiPagePost\":!1,\"readTimeThresholdPercent\":85,\"minimumReadTimeSeconds\":5}",
   "contentTextMatchesLive": true
 }

@@ -3,6 +3,7 @@
 //
 // For every generated page it writes, exactly as on WordPress:
 //   0. (see addCss) a <link> to the page's own WordPress CSS
+//   4. Site Kit content events settings + script (Google Analytics events), end of <body>
 //   1. the page's own <body ...> tag (classes like single-post, postid-1489, right-sidebar, itemtype)
 //   2. the menu highlight (e.g. "Skatt" marked current-menu-parent on tax calculators)
 // Only these small strings are replaced; the rest of the HTML (incl. calculator code) is not touched.
@@ -46,6 +47,14 @@ for (const dir of ['content/posts', 'content/pages', 'content/archives']) {
     }
     html = html.slice(0, hStart) + header + html.slice(hEnd);
     html = addCss(html, CSS[entry.path], file);
+
+    // 4. Site Kit content events (Google Analytics events), at the end of <body> as on WordPress
+    if (entry.siteKitContentEvents && !html.includes('googlesitekit-events-provider-content-events-js')) {
+      const tags = `<script id="googlesitekit-events-provider-content-events-js-before">${entry.siteKitContentEvents}</script>` +
+        `<script src="/wp-content/litespeed/js/162e8674d8f53ce0f718c5fa410669f1.js" id="googlesitekit-events-provider-content-events-js" defer></script>`;
+      const i = html.lastIndexOf('</body>');
+      html = html.slice(0, i) + tags + html.slice(i);
+    } else if (!entry.siteKitContentEvents) problems.push(`no Site Kit content events settings for ${file}`);
 
     await fs.writeFile(file, html);
     updated++;

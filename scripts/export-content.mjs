@@ -10,7 +10,7 @@
 //        node scripts/export-content.mjs --only a,b      (only these slugs)
 import fs from 'node:fs/promises';
 import * as cheerio from 'cheerio';
-import { unLazy, headTags, visibleText, menuState, sidebarHtml, loadLayout } from './lib/snapshot.mjs';
+import { unLazy, headTags, visibleText, menuState, sidebarHtml, loadLayout, siteKitContentEvents } from './lib/snapshot.mjs';
 
 const layout = await loadLayout();
 
@@ -110,6 +110,7 @@ for (const item of [...posts, ...pages]) {
     commentsHtml: null,
     sidebarHtml: sidebarHtml($),
     menuState: menuState($, layout),
+    siteKitContentEvents: siteKitContentEvents($),
   };
   // Check: the visible text of the rebuilt article must equal the live page's (whitespace ignored).
   // Parsed the way a browser would, so unclosed tags in the content nest the same way as on WordPress.

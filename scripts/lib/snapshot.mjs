@@ -85,3 +85,12 @@ export function sidebarHtml($) {
   const sb = $('#content > #right-sidebar').first();
   return sb.length ? $.html(sb) : null;
 }
+
+// Site Kit "content events" settings for this page (post ID, word count, read time...), verbatim.
+// LiteSpeed stores the inline script as a base64 data: URI; decode it back to the original code.
+export function siteKitContentEvents($) {
+  const el = $('#googlesitekit-events-provider-content-events-js-before');
+  if (!el.length) return null;
+  const src = el.attr('src') || '';
+  return src.startsWith('data:') ? Buffer.from(src.split(',')[1], 'base64').toString('utf8') : el.html();
+}

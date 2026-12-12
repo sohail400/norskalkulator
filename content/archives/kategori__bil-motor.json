@@ -64,5 +64,6 @@
       "to": "<li id=\"menu-item-3341\" class=\"menu-item menu-item-type-taxonomy menu-item-object-category current-menu-item menu-item-3341\"><a href=\"https://norskalkulator.com/kategori/bil-motor/\" aria-current=\"page\">"
     }
   ],
+  "siteKitContentEvents": "window._googlesitekit=window._googlesitekit||{};window._googlesitekit.contentEvents={\"postID\":170,\"isReadableSinglePost\":!1,\"hasVimeoEmbed\":!1,\"wordCount\":0,\"estimatedReadTimeSeconds\":0,\"isLastPageOfMultiPagePost\":!1,\"readTimeThresholdPercent\":85,\"minimumReadTimeSeconds\":5}",
   "contentTextMatchesLive": true
 }
