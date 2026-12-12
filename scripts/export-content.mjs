@@ -28,7 +28,8 @@ const skipped = [];
 const textMismatch = [];
 const fixed = [];
 const SCRIPT_AMP_FIX = ['alderskalkulator', 'biologisk-alder-kalkulator', 'energimerking-kalkulator', 'folt-temperatur-kalkulator',
-  'hastighetskalkulator', 'kaffekalkulator', 'klarna-delbetaling-kalkulator', 'ned-i-vekt-kalkulator', 'solcelle-kalkulator'];
+  'hastighetskalkulator', 'kaffekalkulator', 'klarna-delbetaling-kalkulator', 'ned-i-vekt-kalkulator', 'solcelle-kalkulator',
+  'hjem']; // hjem = homepage: Christmas countdown share-to-X link (approved 2026-12-12)
 const nested = [];
 for (const item of [...posts, ...pages]) {
   if (only && !only.has(item.slug)) continue;

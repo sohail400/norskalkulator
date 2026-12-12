@@ -173,7 +173,7 @@ await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
 await browser.close();
 
 await fs.mkdir('tests/golden', { recursive: true });
-const file = `tests/golden/${mode === 'record' ? 'live' : 'new'}.json`;
+const file = arg('out', `tests/golden/${mode === 'record' ? 'live' : 'new'}.json`);
 const prev = ONLY.length ? JSON.parse(await fs.readFile(file, 'utf8').catch(() => '{}')) : {};
 await fs.writeFile(file, JSON.stringify(Object.fromEntries(Object.entries({ ...prev, ...results }).sort()), null, 1));
 console.log(`${mode}: ${Object.keys(results).length} calculators → ${file}`);

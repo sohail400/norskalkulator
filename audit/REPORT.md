@@ -340,11 +340,28 @@ WordPress saved `&&` and `&` inside these calculators' JavaScript as `&#038;`, w
 **Work on the new site without any change: 2 calculators broken only on the live site**
 LiteSpeed Cache's JavaScript minifier breaks the code of `refinansiere-kalkulator` and `skattefradragskalkulator` (syntax error, calculator does nothing). The new site uses the original code, so they work. These will show as "different" in the calculator comparison: different because they work.
 
-**Not changed (no approval), for the owner to decide**
-- Homepage Christmas countdown: the share-to-X link contains `&#038;text=`, so the shared post has no text. The script itself runs fine.
+**Also fixed (approved 2026-12-12): homepage Christmas countdown** share-to-X link had `&#038;text=` in its script, so the shared post had no text. Same one-character-entity fix (slug `hjem` in `SCRIPT_AMP_FIX`).
+
+**Not changed, identical on both sites**
 - `anstallningskostnad-kalkylator`: Google Charts error (`arrayToDataTable` undefined) on both sites; identical, not caused by the migration.
 
 **Layout fix: per-page CSS**
 WordPress loads block CSS (lists, tables, images, groups, separators) only on pages that use those blocks, and GeneratePress's inline CSS differs for the 9 pages with a sidebar (content 70% wide instead of 100%). The new site used one shared stylesheet from one page, so the sidebar pages were laid out too wide (content 911 px instead of 829 px). Now every page gets exactly the CSS its WordPress version has, in the same order (`scripts/extract-theme.mjs`; 23 distinct CSS files for 317 pages). Verified on `/gjeldskalkulator/`: same widths as live, to the pixel.
 
 **Code snippets check:** no unrendered shortcodes in any content, no page-specific snippet scripts in head/footer, no calculator calls WordPress (`admin-ajax.php`/`/wp-json/`); only the contact form and comment forms do.
+
+### Calculator golden test results (tests/calculators.mjs, 2026-12-12)
+Each of the 250 pages with calculator code is loaded in Chrome on the live site and on the new site under identical conditions (clock frozen, random numbers seeded, Bitcoin price API answered with a fixed price, ads blocked). The test records the calculator's text and field values on load and after 2 sets of inputs.
+
+| Result | Calculators |
+|---|---|
+| Identical on live and new | **212** |
+| Different because they now work: the 9 fixed calculators + the 2 that LiteSpeed breaks on live | 11. All run with **0 errors** on the new site (1 error each on live) |
+| Different because of test timing (which button/tab the test clicked); equal in a repeat run | 22 |
+| Different between runs **on the same site** (random generators, test timing): tilfeldig-tall-generator, bokstavregning-oppgaver, zakat, renters-rente, pund-til-nok | 5 |
+| ufoeretrygd-kalkulator: test clicked checkboxes inconsistently | 1 |
+
+Manual checks (same inputs on both sites): ufoeretrygd-kalkulator **451 977 kr** on both; renters-rente-kalkulator **1 354 547 kr** on both; alderskalkulator correct on new site (no result on live).
+**Conclusion: no calculator behaves differently because of the migration.** The live recording is kept in `tests/golden/live.json` for future regression checks (`node tests/calculators.mjs check`).
+
+After the CSS change and fixes, the full URL comparison still shows **317/317 pages, 726/726 redirects, 7/7 files** identical.
