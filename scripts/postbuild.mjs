@@ -2,6 +2,7 @@
 // so it works the same on Cloudflare's build servers.
 //
 // For every generated page it writes, exactly as on WordPress:
+//   0. (see addCss) a <link> to the page's own WordPress CSS
 //   1. the page's own <body ...> tag (classes like single-post, postid-1489, right-sidebar, itemtype)
 //   2. the menu highlight (e.g. "Skatt" marked current-menu-parent on tax calculators)
 // Only these small strings are replaced; the rest of the HTML (incl. calculator code) is not touched.
@@ -9,6 +10,15 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const OUT = 'out';
+const CSS = JSON.parse(await fs.readFile('content/site/css.json', 'utf8'));
+
+// 3. the page's own WordPress CSS, as the first stylesheet in <head>
+function addCss(html, hash, file) {
+  if (!hash) { problems.push(`no CSS mapped for ${file}`); return html; }
+  const tag = `<link rel="stylesheet" href="/css/${hash}.css"/>`;
+  if (html.includes(tag)) return html;
+  return html.replace(/<meta charSet="utf-8"\/>/i, (m) => m + tag);
+}
 let updated = 0;
 const problems = [];
 
@@ -35,10 +45,14 @@ for (const dir of ['content/posts', 'content/pages', 'content/archives']) {
       header = header.split(s.from).join(s.to);
     }
     html = html.slice(0, hStart) + header + html.slice(hEnd);
+    html = addCss(html, CSS[entry.path], file);
 
     await fs.writeFile(file, html);
     updated++;
   }
 }
-console.log(`postbuild: body tag + menu state set on ${updated} pages`);
+// 404 page: same CSS as the homepage
+const nf = path.join(OUT, '404.html');
+await fs.writeFile(nf, addCss(await fs.readFile(nf, 'utf8'), CSS['/'], nf));
+console.log(`postbuild: body tag, menu state and CSS set on ${updated} pages (+ 404)`);
 if (problems.length) { console.error('postbuild problems:\n' + problems.join('\n')); process.exitCode = 1; }

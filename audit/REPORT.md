@@ -317,3 +317,34 @@ Before launch, **every URL in the inventory** (321 live pages + every redirectin
 | Uppercase → lowercase redirects; http/www → https non-www | Cloudflare settings, Phase 6 |
 | Site Kit content events | Phase 5 |
 | Calculator golden tests for all 248 calculators | Phase 4 |
+
+---
+
+## 11. Phase 4: calculator fixes and findings (2026-12-12)
+
+**Approved fix (owner, 2026-12-12): 9 calculators broken on WordPress by `&#038;`**
+WordPress saved `&&` and `&` inside these calculators' JavaScript as `&#038;`, which is a syntax error, so the script stops running on the live site. The fix replaces `&#038;` with `&`, **only inside `<script>` code**, applied by `scripts/export-content.mjs` (list `SCRIPT_AMP_FIX`). 33 replacements in total. Checked: no other byte in these pages changed; all scripts now parse, and e.g. alderskalkulator calculates correctly.
+
+| Calculator | Replacements |
+|---|---|
+| alderskalkulator | 6 |
+| biologisk-alder-kalkulator | 2 |
+| energimerking-kalkulator | 1 |
+| folt-temperatur-kalkulator | 2 |
+| hastighetskalkulator | 4 |
+| kaffekalkulator | 4 |
+| klarna-delbetaling-kalkulator | 1 |
+| ned-i-vekt-kalkulator | 7 |
+| solcelle-kalkulator | 6 |
+
+**Work on the new site without any change: 2 calculators broken only on the live site**
+LiteSpeed Cache's JavaScript minifier breaks the code of `refinansiere-kalkulator` and `skattefradragskalkulator` (syntax error, calculator does nothing). The new site uses the original code, so they work. These will show as "different" in the calculator comparison: different because they work.
+
+**Not changed (no approval), for the owner to decide**
+- Homepage Christmas countdown: the share-to-X link contains `&#038;text=`, so the shared post has no text. The script itself runs fine.
+- `anstallningskostnad-kalkylator`: Google Charts error (`arrayToDataTable` undefined) on both sites; identical, not caused by the migration.
+
+**Layout fix: per-page CSS**
+WordPress loads block CSS (lists, tables, images, groups, separators) only on pages that use those blocks, and GeneratePress's inline CSS differs for the 9 pages with a sidebar (content 70% wide instead of 100%). The new site used one shared stylesheet from one page, so the sidebar pages were laid out too wide (content 911 px instead of 829 px). Now every page gets exactly the CSS its WordPress version has, in the same order (`scripts/extract-theme.mjs`; 23 distinct CSS files for 317 pages). Verified on `/gjeldskalkulator/`: same widths as live, to the pixel.
+
+**Code snippets check:** no unrendered shortcodes in any content, no page-specific snippet scripts in head/footer, no calculator calls WordPress (`admin-ajax.php`/`/wp-json/`); only the contact form and comment forms do.

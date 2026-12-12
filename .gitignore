@@ -18,3 +18,6 @@ npm-debug.log*
 # generated, 12 MB (re-create with scripts/parse-seo.mjs)
 audit/seo.json
 audit/compare.json
+tests/golden/new.json
+tests/golden/diff.json
+tests/golden/*.log

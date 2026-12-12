@@ -10,18 +10,18 @@ SEO preservation is the highest priority. The site already ranks in Google and e
 3. **Copy, never re-create.** Head tags (title, description, robots, canonical, OG/Twitter) and JSON-LD are copied verbatim from the WordPress snapshot. Never hand-write or "improve" them.
 4. **Robots and sitemaps replicate today's live output per URL.** 8 main categories are `index` and in `category-sitemap.xml`; `/kategori/blog/` and `/kategori/dato-og-tid/` are `noindex`; author pages are `noindex`. Do not change this.
 5. **Redirects:** every URL that redirects on WordPress keeps the same redirect (tag URLs `/kategori/<tag>/` → homepage, missing pages → homepage as listed in audit data, no-slash → slash). Only genuinely unknown URLs get the real 404 page. No new redirects without approval.
-6. **Calculators:** the original Custom HTML (HTML/CSS/JS) is output byte-for-byte. Never edit, reformat, minify or "fix" calculator code. Golden tests compare outputs with the live site.
+6. **Calculators:** the original Custom HTML (HTML/CSS/JS) is output byte-for-byte. Never edit, reformat, minify or "fix" calculator code. Golden tests compare outputs with the live site. Only exception, approved by the owner: `&#038;` → `&` inside `<script>` of the 9 calculators in `SCRIPT_AMP_FIX` (scripts/export-content.mjs, audit/REPORT.md §11).
 7. **AdSense/tracking:** same publisher `ca-pub-2643830947802944` (Auto Ads + Google consent message), Google tag `GT-PJWL4FBM`, Ahrefs analytics, `ads.txt` byte-for-byte.
 8. **Never deploy to the production domain or change DNS.** Those steps are the site owner's.
 
-The only approved differences from WordPress: a real 404 page for unknown URLs, uppercase page URLs → 301 lowercase, AdSense script loaded once instead of twice.
+The only approved differences from WordPress: a real 404 page for unknown URLs, uppercase page URLs → 301 lowercase, AdSense script loaded once instead of twice, the 9-calculator `&#038;` fix (rule 6). Side effect, no code change: 2 calculators that LiteSpeed's JS minifier breaks on WordPress work on the new site.
 
 ## How the site is built
 - `scripts/crawl.mjs`: saves raw HTML of every live page to `baseline/html/` (the "before" snapshot).
 - `scripts/export-wp.mjs`: exports posts/pages/categories/tags/media via the REST API to `baseline/wp/`.
 - `scripts/export-content.mjs`: writes `content/posts/*.json` and `content/pages/*.json`. Article markup comes from the snapshot; the body comes verbatim from the API's `content.rendered`, followed by plugin blocks that only appear on the live page (Simple Author Box, Rank Math rich snippet). It checks that each page's visible text matches the live page.
 - `scripts/extract-layout.mjs`: header/footer markup to `content/site/layout.json` (identical on all pages).
-- `scripts/extract-theme.mjs`: GeneratePress/WordPress CSS to `styles/wp/site.css`, in WordPress cascade order.
+- `scripts/extract-theme.mjs`: each page's exact WordPress CSS (block CSS differs per page) to `public/css/<hash>.css` + `content/site/css.json`; postbuild links it.
 - `scripts/export-archives.mjs`: categories, pagination and author pages from the snapshot to `content/archives/`.
 - `scripts/fetch-assets.mjs`: images/theme JS into `public/` at the same paths as WordPress.
 - `scripts/build-static.mjs`: robots.txt, ads.txt, sitemaps, feed (byte-for-byte) and `_redirects` into `public/`.

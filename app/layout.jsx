@@ -1,6 +1,6 @@
 // Root layout: <html lang="nb-NO">, theme CSS, tracking/ads scripts, and the shared header + footer.
-// The exact per-page WordPress <body class="..."> is written into each HTML file by scripts/postbuild.mjs.
-import '@/styles/wp/site.css';
+// The exact per-page WordPress <body class="...">, menu highlight and CSS (public/css/<hash>.css) are
+// written into each HTML file by scripts/postbuild.mjs.
 import SiteScripts from '@/components/SiteScripts';
 import { SiteHeader, SiteFooter } from '@/components/SiteLayout';
 import ThemeScripts from '@/components/ThemeScripts';

@@ -26,6 +26,9 @@ const byUrl = new Map(crawl.map((r) => [r.url, r]));
 let n = 0;
 const skipped = [];
 const textMismatch = [];
+const fixed = [];
+const SCRIPT_AMP_FIX = ['alderskalkulator', 'biologisk-alder-kalkulator', 'energimerking-kalkulator', 'folt-temperatur-kalkulator',
+  'hastighetskalkulator', 'kaffekalkulator', 'klarna-delbetaling-kalkulator', 'ned-i-vekt-kalkulator', 'solcelle-kalkulator'];
 const nested = [];
 for (const item of [...posts, ...pages]) {
   if (only && !only.has(item.slug)) continue;
@@ -54,7 +57,16 @@ for (const item of [...posts, ...pages]) {
   const strays = ec.find('footer.entry-meta').toArray();
   for (const el of strays.reverse()) $(el).insertAfter(ec);
   if (strays.length) nested.push(item.slug);
-  const bodyHtml = item.content.rendered + appended;
+  let bodyHtml = item.content.rendered + appended;
+  // Approved fix (owner, 2026-12-12; audit/REPORT.md §11): WordPress saved "&&" / "&" as "&#038;" inside these
+  // calculators' <script> code, which is a JavaScript syntax error on the live site. Only inside <script>,
+  // only "&#038;" → "&". Nothing else in these pages changes.
+  if (SCRIPT_AMP_FIX.includes(item.slug)) {
+    const before = bodyHtml;
+    bodyHtml = bodyHtml.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/g, (m, open, code, close) => open + code.replace(/&#038;/g, '&') + close);
+    if (bodyHtml === before) throw new Error(`approved script fix had nothing to fix in ${item.slug}`);
+    fixed.push(item.slug);
+  }
   ec.text(MARK);
   unLazy($, article);
 
@@ -90,5 +102,6 @@ for (const item of [...posts, ...pages]) {
   n++;
 }
 console.log(`exported ${n} items`, skipped.length ? `skipped ${skipped.length}: ${skipped.join(', ')}` : '');
+console.log(`approved script fix (&#038; → &) applied: ${fixed.length}/${SCRIPT_AMP_FIX.length}`);
 if (nested.length) console.log('post footer moved out of unclosed content:', nested.join(', '));
 console.log(textMismatch.length ? `TEXT MISMATCH vs live page (${textMismatch.length}): ${textMismatch.join(', ')}` : 'visible text matches the live page for every exported item');
