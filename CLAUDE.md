@@ -1,0 +1,35 @@
+# norskalkulator.com – Next.js (migrated from WordPress)
+
+Static Next.js site (`output: 'export'`) replacing the WordPress site at https://norskalkulator.com/, deployed to Cloudflare from GitHub. The full plan is in `MIGRATION_PLAN.md`; audit findings and agreed decisions are in `audit/REPORT.md` (section 6).
+
+## Non-negotiable SEO rules
+SEO preservation is the highest priority. The site already ranks in Google and earns AdSense revenue.
+
+1. **All 272 posts in `post-sitemap.xml` stay completely unchanged**: URL, title, description, headings, text, schema, calculator code and every internal link (even links that currently lead to redirects). No content edits, no link fixes, no rewording.
+2. **URL structure never changes.** Flat `/<slug>/` with a trailing slash (e.g. `/tabelltrekk-kalkulator/`). Categories at `/kategori/<slug>/`, pagination at `/kategori/<slug>/page/<n>/`, author at `/author/<slug>/`.
+3. **Copy, never re-create.** Head tags (title, description, robots, canonical, OG/Twitter) and JSON-LD are copied verbatim from the WordPress snapshot. Never hand-write or "improve" them.
+4. **Robots and sitemaps replicate today's live output per URL.** 8 main categories are `index` and in `category-sitemap.xml`; `/kategori/blog/` and `/kategori/dato-og-tid/` are `noindex`; author pages are `noindex`. Do not change this.
+5. **Redirects:** every URL that redirects on WordPress keeps the same redirect (tag URLs `/kategori/<tag>/` → homepage, missing pages → homepage as listed in audit data, no-slash → slash). Only genuinely unknown URLs get the real 404 page. No new redirects without approval.
+6. **Calculators:** the original Custom HTML (HTML/CSS/JS) is output byte-for-byte. Never edit, reformat, minify or "fix" calculator code. Golden tests compare outputs with the live site.
+7. **AdSense/tracking:** same publisher `ca-pub-2643830947802944` (Auto Ads + Google consent message), Google tag `GT-PJWL4FBM`, Ahrefs analytics, `ads.txt` byte-for-byte.
+8. **Never deploy to the production domain or change DNS.** Those steps are the site owner's.
+
+The only approved differences from WordPress: a real 404 page for unknown URLs, uppercase page URLs → 301 lowercase, AdSense script loaded once instead of twice.
+
+## How the site is built
+- `scripts/crawl.mjs`: saves raw HTML of every live page to `baseline/html/` (the "before" snapshot).
+- `scripts/export-wp.mjs`: exports posts/pages/categories/tags/media via the REST API to `baseline/wp/`.
+- `scripts/export-content.mjs`: writes `content/posts/*.json` and `content/pages/*.json`. Article markup comes from the snapshot; the body comes verbatim from the API's `content.rendered`, followed by plugin blocks that only appear on the live page (Simple Author Box, Rank Math rich snippet). It checks that each page's visible text matches the live page.
+- `scripts/extract-layout.mjs`: header/footer markup to `content/site/layout.json` (identical on all pages).
+- `scripts/extract-theme.mjs`: GeneratePress/WordPress CSS to `styles/wp/site.css`, in WordPress cascade order.
+- `scripts/postbuild.mjs`: runs after `next build`; writes each page's exact WordPress `<body>` tag into `out/`.
+- `components/RawHtml.jsx`: renders WordPress HTML without wrappers and without React touching the inner HTML, so calculator `<script>`s run exactly as on WordPress.
+
+## Commands
+- `npm run build`: static export to `out/` (+ postbuild)
+- `node scripts/serve.mjs 3000`: preview `out/` like Cloudflare (slash redirects, 404 status)
+- Re-crawl/re-export: `node scripts/crawl.mjs && node scripts/export-wp.mjs && node scripts/export-content.mjs`
+
+## Conventions
+- JavaScript only (no TypeScript). React components in `components/`, build-time data access in `lib/`.
+- `baseline/html`, `baseline/wp`, `baseline/gsc` are git-ignored (large/private); re-create them with the scripts.

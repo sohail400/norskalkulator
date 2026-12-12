@@ -1,0 +1,31 @@
+{
+  "source": "baseline/html/tabelltrekk-kalkulator.html",
+  "extractedAt": "2026-12-12T04:35:35.069Z",
+  "inlineBlocks": 11,
+  "sheets": [
+    {
+      "id": "contact-form-7-css",
+      "href": "https://norskalkulator.com/wp-content/litespeed/css/fed3c63fd37872c8d46c6fab84b7705d.css?ver=c1966",
+      "file": "contact-form-7-css.css",
+      "bytes": 2441
+    },
+    {
+      "id": "generate-comments-css",
+      "href": "https://norskalkulator.com/wp-content/litespeed/css/c77d62e5470632c2c036f1802117399a.css?ver=25dd1",
+      "file": "generate-comments-css.css",
+      "bytes": 1495
+    },
+    {
+      "id": "generate-widget-areas-css",
+      "href": "https://norskalkulator.com/wp-content/litespeed/css/f9b0b1948dca272b16005165ab098f29.css?ver=76f0c",
+      "file": "generate-widget-areas-css.css",
+      "bytes": 3356
+    },
+    {
+      "id": "generate-style-css",
+      "href": "https://norskalkulator.com/wp-content/litespeed/css/b7e067012db6249774c29e4c56b4f2c0.css?ver=212fe",
+      "file": "generate-style-css.css",
+      "bytes": 19512
+    }
+  ]
+}

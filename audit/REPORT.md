@@ -1,0 +1,282 @@
+# Phase 1 Audit Report: norskalkulator.com
+
+Crawled and exported on 2026-12-12. All numbers come from the scripts in `scripts/`, run against the live site.
+
+**Files produced**
+| File | Contents |
+|---|---|
+| `baseline/html/` | Raw HTML of all 321 live pages (the "before" snapshot for later comparison) |
+| `baseline/files/` | `robots.txt`, `ads.txt`, RSS feed, all 4 sitemap files, exactly as served |
+| `baseline/wp/` | REST API export: 272 posts, 11 pages, 10 categories, 755 tags, 53 media items |
+| `baseline/crawl.json` | Every URL crawled, with status code, redirect target and where it was found |
+| `audit/urls.csv` | Master URL inventory (opens in Excel) |
+| `audit/seo.json` | Per page: title, description, canonical, robots, OG/Twitter, H1–H3, breadcrumbs, JSON-LD, links, images, ads, tracking |
+| `audit/calculators.csv` / `.json` | Per calculator: code size, complexity, technical flags |
+
+---
+
+## 1. URL inventory
+
+| Type | Count | Indexable | In sitemap |
+|---|---|---|---|
+| Calculator pages (posts + 2 pages) | 248 | yes | yes |
+| Blog articles | 26 (one of them, `hvor-mange-uker-er-det-til-jul`, has a countdown widget) | yes | yes |
+| Info / legal / hub pages | 8 | yes | yes |
+| Homepage | 1 | yes | yes |
+| Categories in sitemap | 8 | yes | yes |
+| Categories **not** in sitemap: `/kategori/blog/`, `/kategori/dato-og-tid/` | 2 | **noindex** | no |
+| Category pagination (`/kategori/okonomi/page/2/` etc.) | 9 | yes | no |
+| Homepage pagination `/page/2/` | 1 | canonical → `/` | no |
+| Author archive + pagination (`/author/<slug>/`, pages 1–14) | 14 | **noindex** | no |
+| **Total live pages (HTTP 200)** | **321** | | 291 |
+
+Plus system files: `robots.txt`, `ads.txt`, `/feed/`, `sitemap_index.xml` and its 3 child sitemaps. All 272 posts in the API are in the sitemap; nothing is missing.
+
+**Still needed from you (Phase 0):** a Google Search Console export of every URL with impressions. It may list old URLs that are no longer linked anywhere, and those must keep working too.
+
+### Current URL behavior (must be reproduced)
+| Request | WordPress today |
+|---|---|
+| `http://norskalkulator.com/` | 301 → `https://norskalkulator.com/` |
+| `https://www.norskalkulator.com/` | 301 → `https://norskalkulator.com/` |
+| `/lonnskalkulator` (no slash) | 301 → `/lonnskalkulator/` |
+| `/LONNSKALKULATOR/` (uppercase) | 200 (same page, canonical points to lowercase) |
+| **Any URL that doesn't exist** | **301 → homepage** (catch-all redirect, no real 404 page) |
+| `/favicon.ico` | 404 |
+
+---
+
+## 2. ⚠️ Problems found on the current site
+
+These exist **today on WordPress**. They are not caused by the migration, but the migration must decide how to handle each one.
+
+### 2.1 712 broken tag links (all posts)
+Every post shows "Stikkord" (tag) links at the bottom, e.g. `/kategori/tabelltrekk-kalkulator/`. WordPress uses the same `/kategori/` base for tags and categories, so **none of the 755 tag pages work**. They all redirect to the homepage. Google sees ~712 internal links leading to redirects, which it usually treats as "soft 404s".
+
+### 2.2 Missing pages redirect to the homepage
+Every URL that doesn't exist returns a 301 to the homepage instead of a 404. Google treats this as a soft 404, so it doesn't harm you much, but it hides real broken links.
+
+### 2.3 8 broken links inside content
+These links point to pages that don't exist (they redirect to the homepage):
+| Broken link | Found on |
+|---|---|
+| `/forsinkelsesrente/` | `/eiendomsskatt-kalkulator/` |
+| `/snoelast-kalkulator/` | `/taxi-pris-kalkulator/` |
+| `/refinansiere-boliglan-kalkulator/` | `/kjoepe-ut-ektefelle-av-bolig-kalkulator/` |
+| `/promillekalkulator-2026-alkoholniva-kalkulator/` | `/solcelle-kalkulator/` |
+| `/tv-avstand-kalkulator/` | `/tv-storrelse-kalkulator/` |
+| `/ansettelseskostnad-kalkulator/` | `/lonnskalkulator/` |
+| `/hva-er-inflasjon-hvordan-beregnes-inflasjon-i-norge/` | `/eksempel-pa-prisokning-i-norge-ar-for-ar/` |
+| `/geometrikalkylatorer-area-kalkylator/` | homepage |
+
+Plus the footer link **"Blogg" → `/category/blog/`**, which also redirects to the homepage (the real URL is `/kategori/blog/`).
+
+### 2.4 Cookie consent: ✅ set up (checked 2026-12-12)
+Norway is in the EEA, where Google requires a certified consent tool (CMP) for ads. The tool doesn't appear in the HTML source, but loading `/lonnskalkulator/` in a real browser showed that **Google's own consent tool (AdSense → Privacy & messaging) is active** for `ca-pub-2643830947802944`:
+- requests to `fundingchoicesmessages.google.com/i/ca-pub-2643830947802944`
+- the `googlefcPresent` frame and the IAB TCF consent API (`window.__tcfapi`) are present
+- Auto Ads inserted 11 ad units on the page
+
+It is loaded **by the AdSense script itself**, so the new site keeps it automatically as long as the AdSense script loads the same way. The consent banner itself didn't appear, because the test browser was outside the EEA (Google only shows it to EEA/UK/Swiss visitors). **To verify at launch:** open the site from a Norwegian IP (or a VPN set to Norway) and confirm the consent banner appears before ads.
+
+### 2.5 Minor
+- **AdSense script is loaded twice** on every page: once directly, and once by the Google Site Kit plugin (`&host=ca-host-pub-…`). Harmless, but the new site should load it once.
+- **2 H1s** on 10 pages (e.g. `/trappekalkulator/`, `/kpi-kalkulator/`, `/om-oss/`, category pages). Keep as-is at launch.
+- **The author archive URL and the footer show your email address** (`/author/<email-based-slug>/` and a `mailto:` link).
+
+---
+
+## 3. SEO metadata (Rank Math)
+
+| Item | Finding | Migration action |
+|---|---|---|
+| `<html lang>` | `nb-NO` on all pages | Copy |
+| Title, meta description | Present on all pages | Copy exactly from `audit/seo.json` |
+| Canonical | Self-referencing on 299 pages; `/page/2/` → `/`; none on the 17 noindex pages | Copy exactly |
+| Meta robots | `follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large` on 299 pages (1 page has `max-snippet:1`); `follow, noindex` on 17 (author pages, blog/dato-og-tid categories) | Copy exactly |
+| Open Graph / Twitter | Present; 26 distinct `og:image`s | Copy exactly |
+| Breadcrumbs | Rank Math breadcrumb on 272 posts (`Home » Category » Title`) | Rebuild the same HTML in `Breadcrumbs.jsx` |
+| hreflang | None | None |
+| JSON-LD schema | Every page has schema. Types used: `BreadcrumbList` (all), `SoftwareApplication` (~140 calculators), `FAQPage` (~180), `WebSite`, `Person`/`Organization`, `WebPage`, `BlogPosting` (10 articles), `ImageObject`, `CollectionPage` (categories), `ProfilePage` (author) | Copy each page's JSON-LD **unchanged**, byte for byte |
+
+---
+
+## 4. AdSense and tracking
+
+| Item | Finding |
+|---|---|
+| AdSense publisher | `ca-pub-2643830947802944`, on all 321 pages |
+| Ad type | **Auto Ads only.** No manual `<ins class="adsbygoogle">` units on any page |
+| ads.txt | 1 line, Google DIRECT. Saved byte for byte |
+| Google tag | `GT-PJWL4FBM` (added by Google Site Kit; it connects Analytics/Ads) |
+| GA4 `G-…` / GTM | Not found directly. They run through the `GT-` tag above |
+| Consent tool (CMP) | Google Privacy & messaging (Funding Choices, IAB TCF), loaded by the AdSense script (see 2.4) |
+
+**What this means for the migration:** because you use Auto Ads only, migrating ads is simple. Load the AdSense script once with the same publisher ID and load the `GT-PJWL4FBM` Google tag; Auto Ads places the ads itself. No ad slots need rebuilding. The `AdSlot.jsx` component from the plan isn't needed.
+
+---
+
+## 5. Calculators
+
+**250 pages contain embedded calculator code:** 248 calculators, the Christmas countdown article and the homepage (which has its own small widget). Total: **about 42,000 lines of JavaScript.** That confirms the plan: the original code must be copied mechanically, not rewritten.
+
+| Size | Count |
+|---|---|
+| Low (≤100 lines JS) | 56 |
+| Medium (100–250 lines) | 156 |
+| High (>250 lines, max 671) | 38 |
+
+Median calculator: 151 lines. **119 calculators have no special flags at all.**
+
+### Technical flags (what the new calculator runner must support)
+| Flag | Count | Meaning | Handling |
+|---|---|---|---|
+| Top-level code (no wrapper function) | 80 | Variables and functions are global | Run each script as a normal page script (not inside a React function), so globals work as today |
+| Inline handlers (`onclick=` etc.) | 21 | HTML calls global functions directly | Same as above: needs the functions to be global |
+| `DOMContentLoaded` | 25 | Waits for page load | Works if the script is part of the page HTML (see below) |
+| `window.onload` | 4 | Waits for full load | Same |
+| Copy to clipboard | 39 | `navigator.clipboard` | Works unchanged (HTTPS) |
+| Timers (`setInterval`) | 9 | Live countdowns/clocks | Works unchanged |
+| External libraries | 9 | Chart.js 4.4.x (cdnjs/jsDelivr), jsPDF 2.5.1, Google Charts | Keep the same library versions; self-host them to remove the CDN dependency |
+| Chart drawing | 8 | Chart.js / Google Charts | Covered by the libraries above |
+| Base64-hidden code (`eval(atob(...))`) | 6 | `bytte-kledning`, `snitt-kalkulator-ungdomsskolen`, `prisindeks`, `airbnb-skatt`, `aksjegevinst-skatt`, `takvinkel` | Works as-is; can be decoded to readable code (same logic) |
+| Print button | 5 | `window.print()` | Works unchanged |
+| External API | 1 | `bitcoin-kalkulator-nok` fetches live rates from Coinbase | Works unchanged (public API) |
+| `localStorage` | 1 | `matteregner` saves history | Works unchanged (same domain) |
+| jQuery | 0 | (34 calculators define their own small `$` helper; none use jQuery) | Nothing needed |
+
+### Recommended technique (to validate in Phase 4)
+Output each calculator's original HTML, `<style>` and `<script>` **directly in the pre-built HTML page**, inside a reusable `<LegacyCalculator>` React component. The browser runs the scripts while loading the page, exactly as it does on WordPress today. That means `DOMContentLoaded`, `window.onload`, global functions and `onclick` handlers all keep working without changing a single character of calculator code.
+
+### Layout
+- GeneratePress, **no sidebar** (`no-sidebar` layout), menu floats right.
+- **Main menu** (7 links): Økonomi, Hus & Hjem, Skatt, Matematikk, bil motor, Lån & Kreditt, Helse kropp (all `/kategori/...`).
+- **Footer**: 23 popular calculators, 7 categories, 6 legal/info pages, "Blogg" link, social links (LinkedIn, X, Buy Me a Coffee, DEV), email, "Built with GeneratePress".
+- **Post meta**: date + author at the top; categories and tags at the bottom.
+- **Related calculators** blocks (`.rk-*` CSS) inside post content (98 cards on `/lonnskalkulator/` alone). They are part of the content HTML, so they migrate automatically.
+- **Homepage**: about 5,100 words, 268 links: hero, Christmas countdown, popular calculators, one section per category, "why trust us", FAQ.
+- **CSS**: ~53 KB of CSS inlined in the `<head>` by the LiteSpeed Cache plugin; no external stylesheets.
+- **Images**: only **~30 unique images** in use (logo, profile photo, ~25 article images), lazy-loaded by LiteSpeed. All are under `/wp-content/uploads/` → keep at the same URLs.
+
+---
+
+## 5b. Search Console baseline (export received 2026-12-12)
+
+**Period:** last 28 days (2026-11-12 → 2026-12-09), web search. Raw files are in `baseline/gsc/`; merged result in `audit/gsc-urls.csv`.
+
+| Metric | Value |
+|---|---|
+| Clicks | 973 |
+| Impressions | 145,141 |
+| Countries | Norway = 949 clicks (97.5%) |
+| Devices | Mobile 553 clicks, Desktop 405, Tablet 15 |
+| Pages with impressions | 286 |
+
+**Top 10 pages by clicks (these get extra manual testing before and after launch):**
+| # | Page | Clicks | Impressions | Avg. position |
+|---|---|---|---|---|
+| 1 | `/tabelltrekk-kalkulator/` | 175 | 12,563 | 9.5 |
+| 2 | `/h-bjelke-kalkulator/` | 109 | 885 | 5.5 |
+| 3 | `/matteregner/` | 107 | 19,100 | 3.8 |
+| 4 | `/trappekalkulator/` | 50 | 1,925 | 36.8 |
+| 5 | `/taxi-pris-kalkulator/` | 42 | 2,627 | 8.5 |
+| 6 | `/bilforsikring-kalkulator-uten-fodselsnummer/` | 36 | 1,158 | 22.2 |
+| 7 | `/downlights-kalkulator/` | 30 | 637 | 9.0 |
+| 8 | `/kubikk-til-tonn-kalkulator/` | 26 | 1,341 | 9.7 |
+| 9 | `/ipe-bjelke-kalkulator/` | 25 | 460 | 6.7 |
+| 10 | `/klarna-delbetaling-kalkulator/` | 24 | 724 | 7.1 |
+
+**Every URL Google showed is accounted for:**
+| WordPress behavior today | Count | Migration |
+|---|---|---|
+| Live page (HTTP 200), already in the snapshot | 280 | Rebuilt identically |
+| No trailing slash → 301 to the slash version (`/tabelltrekk-kalkulator`, `/ukekalkulator`, `/volum-kalkulator`) | 3 | Same 301 (Next.js `trailingSlash: true`) |
+| 301 → homepage (`/kategori/hus-hjem/page/3/`, `/duggpunktskalkulator/`, `/tabellkk-kalkulator/`) | 3 | Same 301 → homepage, added to the preserved-redirect list (decision 2) |
+
+**No missing pages:** Google hasn't shown any URL that the crawl didn't find or that the migration would lose. 12 sitemap URLs had no impressions in these 28 days (mostly new posts from December, `/om-oss/`, and 2 categories). They are migrated like all others.
+
+> **Optional, recommended:** this export covers only 28 days. A **16-month** "Pages" export (Search Console → Performance → Date: Last 16 months → Export) would catch old URLs Google still remembers but hasn't shown recently. The same script (`scripts/merge-gsc.mjs`) processes it in seconds.
+
+---
+
+## 6. Migration decisions (agreed 2026-12-12)
+
+**Tool posts rule (2026-12-12):** all 272 posts in `post-sitemap.xml` stay **completely unchanged**: same URL (e.g. `https://norskalkulator.com/tabelltrekk-kalkulator/`), same flat `/<slug>/` structure with trailing slash, same title, description, headings, content, schema, calculator code and **every internal link exactly as it is**, including links that currently lead to redirects. No URL structure changes of any kind. (Verified: the live `post-sitemap.xml` and the saved baseline list the same 272 URLs.)
+
+**Overriding rule:** SEO preservation is the highest priority. The Next.js site replicates the WordPress output URL by URL. No URL changes, redirects or SEO changes beyond the ones listed here.
+
+| # | Topic | Decision |
+|---|---|---|
+| 1 | **Tag links and tag URLs** | ✅ Keep the current behavior during migration. The "Stikkord" links stay in every post exactly as now, and every tag URL (`/kategori/<tag>/`, all 755 tags) keeps its **301 → homepage**. No tag pages are created |
+| 2 | **Unknown URLs** | ✅ Show a proper 404 page (real HTTP 404 status) only for URLs that are genuinely unknown. **Every URL that redirects today keeps exactly the same redirect**: the 755 tag URLs, the 8 broken link targets, `/category/blog/`, `/author/`, `/sitemap.xml`, `/wp-sitemap.xml`, `/post_tag-sitemap.xml`, plus any URL in the Search Console export that currently redirects. The redirect list is generated from the crawl data and the GSC export, not typed by hand |
+| 3 | **8 broken content links + "Blogg" footer link** | ✅ **Not changed (revised 2026-12-12).** All internal links stay exactly as they are, in posts and in the footer. The old targets keep their current 301 → homepage (decision 2), so visitors and Google see the same behavior as today. Fixing them is optional and can be done in WordPress or after launch (section 6.1 keeps the proposed targets for reference) |
+| 4 | **Uppercase URLs** | ✅ Redirect uppercase variants of **page** URLs to their lowercase equivalent (301), e.g. `/LONNSKALKULATOR/` → `/lonnskalkulator/`. The lowercase URL (already the canonical today) does not change. **Not applied to `/wp-content/uploads/`**, because image file names are case-sensitive and some contain capitals (e.g. `Trappekalkulator.jpg`) |
+| 5 | **AdSense and cookie consent** | ✅ Verified: Google Privacy & messaging is active (section 2.4). The new site loads the AdSense script with the same publisher ID, `ads.txt` byte for byte, and the `GT-PJWL4FBM` Google tag. Auto Ads and the consent banner come with that script, so nothing else is needed. The script is loaded once instead of twice (the second copy only adds Site Kit's attribution parameter). The consent banner gets checked from a Norwegian IP at launch |
+| 6 | **Author pages** | ✅ Keep all author URLs (`/author/<slug>/` and pages 2–14) and their content, robots (`follow, noindex`) and canonical behavior unchanged. `/author/` keeps its 301 → homepage |
+| 7 | **Robots meta, canonicals, sitemaps** | ✅ Replicate exactly what WordPress outputs **per URL** today, copied from the saved snapshots: robots meta, canonical, and the 4 sitemap files with the same URLs and names. ⚠️ **Needs your confirmation:** see section 6.2 |
+
+### 6.1 Proposed link fixes: NOT applied in the migration (reference only, decision 3)
+| Broken link | Occurrences | New target (existing page) | Why this target |
+|---|---|---|---|
+| `/forsinkelsesrente/` | 2 (on `/eiendomsskatt-kalkulator/`) | `/forsinkelsesrente-kalkulator/` | "Forsinkelsesrente Kalkulator", same topic as the link text "Regn ut forsinkelsesrente" |
+| `/snoelast-kalkulator/` | 6 (related-calculator cards) | `/snoelastkalkulator/` | The card text says "Snølast Kalkulator"; the real page has the slug without a hyphen |
+| `/refinansiere-boliglan-kalkulator/` | 15 (related-calculator cards) | `/refinansiere-kalkulator/` | "Refinansierekalkulator", same calculator |
+| `/promillekalkulator-2026-alkoholniva-kalkulator/` | 5 (related-calculator cards) | `/promille-kalkulator/` | "Promille kalkulator", same calculator |
+| `/tv-avstand-kalkulator/` | 1 (on `/tv-storrelse-kalkulator/`) | **Remove the link, keep the text** | No TV distance calculator exists. The only related page is the page the link sits on |
+| `/ansettelseskostnad-kalkulator/` | 1 (on `/lonnskalkulator/`) | `/sosiale-kostnader-kalkulator/` | Link text "total kostnad for arbeidsgiver per ansatt"; this is the Norwegian employer-cost calculator. (The Swedish `/anstallningskostnad-kalkylator/` also exists) |
+| `/hva-er-inflasjon-hvordan-beregnes-inflasjon-i-norge/` | 2 | `/hva-er-inflasjon-hvordan-beregnes/` | Same article: "Hva er Inflasjon Hvordan beregnes inflasjon i Norge?" |
+| `/geometrikalkylatorer-area-kalkylator/` | 2 (homepage, `/page/2/`) | `/areal-kalkulator/` | The card says "Geometrikalkulator Areal" |
+| `/category/blog/` (footer "Blogg") | every page | `/kategori/blog/` | The real blog category URL (it stays `noindex`, as today) |
+
+> Not part of the migration. If you ever fix them, do it in WordPress before the final export (or in the new site after launch); the migration copies whatever the live site shows.
+
+### 6.2 ⚠️ Robots/noindex: your description doesn't match the live site
+You said category and tag pages are set to NOINDEX. **Re-checked live on 2026-12-12 (cache bypassed):**
+
+| URL group | What WordPress outputs today | In sitemap |
+|---|---|---|
+| 8 main categories (`okonomi`, `skatt`, `lan-kreditt`, `hus-hjem`, `matematikk`, `bil-motor`, `helse-kropp`, `maltid`) | **`follow, index, max-snippet:-1, …`** + self canonical | **Yes** (`category-sitemap.xml`, 8 URLs) |
+| Category pagination (`/kategori/okonomi/page/2/` etc., 9 pages) | **`index`** + self canonical | No |
+| `/kategori/blog/`, `/kategori/dato-og-tid/` (+ `/kategori/blog/page/2/`) | `follow, noindex`, no canonical | No |
+| Tag URLs (`/kategori/<tag>/`) | No page; **301 → homepage** (so noindex doesn't apply) | No (`post_tag-sitemap.xml` redirects) |
+
+So "noindex all categories" is **not** what WordPress currently outputs: 8 categories are indexable and listed in the sitemap. Possible reasons: the Rank Math setting was changed but individual categories override it, or the change hasn't been saved/published.
+
+✅ **Resolved (2026-12-12): keep exactly as live today**, in line with the "no changes" rule.
+
+**What the migration will do:** copy what WordPress outputs today, exactly as in the table (8 categories `index` and in the sitemap). Switching them to `noindex` during the migration would remove currently indexable pages from Google. That's exactly the kind of change the migration should avoid. If you really want them noindexed, it should be done **in WordPress first**, as its own change. I would then re-crawl, and the new site would copy the new output.
+
+---
+
+## 7. Pre-launch verification rule
+Before launch, **every URL in the inventory** (321 live pages + every redirecting URL + every URL from the GSC export) is requested from both WordPress and the new site and compared automatically: status code, redirect target, title, description, canonical, robots, H1–H3, JSON-LD, breadcrumbs, internal links, images, text and calculator results. The only allowed differences are the ones approved in section 6 (decisions 2, 4 and 5: real 404 for unknown URLs, uppercase → lowercase redirects, AdSense script loaded once). Posts, links and content must match 100%. Launch only when the report shows zero unexplained differences.
+
+## 8. Next steps
+1. ✅ Search Console export (28 days) received and merged (section 5b). **Still open (you):** AdSense baseline (revenue, page RPM, impressions for the last 30/90 days), WordPress backup, DNS record list. Optional: 16-month Search Console Pages export.
+2. **Then Phase 2:** create the Next.js project and GitHub repository, with the folder structure from the plan.
+
+---
+
+## 9. Phase 2 results (2026-12-12)
+
+**Project set up:** Next.js 16.5.1 + React 19.3.1, JavaScript only, static export (`output: 'export'`, `trailingSlash: true`). Folder structure as in the plan; rules for future work in `CLAUDE.md`.
+
+**Calculator approach verified on `/tabelltrekk-kalkulator/`** (the #1 page in Search Console):
+- The original Custom HTML body is written into the built page **byte-for-byte** (checked automatically).
+- 15 input combinations (3 tax-table categories × 5 salaries) give **identical results** on the new page and the live site.
+- No console errors; the page looks the same as the live one.
+- Head tags match: same title, description, robots, canonical, 22 OG/Twitter tags, 2 JSON-LD blocks, `lang="nb-NO"`, exact WordPress `<body>` tag.
+- Header and footer markup is **identical on all 321 saved pages**, so one shared component serves them all.
+
+**New findings (not visible in the Phase 1 audit):**
+| Finding | Impact | Handling |
+|---|---|---|
+| **Ahrefs Web Analytics** script on every page | Tracking | Kept (same key) |
+| **Simple Author Box** plugin adds the author box to 271 posts, on the live page only (not in the API content) | Content | Copied from the live page, exactly |
+| **Rank Math rich snippet box** ("Application Category / Editor's Rating") on 2 posts, live page only | Content | Copied from the live page, exactly |
+| LiteSpeed minifies whitespace between tags | None (browsers display the same) | Comparisons ignore whitespace |
+| **Contact form** (Contact Form 7) on `/kontakt-oss/` sends messages through WordPress | Will stop working on a static site | ⚠️ Needs a decision in Phase 3 (e.g. a small Cloudflare function that emails you, or a form service) |
+| **Comment form** under every post (WordPress comments) | Will stop working on a static site | ⚠️ Needs a decision in Phase 3 (keep the form visible but disabled, or remove it) |
+| Current menu item is highlighted per page (e.g. "Skatt") | Visual only | Re-create in Phase 3 |
+| Site Kit "content events" (reading-time events sent to Google Analytics) | Analytics detail | Not yet copied; decide in Phase 5 |
+| Next.js repeats each page's HTML in its internal data, so pages are ~2× larger (173 KB for tabelltrekk) | Performance | Phase 6: the site has no React interactivity, so this data can be removed safely |

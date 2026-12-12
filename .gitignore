@@ -1,0 +1,19 @@
+# dependencies and build output
+node_modules/
+.next/
+out/
+
+# large or private audit data (re-creatable with scripts/crawl.mjs and scripts/export-wp.mjs)
+baseline/html/
+baseline/wp/
+baseline/gsc/
+*.zip
+
+# local env / OS files
+.env*
+.DS_Store
+Thumbs.db
+npm-debug.log*
+
+# generated, 12 MB (re-create with scripts/parse-seo.mjs)
+audit/seo.json
