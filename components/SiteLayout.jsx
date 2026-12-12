@@ -23,14 +23,15 @@ export function SiteFooter() {
   );
 }
 
-/** The GeneratePress content wrapper: #page > #content > #primary > main#main */
-export function ContentShell({ children }) {
+/** The GeneratePress content wrapper: #page > #content > #primary > main#main (+ #right-sidebar on 9 pages) */
+export function ContentShell({ children, sidebarHtml }) {
   return (
     <div className="site grid-container container" id="page">
       <div className="site-content" id="content">
         <div className="content-area" id="primary">
           {children}
         </div>
+        {sidebarHtml ? <RawElement html={sidebarHtml} /> : null}
       </div>
     </div>
   );

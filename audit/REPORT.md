@@ -280,3 +280,40 @@ Before launch, **every URL in the inventory** (321 live pages + every redirectin
 | Current menu item is highlighted per page (e.g. "Skatt") | Visual only | Re-create in Phase 3 |
 | Site Kit "content events" (reading-time events sent to Google Analytics) | Analytics detail | Not yet copied; decide in Phase 5 |
 | Next.js repeats each page's HTML in its internal data, so pages are ~2× larger (173 KB for tabelltrekk) | Performance | Phase 6: the site has no React interactivity, so this data can be removed safely |
+
+---
+
+## 10. Phase 3 results (2026-12-12)
+
+**Everything is converted:** 272 posts, 10 pages + homepage, 34 archive pages (10 categories with pagination, author pages, `/page/2/`), all generated as static HTML at the same URLs.
+
+**Automatic comparison against the WordPress snapshot** (`scripts/compare.mjs`, result in `audit/compare.json`):
+| Check | Result |
+|---|---|
+| Pages (every live HTML page): status, `<body>` tag, title, description, robots, canonical, prev/next, all OG/Twitter/article tags, JSON-LD, H1–H6, visible text of content and sidebar, every link and image in the content, number of scripts in the content, menu highlight, header and footer text | **317 / 317 identical** |
+| Redirects (every 301 WordPress gives today) end at the same destination | **726 / 726** |
+| `robots.txt`, `ads.txt`, `sitemap_index.xml`, post/page/category sitemaps, `/feed/` | **7 / 7 byte-identical** |
+| Unknown URL | Real 404 page (approved change) |
+
+**What was added in this phase**
+- Each page's own menu highlight (e.g. "Skatt" on tax calculators), body classes and sidebar (9 info pages), copied from the live page.
+- GeneratePress scripts (mobile menu, dropdown, back-to-top), favicons: checked in the browser, they work.
+- 269 images and files at the same `/wp-content/uploads/...` paths, including every size in the media library.
+- `_redirects`: 1,541 rules (772 URLs × with/without slash), all to the homepage as on WordPress: 755 tag URLs, the 8 broken content-link targets, `/author/`, `/category/blog/`, old sitemap URLs and the 3 URLs from Search Console. A safety check refuses to redirect any live page. Cloudflare's limit is 2,000 static rules.
+
+**Fixed along the way**
+- `/euro-til-kroner-kalkulator/` contains an unclosed tag, so the browser nests the post footer (categories/tags/next-previous links) inside the content. The export now keeps that footer; the page renders exactly like WordPress.
+- The homepage FAQ schema is inside the content; it is no longer duplicated into `<head>` on `/page/2/`.
+
+**Small differences, by design**
+- A tag URL redirects straight to `/` in one step; WordPress takes two steps (→ `https://norskalkulator.com` → `/`). Same destination.
+- `/feed/` is served from `feed/index.html` with an RSS content type set in `_headers`; this must be confirmed on the Cloudflare staging site (Phase 6).
+
+**Still open**
+| Item | When |
+|---|---|
+| ⚠️ **Contact form** on `/kontakt-oss/` (Contact Form 7): the form is shown, but sending won't work on a static site | Your decision needed |
+| ⚠️ **Comment form** under posts: shown, but posting won't work on a static site | Your decision needed |
+| Uppercase → lowercase redirects; http/www → https non-www | Cloudflare settings, Phase 6 |
+| Site Kit content events | Phase 5 |
+| Calculator golden tests for all 248 calculators | Phase 4 |

@@ -1,0 +1,108 @@
+// Compare every URL of the new site with the WordPress snapshot (baseline/). Needs the preview server running:
+//   node scripts/serve.mjs 3000   then   node scripts/compare.mjs [http://localhost:3000]
+//
+// Pages (every HTTP 200 HTML page in baseline/crawl.json): status, <body> tag, title, description, robots,
+//   canonical, prev/next, OG/Twitter/article meta, JSON-LD, H1–H6, visible text of <main> and sidebar,
+//   all links (href) and images (src) in <main>, number of scripts in <main>, menu highlight, header/footer text.
+// Redirects: every 301 in the crawl must 301 to the same final destination.
+// Files: robots.txt, ads.txt, sitemaps, feed must be byte-identical.
+// Writes audit/compare.json and prints a summary. Exit code 1 if anything differs.
+import fs from 'node:fs/promises';
+import * as cheerio from 'cheerio';
+import { unLazy, unDefer, headTags, visibleText } from './lib/snapshot.mjs';
+
+const BASE = process.argv[2] || 'http://localhost:3000';
+const crawl = JSON.parse(await fs.readFile('baseline/crawl.json', 'utf8')).records;
+const results = { pages: [], redirects: [], files: [] };
+const failures = [];
+
+const norm = (u) => (u || '').replace(/^https?:\/\/(www\.)?norskalkulator\.com/, '');
+function facts(html) {
+  const $ = cheerio.load(html);
+  const main = $('main#main').first();
+  unLazy($, main);
+  unDefer($, main);
+  const h = headTags($);
+  return {
+    bodyTag: (html.match(/<body[^>]*>/) || [''])[0].replace(/\s+/g, ' '),
+    title: h.title, description: h.description, robots: h.robots, canonical: h.canonical, prev: h.prev, next: h.next,
+    meta: JSON.stringify(h.meta.map((m) => JSON.stringify(m)).sort()),
+    jsonld: JSON.stringify(h.jsonld.map((j) => j.json.trim())),
+    headings: main.find('h1,h2,h3,h4,h5,h6').map((_, e) => e.tagName + ':' + $(e).text().replace(/\s+/g, ' ').trim()).get().join('|'),
+    mainText: visibleText($, main),
+    sidebarText: visibleText($, $('#right-sidebar')),
+    links: main.find('a[href]').map((_, a) => norm(a.attribs.href)).get().join(' '),
+    images: main.find('img').map((_, i) => norm(i.attribs.src)).get().join(' '),
+    scripts: main.find('script').length,
+    menu: $('#primary-menu li').map((_, li) => li.attribs.id + '=' + (li.attribs.class || '').split(/\s+/).filter((c) => /^current/.test(c)).sort().join(',')).get().join(' '),
+    headerText: visibleText($, $('#masthead')),
+    footerText: visibleText($, $('footer.site-info, .site-footer').first()),
+  };
+}
+
+// ---- pages
+const pages = crawl.filter((r) => r.status === 200 && r.file && /\.html$/.test(r.file));
+for (const r of pages) {
+  const path = new URL(r.url).pathname;
+  const res = await fetch(BASE + path, { redirect: 'manual' });
+  const entry = { path, status: res.status, diffs: [] };
+  if (res.status !== 200) entry.diffs.push(`status ${res.status}`);
+  else {
+    const a = facts(await fs.readFile(`baseline/html/${r.file}`, 'utf8'));
+    const b = facts(await res.text());
+    for (const k of Object.keys(a)) if (a[k] !== b[k]) entry.diffs.push(k);
+    if (entry.diffs.length) entry.detail = Object.fromEntries(entry.diffs.map((k) => [k, { wp: String(a[k]).slice(0, 300), next: String(b[k]).slice(0, 300) }]));
+  }
+  results.pages.push(entry);
+  if (entry.diffs.length) failures.push(`${path}: ${entry.diffs.join(', ')}`);
+}
+
+// ---- redirects
+async function finalHop(url) {
+  let u = url;
+  for (let i = 0; i < 5; i++) {
+    const res = await fetch(u, { redirect: 'manual' });
+    if (res.status < 300 || res.status >= 400) return { status: res.status, url: new URL(u).pathname };
+    u = new URL(res.headers.get('location'), u).href;
+  }
+  return { status: 'loop', url: u };
+}
+for (const r of crawl.filter((x) => x.status === 301)) {
+  const u = new URL(r.url);
+  if (u.hostname !== 'norskalkulator.com' || u.protocol !== 'https:') continue; // host/http variants: Cloudflare settings (Phase 6)
+  const want = new URL(r.location, r.url).pathname.replace(/^$/, '/');
+  const wantPath = want === '' ? '/' : want;
+  const first = await fetch(BASE + u.pathname, { redirect: 'manual' });
+  const got = await finalHop(BASE + u.pathname);
+  const ok = first.status === 301 && got.status === 200 && got.url === (wantPath.endsWith('/') ? wantPath : wantPath + '/');
+  const isProbe = u.pathname === '/this-page-should-404-xyz/';
+  const entry = { from: u.pathname, wp: wantPath, firstStatus: first.status, final: got, ok: isProbe ? first.status === 404 : ok };
+  results.redirects.push(entry);
+  if (!entry.ok) failures.push(`redirect ${u.pathname}: got ${first.status} → ${got.url} (${got.status}), WordPress → ${wantPath}`);
+}
+
+// ---- files
+for (const [f, p] of [['robots.txt', '/robots.txt'], ['ads.txt', '/ads.txt'], ['sitemap_index.xml', '/sitemap_index.xml'], ['post-sitemap.xml', '/post-sitemap.xml'], ['page-sitemap.xml', '/page-sitemap.xml'], ['category-sitemap.xml', '/category-sitemap.xml'], ['feed.txt', '/feed/']]) {
+  const res = await fetch(BASE + p);
+  const same = res.status === 200 && Buffer.compare(Buffer.from(await res.arrayBuffer()), await fs.readFile(`baseline/files/${f}`)) === 0;
+  results.files.push({ path: p, identical: same });
+  if (!same) failures.push(`file ${p} differs`);
+}
+
+// ---- unknown URL → real 404 (approved change)
+const unk = await fetch(BASE + '/finnes-ikke-' + Date.now() + '/', { redirect: 'manual' });
+if (unk.status !== 404) failures.push(`unknown URL returned ${unk.status}, expected 404`);
+
+await fs.writeFile('audit/compare.json', JSON.stringify(results, null, 2));
+const okPages = results.pages.filter((p) => !p.diffs.length).length;
+console.log(`pages identical: ${okPages}/${results.pages.length}`);
+console.log(`redirects matching WordPress: ${results.redirects.filter((r) => r.ok).length}/${results.redirects.length}`);
+console.log(`files byte-identical: ${results.files.filter((f) => f.identical).length}/${results.files.length}`);
+console.log(`unknown URL → ${unk.status}`);
+if (failures.length) {
+  const byKind = {};
+  for (const p of results.pages) for (const d of p.diffs) byKind[d] = (byKind[d] || 0) + 1;
+  console.log('page differences by field:', byKind);
+  console.log(failures.slice(0, 40).join('\n'));
+  process.exitCode = 1;
+}

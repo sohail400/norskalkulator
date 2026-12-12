@@ -8,8 +8,10 @@ const $ = cheerio.load(await fs.readFile(SAMPLE, 'utf8'));
 
 function clean(el) {
   // Remove per-page state classes so the same markup works on every page.
-  el.find('.current-menu-item, .current-menu-parent, .current-menu-ancestor, .current_page_item').each((_, e) => {
-    $(e).removeClass('current-menu-item current-menu-parent current-menu-ancestor current_page_item current-post-ancestor current-category-ancestor');
+  // (Each page's own highlight is re-applied by scripts/postbuild.mjs from content/*.json menuState.)
+  el.find('li[class*="current"]').each((_, e) => {
+    const cls = ($(e).attr('class') || '').split(/\s+/).filter((c) => c && !/^current[-_]/.test(c));
+    $(e).attr('class', cls.join(' '));
   });
   el.find('[aria-current]').removeAttr('aria-current');
   el.find('img[data-src]').each((_, img) => {

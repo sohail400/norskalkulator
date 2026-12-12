@@ -1,0 +1,96 @@
+{
+  "slug": "vilkar-og-betingelser",
+  "kind": "page",
+  "wpId": 31,
+  "url": "https://norskalkulator.com/vilkar-og-betingelser/",
+  "path": "/vilkar-og-betingelser/",
+  "lastmod": "2026-08-10T01:49:46+00:00",
+  "bodyClass": "wp-singular page-template-default page page-id-31 wp-custom-logo wp-embed-responsive wp-theme-generatepress right-sidebar nav-float-right one-container header-aligned-left dropdown-click dropdown-click-menu-item",
+  "bodyTag": "<body class=\"wp-singular page-template-default page page-id-31 wp-custom-logo wp-embed-responsive wp-theme-generatepress right-sidebar nav-float-right one-container header-aligned-left dropdown-click dropdown-click-menu-item\" itemtype=\"https://schema.org/WebPage\" itemscope>",
+  "head": {
+    "title": "Vilkår og betingelser",
+    "description": "Vilkår og betingelser for bruk av Norskalkulator.com regler for kalkulatorene, immaterielle rettigheter og ansvarsbegrensning.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "canonical": "https://norskalkulator.com/vilkar-og-betingelser/",
+    "prev": null,
+    "next": null,
+    "meta": [
+      {
+        "property": "og:locale",
+        "content": "nb_NO"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Vilkår og betingelser"
+      },
+      {
+        "property": "og:description",
+        "content": "Vilkår og betingelser for bruk av Norskalkulator.com regler for kalkulatorene, immaterielle rettigheter og ansvarsbegrensning."
+      },
+      {
+        "property": "og:url",
+        "content": "https://norskalkulator.com/vilkar-og-betingelser/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "norskalkulator"
+      },
+      {
+        "property": "article:author",
+        "content": "https://www.facebook.com/profile.php?id=100010404078688"
+      },
+      {
+        "property": "og:updated_time",
+        "content": "2026-08-10T03:49:46+02:00"
+      },
+      {
+        "property": "article:published_time",
+        "content": "2025-12-24T15:02:19+01:00"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2026-08-10T03:49:46+02:00"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Vilkår og betingelser"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Vilkår og betingelser for bruk av Norskalkulator.com regler for kalkulatorene, immaterielle rettigheter og ansvarsbegrensning."
+      },
+      {
+        "name": "twitter:creator",
+        "content": "@SohailS95519135"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Time to read"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "4 minutes"
+      }
+    ],
+    "jsonld": [
+      {
+        "className": "rank-math-schema",
+        "json": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":[\"Person\",\"Organization\"],\"@id\":\"https://norskalkulator.com/#person\",\"name\":\"norskalkulator\",\"logo\":{\"@type\":\"ImageObject\",\"@id\":\"https://norskalkulator.com/#logo\",\"url\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"contentUrl\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"caption\":\"norskalkulator\",\"inLanguage\":\"nb-NO\",\"width\":\"350\",\"height\":\"70\"},\"image\":{\"@type\":\"ImageObject\",\"@id\":\"https://norskalkulator.com/#logo\",\"url\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"contentUrl\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"caption\":\"norskalkulator\",\"inLanguage\":\"nb-NO\",\"width\":\"350\",\"height\":\"70\"}},{\"@type\":\"WebSite\",\"@id\":\"https://norskalkulator.com/#website\",\"url\":\"https://norskalkulator.com\",\"name\":\"norskalkulator\",\"alternateName\":\"norskalkulator\",\"publisher\":{\"@id\":\"https://norskalkulator.com/#person\"},\"inLanguage\":\"nb-NO\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://norskalkulator.com/vilkar-og-betingelser/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":\"1\",\"item\":{\"@id\":\"https://norskalkulator.com\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"position\":\"2\",\"item\":{\"@id\":\"https://norskalkulator.com/vilkar-og-betingelser/\",\"name\":\"Vilk\\u00e5r og betingelser\"}}]},{\"@type\":\"WebPage\",\"@id\":\"https://norskalkulator.com/vilkar-og-betingelser/#webpage\",\"url\":\"https://norskalkulator.com/vilkar-og-betingelser/\",\"name\":\"Vilk\\u00e5r og betingelser\",\"datePublished\":\"2025-12-24T15:02:19+01:00\",\"dateModified\":\"2026-08-10T03:49:46+02:00\",\"isPartOf\":{\"@id\":\"https://norskalkulator.com/#website\"},\"inLanguage\":\"nb-NO\",\"breadcrumb\":{\"@id\":\"https://norskalkulator.com/vilkar-og-betingelser/#breadcrumb\"}},{\"@type\":\"Person\",\"@id\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"name\":\"Sohail Shaikh\",\"url\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"image\":{\"@type\":\"ImageObject\",\"@id\":\"https://secure.gravatar.com/avatar/2e657e03167e1d312bc1000afec0ecdc97cf1fb8f17b09a81218b58ac50cc894?s=96&amp;d=mm&amp;r=g\",\"url\":\"https://secure.gravatar.com/avatar/2e657e03167e1d312bc1000afec0ecdc97cf1fb8f17b09a81218b58ac50cc894?s=96&amp;d=mm&amp;r=g\",\"caption\":\"Sohail Shaikh\",\"inLanguage\":\"nb-NO\"},\"sameAs\":[\"http://norskalkulator.com\",\"https://www.facebook.com/profile.php?id=100010404078688\",\"https://twitter.com/https://x.com/SohailS95519135\",\"http://www.linkedin.com/in/sohail-shaikh29\",\"https://medium.com/@sohailshaikhhh\",\"https://www.reddit.com/user/Alive-Pianist7836/\",\"https://dev.to/sohail_shaikh_3caceea9fc9\"]},{\"@type\":\"BlogPosting\",\"headline\":\"Vilk\\u00e5r og betingelser\",\"keywords\":\"Vilk\\u00e5r og betingelser\",\"datePublished\":\"2025-12-24T15:02:19+01:00\",\"dateModified\":\"2026-08-10T03:49:46+02:00\",\"author\":{\"@id\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"name\":\"Sohail Shaikh\"},\"publisher\":{\"@id\":\"https://norskalkulator.com/#person\"},\"description\":\"Vilk\\u00e5r og betingelser for bruk av Norskalkulator.com regler for kalkulatorene, immaterielle rettigheter og ansvarsbegrensning.\",\"name\":\"Vilk\\u00e5r og betingelser\",\"@id\":\"https://norskalkulator.com/vilkar-og-betingelser/#richSnippet\",\"isPartOf\":{\"@id\":\"https://norskalkulator.com/vilkar-og-betingelser/#webpage\"},\"inLanguage\":\"nb-NO\",\"mainEntityOfPage\":{\"@id\":\"https://norskalkulator.com/vilkar-og-betingelser/#webpage\"}}]}"
+      }
+    ]
+  },
+  "breadcrumbsHtml": null,
+  "articleHtml": "<article id=\"post-31\" class=\"post-31 page type-page status-publish\" itemtype=\"https://schema.org/CreativeWork\" itemscope=\"\"><div class=\"inside-article\"><header class=\"entry-header\"><h1 class=\"entry-title\" itemprop=\"headline\">Vilkår og betingelser</h1></header><div class=\"entry-content\" itemprop=\"text\">\n<p><em>Sist oppdatert: 7. august 2026</em></p>\n\n\n\n<p>Disse vilkårene og betingelsene (&laquo;Vilkårene&raquo;) regulerer din bruk av nettstedet Norskalkulator.com (&laquo;Nettstedet&raquo;, &laquo;vi&raquo;, &laquo;oss&raquo;), inkludert samtlige kalkulatorer, artikler og annet innhold. Ved å besøke eller bruke Nettstedet godtar du disse Vilkårene i sin helhet. Dersom du ikke godtar Vilkårene, ber vi deg om å avstå fra å bruke Nettstedet.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>1. Om tjenesten</strong></h2>\n\n\n\n<p>Norskalkulator.com er et gratis, privat drevet nettsted som tilbyr kalkulatorer og informasjon innen kategoriene skatt, økonomi, lån &amp; kreditt, hus &amp; hjem, bil &amp; motor og matematikk. Nettstedet drives av Sohail Shaikh. Tjenesten er tilgjengelig gratis og krever ingen registrering, brukerkonto eller betaling for å bruke kalkulatorene.</p>\n\n\n\n<p>Vi forbeholder oss retten til å endre, legge til, fjerne eller midlertidig stenge tilgangen til enkelte eller samtlige kalkulatorer og funksjoner på Nettstedet, uten forvarsel og uten ansvar overfor deg.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>2. Aldersgrense og egnethet</strong></h2>\n\n\n\n<p>Nettstedet er ment for generell bruk av personer i alle aldre, men enkelte kalkulatorer  for eksempel de knyttet til skatt, lån, trygdeytelser eller familierettslige forhold – er primært relevante for personer som er myndige og har egen økonomi eller juridisk handleevne. Dersom du er mindreårig, bør du bruke Nettstedet sammen med, eller under veiledning av, en foresatt.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>3. Bruk av Nettstedet</strong></h2>\n\n\n\n<p>Innholdet og verktøyene på Norskalkulator.com er ment for generell informasjon og veiledning. Ved å bruke Nettstedet samtykker du i å:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Bruke Nettstedet kun til lovlige formål og i samsvar med disse Vilkårene</li>\n\n\n\n<li>Ikke forsøke å skade, overbelaste, forstyrre eller på annen måte svekke Nettstedets funksjonalitet, sikkerhet eller tilgjengelighet</li>\n\n\n\n<li>Ikke bruke automatiserte verktøy (som bots, skrapere eller crawlere) til å hente ut store mengder innhold fra Nettstedet uten vårt skriftlige samtykke</li>\n\n\n\n<li>Ikke forsøke å få uautorisert tilgang til deler av Nettstedet, servere eller systemer tilknyttet Nettstedet</li>\n\n\n\n<li>Ikke bruke Nettstedet til å distribuere skadelig programvare, spam eller villedende innhold</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>4. Kalkulatorer og beregninger</strong></h2>\n\n\n\n<p>Alle kalkulatorer og beregninger på Nettstedet gir <strong>estimater</strong> basert utelukkende på informasjonen du selv legger inn, samt offentlig tilgjengelige formler og satser slik de var kjent for oss på tidspunktet den enkelte kalkulator ble utviklet eller sist oppdatert. Resultatene kan avvike fra faktiske tall, ettersom offentlige satser, regelverk og individuelle forhold kan endre seg eller variere. Vi gir ingen garanti for at beregningene til enhver tid er fullstendig nøyaktige, komplette eller oppdaterte.</p>\n\n\n\n<p>Resultatene fra kalkulatorene skal ikke anses som juridisk, økonomisk, skattemessig, byggteknisk eller annen profesjonell rådgivning, og skal ikke erstatte veiledning fra en kvalifisert fagperson. For mer detaljert informasjon om begrensningene knyttet til de ulike kategoriene av kalkulatorer, se vår <a href=\"https://norskalkulator.com/ansvarsfraskrivelse/\">ansvarsfraskrivelse</a>.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>5. Annonser og tredjepartstjenester</strong></h2>\n\n\n\n<p>Norskalkulator.com finansieres blant annet gjennom visning av annonser fra tredjepartsnettverk, som Google AdSense. Disse annonsenettverkene kan bruke cookies og lignende teknologier til å vise relevante annonser. Ved å bruke Nettstedet godtar du at slike annonser kan vises, i samsvar med vår <a href=\"https://norskalkulator.com/informasjonskapsler/\">cookieerklæring</a>. Vi er ikke ansvarlige for innholdet i annonser som vises av tredjepartsnettverk.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>6. Immaterielle rettigheter</strong></h2>\n\n\n\n<p>Alt innhold på Norskalkulator.com, inkludert men ikke begrenset til tekst, design, brukergrensesnitt, kalkulatorlogikk, logoer og grafikk, tilhører Norskalkulator.com eller våre lisensgivere, og er beskyttet av åndsverkloven og annen relevant lovgivning om immaterielle rettigheter.</p>\n\n\n\n<p>Du gis en begrenset, ikke-eksklusiv og ikke-overførbar rett til å bruke kalkulatorene til personlig, ikke-kommersiell bruk. Du har ikke rett til å kopiere, reprodusere, distribuere, publisere, laste ned, endre, gjenskape eller på annen måte utnytte innhold fra Nettstedet kommersielt uten forutgående skriftlig samtykke fra oss.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>7. Ingen garantier</strong></h2>\n\n\n\n<p>Nettstedet og alt innhold leveres &laquo;som det er&raquo; og &laquo;som tilgjengelig&raquo;, uten noen form for garantier, verken uttrykte eller underforståtte, inkludert men ikke begrenset til garantier om nøyaktighet, pålitelighet, egnethet for et bestemt formål eller uavbrutt tilgjengelighet. Vi garanterer ikke at Nettstedet vil være feilfritt, sikkert eller tilgjengelig til enhver tid.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>8. Ansvarsbegrensning</strong></h2>\n\n\n\n<p>I den grad det er tillatt etter gjeldende lov, skal Norskalkulator.com, dets eier og bidragsytere ikke holdes ansvarlig for direkte, indirekte, tilfeldige, spesielle eller følgeskader – inkludert, men ikke begrenset til, økonomisk tap, tapt fortjeneste eller feilaktige beslutninger – som følge av bruk av, eller manglende evne til å bruke, Nettstedet, uansett rettsgrunnlag. Bruk av Nettstedet skjer utelukkende på eget ansvar. For mer utfyllende informasjon, se vår <a href=\"https://norskalkulator.com/ansvarsfraskrivelse/\">ansvarsfraskrivelse</a>.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>9. Skadesløsholdelse</strong></h2>\n\n\n\n<p>Du samtykker i å holde Norskalkulator.com, dets eier og bidragsytere skadesløse for ethvert krav, tap, ansvar eller kostnad (inkludert rimelige advokatkostnader) som oppstår som følge av din bruk av Nettstedet i strid med disse Vilkårene, eller din krenkelse av tredjeparts rettigheter.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>10. Eksterne lenker</strong></h2>\n\n\n\n<p>Nettstedet kan inneholde lenker til tredjeparts nettsteder, offentlige etater eller andre ressurser som ikke drives eller kontrolleres av oss. Vi har ingen kontroll over, og tar intet ansvar for, innholdet, personvernpraksisen eller nøyaktigheten til disse eksterne nettstedene. Inkludering av en lenke innebærer ikke en anbefaling fra vår side.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>11. Endringer i Vilkårene</strong></h2>\n\n\n\n<p>Vi forbeholder oss retten til å endre disse Vilkårene når som helst, etter eget skjønn. Oppdaterte Vilkår vil bli publisert på denne siden med oppdatert dato øverst. Ved fortsatt bruk av Nettstedet etter at endringer er publisert, anses du å ha godtatt de oppdaterte Vilkårene. Vi anbefaler at du besøker denne siden med jevne mellomrom.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>12. Opphør</strong></h2>\n\n\n\n<p>Vi forbeholder oss retten til, etter eget skjønn og uten forvarsel, å begrense eller avslutte din tilgang til Nettstedet dersom vi mener du har brutt disse Vilkårene eller opptrer på en måte som kan skade Nettstedet, andre brukere eller tredjeparter.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>13. Gjeldende lov og verneting</strong></h2>\n\n\n\n<p>Disse Vilkårene er underlagt norsk lov. Eventuelle tvister knyttet til disse Vilkårene eller bruk av Nettstedet skal søkes løst i minnelighet, og subsidiært bringes inn for norske domstoler.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>14. Ugyldighet</strong></h2>\n\n\n\n<p>Dersom en bestemmelse i disse Vilkårene skulle anses ugyldig eller ikke rettskraftig av en domstol, skal de øvrige bestemmelsene fortsatt gjelde fullt ut.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>15. Kontaktinformasjon</strong></h2>\n\n\n\n<p>Har du spørsmål om disse Vilkårene, kan du kontakte oss på:</p>\n\n\n\n<p><strong>E-post:</strong> <a href=\"mailto:Shaikhsohail5900@gmail.com\">Shaikhsohail5900@gmail.com</a></p>\n\n\n\n<p>Du kan også besøke vår <a href=\"https://norskalkulator.com/kontakt-oss/\">kontaktside</a> for mer informasjon.</p>\n</div></div></article>",
+  "commentsHtml": null,
+  "sidebarHtml": "<div class=\"widget-area sidebar is-right-sidebar\" id=\"right-sidebar\"><div class=\"inside-right-sidebar\"></div></div>",
+  "menuState": [],
+  "contentTextMatchesLive": true
+}

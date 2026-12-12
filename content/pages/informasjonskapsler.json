@@ -1,0 +1,96 @@
+{
+  "slug": "informasjonskapsler",
+  "kind": "page",
+  "wpId": 3295,
+  "url": "https://norskalkulator.com/informasjonskapsler/",
+  "path": "/informasjonskapsler/",
+  "lastmod": "2026-08-09T19:27:13+00:00",
+  "bodyClass": "wp-singular page-template-default page page-id-3295 wp-custom-logo wp-embed-responsive wp-theme-generatepress right-sidebar nav-float-right one-container header-aligned-left dropdown-click dropdown-click-menu-item",
+  "bodyTag": "<body class=\"wp-singular page-template-default page page-id-3295 wp-custom-logo wp-embed-responsive wp-theme-generatepress right-sidebar nav-float-right one-container header-aligned-left dropdown-click dropdown-click-menu-item\" itemtype=\"https://schema.org/WebPage\" itemscope>",
+  "head": {
+    "title": "Informasjonskapsler",
+    "description": "Denne siden forklarer hvordan Norskalkulator.com (\"Nettstedet\", \"vi\", \"oss\") bruker informasjonskapsler (cookies) og lignende teknologier når du besøker",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "canonical": "https://norskalkulator.com/informasjonskapsler/",
+    "prev": null,
+    "next": null,
+    "meta": [
+      {
+        "property": "og:locale",
+        "content": "nb_NO"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Informasjonskapsler"
+      },
+      {
+        "property": "og:description",
+        "content": "Denne siden forklarer hvordan Norskalkulator.com (\"Nettstedet\", \"vi\", \"oss\") bruker informasjonskapsler (cookies) og lignende teknologier når du besøker"
+      },
+      {
+        "property": "og:url",
+        "content": "https://norskalkulator.com/informasjonskapsler/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "norskalkulator"
+      },
+      {
+        "property": "article:author",
+        "content": "https://www.facebook.com/profile.php?id=100010404078688"
+      },
+      {
+        "property": "og:updated_time",
+        "content": "2026-08-09T21:27:13+02:00"
+      },
+      {
+        "property": "article:published_time",
+        "content": "2026-08-09T21:27:11+02:00"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2026-08-09T21:27:13+02:00"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Informasjonskapsler"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Denne siden forklarer hvordan Norskalkulator.com (\"Nettstedet\", \"vi\", \"oss\") bruker informasjonskapsler (cookies) og lignende teknologier når du besøker"
+      },
+      {
+        "name": "twitter:creator",
+        "content": "@SohailS95519135"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Time to read"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "3 minutes"
+      }
+    ],
+    "jsonld": [
+      {
+        "className": "rank-math-schema",
+        "json": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":[\"Person\",\"Organization\"],\"@id\":\"https://norskalkulator.com/#person\",\"name\":\"norskalkulator\",\"logo\":{\"@type\":\"ImageObject\",\"@id\":\"https://norskalkulator.com/#logo\",\"url\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"contentUrl\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"caption\":\"norskalkulator\",\"inLanguage\":\"nb-NO\",\"width\":\"350\",\"height\":\"70\"},\"image\":{\"@type\":\"ImageObject\",\"@id\":\"https://norskalkulator.com/#logo\",\"url\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"contentUrl\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"caption\":\"norskalkulator\",\"inLanguage\":\"nb-NO\",\"width\":\"350\",\"height\":\"70\"}},{\"@type\":\"WebSite\",\"@id\":\"https://norskalkulator.com/#website\",\"url\":\"https://norskalkulator.com\",\"name\":\"norskalkulator\",\"alternateName\":\"norskalkulator\",\"publisher\":{\"@id\":\"https://norskalkulator.com/#person\"},\"inLanguage\":\"nb-NO\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://norskalkulator.com/informasjonskapsler/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":\"1\",\"item\":{\"@id\":\"https://norskalkulator.com\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"position\":\"2\",\"item\":{\"@id\":\"https://norskalkulator.com/informasjonskapsler/\",\"name\":\"Informasjonskapsler\"}}]},{\"@type\":\"WebPage\",\"@id\":\"https://norskalkulator.com/informasjonskapsler/#webpage\",\"url\":\"https://norskalkulator.com/informasjonskapsler/\",\"name\":\"Informasjonskapsler\",\"datePublished\":\"2026-08-09T21:27:11+02:00\",\"dateModified\":\"2026-08-09T21:27:13+02:00\",\"isPartOf\":{\"@id\":\"https://norskalkulator.com/#website\"},\"inLanguage\":\"nb-NO\",\"breadcrumb\":{\"@id\":\"https://norskalkulator.com/informasjonskapsler/#breadcrumb\"}},{\"@type\":\"Person\",\"@id\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"name\":\"Sohail Shaikh\",\"url\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"image\":{\"@type\":\"ImageObject\",\"@id\":\"https://secure.gravatar.com/avatar/2e657e03167e1d312bc1000afec0ecdc97cf1fb8f17b09a81218b58ac50cc894?s=96&amp;d=mm&amp;r=g\",\"url\":\"https://secure.gravatar.com/avatar/2e657e03167e1d312bc1000afec0ecdc97cf1fb8f17b09a81218b58ac50cc894?s=96&amp;d=mm&amp;r=g\",\"caption\":\"Sohail Shaikh\",\"inLanguage\":\"nb-NO\"},\"sameAs\":[\"http://norskalkulator.com\",\"https://www.facebook.com/profile.php?id=100010404078688\",\"https://twitter.com/https://x.com/SohailS95519135\",\"http://www.linkedin.com/in/sohail-shaikh29\",\"https://medium.com/@sohailshaikhhh\",\"https://www.reddit.com/user/Alive-Pianist7836/\",\"https://dev.to/sohail_shaikh_3caceea9fc9\"]},{\"@type\":\"BlogPosting\",\"headline\":\"Informasjonskapsler\",\"keywords\":\"Informasjonskapsler\",\"datePublished\":\"2026-08-09T21:27:11+02:00\",\"dateModified\":\"2026-08-09T21:27:13+02:00\",\"author\":{\"@id\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"name\":\"Sohail Shaikh\"},\"publisher\":{\"@id\":\"https://norskalkulator.com/#person\"},\"description\":\"Denne siden forklarer hvordan Norskalkulator.com (&quot;Nettstedet&quot;, &quot;vi&quot;, &quot;oss&quot;) bruker informasjonskapsler (cookies) og lignende teknologier n\\u00e5r du bes\\u00f8ker\",\"name\":\"Informasjonskapsler\",\"@id\":\"https://norskalkulator.com/informasjonskapsler/#richSnippet\",\"isPartOf\":{\"@id\":\"https://norskalkulator.com/informasjonskapsler/#webpage\"},\"inLanguage\":\"nb-NO\",\"mainEntityOfPage\":{\"@id\":\"https://norskalkulator.com/informasjonskapsler/#webpage\"}}]}"
+      }
+    ]
+  },
+  "breadcrumbsHtml": null,
+  "articleHtml": "<article id=\"post-3295\" class=\"post-3295 page type-page status-publish\" itemtype=\"https://schema.org/CreativeWork\" itemscope=\"\"><div class=\"inside-article\"><header class=\"entry-header\"><h1 class=\"entry-title\" itemprop=\"headline\">Informasjonskapsler</h1></header><div class=\"entry-content\" itemprop=\"text\">\n<p>Denne siden forklarer hvordan Norskalkulator.com (&laquo;Nettstedet&raquo;, &laquo;vi&raquo;, &laquo;oss&raquo;) bruker informasjonskapsler (cookies) og lignende teknologier når du besøker nettstedet, hvilke typer vi bruker, hvorfor vi bruker dem, og hvordan du kan kontrollere eller slå av bruken av dem.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>1. Hva er en cookie?</strong></h2>\n\n\n\n<p>En cookie er en liten tekstfil som lagres i nettleseren din når du besøker et nettsted. Cookien lar nettstedet huske informasjon om besøket ditt, som språkinnstillinger, gjenkjenne deg ved senere besøk, eller samle inn statistikk om hvordan nettstedet brukes. Cookies kan ikke kjøre programmer eller overføre virus til enheten din, og de fleste cookies inneholder ikke informasjon som identifiserer deg personlig.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>2. Hvorfor bruker vi cookies?</strong></h2>\n\n\n\n<p>Vi bruker cookies på Norskalkulator.com for å:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Sikre at nettstedet og kalkulatorene fungerer teknisk som de skal</li>\n\n\n\n<li>Forstå hvordan besøkende bruker nettstedet, slik at vi kan forbedre innhold og brukeropplevelse</li>\n\n\n\n<li>Vise relevante annonser gjennom annonsenettverk som Google AdSense</li>\n\n\n\n<li>Huske dine preferanser mellom besøk, der det er relevant</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>3. Typer cookies vi bruker</strong></h2>\n\n\n\n<h3 class=\"wp-block-heading\">3.1 Nødvendige cookies</h3>\n\n\n\n<p>Disse cookiene er nødvendige for at nettstedet skal fungere teknisk, og kan derfor ikke slås av i våre systemer. De settes normalt kun som reaksjon på handlinger du selv utfører, som å angi personverninnstillinger, logge inn, eller fylle ut skjemaer. Disse cookiene lagrer ingen personlig identifiserbar informasjon.</p>\n\n\n\n<h3 class=\"wp-block-heading\">3.2 Analysecookies (statistikk)</h3>\n\n\n\n<p>Vi kan bruke analyseverktøy, som Google Analytics eller Google Search Console, til å samle inn anonymisert eller pseudonymisert informasjon om hvordan besøkende bruker nettstedet – for eksempel hvilke kalkulatorer som er mest populære, hvor lenge besøkende blir på siden, og hvilke sider som fører til feil. Denne informasjonen hjelper oss å forbedre nettstedet og prioritere hvilke kalkulatorer vi bør oppdatere eller utvide.</p>\n\n\n\n<h3 class=\"wp-block-heading\">3.3 Annonsecookies</h3>\n\n\n\n<p>Norskalkulator.com bruker, eller planlegger å bruke, annonsetjenester som&nbsp;<strong>Google AdSense</strong>&nbsp;for å finansiere driften av nettstedet, slik at vi kan fortsette å tilby kalkulatorene gratis. Google og deres annonsepartnere kan bruke cookies til å:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Vise annonser basert på dine tidligere besøk på dette og andre nettsteder</li>\n\n\n\n<li>Måle hvor effektive annonsene er</li>\n\n\n\n<li>Begrense hvor mange ganger du ser samme annonse</li>\n</ul>\n\n\n\n<p>Google kan bruke cookies som DoubleClick-cookien til å vise annonser basert på dine besøk på Norskalkulator.com og andre nettsteder på internett. Du kan lese mer om hvordan Google bruker data fra nettsteder som benytter deres tjenester på&nbsp;<a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noreferrer noopener nofollow\">Googles side om personvern og vilkår</a>, og du kan justere dine annonseinnstillinger på&nbsp;<a href=\"https://adssettings.google.com/\" target=\"_blank\" rel=\"noreferrer noopener nofollow\">Googles annonseinnstillinger</a>.</p>\n\n\n\n<h3 class=\"wp-block-heading\">3.4 Funksjonelle cookies</h3>\n\n\n\n<p>Disse cookiene gjør det mulig for nettstedet å huske valg du har gjort (som hvilken kalkulator du sist brukte, eller visningsinnstillinger), for å gi deg en mer personlig opplevelse ved neste besøk.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>4. Cookies fra tredjeparter</strong></h2>\n\n\n\n<p>I tillegg til våre egne cookies kan enkelte sider på Nettstedet bruke cookies fra tredjeparter for å rapportere bruksstatistikk, vise annonser og lignende. Disse tredjepartene har egne personvernerklæringer, som vi ikke har kontroll over. Vi anbefaler at du leser personvernerklæringen til den aktuelle tredjeparten for informasjon om hvordan de bruker cookies.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>5. Hvordan kontrollere eller slå av cookies</strong></h2>\n\n\n\n<p>Du kan når som helst endre eller trekke tilbake ditt samtykke til bruk av cookies på Nettstedet. De fleste nettlesere lar deg kontrollere cookies gjennom innstillingene. Du kan vanligvis finne disse innstillingene i menyen &laquo;Innstillinger&raquo; eller &laquo;Preferanser&raquo; i din nettleser. Nedenfor finner du lenker til hjelpesider for de mest brukte nettleserne:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li><a href=\"https://support.google.com/chrome/answer/95647\" target=\"_blank\" rel=\"noreferrer noopener nofollow\">Google Chrome</a></li>\n\n\n\n<li><a href=\"https://support.mozilla.org/no/kb/informasjonskapsler-cookies\" target=\"_blank\" rel=\"noreferrer noopener nofollow\">Mozilla Firefox</a></li>\n\n\n\n<li><a href=\"https://support.microsoft.com/nb-no/microsoft-edge\" target=\"_blank\" rel=\"noreferrer noopener nofollow\">Microsoft Edge</a></li>\n\n\n\n<li><a href=\"https://support.apple.com/no-no/guide/safari/sfri11471/mac\" target=\"_blank\" rel=\"noreferrer noopener nofollow\">Safari</a></li>\n</ul>\n\n\n\n<p>Vær oppmerksom på at dersom du velger å blokkere eller slette cookies, kan enkelte deler av Nettstedet fungere dårligere, og enkelte kalkulatorer eller funksjoner kan slutte å fungere som forventet.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>6. Samtykke</strong></h2>\n\n\n\n<p>Ved første besøk på Nettstedet vil du normalt bli bedt om å samtykke til bruk av ikke-nødvendige cookies (analyse- og annonsecookies), i tråd med kravene i norsk personvernlovgivning og EUs personvernforordning (GDPR). Du kan når som helst endre ditt samtykke gjennom cookie-innstillingene på Nettstedet, eller ved å slette cookies i nettleseren din og besøke Nettstedet på nytt.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>7. Endringer i denne cookieerklæringen</strong></h2>\n\n\n\n<p>Vi kan oppdatere denne cookieerklæringen fra tid til annen, for eksempel som følge av endringer i hvilke cookies vi bruker, eller endringer i regelverket. Datoen øverst på siden viser når erklæringen sist ble oppdatert. Vi anbefaler at du besøker denne siden med jevne mellomrom for å holde deg oppdatert.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>8. Kontakt oss</strong></h2>\n\n\n\n<p>Har du spørsmål om vår bruk av cookies, kan du kontakte oss på:</p>\n\n\n\n<p><strong>E-post:</strong>&nbsp;<a href=\"mailto:Shaikhsohail5900@gmail.com\">Shaikhsohail5900@gmail.com</a></p>\n\n\n\n<p>Du finner mer informasjon om hvordan vi behandler personopplysninger generelt i vår&nbsp;<a href=\"https://norskalkulator.com/personvernerklaering/\">personvernerklæring</a>.</p>\n</div></div></article>",
+  "commentsHtml": null,
+  "sidebarHtml": "<div class=\"widget-area sidebar is-right-sidebar\" id=\"right-sidebar\"><div class=\"inside-right-sidebar\"></div></div>",
+  "menuState": [],
+  "contentTextMatchesLive": true
+}

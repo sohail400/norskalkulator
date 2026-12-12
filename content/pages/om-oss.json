@@ -1,0 +1,124 @@
+{
+  "slug": "om-oss",
+  "kind": "page",
+  "wpId": 35,
+  "url": "https://norskalkulator.com/om-oss/",
+  "path": "/om-oss/",
+  "lastmod": "2026-08-10T02:12:11+00:00",
+  "bodyClass": "wp-singular page-template-default page page-id-35 wp-custom-logo wp-embed-responsive wp-theme-generatepress no-sidebar nav-float-right one-container header-aligned-left dropdown-click dropdown-click-menu-item",
+  "bodyTag": "<body class=\"wp-singular page-template-default page page-id-35 wp-custom-logo wp-embed-responsive wp-theme-generatepress no-sidebar nav-float-right one-container header-aligned-left dropdown-click dropdown-click-menu-item\" itemtype=\"https://schema.org/WebPage\" itemscope>",
+  "head": {
+    "title": "Om oss",
+    "description": "Møt Sohail Shaikh, utvikleren bak Norskalkulator.com – gratis kalkulatorer for skatt, økonomi og hverdagsberegninger i Norge.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "canonical": "https://norskalkulator.com/om-oss/",
+    "prev": null,
+    "next": null,
+    "meta": [
+      {
+        "property": "og:locale",
+        "content": "nb_NO"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Om oss"
+      },
+      {
+        "property": "og:description",
+        "content": "Møt Sohail Shaikh, utvikleren bak Norskalkulator.com – gratis kalkulatorer for skatt, økonomi og hverdagsberegninger i Norge."
+      },
+      {
+        "property": "og:url",
+        "content": "https://norskalkulator.com/om-oss/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "norskalkulator"
+      },
+      {
+        "property": "article:author",
+        "content": "https://www.facebook.com/profile.php?id=100010404078688"
+      },
+      {
+        "property": "og:updated_time",
+        "content": "2026-08-10T04:12:11+02:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://norskalkulator.com/wp-content/uploads/2026/02/profile.jpg.jpg"
+      },
+      {
+        "property": "og:image:secure_url",
+        "content": "https://norskalkulator.com/wp-content/uploads/2026/02/profile.jpg.jpg"
+      },
+      {
+        "property": "og:image:width",
+        "content": "400"
+      },
+      {
+        "property": "og:image:height",
+        "content": "400"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "sohail shaikh"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/jpeg"
+      },
+      {
+        "property": "article:published_time",
+        "content": "2025-12-24T15:01:39+01:00"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2026-08-10T04:12:11+02:00"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Om oss"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Møt Sohail Shaikh, utvikleren bak Norskalkulator.com – gratis kalkulatorer for skatt, økonomi og hverdagsberegninger i Norge."
+      },
+      {
+        "name": "twitter:creator",
+        "content": "@SohailS95519135"
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://norskalkulator.com/wp-content/uploads/2026/02/profile.jpg.jpg"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Time to read"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "2 minutes"
+      }
+    ],
+    "jsonld": [
+      {
+        "className": "rank-math-schema",
+        "json": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":[\"Person\",\"Organization\"],\"@id\":\"https://norskalkulator.com/#person\",\"name\":\"norskalkulator\",\"logo\":{\"@type\":\"ImageObject\",\"@id\":\"https://norskalkulator.com/#logo\",\"url\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"contentUrl\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"caption\":\"norskalkulator\",\"inLanguage\":\"nb-NO\",\"width\":\"350\",\"height\":\"70\"},\"image\":{\"@type\":\"ImageObject\",\"@id\":\"https://norskalkulator.com/#logo\",\"url\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"contentUrl\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"caption\":\"norskalkulator\",\"inLanguage\":\"nb-NO\",\"width\":\"350\",\"height\":\"70\"}},{\"@type\":\"WebSite\",\"@id\":\"https://norskalkulator.com/#website\",\"url\":\"https://norskalkulator.com\",\"name\":\"norskalkulator\",\"alternateName\":\"norskalkulator\",\"publisher\":{\"@id\":\"https://norskalkulator.com/#person\"},\"inLanguage\":\"nb-NO\"},{\"@type\":\"ImageObject\",\"@id\":\"https://norskalkulator.com/wp-content/uploads/2026/02/profile.jpg.jpg\",\"url\":\"https://norskalkulator.com/wp-content/uploads/2026/02/profile.jpg.jpg\",\"width\":\"400\",\"height\":\"400\",\"inLanguage\":\"nb-NO\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://norskalkulator.com/om-oss/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":\"1\",\"item\":{\"@id\":\"https://norskalkulator.com\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"position\":\"2\",\"item\":{\"@id\":\"https://norskalkulator.com/om-oss/\",\"name\":\"Om oss\"}}]},{\"@type\":\"WebPage\",\"@id\":\"https://norskalkulator.com/om-oss/#webpage\",\"url\":\"https://norskalkulator.com/om-oss/\",\"name\":\"Om oss\",\"datePublished\":\"2025-12-24T15:01:39+01:00\",\"dateModified\":\"2026-08-10T04:12:11+02:00\",\"isPartOf\":{\"@id\":\"https://norskalkulator.com/#website\"},\"primaryImageOfPage\":{\"@id\":\"https://norskalkulator.com/wp-content/uploads/2026/02/profile.jpg.jpg\"},\"inLanguage\":\"nb-NO\",\"breadcrumb\":{\"@id\":\"https://norskalkulator.com/om-oss/#breadcrumb\"}},{\"@type\":\"Person\",\"@id\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"name\":\"Sohail Shaikh\",\"url\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"image\":{\"@type\":\"ImageObject\",\"@id\":\"https://secure.gravatar.com/avatar/2e657e03167e1d312bc1000afec0ecdc97cf1fb8f17b09a81218b58ac50cc894?s=96&amp;d=mm&amp;r=g\",\"url\":\"https://secure.gravatar.com/avatar/2e657e03167e1d312bc1000afec0ecdc97cf1fb8f17b09a81218b58ac50cc894?s=96&amp;d=mm&amp;r=g\",\"caption\":\"Sohail Shaikh\",\"inLanguage\":\"nb-NO\"},\"sameAs\":[\"http://norskalkulator.com\",\"https://www.facebook.com/profile.php?id=100010404078688\",\"https://twitter.com/https://x.com/SohailS95519135\",\"http://www.linkedin.com/in/sohail-shaikh29\",\"https://medium.com/@sohailshaikhhh\",\"https://www.reddit.com/user/Alive-Pianist7836/\",\"https://dev.to/sohail_shaikh_3caceea9fc9\"]},{\"@type\":\"BlogPosting\",\"headline\":\"Om oss\",\"keywords\":\"Om oss\",\"datePublished\":\"2025-12-24T15:01:39+01:00\",\"dateModified\":\"2026-08-10T04:12:11+02:00\",\"author\":{\"@id\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"name\":\"Sohail Shaikh\"},\"publisher\":{\"@id\":\"https://norskalkulator.com/#person\"},\"description\":\"M\\u00f8t Sohail Shaikh, utvikleren bak Norskalkulator.com \\u2013 gratis kalkulatorer for skatt, \\u00f8konomi og hverdagsberegninger i Norge.\",\"name\":\"Om oss\",\"@id\":\"https://norskalkulator.com/om-oss/#richSnippet\",\"isPartOf\":{\"@id\":\"https://norskalkulator.com/om-oss/#webpage\"},\"image\":{\"@id\":\"https://norskalkulator.com/wp-content/uploads/2026/02/profile.jpg.jpg\"},\"inLanguage\":\"nb-NO\",\"mainEntityOfPage\":{\"@id\":\"https://norskalkulator.com/om-oss/#webpage\"}}]}"
+      }
+    ]
+  },
+  "breadcrumbsHtml": null,
+  "articleHtml": "<article id=\"post-35\" class=\"post-35 page type-page status-publish\" itemtype=\"https://schema.org/CreativeWork\" itemscope=\"\"><div class=\"inside-article\"><header class=\"entry-header\"><h1 class=\"entry-title\" itemprop=\"headline\">Om oss</h1></header><div class=\"entry-content\" itemprop=\"text\">\n<p>Hei, jeg heter Sohail Shaikh</p>\n\n\n\n<p>Jeg er utvikleren bak Norskalkulator.com et gratis nettsted med kalkulatorer for skatt, lønn, sparing, lån, bolig, bil og matematikk, laget spesielt for det norske markedet.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Hvorfor jeg bygde Norskalkulator</h2>\n\n\n\n<p>Da jeg begynte å se nærmere på norske kalkulatorer på nett, oppdaget jeg at mange av de eksisterende verktøyene enten var utdaterte, kun tilgjengelige på engelsk, eller ikke tok høyde for de faktiske norske reglene og satsene som trinnskatt, grunnbeløpet i folketrygden, eller Skatteetatens gjeldende fradragsregler. Jeg ønsket å bygge noe bedre: enkle, presise kalkulatorer bygget spesifikt for norske forhold, med formler basert på offentlige norske kilder, ikke generiske internasjonale maler.</p>\n\n\n\n<p>Norskalkulator.com startet som et lite prosjekt i 2023 og har siden vokst til å dekke over 90 kalkulatorer fordelt på seks kategorier: skatt, økonomi, lån &amp; kreditt, hus &amp; hjem, bil &amp; motor og matematikk.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Hvordan vi sikrer nøyaktighet</h2>\n\n\n\n<p>Alle kalkulatorer på Norskalkulator.com bygges og oppdateres med utgangspunkt i offentlig tilgjengelige norske kilder, blant annet Skatteetaten, NAV, Statistisk sentralbyrå (SSB), Statens vegvesen og andre relevante offentlige etater. Når satser eller regler endres – for eksempel ved et nytt skatteår, endret grunnbeløp eller nye bompengetakster – oppdaterer vi de relevante kalkulatorene fortløpende. Du finner mer informasjon om hvordan kalkulatorene skal tolkes, og hvilke begrensninger de har, i vår <a href=\"https://norskalkulator.com/ansvarsfraskrivelse/\">ansvarsfraskrivelse</a>.</p>\n\n\n\n<p>Jeg er ikke regnskapsfører, advokat eller finansrådgiver, og kalkulatorene er ment som praktiske verktøy for et raskt overslag – ikke som erstatning for profesjonell rådgivning. Dette er noe jeg er tydelig på gjennom hele nettstedet.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Om meg</h2>\n\n\n\n<p>Jeg er en uavhengig utvikler med base i Mumbai, India, med fokus på å bygge nyttige, nettbaserte verktøy. Selv om jeg ikke er bosatt i Norge, har jeg lagt ned betydelig arbeid i å sette meg inn i norske skatteregler, offentlige satser og praktiske hverdagsberegninger, og jeg samarbeider med kilder og dokumentasjon direkte fra norske offentlige etater for å sikre at kalkulatorene er så presise som mulig. Jeg mener geografisk avstand ikke bør stå i veien for å bygge presise, nyttige verktøy – så lenge grunnlaget er solid offentlig dokumentasjon og vedvarende vedlikehold.</p>\n\n\n\n<p>Ved siden av Norskalkulator.com jobber jeg også med andre nettbaserte verktøy og prosjekter innen webutvikling.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Hva du kan forvente av Norskalkulator</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Alltid gratis</strong> – ingen registrering, ingen skjulte kostnader, ingen betalingsmur</li>\n\n\n\n<li><strong>Ingen unødvendig datainnsamling</strong> – tallene du taster inn i kalkulatorene brukes kun til å vise deg et resultat</li>\n\n\n\n<li><strong>Løpende oppdateringer</strong> – kalkulatorene vedlikeholdes og oppdateres i takt med endringer i norske satser og regelverk</li>\n\n\n\n<li><strong>Åpenhet om begrensninger</strong> – vi er tydelige på at kalkulatorene gir estimater, ikke juridisk bindende svar</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Kontakt meg</h2>\n\n\n\n<p>Har du tilbakemeldinger, funnet en feil i en kalkulator, eller har forslag til nye verktøy du gjerne skulle sett på Norskalkulator.com? Jeg setter stor pris på å høre fra deg.</p>\n\n\n\n<p><strong>E-post:</strong> <a href=\"mailto:Shaikhsohail5900@gmail.com\">Shaikhsohail5900@gmail.com</a></p>\n\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-full is-resized\"><img decoding=\"async\" width=\"400\" height=\"400\" src=\"https://norskalkulator.com/wp-content/uploads/2026/02/profile.jpg.jpg\" alt=\"\" class=\"wp-image-952\" style=\"width:180px;height:auto\" srcset=\"https://norskalkulator.com/wp-content/uploads/2026/02/profile.jpg.jpg 400w, https://norskalkulator.com/wp-content/uploads/2026/02/profile.jpg-300x300.jpg 300w, https://norskalkulator.com/wp-content/uploads/2026/02/profile.jpg-150x150.jpg 150w\" sizes=\"(max-width: 400px) 100vw, 400px\" /></figure>\n</div>\n\n\n<p class=\"has-text-align-center\"></p>\n\n\n\n<style>\n.about-card {\n  max-width: 800px;\n  margin: 2rem auto;\n  background: #ffffff;\n  border-radius: 28px;\n  padding: 2.5rem 2rem;\n  box-shadow: 0 1px 3px rgba(20,33,61,0.06), 0 12px 30px -14px rgba(20,33,61,0.15);\n  font-family: -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif;\n  line-height: 1.55;\n  color: #14213d;\n  border: 1px solid #ececec;\n}\n.greeting {\n  font-size: 1.1rem;\n  color: #6b7280;\n  margin: 0 0 0.1rem 0;\n}\n.about-card h1 {\n  font-size: 2.6rem;\n  font-weight: 800;\n  margin: 0 0 0.4rem 0;\n  color: #14213d;\n  letter-spacing: -0.5px;\n  line-height: 1.15;\n}\n.subtitle {\n  font-size: 1.1rem;\n  font-weight: 500;\n  color: #374151;\n  margin: 0 0 1.5rem 0;\n}\n.description {\n  color: #374151;\n  margin-bottom: 1.75rem;\n  font-size: 1rem;\n  background: #f0f5ff;\n  padding: 1.25rem 1.5rem;\n  border-radius: 16px;\n  border-left: 4px solid #1a56db;\n}\n.description p {\n  margin: 0 0 0.9rem 0;\n}\n.description p:last-child {\n  margin-bottom: 0;\n}\n.contact {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 1.5rem 2.5rem;\n  background: #f9fafb;\n  padding: 0.9rem 1.75rem;\n  border-radius: 16px;\n  margin-bottom: 2rem;\n  font-size: 1rem;\n}\n.contact a {\n  color: #1a56db;\n  text-decoration: none;\n}\n.contact a:hover {\n  text-decoration: underline;\n}\n.about-card h2 {\n  font-size: 1.3rem;\n  font-weight: 700;\n  margin: 0 0 1.1rem 0;\n  color: #14213d;\n}\n.social-links {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.7rem;\n  margin-bottom: 2rem;\n}\n.social-icon {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 46px;\n  height: 46px;\n  border-radius: 50%;\n  transition: transform 0.15s ease, box-shadow 0.15s ease;\n  box-shadow: 0 1px 4px rgba(20,33,61,0.15);\n}\n.social-icon:hover {\n  transform: translateY(-2px);\n  box-shadow: 0 4px 10px rgba(20,33,61,0.22);\n}\n.social-icon svg {\n  width: 22px;\n  height: 22px;\n}\n.coffee-section {\n  margin-top: 0.5rem;\n  background: #f9fafb;\n  border-radius: 16px;\n  padding: 1.6rem 2rem;\n  text-align: center;\n  border: 1px solid #ececec;\n}\n.coffee-btn {\n  display: inline-block;\n  background: #14213d;\n  color: #ffffff;\n  padding: 0.85rem 2.2rem;\n  border-radius: 999px;\n  font-weight: 700;\n  font-size: 1.05rem;\n  text-decoration: none;\n  transition: background 0.15s ease;\n  margin-bottom: 0.6rem;\n}\n.coffee-btn:hover {\n  background: #0c1526;\n}\n.coffee-text {\n  font-size: 0.9rem;\n  color: #6b7280;\n  margin: 0.5rem 0 0 0;\n}\n.coffee-text a {\n  color: #1a56db;\n  font-weight: 500;\n  text-decoration: none;\n}\n.coffee-text a:hover {\n  text-decoration: underline;\n}\n@media (max-width: 550px) {\n  .about-card { padding: 1.8rem 1.2rem; }\n  .about-card h1 { font-size: 2.1rem; }\n  .contact { flex-direction: column; align-items: flex-start; gap: 0.6rem; }\n  .social-links a { width: 100%; text-align: center; }\n}\n</style>\n\n<div class=\"about-card\">\n\n  <h1>Sohail Shaikh</h1>\n  <p class=\"subtitle\">Utvikler og skaperen av Norskalkulator.com, basert i Mumbai, India.</p>\n\n  <div class=\"contact\">\n    <div><a href=\"mailto:Shaikhsohail5900@gmail.com\">Shaikhsohail5900@gmail.com</a></div>\n    <div>Mumbai, India</div>\n  </div>\n\n  <h2>Mine sosiale profiler</h2>\n  <div class=\"social-links\">\n    <a class=\"social-icon\" href=\"https://github.com/sohail400\" target=\"_blank\" rel=\"noopener nofollow\" aria-label=\"GitHub\" style=\"background:#181717;\">\n      <svg viewBox=\"0 0 24 24\" fill=\"#ffffff\"><path d=\"M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z\"/></svg>\n    </a>\n    <a class=\"social-icon\" href=\"http://www.linkedin.com/in/sohail-shaikh29\" target=\"_blank\" rel=\"noopener nofollow\" aria-label=\"LinkedIn\" style=\"background:#0A66C2;\">\n      <svg viewBox=\"0 0 24 24\" fill=\"#ffffff\"><path d=\"M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V23h-4V8zM8.5 8h3.83v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V23h-4v-6.83c0-1.63-.03-3.72-2.27-3.72-2.27 0-2.62 1.77-2.62 3.6V23h-4V8z\"/></svg>\n    </a>\n    <a class=\"social-icon\" href=\"https://x.com/SohailS95519135\" target=\"_blank\" rel=\"noopener nofollow\" aria-label=\"X\" style=\"background:#000000;\">\n      <svg viewBox=\"0 0 24 24\" fill=\"#ffffff\"><path d=\"M18.9 2H22l-7.6 8.7L23.3 22h-7.1l-5.5-7.2L4.4 22H1.3l8.1-9.3L1 2h7.3l5 6.6L18.9 2zm-1.2 18h1.9L6.4 4H4.4l13.3 16z\"/></svg>\n    </a>\n    <a class=\"social-icon\" href=\"https://www.facebook.com/profile.php?id=100010404078688\" target=\"_blank\" rel=\"noopener nofollow\" aria-label=\"Facebook\" style=\"background:#1877F2;\">\n      <svg viewBox=\"0 0 24 24\" fill=\"#ffffff\"><path d=\"M13.5 21v-7.5h2.5l.5-3h-3V8.5c0-.9.25-1.5 1.5-1.5H16.5V4.3C16.2 4.25 15.2 4.15 14 4.15c-2.4 0-4 1.45-4 4.15V10.5H7.5v3H10V21h3.5z\"/></svg>\n    </a>\n    <a class=\"social-icon\" href=\"https://medium.com/@sohailshaikhhh\" target=\"_blank\" rel=\"noopener nofollow\" aria-label=\"Medium\" style=\"background:#000000;\">\n      <svg viewBox=\"0 0 24 24\" fill=\"#ffffff\"><path d=\"M3 6.5c0-.4-.16-.78-.46-1.06L.34 3.02V2.5h6.8l5.26 11.54L16.98 2.5H23v.52l-1.9 1.82c-.16.13-.24.34-.22.55v13.7c-.02.21.06.42.22.55l1.86 1.82v.52h-9.35v-.52l1.93-1.87c.19-.19.19-.25.19-.54V7.8l-5.35 13.6h-.72L4.1 7.8v9.11c-.05.38.08.76.35 1.03l2.51 3.05v.52H.02v-.52l2.51-3.05c.27-.27.39-.66.32-1.03V6.5z\"/></svg>\n    </a>\n    <a class=\"social-icon\" href=\"https://www.reddit.com/user/Alive-Pianist7836/\" target=\"_blank\" rel=\"noopener nofollow\" aria-label=\"Reddit\" style=\"background:#FF4500;\">\n      <svg viewBox=\"0 0 24 24\" fill=\"#ffffff\"><path d=\"M22 12c0-1.1-.9-2-2-2-.53 0-1.01.21-1.36.55-1.34-.92-3.17-1.52-5.2-1.6l1-4.44 3.24.73c.02.83.7 1.5 1.53 1.5.85 0 1.53-.68 1.53-1.53s-.68-1.53-1.53-1.53c-.6 0-1.12.35-1.37.85l-3.6-.8c-.16-.04-.32.06-.36.22l-1.12 4.97c-2.06.06-3.92.66-5.28 1.6C7.13 10.2 6.65 10 6.13 10c-1.1 0-2 .9-2 2 0 .81.48 1.5 1.17 1.82-.05.24-.07.5-.07.75 0 2.65 3.09 4.8 6.9 4.8s6.9-2.15 6.9-4.8c0-.25-.03-.5-.07-.74.7-.32 1.17-1.02 1.17-1.83zm-12.5 1.5c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm7.5 3.6c-.8.8-2.02 1.2-3 1.2s-2.2-.4-3-1.2c-.13-.13-.13-.34 0-.47.13-.13.34-.13.47 0 .64.64 1.65.97 2.53.97s1.9-.32 2.53-.97c.13-.13.34-.13.47 0 .13.13.13.34 0 .47zm-.5-2.6c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z\"/></svg>\n    </a>\n    <a class=\"social-icon\" href=\"https://dev.to/sohail_shaikh_3caceea9fc9\" target=\"_blank\" rel=\"noopener nofollow\" aria-label=\"DEV Community\" style=\"background:#0A0A0A;\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\"><text x=\"12\" y=\"16\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"9\" font-weight=\"800\" fill=\"#ffffff\">DEV</text></svg>\n    </a>\n  </div>\n\n  <div class=\"coffee-section\">\n    <a href=\"https://buymeacoffee.com/sohailshaikh\" target=\"_blank\" rel=\"noopener nofollow\" class=\"coffee-btn\">Buy Me a Coffee</a>\n    <p class=\"coffee-text\"><a href=\"https://buymeacoffee.com/sohailshaikh\" target=\"_blank\" rel=\"noopener nofollow\">buymeacoffee.com/sohailshaikh</a></p>\n  </div>\n\n</div>\n</div></div></article>",
+  "commentsHtml": null,
+  "sidebarHtml": null,
+  "menuState": [],
+  "contentTextMatchesLive": true
+}

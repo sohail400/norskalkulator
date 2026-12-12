@@ -1,0 +1,96 @@
+{
+  "slug": "ansvarsfraskrivelse",
+  "kind": "page",
+  "wpId": 33,
+  "url": "https://norskalkulator.com/ansvarsfraskrivelse/",
+  "path": "/ansvarsfraskrivelse/",
+  "lastmod": "2026-08-08T04:03:23+00:00",
+  "bodyClass": "wp-singular page-template-default page page-id-33 wp-custom-logo wp-embed-responsive wp-theme-generatepress right-sidebar nav-float-right one-container header-aligned-left dropdown-click dropdown-click-menu-item",
+  "bodyTag": "<body class=\"wp-singular page-template-default page page-id-33 wp-custom-logo wp-embed-responsive wp-theme-generatepress right-sidebar nav-float-right one-container header-aligned-left dropdown-click dropdown-click-menu-item\" itemtype=\"https://schema.org/WebPage\" itemscope>",
+  "head": {
+    "title": "Ansvarsfraskrivelse",
+    "description": "Les Norskalkulators ansvarsfraskrivelse: hvordan kalkulatorene fungerer, hva de ikke dekker, og hvorfor resultatene er veiledende estimater.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "canonical": "https://norskalkulator.com/ansvarsfraskrivelse/",
+    "prev": null,
+    "next": null,
+    "meta": [
+      {
+        "property": "og:locale",
+        "content": "nb_NO"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Ansvarsfraskrivelse"
+      },
+      {
+        "property": "og:description",
+        "content": "Les Norskalkulators ansvarsfraskrivelse: hvordan kalkulatorene fungerer, hva de ikke dekker, og hvorfor resultatene er veiledende estimater."
+      },
+      {
+        "property": "og:url",
+        "content": "https://norskalkulator.com/ansvarsfraskrivelse/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "norskalkulator"
+      },
+      {
+        "property": "article:author",
+        "content": "https://www.facebook.com/profile.php?id=100010404078688"
+      },
+      {
+        "property": "og:updated_time",
+        "content": "2026-08-08T06:03:23+02:00"
+      },
+      {
+        "property": "article:published_time",
+        "content": "2025-12-24T15:00:47+01:00"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2026-08-08T06:03:23+02:00"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Ansvarsfraskrivelse"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Les Norskalkulators ansvarsfraskrivelse: hvordan kalkulatorene fungerer, hva de ikke dekker, og hvorfor resultatene er veiledende estimater."
+      },
+      {
+        "name": "twitter:creator",
+        "content": "@SohailS95519135"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Time to read"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "6 minutes"
+      }
+    ],
+    "jsonld": [
+      {
+        "className": "rank-math-schema",
+        "json": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":[\"Person\",\"Organization\"],\"@id\":\"https://norskalkulator.com/#person\",\"name\":\"norskalkulator\",\"logo\":{\"@type\":\"ImageObject\",\"@id\":\"https://norskalkulator.com/#logo\",\"url\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"contentUrl\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"caption\":\"norskalkulator\",\"inLanguage\":\"nb-NO\",\"width\":\"350\",\"height\":\"70\"},\"image\":{\"@type\":\"ImageObject\",\"@id\":\"https://norskalkulator.com/#logo\",\"url\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"contentUrl\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"caption\":\"norskalkulator\",\"inLanguage\":\"nb-NO\",\"width\":\"350\",\"height\":\"70\"}},{\"@type\":\"WebSite\",\"@id\":\"https://norskalkulator.com/#website\",\"url\":\"https://norskalkulator.com\",\"name\":\"norskalkulator\",\"alternateName\":\"norskalkulator\",\"publisher\":{\"@id\":\"https://norskalkulator.com/#person\"},\"inLanguage\":\"nb-NO\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://norskalkulator.com/ansvarsfraskrivelse/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":\"1\",\"item\":{\"@id\":\"https://norskalkulator.com\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"position\":\"2\",\"item\":{\"@id\":\"https://norskalkulator.com/ansvarsfraskrivelse/\",\"name\":\"Ansvarsfraskrivelse\"}}]},{\"@type\":\"WebPage\",\"@id\":\"https://norskalkulator.com/ansvarsfraskrivelse/#webpage\",\"url\":\"https://norskalkulator.com/ansvarsfraskrivelse/\",\"name\":\"Ansvarsfraskrivelse\",\"datePublished\":\"2025-12-24T15:00:47+01:00\",\"dateModified\":\"2026-08-08T06:03:23+02:00\",\"isPartOf\":{\"@id\":\"https://norskalkulator.com/#website\"},\"inLanguage\":\"nb-NO\",\"breadcrumb\":{\"@id\":\"https://norskalkulator.com/ansvarsfraskrivelse/#breadcrumb\"}},{\"@type\":\"Person\",\"@id\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"name\":\"Sohail Shaikh\",\"url\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"image\":{\"@type\":\"ImageObject\",\"@id\":\"https://secure.gravatar.com/avatar/2e657e03167e1d312bc1000afec0ecdc97cf1fb8f17b09a81218b58ac50cc894?s=96&amp;d=mm&amp;r=g\",\"url\":\"https://secure.gravatar.com/avatar/2e657e03167e1d312bc1000afec0ecdc97cf1fb8f17b09a81218b58ac50cc894?s=96&amp;d=mm&amp;r=g\",\"caption\":\"Sohail Shaikh\",\"inLanguage\":\"nb-NO\"},\"sameAs\":[\"http://norskalkulator.com\",\"https://www.facebook.com/profile.php?id=100010404078688\",\"https://twitter.com/https://x.com/SohailS95519135\",\"http://www.linkedin.com/in/sohail-shaikh29\",\"https://medium.com/@sohailshaikhhh\",\"https://www.reddit.com/user/Alive-Pianist7836/\",\"https://dev.to/sohail_shaikh_3caceea9fc9\"]},{\"@type\":\"BlogPosting\",\"headline\":\"Ansvarsfraskrivelse\",\"keywords\":\"Ansvarsfraskrivelse\",\"datePublished\":\"2025-12-24T15:00:47+01:00\",\"dateModified\":\"2026-08-08T06:03:23+02:00\",\"author\":{\"@id\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"name\":\"Sohail Shaikh\"},\"publisher\":{\"@id\":\"https://norskalkulator.com/#person\"},\"description\":\"Les Norskalkulators ansvarsfraskrivelse: hvordan kalkulatorene fungerer, hva de ikke dekker, og hvorfor resultatene er veiledende estimater.\",\"name\":\"Ansvarsfraskrivelse\",\"@id\":\"https://norskalkulator.com/ansvarsfraskrivelse/#richSnippet\",\"isPartOf\":{\"@id\":\"https://norskalkulator.com/ansvarsfraskrivelse/#webpage\"},\"inLanguage\":\"nb-NO\",\"mainEntityOfPage\":{\"@id\":\"https://norskalkulator.com/ansvarsfraskrivelse/#webpage\"}}]}"
+      }
+    ]
+  },
+  "breadcrumbsHtml": null,
+  "articleHtml": "<article id=\"post-33\" class=\"post-33 page type-page status-publish\" itemtype=\"https://schema.org/CreativeWork\" itemscope=\"\"><div class=\"inside-article\"><header class=\"entry-header\"><h1 class=\"entry-title\" itemprop=\"headline\">Ansvarsfraskrivelse</h1></header><div class=\"entry-content\" itemprop=\"text\">\n<p>Denne ansvarsfraskrivelsen (&laquo;Ansvarsfraskrivelsen&raquo;) gjelder for alt innhold på Norskalkulator.com (&laquo;Nettstedet&raquo;, &laquo;vi&raquo;, &laquo;oss&raquo;), inkludert samtlige kalkulatorer, artikler, veiledninger, blogginnlegg og annen informasjon publisert på Nettstedet. Ved å besøke, lese eller bruke Nettstedet – inkludert enhver kalkulator – bekrefter du at du har lest, forstått og godtar vilkårene beskrevet under. Dersom du ikke godtar disse vilkårene, ber vi deg om å avstå fra å bruke Nettstedet.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>1. Om Norskalkulator</strong></h2>\n\n\n\n<p>Norskalkulator.com er en uavhengig, privat drevet nettside som tilbyr gratis kalkulatorer innen kategoriene skatt, økonomi, lån &amp; kreditt, hus &amp; hjem, bil &amp; motor og matematikk. Nettstedet drives og vedlikeholdes av Sohail Shaikh.</p>\n\n\n\n<p>Norskalkulator.com er&nbsp;<strong>ikke</strong>&nbsp;tilknyttet, godkjent av eller på noen måte assosiert med Skatteetaten, NAV, Statens vegvesen, Husbanken, Lånekassen, Finanstilsynet, Brønnøysundregistrene eller noen annen offentlig etat, kommune, bank, forsikringsselskap eller finansinstitusjon i Norge. Vi er heller ikke et registrert regnskapsbyrå, advokatkontor, eiendomsmeglerforetak eller finansrådgivningsselskap, og ingen av våre medarbeidere opptrer i en slik lovregulert rolle gjennom dette Nettstedet.</p>\n\n\n\n<p>Formålet med Nettstedet er å gjøre det raskere og enklere for privatpersoner å få et foreløpig overslag over vanlige økonomiske og praktiske beregninger – ikke å levere presise, juridisk bindende eller skattemessig endelige tall.</p>\n\n\n\n<p>2. Kalkulatorene er veiledende estimater, ikke fasitsvar</p>\n\n\n\n<p>Alle beregninger som utføres av kalkulatorene på dette Nettstedet er veiledende estimater basert utelukkende på:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Informasjonen du selv taster inn i det aktuelle kalkulatorfeltet, og</li>\n\n\n\n<li>Offentlig tilgjengelige formler, satser og regelverk slik de var kjent for oss på tidspunktet kalkulatoren ble utviklet eller sist oppdatert.</li>\n</ul>\n\n\n\n<p>Beregningene tar ikke nødvendigvis høyde for din fullstendige personlige, økonomiske, familiemessige eller bygningsmessige situasjon, unntak i regelverket, overgangsregler, kommunale variasjoner eller individuelle forhold som kan påvirke det korrekte svaret i din konkrete sak. Resultatene skal derfor aldri betraktes som endelige, juridisk bindende eller garantert korrekte tall.</p>\n\n\n\n<p>Nedenfor følger en mer detaljert gjennomgang av begrensningene for de ulike kategoriene av kalkulatorer på Nettstedet:</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>2.1 Skatte og lønnskalkulatorer</strong></h3>\n\n\n\n<p>Kalkulatorer som Skattekalkulator, Lønnskalkulator, Tabelltrekk Kalkulator, Marginalskatt Kalkulator, Trinnskatt Kalkulator, Rentefradrag Kalkulator, Pendlerfradrag Kalkulator, Aksjegevinst Skatt Kalkulator og lignende er basert på offentlig kjente skattesatser, trinnskattegrenser, fribeløp og fradragsregler for det aktuelle inntektsåret. Norsk skatteregelverk endres årlig, og enkelte satser kan også endres i løpet av året. Din endelige skatt fastsettes alltid av Skatteetaten gjennom skattemelding og skatteoppgjør, og eventuelle avvik mellom kalkulatorens estimat og ditt faktiske skatteoppgjør er ikke Norskalkulator.coms ansvar.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>2.2 Trygde og ytelseskalkulatorer</strong></h3>\n\n\n\n<p>Kalkulatorer som dagpengekalkulator, uføretrygd kalkulator, barnetillegg uføretrygd kalkulator, bostøttekalkulator og foreldrepenger kalkulator gir kun et grovt anslag basert på forenklede regneregler. Faktisk rett til, og størrelse på, offentlige ytelser avhenger av en fullstendig individuell behandling hos NAV eller relevant etat, inkludert dokumentasjon, opptjeningshistorikk og eventuelle unntaksregler som en generell kalkulator ikke kan ta høyde for.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>2.3 Lån-, rente og sparekalkulatorer</strong></h3>\n\n\n\n<p>Kalkulatorer som Lånekalkulator, Annuitetslån Kalkulator, Høyrentekonto Kalkulator, Renters Rente Kalkulator og Fastrenteinnskudd Kalkulator viser forenklede beregninger basert på tall du selv oppgir. Faktiske lånevilkår, effektiv rente, gebyrer, kredittvurdering og total lånekostnad fastsettes alltid av din bank eller långiver, og kan avvike betydelig fra estimatene på dette Nettstedet. Kalkulatorene på Nettstedet utgjør ikke et lånetilbud og skal ikke tolkes som en forpliktelse fra noen bank eller finansinstitusjon.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>2.4 Bygg- og materialkalkulatorer</strong></h3>\n\n\n\n<p>Kalkulatorer som Trappekalkulator, Tømmermannskledning Kalkulator, Bytte Kledning Kalkulator, H-bjelke Kalkulator, IPE-bjelke Kalkulator, Takvinkel Kalkulator og Tømmer Kubikk Kalkulator er ment som et forenklet utgangspunkt for planlegging av mindre prosjekter, ikke som byggeteknisk dokumentasjon. For bærende konstruksjoner, dimensjonering av bjelker, statiske beregninger og andre forhold som påvirker sikkerhet, anbefaler vi på det sterkeste å konsultere en kvalifisert bygningsingeniør, arkitekt eller annen fagperson med lokalkunnskap om byggeforskrifter (TEK17) og stedlige forhold. Norskalkulator.com tar intet ansvar for byggetekniske beslutninger tatt på bakgrunn av disse kalkulatorene.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>2.5 Bil- og kjøretøykalkulatorer</strong></h3>\n\n\n\n<p>Kalkulatorer som Bilverdi Kalkulator, Bompenge Kalkulator, Elbil Rekkevidde Kalkulator, Omregistreringsavgift Kalkulator og Kjøregodtgjørelse Kalkulator gir estimater basert på generelle data og forenklede modeller. Faktisk bilverdi fastsettes ved en reell vurdering (f.eks. gjennom en forhandler eller takstmann), og avgiftssatser, bompengetakster og rekkevidde under reelle kjøreforhold bør alltid bekreftes hos relevant etat (Skatteetaten, Statens vegvesen) eller produsent.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>2.6 Matematikk- og enhetskalkulatorer</strong></h3>\n\n\n\n<p>Kalkulatorer som Areal Kalkulator, Volum Kalkulator, Kvadratrot Kalkulator, Brøk Kalkulator og lignende utfører standard matematiske beregninger. Selv om disse i utgangspunktet er basert på faste matematiske formler, kan feil inntasting fra din side gi feilaktige resultater, og du er selv ansvarlig for å kontrollere at innmatede verdier og enheter er korrekte.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>3. Ingen profesjonell rådgivning</strong></h2>\n\n\n\n<p>Informasjonen og verktøyene på Norskalkulator.com er kun ment for generelle informasjons- og veiledningsformål. De utgjør ikke, og skal under ingen omstendigheter tolkes som, juridisk rådgivning, skatterådgivning, regnskapsrådgivning, finansiell rådgivning, investeringsrådgivning eller byggteknisk rådgivning fra en kvalifisert og autorisert fagperson.</p>\n\n\n\n<p>Før du tar beslutninger basert på informasjon fra dette Nettstedet – særlig beslutninger med økonomiske, juridiske, skattemessige eller sikkerhetsmessige konsekvenser – anbefaler vi på det sterkeste at du rådfører deg med en autorisert regnskapsfører, revisor, advokat, finansrådgiver, bank, bygningsingeniør eller annen relevant fagperson med innsikt i din konkrete situasjon.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>4. Nøyaktighet og oppdateringer</strong></h2>\n\n\n\n<p>Vi bestreber oss på å holde satser, grenseverdier og formler i kalkulatorene oppdatert i takt med endringer i norske lover, forskrifter og offentlige satser, som blant annet grunnbeløpet i folketrygden (G), skattesatser, trinnskattegrenser og bompengetakster. Vi kan imidlertid ikke garantere at all informasjon til enhver tid er fullstendig, korrekt eller oppdatert, ettersom offentlige satser og regelverk kan endres uten forvarsel, og oppdatering av samtlige kalkulatorer på Nettstedet kan ta noe tid etter en regelendring.</p>\n\n\n\n<p>Dersom du oppdager feil, avvik eller utdatert informasjon i en av kalkulatorene, setter vi stor pris på at du&nbsp;<a href=\"https://norskalkulator.com/kontakt-oss/\">kontakter oss</a>&nbsp;slik at vi kan undersøke og eventuelt rette det opp så raskt som mulig.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>5. Ingen garanti for kontinuerlig tilgjengelighet</strong></h2>\n\n\n\n<p>Vi bestreber oss på å holde Nettstedet tilgjengelig, men kan ikke garantere uavbrutt drift. Nettstedet kan i perioder være utilgjengelig på grunn av vedlikehold, tekniske feil, forhold hos vår hostingleverandør eller andre forhold utenfor vår kontroll. Vi er ikke ansvarlige for eventuelle konsekvenser av at Nettstedet er utilgjengelig.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>6. Ansvarsbegrensning</strong></h2>\n\n\n\n<p>I den grad det er tillatt etter gjeldende lov, kan Norskalkulator.com, dets eier, ansatte og bidragsytere ikke holdes ansvarlig for direkte, indirekte, tilfeldige, spesielle eller følgeskader – inkludert, men ikke begrenset til, økonomisk tap, tapt fortjeneste, feilaktige beslutninger, forsinkelser eller tap av data – som følge av bruk av, eller manglende evne til å bruke, kalkulatorene eller informasjonen på dette Nettstedet, uansett om et slikt ansvar bygger på kontrakt, erstatning utenfor kontrakt (herunder uaktsomhet) eller annet rettsgrunnlag. Bruk av Nettstedet skjer utelukkende på eget ansvar.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>7. Eksterne lenker og tredjepartsinnhold</strong></h2>\n\n\n\n<p>Nettstedet kan inneholde lenker til eksterne nettsteder, offentlige etater, banker eller andre tredjepartsressurser som verken drives eller kontrolleres av Norskalkulator.com. Slike lenker tilbys utelukkende for din bekvemmelighet. Vi har ingen kontroll over, og tar intet ansvar for, innholdet, personvernpraksisen, nøyaktigheten eller tilgjengeligheten til disse eksterne nettstedene. Inkludering av en lenke innebærer ikke en anbefaling eller godkjenning fra vår side.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>8. Immaterielle rettigheter</strong></h2>\n\n\n\n<p>Med mindre annet er oppgitt, tilhører alt innhold på Nettstedet – inkludert tekst, design, kalkulatorlogikk og grafikk Norskalkulator.com. Du kan bruke kalkulatorene fritt til personlig, ikke-kommersiell bruk, men innhold fra Nettstedet skal ikke kopieres, distribueres eller gjenpubliseres uten skriftlig samtykke.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>9. Endringer i denne siden</strong></h2>\n\n\n\n<p>Vi forbeholder oss retten til å endre, oppdatere eller fjerne innhold på denne siden og på Nettstedet for øvrig når som helst, uten forvarsel. Datoen øverst på denne siden viser når Ansvarsfraskrivelsen sist ble oppdatert. Vi anbefaler at du sjekker denne siden med jevne mellomrom dersom du ønsker å holde deg oppdatert på eventuelle endringer.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>10. Lovvalg og verneting</strong></h2>\n\n\n\n<p>Denne Ansvarsfraskrivelsen, samt din bruk av Nettstedet, er underlagt norsk lov. Eventuelle tvister skal søkes løst i minnelighet, og subsidiært bringes inn for norske domstoler.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>11. Kontakt oss</strong></h2>\n\n\n\n<p>Har du spørsmål om denne Ansvarsfraskrivelsen, ønsker du å melde fra om feil i en kalkulator, eller har andre henvendelser knyttet til Nettstedet, kan du kontakte oss på:</p>\n\n\n\n<p><strong>E-post:</strong>&nbsp;<a href=\"mailto:Shaikhsohail5900@gmail.com\">Shaikhsohail5900@gmail.com</a></p>\n\n\n\n<p>Du kan også besøke vår&nbsp;<a href=\"https://norskalkulator.com/kontakt-oss/\">kontaktside</a>&nbsp;for mer informasjon.</p>\n\n\n\n<p></p>\n</div></div></article>",
+  "commentsHtml": null,
+  "sidebarHtml": "<div class=\"widget-area sidebar is-right-sidebar\" id=\"right-sidebar\"><div class=\"inside-right-sidebar\"></div></div>",
+  "menuState": [],
+  "contentTextMatchesLive": true
+}

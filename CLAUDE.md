@@ -22,13 +22,18 @@ The only approved differences from WordPress: a real 404 page for unknown URLs, 
 - `scripts/export-content.mjs`: writes `content/posts/*.json` and `content/pages/*.json`. Article markup comes from the snapshot; the body comes verbatim from the API's `content.rendered`, followed by plugin blocks that only appear on the live page (Simple Author Box, Rank Math rich snippet). It checks that each page's visible text matches the live page.
 - `scripts/extract-layout.mjs`: header/footer markup to `content/site/layout.json` (identical on all pages).
 - `scripts/extract-theme.mjs`: GeneratePress/WordPress CSS to `styles/wp/site.css`, in WordPress cascade order.
-- `scripts/postbuild.mjs`: runs after `next build`; writes each page's exact WordPress `<body>` tag into `out/`.
+- `scripts/export-archives.mjs`: categories, pagination and author pages from the snapshot to `content/archives/`.
+- `scripts/fetch-assets.mjs`: images/theme JS into `public/` at the same paths as WordPress.
+- `scripts/build-static.mjs`: robots.txt, ads.txt, sitemaps, feed (byte-for-byte) and `_redirects` into `public/`.
+- `scripts/postbuild.mjs`: runs after `next build`; writes each page's exact WordPress `<body>` tag and menu highlight into `out/`.
+- `scripts/compare.mjs`: compares every URL with the snapshot (run with the preview server on). Must show 0 differences.
 - `components/RawHtml.jsx`: renders WordPress HTML without wrappers and without React touching the inner HTML, so calculator `<script>`s run exactly as on WordPress.
 
 ## Commands
 - `npm run build`: static export to `out/` (+ postbuild)
 - `node scripts/serve.mjs 3000`: preview `out/` like Cloudflare (slash redirects, 404 status)
-- Re-crawl/re-export: `node scripts/crawl.mjs && node scripts/export-wp.mjs && node scripts/export-content.mjs`
+- Re-crawl/re-export: `node scripts/crawl.mjs && node scripts/export-wp.mjs && node scripts/extract-layout.mjs && node scripts/export-content.mjs && node scripts/export-archives.mjs && node scripts/fetch-assets.mjs && node scripts/build-static.mjs`
+- Verify: `npm run build`, then `node scripts/serve.mjs 3000` and `node scripts/compare.mjs`
 
 ## Conventions
 - JavaScript only (no TypeScript). React components in `components/`, build-time data access in `lib/`.

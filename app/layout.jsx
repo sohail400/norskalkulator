@@ -3,6 +3,8 @@
 import '@/styles/wp/site.css';
 import SiteScripts from '@/components/SiteScripts';
 import { SiteHeader, SiteFooter } from '@/components/SiteLayout';
+import ThemeScripts from '@/components/ThemeScripts';
+import SiteIcons from '@/components/SiteIcons';
 
 // Classes present on every WordPress page (audit: 317/317 pages).
 const BASE_BODY_CLASS =
@@ -15,11 +17,13 @@ export default function RootLayout({ children }) {
     <html lang="nb-NO">
       <head>
         <SiteScripts />
+        <SiteIcons />
       </head>
       <body className={BASE_BODY_CLASS} itemType="https://schema.org/WebPage" itemScope>
         <SiteHeader />
         {children}
         <SiteFooter />
+        <ThemeScripts />
       </body>
     </html>
   );

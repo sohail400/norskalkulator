@@ -1,0 +1,96 @@
+{
+  "slug": "kontakt-oss",
+  "kind": "page",
+  "wpId": 37,
+  "url": "https://norskalkulator.com/kontakt-oss/",
+  "path": "/kontakt-oss/",
+  "lastmod": "2026-08-10T02:21:40+00:00",
+  "bodyClass": "wp-singular page-template-default page page-id-37 wp-custom-logo wp-embed-responsive wp-theme-generatepress right-sidebar nav-float-right one-container header-aligned-left dropdown-click dropdown-click-menu-item",
+  "bodyTag": "<body class=\"wp-singular page-template-default page page-id-37 wp-custom-logo wp-embed-responsive wp-theme-generatepress right-sidebar nav-float-right one-container header-aligned-left dropdown-click dropdown-click-menu-item\" itemtype=\"https://schema.org/WebPage\" itemscope>",
+  "head": {
+    "title": "Kontakt oss",
+    "description": "Dersom du opplever problemer med en kalkulator, har forslag til nye verktøy, eller ønsker å rapportere feil, kan du kontakte oss via e-post.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "canonical": "https://norskalkulator.com/kontakt-oss/",
+    "prev": null,
+    "next": null,
+    "meta": [
+      {
+        "property": "og:locale",
+        "content": "nb_NO"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Kontakt oss"
+      },
+      {
+        "property": "og:description",
+        "content": "Dersom du opplever problemer med en kalkulator, har forslag til nye verktøy, eller ønsker å rapportere feil, kan du kontakte oss via e-post."
+      },
+      {
+        "property": "og:url",
+        "content": "https://norskalkulator.com/kontakt-oss/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "norskalkulator"
+      },
+      {
+        "property": "article:author",
+        "content": "https://www.facebook.com/profile.php?id=100010404078688"
+      },
+      {
+        "property": "og:updated_time",
+        "content": "2026-08-10T04:21:40+02:00"
+      },
+      {
+        "property": "article:published_time",
+        "content": "2025-12-24T15:01:22+01:00"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2026-08-10T04:21:40+02:00"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Kontakt oss"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Dersom du opplever problemer med en kalkulator, har forslag til nye verktøy, eller ønsker å rapportere feil, kan du kontakte oss via e-post."
+      },
+      {
+        "name": "twitter:creator",
+        "content": "@SohailS95519135"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Time to read"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "Less than a minute"
+      }
+    ],
+    "jsonld": [
+      {
+        "className": "rank-math-schema",
+        "json": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":[\"Person\",\"Organization\"],\"@id\":\"https://norskalkulator.com/#person\",\"name\":\"norskalkulator\",\"logo\":{\"@type\":\"ImageObject\",\"@id\":\"https://norskalkulator.com/#logo\",\"url\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"contentUrl\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"caption\":\"norskalkulator\",\"inLanguage\":\"nb-NO\",\"width\":\"350\",\"height\":\"70\"},\"image\":{\"@type\":\"ImageObject\",\"@id\":\"https://norskalkulator.com/#logo\",\"url\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"contentUrl\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"caption\":\"norskalkulator\",\"inLanguage\":\"nb-NO\",\"width\":\"350\",\"height\":\"70\"}},{\"@type\":\"WebSite\",\"@id\":\"https://norskalkulator.com/#website\",\"url\":\"https://norskalkulator.com\",\"name\":\"norskalkulator\",\"alternateName\":\"norskalkulator\",\"publisher\":{\"@id\":\"https://norskalkulator.com/#person\"},\"inLanguage\":\"nb-NO\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://norskalkulator.com/kontakt-oss/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":\"1\",\"item\":{\"@id\":\"https://norskalkulator.com\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"position\":\"2\",\"item\":{\"@id\":\"https://norskalkulator.com/kontakt-oss/\",\"name\":\"Kontakt oss\"}}]},{\"@type\":\"WebPage\",\"@id\":\"https://norskalkulator.com/kontakt-oss/#webpage\",\"url\":\"https://norskalkulator.com/kontakt-oss/\",\"name\":\"Kontakt oss\",\"datePublished\":\"2025-12-24T15:01:22+01:00\",\"dateModified\":\"2026-08-10T04:21:40+02:00\",\"isPartOf\":{\"@id\":\"https://norskalkulator.com/#website\"},\"inLanguage\":\"nb-NO\",\"breadcrumb\":{\"@id\":\"https://norskalkulator.com/kontakt-oss/#breadcrumb\"}},{\"@type\":\"Person\",\"@id\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"name\":\"Sohail Shaikh\",\"url\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"image\":{\"@type\":\"ImageObject\",\"@id\":\"https://secure.gravatar.com/avatar/2e657e03167e1d312bc1000afec0ecdc97cf1fb8f17b09a81218b58ac50cc894?s=96&amp;d=mm&amp;r=g\",\"url\":\"https://secure.gravatar.com/avatar/2e657e03167e1d312bc1000afec0ecdc97cf1fb8f17b09a81218b58ac50cc894?s=96&amp;d=mm&amp;r=g\",\"caption\":\"Sohail Shaikh\",\"inLanguage\":\"nb-NO\"},\"sameAs\":[\"http://norskalkulator.com\",\"https://www.facebook.com/profile.php?id=100010404078688\",\"https://twitter.com/https://x.com/SohailS95519135\",\"http://www.linkedin.com/in/sohail-shaikh29\",\"https://medium.com/@sohailshaikhhh\",\"https://www.reddit.com/user/Alive-Pianist7836/\",\"https://dev.to/sohail_shaikh_3caceea9fc9\"]},{\"@type\":\"BlogPosting\",\"headline\":\"Kontakt oss\",\"keywords\":\"Kontakt oss\",\"datePublished\":\"2025-12-24T15:01:22+01:00\",\"dateModified\":\"2026-08-10T04:21:40+02:00\",\"author\":{\"@id\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"name\":\"Sohail Shaikh\"},\"publisher\":{\"@id\":\"https://norskalkulator.com/#person\"},\"description\":\"Dersom du opplever problemer med en kalkulator, har forslag til nye verkt\\u00f8y, eller \\u00f8nsker \\u00e5 rapportere feil, kan du kontakte oss via e-post.\",\"name\":\"Kontakt oss\",\"@id\":\"https://norskalkulator.com/kontakt-oss/#richSnippet\",\"isPartOf\":{\"@id\":\"https://norskalkulator.com/kontakt-oss/#webpage\"},\"inLanguage\":\"nb-NO\",\"mainEntityOfPage\":{\"@id\":\"https://norskalkulator.com/kontakt-oss/#webpage\"}}]}"
+      }
+    ]
+  },
+  "breadcrumbsHtml": null,
+  "articleHtml": "<article id=\"post-37\" class=\"post-37 page type-page status-publish\" itemtype=\"https://schema.org/CreativeWork\" itemscope=\"\"><div class=\"inside-article\"><header class=\"entry-header\"><h1 class=\"entry-title\" itemprop=\"headline\">Kontakt oss</h1></header><div class=\"entry-content\" itemprop=\"text\">\n<p>Dersom du opplever problemer med en kalkulator, har forslag til nye verktøy, eller ønsker å rapportere feil, kan du kontakte oss via e-post.</p>\n\n\n\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n\n\n\n<h2 class=\"wp-block-heading\">Kontakt oss</h2>\n\n\n\n\n<div class=\"wpcf7 no-js\" id=\"wpcf7-f3293-o1\" lang=\"nb-NO\" dir=\"ltr\" data-wpcf7-id=\"3293\">\n<div class=\"screen-reader-response\"><p role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></p> <ul></ul></div>\n<form action=\"/wp-json/wp/v2/pages?per_page=100&#038;page=1#wpcf7-f3293-o1\" method=\"post\" class=\"wpcf7-form init\" aria-label=\"Kontaktskjema\" novalidate=\"novalidate\" data-status=\"init\">\n<fieldset class=\"hidden-fields-container\"><input type=\"hidden\" name=\"_wpcf7\" value=\"3293\" /><input type=\"hidden\" name=\"_wpcf7_version\" value=\"6.1.7\" /><input type=\"hidden\" name=\"_wpcf7_locale\" value=\"nb_NO\" /><input type=\"hidden\" name=\"_wpcf7_unit_tag\" value=\"wpcf7-f3293-o1\" /><input type=\"hidden\" name=\"_wpcf7_container_post\" value=\"0\" /><input type=\"hidden\" name=\"_wpcf7_posted_data_hash\" value=\"\" />\n</fieldset>\n<p><label> Ditt navn<br />\n<span class=\"wpcf7-form-control-wrap\" data-name=\"your-name\"><input size=\"40\" maxlength=\"400\" class=\"wpcf7-form-control wpcf7-text wpcf7-validates-as-required\" autocomplete=\"name\" aria-required=\"true\" aria-invalid=\"false\" value=\"\" type=\"text\" name=\"your-name\" /></span> </label>\n</p>\n<p><label> Din e-post<br />\n<span class=\"wpcf7-form-control-wrap\" data-name=\"your-email\"><input size=\"40\" maxlength=\"400\" class=\"wpcf7-form-control wpcf7-email wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-email\" autocomplete=\"email\" aria-required=\"true\" aria-invalid=\"false\" value=\"\" type=\"email\" name=\"your-email\" /></span> </label>\n</p>\n<p><label> Emne<br />\n<span class=\"wpcf7-form-control-wrap\" data-name=\"your-subject\"><input size=\"40\" maxlength=\"400\" class=\"wpcf7-form-control wpcf7-text wpcf7-validates-as-required\" aria-required=\"true\" aria-invalid=\"false\" value=\"\" type=\"text\" name=\"your-subject\" /></span> </label>\n</p>\n<p><label> Din melding (frivillig)<br />\n<span class=\"wpcf7-form-control-wrap\" data-name=\"your-message\"><textarea cols=\"40\" rows=\"10\" maxlength=\"2000\" class=\"wpcf7-form-control wpcf7-textarea\" aria-invalid=\"false\" name=\"your-message\"></textarea></span> </label>\n</p>\n<p><input class=\"wpcf7-form-control wpcf7-submit has-spinner\" type=\"submit\" value=\"Send inn\" />\n</p><div class=\"wpcf7-response-output\" aria-hidden=\"true\"></div>\n</form>\n</div>\n\n\n\n\n<h3 class=\"wp-block-heading\">Kontaktinformasjon</h3>\n\n\n\n<p><strong>E-post:</strong> <a href=\"mailto:shaikhsohail5900@gmail.com\">shaikhsohail5900@gmail.com</a></p>\n\n\n\n<p>Vi bestreber oss på å svare på alle henvendelser så raskt som mulig.</p>\n\n\n\n<p>Takk for at du bruker <strong>norskalkulator.com</strong>.</p>\n</div></div></article>",
+  "commentsHtml": null,
+  "sidebarHtml": "<div class=\"widget-area sidebar is-right-sidebar\" id=\"right-sidebar\"><div class=\"inside-right-sidebar\"></div></div>",
+  "menuState": [],
+  "contentTextMatchesLive": true
+}

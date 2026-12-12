@@ -1,0 +1,2737 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>Norskalkulator</title>
+	<atom:link href="https://norskalkulator.com/feed/" rel="self" type="application/rss+xml" />
+	<link>https://norskalkulator.com</link>
+	<description>Rask. Presis. Alltid gratis.</description>
+	<lastBuildDate>Wed, 09 Dec 2026 03:41:55 +0000</lastBuildDate>
+	<language>nb-NO</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=6.9.12</generator>
+
+<image>
+	<url>https://norskalkulator.com/wp-content/uploads/2025/12/cropped-norskalkulator-32x32.jpg</url>
+	<title>Norskalkulator</title>
+	<link>https://norskalkulator.com</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+	<item>
+		<title>Internrente kalkulator</title>
+		<link>https://norskalkulator.com/internrente-kalkulator/</link>
+					<comments>https://norskalkulator.com/internrente-kalkulator/#respond</comments>
+		
+		<dc:creator><![CDATA[Sohail Shaikh]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 03:41:54 +0000</pubDate>
+				<category><![CDATA[Økonomi]]></category>
+		<category><![CDATA[beregne internrente kalkulator]]></category>
+		<category><![CDATA[hvordan regne ut internrente på kalkulator]]></category>
+		<category><![CDATA[internrente kalkulator]]></category>
+		<guid isPermaLink="false">https://norskalkulator.com/?p=5107</guid>
+
+					<description><![CDATA[Internrente kalkulator Startinvestering kr Periode ÅrKvartalMåned + Legg til periode &#8211; Fjern siste Resultat: &#8211; Fyll inn startinvestering og kontantstrøm Internrente er renten som gjør nåverdien av alle kontantstrømmer lik null. Resultatet er før skatt og gebyrer.]]></description>
+										<content:encoded><![CDATA[
+<style>
+#ir-calc{max-width:640px;margin:20px auto;border:1px solid #3c3c3c;border-radius:12px;overflow:hidden;font-family:inherit;box-sizing:border-box;background:#fff}
+#ir-calc *{box-sizing:border-box}
+#ir-calc .ir-h2{margin:0;padding:16px 20px;background:#10396b;color:#fff;font-size:24px;line-height:1.3}
+#ir-calc .ir-body{padding:20px;display:flex;flex-direction:column;gap:16px}
+#ir-calc .ir-field{display:flex;flex-direction:column;gap:6px}
+#ir-calc .ir-lbl{font-size:15px;font-weight:600;color:#222}
+#ir-calc .ir-row{display:flex;gap:12px}
+#ir-calc .ir-row .ir-field{flex:1;min-width:0}
+#ir-calc .ir-group{display:flex}
+#ir-calc .ir-input{flex:1;min-width:0;height:48px;padding:0 12px;font-size:16px;color:#222;background:#fff;border:1px solid #3c3c3c;border-right:0;border-radius:8px 0 0 8px;outline:none}
+#ir-calc .ir-unit{display:flex;align-items:center;justify-content:center;width:56px;height:48px;font-size:16px;color:#222;background:#e9ecef;border:1px solid #3c3c3c;border-radius:0 8px 8px 0}
+#ir-calc .ir-select{width:100%;height:48px;padding:0 10px;font-size:16px;color:#222;background:#fff;border:1px solid #3c3c3c;border-radius:8px;outline:none;cursor:pointer}
+#ir-calc .ir-input:focus,#ir-calc .ir-select:focus{border-color:#000;box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+#ir-calc .ir-rows{display:flex;flex-direction:column;gap:12px}
+#ir-calc .ir-btns{display:flex;gap:12px}
+#ir-calc .ir-btn{flex:1;height:44px;font-size:15px;font-weight:600;color:#222;background:#fff;border:1px solid #3c3c3c;border-radius:8px;cursor:pointer}
+#ir-calc .ir-btn:hover{background:#e9ecef}
+#ir-calc .ir-result{margin:0 20px 20px;padding:20px;background:#10396b;color:#fff;border:1px solid #3c3c3c;border-radius:10px}
+#ir-calc .ir-rlabel{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#fff}
+#ir-calc .ir-dot{width:12px;height:12px;border-radius:50%;background:#fff;display:inline-block}
+#ir-calc .ir-value{font-size:36px;font-weight:700;line-height:1.2;color:#fff}
+#ir-calc .ir-cat{margin-top:6px;font-size:18px;font-weight:600;color:#fff}
+#ir-calc .ir-meas{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.35);display:none;flex-direction:column;gap:6px;font-size:15px;color:#fff}
+#ir-calc .ir-note{margin-top:12px;font-size:14px;line-height:1.5;color:#fff}
+@media (max-width:520px){
+#ir-calc .ir-row{flex-direction:column}
+#ir-calc .ir-h2{font-size:20px}
+#ir-calc .ir-value{font-size:30px}
+}
+</style>
+
+<div id="ir-calc">
+  <h2 class="ir-h2">Internrente kalkulator</h2>
+
+  <div class="ir-body">
+    <div class="ir-row">
+      <div class="ir-field">
+        <label class="ir-lbl" for="ir-initial">Startinvestering</label>
+        <div class="ir-group">
+          <input type="text" id="ir-initial" class="ir-input" inputmode="decimal" value="100000" autocomplete="off">
+          <span class="ir-unit">kr</span>
+        </div>
+      </div>
+      <div class="ir-field">
+        <label class="ir-lbl" for="ir-period">Periode</label>
+        <select id="ir-period" class="ir-select">
+          <option value="y" selected>År</option>
+          <option value="q">Kvartal</option>
+          <option value="m">Måned</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="ir-rows" id="ir-rows"></div>
+
+    <div class="ir-btns">
+      <button type="button" id="ir-add" class="ir-btn">+ Legg til periode</button>
+      <button type="button" id="ir-remove" class="ir-btn">&#8211; Fjern siste</button>
+    </div>
+  </div>
+
+  <div class="ir-result">
+    <div class="ir-rlabel"><span class="ir-dot"></span>Resultat:</div>
+    <div class="ir-value" id="ir-value" aria-live="polite">&#8211;</div>
+    <div class="ir-cat" id="ir-cat">Fyll inn startinvestering og kontantstrøm</div>
+    <div class="ir-meas" id="ir-meas">
+      <div id="ir-line-start"></div>
+      <div id="ir-line-sum"></div>
+      <div id="ir-line-net"></div>
+      <div id="ir-line-annual"></div>
+    </div>
+    <div class="ir-note">Internrente er renten som gjør nåverdien av alle kontantstrømmer lik null. Resultatet er før skatt og gebyrer.</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var MAX_ROWS = 30;
+  var defaults = [25000, 30000, 35000, 40000, 45000];
+
+  var initialEl = document.getElementById('ir-initial');
+  var periodEl = document.getElementById('ir-period');
+  var rowsEl = document.getElementById('ir-rows');
+  var addEl = document.getElementById('ir-add');
+  var removeEl = document.getElementById('ir-remove');
+  var valueEl = document.getElementById('ir-value');
+  var catEl = document.getElementById('ir-cat');
+  var measEl = document.getElementById('ir-meas');
+  var lineStartEl = document.getElementById('ir-line-start');
+  var lineSumEl = document.getElementById('ir-line-sum');
+  var lineNetEl = document.getElementById('ir-line-net');
+  var lineAnnualEl = document.getElementById('ir-line-annual');
+
+  var inputs = [];
+  var labels = [];
+
+  function num(v) {
+    return parseFloat(String(v).replace(/\s/g, '').replace(',', '.'));
+  }
+
+  function kr(n) {
+    var s = String(Math.round(n));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + ' kr';
+  }
+
+  function pct(r) {
+    var v = Math.round(r * 10000) / 100;
+    return v.toFixed(2).replace('.', ',') + ' %';
+  }
+
+  function periodWord() {
+    if (periodEl.value === 'm') { return 'måned'; }
+    if (periodEl.value === 'q') { return 'kvartal'; }
+    return 'år';
+  }
+
+  function setLabels() {
+    var w = periodWord();
+    for (var i = 0; i < labels.length; i++) {
+      labels[i].textContent = 'Kontantstrøm ' + w + ' ' + (i + 1);
+    }
+  }
+
+  function addRow(val) {
+    if (inputs.length >= MAX_ROWS) { return; }
+    var i = inputs.length;
+
+    var wrap = document.createElement('div');
+    wrap.className = 'ir-field';
+
+    var lbl = document.createElement('label');
+    lbl.className = 'ir-lbl';
+    lbl.setAttribute('for', 'ir-cf-' + (i + 1));
+
+    var grp = document.createElement('div');
+    grp.className = 'ir-group';
+
+    var inp = document.createElement('input');
+    inp.type = 'text';
+    inp.id = 'ir-cf-' + (i + 1);
+    inp.className = 'ir-input';
+    inp.setAttribute('inputmode', 'decimal');
+    inp.setAttribute('autocomplete', 'off');
+    inp.value = val;
+    inp.addEventListener('input', calculate);
+
+    var unit = document.createElement('span');
+    unit.className = 'ir-unit';
+    unit.textContent = 'kr';
+
+    grp.appendChild(inp);
+    grp.appendChild(unit);
+    wrap.appendChild(lbl);
+    wrap.appendChild(grp);
+    rowsEl.appendChild(wrap);
+
+    inputs.push(inp);
+    labels.push(lbl);
+  }
+
+  function removeRow() {
+    if (inputs.length <= 1) { return; }
+    var last = rowsEl.lastChild;
+    rowsEl.removeChild(last);
+    inputs.pop();
+    labels.pop();
+  }
+
+  function npv(r, cf) {
+    var s = 0;
+    for (var t = 0; t < cf.length; t++) {
+      s += cf[t] / Math.pow(1 + r, t);
+    }
+    return s;
+  }
+
+  function findIrr(cf) {
+    var hasNeg = false;
+    var hasPos = false;
+    for (var i = 0; i < cf.length; i++) {
+      if (cf[i] < 0) { hasNeg = true; }
+      if (cf[i] > 0) { hasPos = true; }
+    }
+    if (!hasNeg) { return null; }
+    if (!hasPos) { return null; }
+
+    var lo = -0.99;
+    var prev = npv(lo, cf);
+    for (var r = -0.98; r <= 10; r += 0.01) {
+      var cur = npv(r, cf);
+      if (prev * cur <= 0) {
+        var a = lo;
+        var b = r;
+        for (var k = 0; k < 100; k++) {
+          var mid = (a + b) / 2;
+          if (npv(a, cf) * npv(mid, cf) <= 0) {
+            b = mid;
+          } else {
+            a = mid;
+          }
+        }
+        return (a + b) / 2;
+      }
+      prev = cur;
+      lo = r;
+    }
+    return null;
+  }
+
+  function showEmpty(msg) {
+    valueEl.textContent = '-';
+    catEl.textContent = msg;
+    measEl.style.display = 'none';
+  }
+
+  function calculate() {
+    var initial = num(initialEl.value);
+    if (isNaN(initial)) {
+      showEmpty('Fyll inn startinvestering og kontantstrøm');
+      return;
+    }
+    initial = Math.abs(initial);
+    if (initial === 0) {
+      showEmpty('Fyll inn startinvestering og kontantstrøm');
+      return;
+    }
+
+    var cf = [-initial];
+    var sum = 0;
+    for (var i = 0; i < inputs.length; i++) {
+      var v = num(inputs[i].value);
+      if (isNaN(v)) { v = 0; }
+      cf.push(v);
+      sum += v;
+    }
+
+    var r = findIrr(cf);
+    if (r === null) {
+      showEmpty('Fant ingen internrente. Sjekk kontantstrømmene.');
+      return;
+    }
+
+    var w = periodWord();
+    valueEl.textContent = pct(r);
+    catEl.textContent = 'Internrente per ' + w;
+
+    lineStartEl.textContent = 'Startinvestering: ' + kr(initial);
+    lineSumEl.textContent = 'Sum kontantstrømmer: ' + kr(sum);
+    lineNetEl.textContent = 'Netto gevinst: ' + kr(sum - initial);
+
+    if (periodEl.value === 'y') {
+      lineAnnualEl.style.display = 'none';
+    } else {
+      var n = 12;
+      if (periodEl.value === 'q') { n = 4; }
+      var annual = Math.pow(1 + r, n) - 1;
+      lineAnnualEl.textContent = 'Effektiv internrente per år: ' + pct(annual);
+      lineAnnualEl.style.display = 'block';
+    }
+
+    measEl.style.display = 'flex';
+  }
+
+  function onAdd() {
+    var last = 0;
+    if (inputs.length > 0) {
+      var lv = num(inputs[inputs.length - 1].value);
+      if (!isNaN(lv)) { last = lv; }
+    }
+    addRow(last === 0 ? '' : String(last));
+    setLabels();
+    calculate();
+  }
+
+  function onRemove() {
+    removeRow();
+    calculate();
+  }
+
+  function onPeriod() {
+    setLabels();
+    calculate();
+  }
+
+  for (var d = 0; d < defaults.length; d++) {
+    addRow(String(defaults[d]));
+  }
+  setLabels();
+
+  initialEl.addEventListener('input', calculate);
+  periodEl.addEventListener('change', onPeriod);
+  addEl.addEventListener('click', onAdd);
+  removeEl.addEventListener('click', onRemove);
+
+  calculate();
+})();
+</script>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://norskalkulator.com/internrente-kalkulator/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>kost og losji kalkulator</title>
+		<link>https://norskalkulator.com/kost-og-losji-kalkulator/</link>
+					<comments>https://norskalkulator.com/kost-og-losji-kalkulator/#respond</comments>
+		
+		<dc:creator><![CDATA[Sohail Shaikh]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 03:23:46 +0000</pubDate>
+				<category><![CDATA[Matematikk]]></category>
+		<guid isPermaLink="false">https://norskalkulator.com/?p=5105</guid>
+
+					<description><![CDATA[Kost og losji kalkulator Type opphold Pendler (fast arbeidssted)Yrkes- eller tjenestereise Type losji (kost) Uten kokemulighet / pensjonat / brakkeBolig med kokemulighetHotell med frokostHotell uten frokost Antall døgn borte døgn Losji beregnes etter Faktiske utgifterEgen campingvogn Husleie / losji per måned kr Antall måneder mnd Skattesats på fradraget % Resultat: &#8211; Fyll inn antall døgn ... <a title="kost og losji kalkulator" class="read-more" href="https://norskalkulator.com/kost-og-losji-kalkulator/" aria-label="Read more about kost og losji kalkulator">Les mer</a>]]></description>
+										<content:encoded><![CDATA[
+<style>
+#kl-calc{max-width:640px;margin:20px auto;border:1px solid #3c3c3c;border-radius:12px;overflow:hidden;font-family:inherit;box-sizing:border-box;background:#fff}
+#kl-calc *{box-sizing:border-box}
+#kl-calc .kl-h2{margin:0;padding:16px 20px;background:#10396b;color:#fff;font-size:24px;line-height:1.3}
+#kl-calc .kl-body{padding:20px;display:flex;flex-direction:column;gap:16px}
+#kl-calc .kl-field{display:flex;flex-direction:column;gap:6px}
+#kl-calc .kl-lbl{font-size:15px;font-weight:600;color:#222}
+#kl-calc .kl-row{display:flex;gap:12px}
+#kl-calc .kl-row .kl-field{flex:1;min-width:0}
+#kl-calc .kl-group{display:flex}
+#kl-calc .kl-input{flex:1;min-width:0;height:48px;padding:0 12px;font-size:16px;color:#222;background:#fff;border:1px solid #3c3c3c;border-right:0;border-radius:8px 0 0 8px;outline:none}
+#kl-calc .kl-unit{display:flex;align-items:center;justify-content:center;min-width:64px;height:48px;padding:0 8px;font-size:16px;color:#222;background:#e9ecef;border:1px solid #3c3c3c;border-radius:0 8px 8px 0}
+#kl-calc .kl-select{width:100%;height:48px;padding:0 10px;font-size:16px;color:#222;background:#fff;border:1px solid #3c3c3c;border-radius:8px;outline:none;cursor:pointer}
+#kl-calc .kl-input:focus,#kl-calc .kl-select:focus{border-color:#000;box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+#kl-calc .kl-result{margin:0 20px 20px;padding:20px;background:#10396b;color:#fff;border:1px solid #3c3c3c;border-radius:10px}
+#kl-calc .kl-rlabel{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#fff}
+#kl-calc .kl-dot{width:12px;height:12px;border-radius:50%;background:#fff;display:inline-block}
+#kl-calc .kl-value{font-size:36px;font-weight:700;line-height:1.2;color:#fff}
+#kl-calc .kl-cat{margin-top:6px;font-size:18px;font-weight:600;color:#fff}
+#kl-calc .kl-meas{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.35);display:none;flex-direction:column;gap:6px;font-size:15px;color:#fff}
+#kl-calc .kl-note{margin-top:12px;font-size:14px;line-height:1.5;color:#fff}
+@media (max-width:520px){
+#kl-calc .kl-row{flex-direction:column}
+#kl-calc .kl-h2{font-size:20px}
+#kl-calc .kl-value{font-size:30px}
+}
+</style>
+
+<div id="kl-calc">
+  <h2 class="kl-h2">Kost og losji kalkulator</h2>
+
+  <div class="kl-body">
+    <div class="kl-row">
+      <div class="kl-field">
+        <label class="kl-lbl" for="kl-purpose">Type opphold</label>
+        <select id="kl-purpose" class="kl-select">
+          <option value="p" selected>Pendler (fast arbeidssted)</option>
+          <option value="y">Yrkes- eller tjenestereise</option>
+        </select>
+      </div>
+      <div class="kl-field">
+        <label class="kl-lbl" for="kl-type">Type losji (kost)</label>
+        <select id="kl-type" class="kl-select">
+          <option value="ik" selected>Uten kokemulighet / pensjonat / brakke</option>
+          <option value="mk">Bolig med kokemulighet</option>
+          <option value="hf">Hotell med frokost</option>
+          <option value="hu">Hotell uten frokost</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="kl-row">
+      <div class="kl-field">
+        <label class="kl-lbl" for="kl-days">Antall døgn borte</label>
+        <div class="kl-group">
+          <input type="text" id="kl-days" class="kl-input" inputmode="decimal" placeholder="f.eks. 200" autocomplete="off">
+          <span class="kl-unit">døgn</span>
+        </div>
+      </div>
+      <div class="kl-field">
+        <label class="kl-lbl" for="kl-lmode">Losji beregnes etter</label>
+        <select id="kl-lmode" class="kl-select">
+          <option value="a" selected>Faktiske utgifter</option>
+          <option value="c">Egen campingvogn</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="kl-row" id="kl-rent-row">
+      <div class="kl-field">
+        <label class="kl-lbl" for="kl-rent">Husleie / losji per måned</label>
+        <div class="kl-group">
+          <input type="text" id="kl-rent" class="kl-input" inputmode="decimal" placeholder="f.eks. 6000" autocomplete="off">
+          <span class="kl-unit">kr</span>
+        </div>
+      </div>
+      <div class="kl-field">
+        <label class="kl-lbl" for="kl-months">Antall måneder</label>
+        <div class="kl-group">
+          <input type="text" id="kl-months" class="kl-input" inputmode="decimal" placeholder="f.eks. 12" autocomplete="off">
+          <span class="kl-unit">mnd</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl-field">
+      <label class="kl-lbl" for="kl-rate">Skattesats på fradraget</label>
+      <div class="kl-group">
+        <input type="text" id="kl-rate" class="kl-input" inputmode="decimal" value="22" autocomplete="off">
+        <span class="kl-unit">%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="kl-result">
+    <div class="kl-rlabel"><span class="kl-dot"></span>Resultat:</div>
+    <div class="kl-value" id="kl-total" aria-live="polite">&#8211;</div>
+    <div class="kl-cat" id="kl-saving">Fyll inn antall døgn eller husleie</div>
+    <div class="kl-meas" id="kl-meas">
+      <div id="kl-line-kost"></div>
+      <div id="kl-line-losji"></div>
+    </div>
+    <div class="kl-note" id="kl-note">Satser for 2026. Fradraget gjelder i maks 24 måneder, og forutsetter at du selv dekker utgiftene.</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var purposeEl = document.getElementById('kl-purpose');
+  var typeEl = document.getElementById('kl-type');
+  var daysEl = document.getElementById('kl-days');
+  var lmodeEl = document.getElementById('kl-lmode');
+  var rentRowEl = document.getElementById('kl-rent-row');
+  var rentEl = document.getElementById('kl-rent');
+  var monthsEl = document.getElementById('kl-months');
+  var rateEl = document.getElementById('kl-rate');
+  var totalEl = document.getElementById('kl-total');
+  var savingEl = document.getElementById('kl-saving');
+  var measEl = document.getElementById('kl-meas');
+  var lineKostEl = document.getElementById('kl-line-kost');
+  var lineLosjiEl = document.getElementById('kl-line-losji');
+
+  // Skatteetaten rates 2026 (kr per døgn). Update every year.
+  var KOST = { hf: 554, hu: 693, ik: 400 };
+  var KOST_MK_YRKE = 107;
+  var CAMPING = 80;
+
+  function pos(v) {
+    var n = parseFloat(String(v).replace(/\s/g, '').replace(',', '.'));
+    if (isNaN(n)) { return 0; }
+    if (n < 0) { return 0; }
+    return n;
+  }
+
+  function kr(n) {
+    var s = String(Math.round(n));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + ' kr';
+  }
+
+  function num2(n) {
+    var s = String(Math.round(n * 100) / 100);
+    return s.replace('.', ',');
+  }
+
+  function showEmpty() {
+    totalEl.textContent = '-';
+    savingEl.textContent = 'Fyll inn antall døgn eller husleie';
+    measEl.style.display = 'none';
+  }
+
+  function calculate() {
+    var days = pos(daysEl.value);
+    var rent = pos(rentEl.value);
+    var months = pos(monthsEl.value);
+    var rate = pos(rateEl.value);
+    var camping = lmodeEl.value === 'c';
+    var type = typeEl.value;
+    var yrke = purposeEl.value === 'y';
+
+    var kostRate = 0;
+    if (type === 'mk') {
+      if (yrke) { kostRate = KOST_MK_YRKE; }
+    } else {
+      kostRate = KOST[type];
+    }
+
+    var kost = kostRate * days;
+    var losji = 0;
+    if (camping) {
+      losji = CAMPING * days;
+    } else {
+      losji = rent * months;
+    }
+
+    if (kost <= 0) {
+      if (losji <= 0) {
+        showEmpty();
+        return;
+      }
+    }
+
+    var total = kost + losji;
+    var saving = total * rate / 100;
+
+    totalEl.textContent = kr(total);
+    savingEl.textContent = 'Skattebesparelse: ' + kr(saving);
+
+    if (kostRate > 0) {
+      lineKostEl.textContent = 'Kost: ' + kr(kostRate) + ' x ' + num2(days) + ' døgn = ' + kr(kost);
+    } else {
+      lineKostEl.textContent = 'Kost: 0 kr (ikke fradrag for bolig med kokemulighet)';
+    }
+
+    if (camping) {
+      lineLosjiEl.textContent = 'Losji: ' + kr(CAMPING) + ' x ' + num2(days) + ' døgn = ' + kr(losji);
+    } else {
+      lineLosjiEl.textContent = 'Losji: ' + kr(rent) + ' x ' + num2(months) + ' måneder = ' + kr(losji);
+    }
+
+    measEl.style.display = 'flex';
+  }
+
+  function onModeChange() {
+    if (lmodeEl.value === 'c') {
+      rentRowEl.style.display = 'none';
+    } else {
+      rentRowEl.style.display = 'flex';
+    }
+    calculate();
+  }
+
+  purposeEl.addEventListener('change', calculate);
+  typeEl.addEventListener('change', calculate);
+  daysEl.addEventListener('input', calculate);
+  lmodeEl.addEventListener('change', onModeChange);
+  rentEl.addEventListener('input', calculate);
+  monthsEl.addEventListener('input', calculate);
+  rateEl.addEventListener('input', calculate);
+
+  onModeChange();
+})();
+</script>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://norskalkulator.com/kost-og-losji-kalkulator/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>midje hofte ratio kalkulator</title>
+		<link>https://norskalkulator.com/midje-hofte-ratio-kalkulator/</link>
+					<comments>https://norskalkulator.com/midje-hofte-ratio-kalkulator/#respond</comments>
+		
+		<dc:creator><![CDATA[Sohail Shaikh]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 03:08:22 +0000</pubDate>
+				<category><![CDATA[Matematikk]]></category>
+		<category><![CDATA[midje hofte ratio kalkulator]]></category>
+		<guid isPermaLink="false">https://norskalkulator.com/?p=5101</guid>
+
+					<description><![CDATA[Midje hofte ratio kalkulator Kjønn KvinneMann Enhet Centimeter (cm)Tommer (in) Midjemål cm Hoftemål cm Resultat: &#8211; Fyll inn midje og hofte]]></description>
+										<content:encoded><![CDATA[
+<style>
+#mh-calc{max-width:640px;margin:20px auto;border:1px solid #3c3c3c;border-radius:12px;overflow:hidden;font-family:inherit;box-sizing:border-box;background:#fff}
+#mh-calc *{box-sizing:border-box}
+#mh-calc .mh-h2{margin:0;padding:16px 20px;background:#10396b;color:#fff;font-size:24px;line-height:1.3}
+#mh-calc .mh-body{padding:20px;display:flex;flex-direction:column;gap:16px}
+#mh-calc .mh-field{display:flex;flex-direction:column;gap:6px}
+#mh-calc .mh-lbl{font-size:15px;font-weight:600;color:#222}
+#mh-calc .mh-row{display:flex;gap:12px}
+#mh-calc .mh-row .mh-field{flex:1;min-width:0}
+#mh-calc .mh-group{display:flex}
+#mh-calc .mh-input{flex:1;min-width:0;height:48px;padding:0 12px;font-size:16px;color:#222;background:#fff;border:1px solid #3c3c3c;border-right:0;border-radius:8px 0 0 8px;outline:none}
+#mh-calc .mh-unit{display:flex;align-items:center;justify-content:center;width:56px;height:48px;font-size:16px;color:#222;background:#e9ecef;border:1px solid #3c3c3c;border-radius:0 8px 8px 0}
+#mh-calc .mh-select{width:100%;height:48px;padding:0 10px;font-size:16px;color:#222;background:#fff;border:1px solid #3c3c3c;border-radius:8px;outline:none;cursor:pointer}
+#mh-calc .mh-input:focus,#mh-calc .mh-select:focus{border-color:#000;box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+#mh-calc .mh-result{margin:0 20px 20px;padding:20px;background:#10396b;color:#fff;border:1px solid #3c3c3c;border-radius:10px}
+#mh-calc .mh-rlabel{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#fff}
+#mh-calc .mh-dot{width:12px;height:12px;border-radius:50%;background:#fff;display:inline-block}
+#mh-calc .mh-value{font-size:36px;font-weight:700;line-height:1.2;color:#fff}
+#mh-calc .mh-cat{margin-top:6px;font-size:18px;font-weight:600;color:#fff}
+#mh-calc .mh-note{margin-top:8px;font-size:14px;line-height:1.5;color:#fff}
+#mh-calc .mh-meas{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.35);display:none;flex-direction:column;gap:6px;font-size:15px;color:#fff}
+@media (max-width:520px){
+#mh-calc .mh-row{flex-direction:column}
+#mh-calc .mh-h2{font-size:20px}
+#mh-calc .mh-value{font-size:30px}
+}
+</style>
+
+<div id="mh-calc">
+  <h2 class="mh-h2">Midje hofte ratio kalkulator</h2>
+
+  <div class="mh-body">
+    <div class="mh-row">
+      <div class="mh-field">
+        <label class="mh-lbl" for="mh-sex">Kjønn</label>
+        <select id="mh-sex" class="mh-select">
+          <option value="f" selected>Kvinne</option>
+          <option value="m">Mann</option>
+        </select>
+      </div>
+      <div class="mh-field">
+        <label class="mh-lbl" for="mh-unit-sel">Enhet</label>
+        <select id="mh-unit-sel" class="mh-select">
+          <option value="cm" selected>Centimeter (cm)</option>
+          <option value="in">Tommer (in)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mh-row">
+      <div class="mh-field">
+        <label class="mh-lbl" for="mh-waist">Midjemål</label>
+        <div class="mh-group">
+          <input type="text" id="mh-waist" class="mh-input" inputmode="decimal" placeholder="f.eks. 80" autocomplete="off">
+          <span class="mh-unit" id="mh-unit-w">cm</span>
+        </div>
+      </div>
+      <div class="mh-field">
+        <label class="mh-lbl" for="mh-hip">Hoftemål</label>
+        <div class="mh-group">
+          <input type="text" id="mh-hip" class="mh-input" inputmode="decimal" placeholder="f.eks. 100" autocomplete="off">
+          <span class="mh-unit" id="mh-unit-h">cm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mh-result">
+    <div class="mh-rlabel"><span class="mh-dot"></span>Resultat:</div>
+    <div class="mh-value" id="mh-ratio" aria-live="polite">&#8211;</div>
+    <div class="mh-cat" id="mh-cat">Fyll inn midje og hofte</div>
+    <div class="mh-note" id="mh-note"></div>
+    <div class="mh-meas" id="mh-meas">
+      <div id="mh-meas-w"></div>
+      <div id="mh-meas-h"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var INCH = 2.54;
+  var sexEl = document.getElementById('mh-sex');
+  var unitEl = document.getElementById('mh-unit-sel');
+  var waistEl = document.getElementById('mh-waist');
+  var hipEl = document.getElementById('mh-hip');
+  var unitW = document.getElementById('mh-unit-w');
+  var unitH = document.getElementById('mh-unit-h');
+  var ratioEl = document.getElementById('mh-ratio');
+  var catEl = document.getElementById('mh-cat');
+  var noteEl = document.getElementById('mh-note');
+  var measEl = document.getElementById('mh-meas');
+  var measW = document.getElementById('mh-meas-w');
+  var measH = document.getElementById('mh-meas-h');
+  var prevUnit = 'cm';
+
+  function num(v) {
+    return parseFloat(String(v).replace(/\s/g, '').replace(',', '.'));
+  }
+
+  function fmt(n, d) {
+    var p = Math.pow(10, d);
+    return (Math.round(n * p) / p).toFixed(d).replace('.', ',');
+  }
+
+  function bothUnits(label, cm) {
+    return label + ': ' + fmt(cm, 1) + ' cm = ' + fmt(cm / INCH, 2) + ' tommer';
+  }
+
+  function showEmpty() {
+    ratioEl.textContent = '-';
+    catEl.textContent = 'Fyll inn midje og hofte';
+    noteEl.textContent = '';
+    measEl.style.display = 'none';
+  }
+
+  function calculate() {
+    var w = num(waistEl.value);
+    var h = num(hipEl.value);
+
+    if (isNaN(w) || isNaN(h) || w <= 0 || h <= 0) {
+      showEmpty();
+      return;
+    }
+
+    var wCm = w;
+    var hCm = h;
+    if (unitEl.value === 'in') {
+      wCm = w * INCH;
+      hCm = h * INCH;
+    }
+
+    var r = wCm / hCm;
+    var cat = '';
+    var note = '';
+
+    if (sexEl.value === 'f') {
+      if (r < 0.80) { cat = 'Lav risiko'; note = 'Under 0,80 for kvinner.'; }
+      else if (r < 0.85) { cat = 'Moderat risiko'; note = '0,80 til 0,84 for kvinner.'; }
+      else { cat = 'Høy risiko'; note = '0,85 eller mer for kvinner.'; }
+    } else {
+      if (r < 0.90) { cat = 'Lav risiko'; note = 'Under 0,90 for menn.'; }
+      else if (r < 1.00) { cat = 'Moderat risiko'; note = '0,90 til 0,99 for menn.'; }
+      else { cat = 'Høy risiko'; note = '1,00 eller mer for menn.'; }
+    }
+
+    ratioEl.textContent = fmt(r, 2);
+    catEl.textContent = cat;
+    noteEl.textContent = note;
+    measW.textContent = bothUnits('Midje', wCm);
+    measH.textContent = bothUnits('Hofte', hCm);
+    measEl.style.display = 'flex';
+  }
+
+  function convertField(el, toUnit) {
+    var v = num(el.value);
+    if (isNaN(v) || v <= 0) { return; }
+    var out = v;
+    if (toUnit === 'in') {
+      out = v / INCH;
+    } else {
+      out = v * INCH;
+    }
+    el.value = fmt(out, 2);
+  }
+
+  function onUnitChange() {
+    var to = unitEl.value;
+    if (to !== prevUnit) {
+      convertField(waistEl, to);
+      convertField(hipEl, to);
+      prevUnit = to;
+    }
+    unitW.textContent = to;
+    unitH.textContent = to;
+    calculate();
+  }
+
+  waistEl.addEventListener('input', calculate);
+  hipEl.addEventListener('input', calculate);
+  sexEl.addEventListener('change', calculate);
+  unitEl.addEventListener('change', onUnitChange);
+
+  calculate();
+})();
+</script>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://norskalkulator.com/midje-hofte-ratio-kalkulator/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Formuesverdi Bolig Kalkulator 2026: Beregn formuesverdi på bolig og hytte</title>
+		<link>https://norskalkulator.com/formuesverdi-kalkulator/</link>
+					<comments>https://norskalkulator.com/formuesverdi-kalkulator/#respond</comments>
+		
+		<dc:creator><![CDATA[Sohail Shaikh]]></dc:creator>
+		<pubDate>Fri, 04 Dec 2026 10:34:21 +0000</pubDate>
+				<category><![CDATA[Økonomi]]></category>
+		<category><![CDATA[formuesverdi kalkulator]]></category>
+		<guid isPermaLink="false">https://norskalkulator.com/?p=5095</guid>
+
+					<description><![CDATA[Formuesverdi kalkulator Type bolig: Primærbolig (boligen du bor i)Sekundærbolig (utleie, pendlerbolig, bolig brukt som fritidsbolig)Fritidseiendom (hytte) Boligverdi (kr): Beregn formuesverdi Formuesverdi for bolig 2026: • Primærbolig: 25 % av boligverdien opp til 14 millioner kr, og 70 % av det som overstiger 14 millioner kr • Sekundærbolig: 100 % av boligverdien • Fritidseiendom (hytte): 30 ... <a title="Formuesverdi Bolig Kalkulator 2026: Beregn formuesverdi på bolig og hytte" class="read-more" href="https://norskalkulator.com/formuesverdi-kalkulator/" aria-label="Read more about Formuesverdi Bolig Kalkulator 2026: Beregn formuesverdi på bolig og hytte">Les mer</a>]]></description>
+										<content:encoded><![CDATA[
+<style>
+.fv-calc{max-width:600px;margin:20px auto;padding:20px;background:#fff;border:1px solid #bbb;font-family:Arial,Helvetica,sans-serif;color:#222;box-sizing:border-box}
+.fv-calc *{box-sizing:border-box}
+.fv-calc h2{margin:0 0 16px;padding:12px 14px;background:#10396b;color:#fff;font-size:22px;line-height:1.3}
+.fv-field{margin-bottom:14px}
+.fv-field label{display:block;margin-bottom:5px;font-weight:bold;color:#333;font-size:15px;line-height:1.4}
+.fv-field input,.fv-field select{width:100%;padding:10px;border:1px solid #bbb;border-radius:0;background:#fff;font-size:16px;color:#222}
+.fv-hint{margin:4px 0 0;font-size:13px;color:#555;line-height:1.4}
+.fv-calc .fv-btn{width:100%;padding:12px;margin-top:6px;background:#10396b;color:#fff;border:0;border-radius:0;font-size:16px;font-weight:bold;cursor:pointer}
+.fv-calc .fv-btn:hover,.fv-calc .fv-btn:focus{background:#0c2d56 !important;color:#fff !important}
+.fv-err{display:none;margin-top:12px;padding:10px 12px;border:1px solid #b00020;border-left:4px solid #b00020;color:#b00020;font-size:14px;line-height:1.5}
+.fv-res{display:none;margin-top:18px}
+.fv-res.fv-show{display:block}
+.fv-status{margin-bottom:10px;padding:10px 12px;border:1px solid #bbb;border-left:4px solid #10396b;font-size:15px;line-height:1.5;color:#222}
+.fv-card{background:#10396b;color:#fff;padding:8px 16px}
+.fv-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.25);color:#fff}
+.fv-row:last-child{border-bottom:0}
+.fv-row span{color:#fff}
+.fv-row.fv-big{font-weight:bold;font-size:18px}
+.fv-bar{display:flex;height:24px;margin-top:14px;border:1px solid #bbb;background:#fff}
+.fv-seg-a{background:#10396b;height:100%}
+.fv-seg-b{background:#c9d6e8;height:100%}
+.fv-leg{margin-top:8px;font-size:14px;line-height:1.7;color:#222}
+.fv-dot{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:middle}
+.fv-info{margin-top:20px;padding:10px 12px;border:1px solid #bbb;border-left:4px solid #10396b;font-size:14px;line-height:1.6;color:#444}
+@media(max-width:480px){
+.fv-calc{padding:14px}
+.fv-calc h2{font-size:19px}
+.fv-row{flex-direction:column}
+}
+</style>
+<div class="fv-calc" id="fv-calc">
+<h2>Formuesverdi kalkulator</h2>
+<div class="fv-field">
+<label for="fv-type">Type bolig:</label>
+<select id="fv-type">
+<option value="primar">Primærbolig (boligen du bor i)</option>
+<option value="sekundar">Sekundærbolig (utleie, pendlerbolig, bolig brukt som fritidsbolig)</option>
+<option value="fritid">Fritidseiendom (hytte)</option>
+</select>
+</div>
+<div class="fv-field">
+<label for="fv-verdi" id="fv-verdi-l">Boligverdi (kr):</label>
+<input type="number" id="fv-verdi" placeholder="F.eks. 6000000" inputmode="decimal" min="0">
+<p class="fv-hint" id="fv-hint"></p>
+</div>
+<button type="button" class="fv-btn" id="fv-calc-btn">Beregn formuesverdi</button>
+<div class="fv-err" id="fv-err"></div>
+<div class="fv-res" id="fv-res"></div>
+<div class="fv-info">
+<strong>Formuesverdi for bolig 2026:</strong><br>
+• Primærbolig: 25 % av boligverdien opp til 14 millioner kr, og 70 % av det som overstiger 14 millioner kr<br>
+• Sekundærbolig: 100 % av boligverdien<br>
+• Fritidseiendom (hytte): 30 % av markedsverdi eller kostpris inkludert tomt<br>
+Dette er formuesverdien, ikke selve formuesskatten. Bunnfradraget i formuesskatten er 1,9 millioner kr for enslige i 2026.
+</div>
+</div>
+<script>
+(function() {
+  var PRIMAR_PROSENT = 0.25;
+  var PRIMAR_OVER = 0.70;
+  var PRIMAR_GRENSE = 14000000;
+  var FRITID_PROSENT = 0.30;
+  function el(id) { return document.getElementById(id); }
+  function isPos(x) { return x === 0 ? false : Math.max(x, 0) === x; }
+  function isNeg(x) { return x === 0 ? false : Math.min(x, 0) === x; }
+  function fmt(n) {
+    var r = Math.round(n);
+    var s = String(Math.abs(r)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return (isNeg(r) ? '\u2212' : '') + s + ' kr';
+  }
+  function pct(n) {
+    return (n * 100).toFixed(1).replace(/\.0$/, '').replace('.', ',') + ' %';
+  }
+  function updateHint() {
+    var type = el('fv-type').value;
+    if (type === 'fritid') {
+      el('fv-verdi-l').textContent = 'Markedsverdi eller kostpris inkludert tomt (kr):';
+      el('fv-hint').textContent = 'Bruk markedsverdien, eller kostprisen hvis du bygde hytta selv.';
+    } else {
+      el('fv-verdi-l').textContent = 'Boligverdi (kr):';
+      el('fv-hint').textContent = 'Bruk beregnet markedsverdi fra skattemeldingen (under Bolig og eiendom), eller din egen vurdering av markedsverdi.';
+    }
+  }
+  function addRow(card, label, value, big) {
+    var row = document.createElement('div');
+    row.className = big ? 'fv-row fv-big' : 'fv-row';
+    var a = document.createElement('span');
+    a.textContent = label;
+    var b = document.createElement('span');
+    b.textContent = value;
+    row.appendChild(a);
+    row.appendChild(b);
+    card.appendChild(row);
+  }
+  function addLegend(box, color, text) {
+    var line = document.createElement('div');
+    var dot = document.createElement('span');
+    dot.className = 'fv-dot';
+    dot.style.background = color;
+    var t = document.createElement('span');
+    t.textContent = text;
+    line.appendChild(dot);
+    line.appendChild(t);
+    box.appendChild(line);
+  }
+  function showError(msg) {
+    el('fv-res').className = 'fv-res';
+    var e = el('fv-err');
+    e.textContent = msg;
+    e.style.display = 'block';
+  }
+  function calc() {
+    el('fv-err').style.display = 'none';
+    var v = parseFloat(el('fv-verdi').value);
+    if (isNaN(v)) { showError('Fyll inn boligverdien.'); return; }
+    if (!isPos(v)) { showError('Boligverdien må være større enn null.'); return; }
+    var type = el('fv-type').value;
+    var fv = 0;
+    var rows = [];
+    var status = '';
+    rows.push([type === 'fritid' ? 'Markedsverdi eller kostpris' : 'Boligverdi', fmt(v)]);
+    if (type === 'primar') {
+      var del1 = Math.min(v, PRIMAR_GRENSE);
+      var del2 = Math.max(v - PRIMAR_GRENSE, 0);
+      fv = del1 * PRIMAR_PROSENT + del2 * PRIMAR_OVER;
+      if (isPos(del2)) {
+        rows.push(['25 % av de første ' + fmt(PRIMAR_GRENSE), fmt(del1 * PRIMAR_PROSENT)]);
+        rows.push(['70 % av resterende ' + fmt(del2), fmt(del2 * PRIMAR_OVER)]);
+        status = 'Primærbolig: boligen er verdt mer enn 14 millioner kr, så den delen som overstiger 14 millioner verdsettes til 70 %.';
+      } else {
+        status = 'Primærbolig: formuesverdien er 25 % av boligverdien.';
+      }
+    } else if (type === 'sekundar') {
+      fv = v;
+      status = 'Sekundærbolig: formuesverdien er 100 % av boligverdien.';
+    } else {
+      fv = v * FRITID_PROSENT;
+      status = 'Fritidseiendom: formuesverdien er 30 % av markedsverdi eller kostpris.';
+    }
+    var rabatt = v - fv;
+    rows.push(['Effektiv verdsettingsprosent', pct(fv / v)]);
+    rows.push(['Verdsettingsrabatt', fmt(rabatt)]);
+    rows.push(['Formuesverdi', fmt(fv), true]);
+    var r = el('fv-res');
+    while (r.firstChild) { r.removeChild(r.firstChild); }
+    var s = document.createElement('div');
+    s.className = 'fv-status';
+    s.textContent = status;
+    var card = document.createElement('div');
+    card.className = 'fv-card';
+    rows.forEach(function(x) { addRow(card, x[0], x[1], x[2]); });
+    var bar = document.createElement('div');
+    bar.className = 'fv-bar';
+    var segA = document.createElement('div');
+    segA.className = 'fv-seg-a';
+    segA.style.width = (fv / v * 100).toFixed(2) + '%';
+    var segB = document.createElement('div');
+    segB.className = 'fv-seg-b';
+    segB.style.width = (rabatt / v * 100).toFixed(2) + '%';
+    bar.appendChild(segA);
+    bar.appendChild(segB);
+    var leg = document.createElement('div');
+    leg.className = 'fv-leg';
+    addLegend(leg, '#10396b', 'Formuesverdi: ' + fmt(fv) + ' (' + pct(fv / v) + ')');
+    addLegend(leg, '#c9d6e8', 'Verdsettingsrabatt: ' + fmt(rabatt) + ' (' + pct(rabatt / v) + ')');
+    r.appendChild(s);
+    r.appendChild(card);
+    r.appendChild(bar);
+    r.appendChild(leg);
+    r.className = 'fv-res fv-show';
+  }
+  el('fv-type').addEventListener('change', updateHint);
+  el('fv-calc-btn').addEventListener('click', calc);
+  el('fv-verdi').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') { calc(); }
+  });
+  updateHint();
+})();
+</script>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://norskalkulator.com/formuesverdi-kalkulator/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Gevinstskatt Kalkulator 2026: Beregn skatt på bolig, aksjer og krypto</title>
+		<link>https://norskalkulator.com/gevinstskatt-kalkulator/</link>
+					<comments>https://norskalkulator.com/gevinstskatt-kalkulator/#respond</comments>
+		
+		<dc:creator><![CDATA[Sohail Shaikh]]></dc:creator>
+		<pubDate>Fri, 04 Dec 2026 10:21:51 +0000</pubDate>
+				<category><![CDATA[Skatt]]></category>
+		<category><![CDATA[gevinstskatt kalkulator]]></category>
+		<guid isPermaLink="false">https://norskalkulator.com/?p=5090</guid>
+
+					<description><![CDATA[Gevinstskatt kalkulator Bolig og eiendom Aksjer og fond Krypto Type eiendom: Egen bolig (der du bor)Sekundærbolig / utleieboligFritidsbolig (hytte)Tomt Salgssum (kr): Kjøpesum (kr): Kjøpskostnader (kr): Dokumentavgift (2,5 % av kjøpesummen for selveier), tinglysing og andre kostnader ved kjøpet. Påkostninger (kr): Oppgradering som øker verdien, for eksempel nytt bad eller påbygg. Vanlig vedlikehold gir ikke fradrag. ... <a title="Gevinstskatt Kalkulator 2026: Beregn skatt på bolig, aksjer og krypto" class="read-more" href="https://norskalkulator.com/gevinstskatt-kalkulator/" aria-label="Read more about Gevinstskatt Kalkulator 2026: Beregn skatt på bolig, aksjer og krypto">Les mer</a>]]></description>
+										<content:encoded><![CDATA[
+<style>
+.gv-calc{max-width:640px;margin:20px auto;padding:20px;background:#fff;border:1px solid #bbb;font-family:Arial,Helvetica,sans-serif;color:#222;box-sizing:border-box}
+.gv-calc *{box-sizing:border-box}
+.gv-calc h2{margin:0 0 16px;padding:12px 14px;background:#10396b;color:#fff;font-size:22px;line-height:1.3}
+.gv-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.gv-calc .gv-tab{flex:1 1 150px;padding:11px 8px;background:#fff;color:#10396b;border:1px solid #10396b;border-radius:0;font-size:15px;font-weight:bold;cursor:pointer;line-height:1.3}
+.gv-calc .gv-tab:hover,.gv-calc .gv-tab:focus{background:#eef2f8 !important;color:#10396b !important}
+.gv-calc .gv-tab.gv-active,.gv-calc .gv-tab.gv-active:hover,.gv-calc .gv-tab.gv-active:focus{background:#10396b !important;color:#fff !important}
+.gv-panel{display:none}
+.gv-panel.gv-show{display:block}
+.gv-field{margin-bottom:14px}
+.gv-field label{display:block;margin-bottom:5px;font-weight:bold;color:#333;font-size:15px;line-height:1.4}
+.gv-field input,.gv-field select{width:100%;padding:10px;border:1px solid #bbb;border-radius:0;background:#fff;font-size:16px;color:#222}
+.gv-hint{margin:4px 0 0;font-size:13px;color:#555;line-height:1.4}
+.gv-calc .gv-btn{width:100%;padding:12px;margin-top:6px;background:#10396b;color:#fff;border:0;border-radius:0;font-size:16px;font-weight:bold;cursor:pointer}
+.gv-calc .gv-btn:hover,.gv-calc .gv-btn:focus{background:#0c2d56 !important;color:#fff !important}
+.gv-err{display:none;margin-top:12px;padding:10px 12px;border:1px solid #b00020;border-left:4px solid #b00020;color:#b00020;font-size:14px;line-height:1.5}
+.gv-res{display:none;margin-top:18px}
+.gv-res.gv-show{display:block}
+.gv-status{margin-bottom:10px;padding:10px 12px;border:1px solid #bbb;border-left:4px solid #10396b;font-size:15px;line-height:1.5;color:#222}
+.gv-card{background:#10396b;color:#fff;padding:8px 16px}
+.gv-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.25);color:#fff}
+.gv-row:last-child{border-bottom:0}
+.gv-row span{color:#fff}
+.gv-row.gv-big{font-weight:bold;font-size:18px}
+.gv-info{margin-top:20px;padding:10px 12px;border:1px solid #bbb;border-left:4px solid #10396b;font-size:14px;line-height:1.6;color:#444}
+@media(max-width:480px){
+.gv-calc{padding:14px}
+.gv-calc h2{font-size:19px}
+.gv-calc .gv-tab{flex:1 1 100%}
+.gv-row{flex-direction:column}
+}
+</style>
+<div class="gv-calc" id="gv-calc">
+<h2>Gevinstskatt kalkulator</h2>
+<div class="gv-tabs" role="tablist">
+<button type="button" class="gv-tab gv-active" data-gv-tab="bolig" role="tab" aria-selected="true">Bolig og eiendom</button>
+<button type="button" class="gv-tab" data-gv-tab="aksjer" role="tab" aria-selected="false">Aksjer og fond</button>
+<button type="button" class="gv-tab" data-gv-tab="krypto" role="tab" aria-selected="false">Krypto</button>
+</div>
+<div class="gv-panel gv-show" id="gv-panel-bolig">
+<div class="gv-field">
+<label for="gv-b-type">Type eiendom:</label>
+<select id="gv-b-type">
+<option value="egen">Egen bolig (der du bor)</option>
+<option value="sekundar">Sekundærbolig / utleiebolig</option>
+<option value="fritid">Fritidsbolig (hytte)</option>
+<option value="tomt">Tomt</option>
+</select>
+</div>
+<div class="gv-field">
+<label for="gv-b-salg">Salgssum (kr):</label>
+<input type="number" id="gv-b-salg" placeholder="F.eks. 6000000" inputmode="decimal" min="0">
+</div>
+<div class="gv-field">
+<label for="gv-b-kjop">Kjøpesum (kr):</label>
+<input type="number" id="gv-b-kjop" placeholder="F.eks. 4000000" inputmode="decimal" min="0">
+</div>
+<div class="gv-field">
+<label for="gv-b-kjopsk">Kjøpskostnader (kr):</label>
+<input type="number" id="gv-b-kjopsk" placeholder="0" inputmode="decimal" min="0">
+<p class="gv-hint">Dokumentavgift (2,5 % av kjøpesummen for selveier), tinglysing og andre kostnader ved kjøpet.</p>
+</div>
+<div class="gv-field">
+<label for="gv-b-pk">Påkostninger (kr):</label>
+<input type="number" id="gv-b-pk" placeholder="0" inputmode="decimal" min="0">
+<p class="gv-hint">Oppgradering som øker verdien, for eksempel nytt bad eller påbygg. Vanlig vedlikehold gir ikke fradrag.</p>
+</div>
+<div class="gv-field">
+<label for="gv-b-salgsk">Salgskostnader (kr):</label>
+<input type="number" id="gv-b-salgsk" placeholder="0" inputmode="decimal" min="0">
+<p class="gv-hint">Meglerprovisjon, markedsføring, oppgjør og salgsoppgave.</p>
+</div>
+<div id="gv-b-q">
+<div class="gv-field">
+<label for="gv-b-eid" id="gv-b-eid-l">Har du eid boligen i mer enn 1 år?</label>
+<select id="gv-b-eid">
+<option value="ja">Ja</option>
+<option value="nei">Nei</option>
+</select>
+</div>
+<div class="gv-field">
+<label for="gv-b-bo" id="gv-b-bo-l">Har du bodd i boligen minst 12 av de siste 24 månedene?</label>
+<select id="gv-b-bo">
+<option value="ja">Ja</option>
+<option value="nei">Nei</option>
+</select>
+</div>
+</div>
+<button type="button" class="gv-btn" id="gv-b-calc">Beregn gevinstskatt</button>
+<div class="gv-err" id="gv-b-err"></div>
+<div class="gv-res" id="gv-b-res"></div>
+</div>
+<div class="gv-panel" id="gv-panel-aksjer">
+<div class="gv-field">
+<label for="gv-a-salg">Salgssum (kr):</label>
+<input type="number" id="gv-a-salg" placeholder="F.eks. 250000" inputmode="decimal" min="0">
+</div>
+<div class="gv-field">
+<label for="gv-a-kjop">Kjøpesum / inngangsverdi (kr):</label>
+<input type="number" id="gv-a-kjop" placeholder="F.eks. 150000" inputmode="decimal" min="0">
+</div>
+<div class="gv-field">
+<label for="gv-a-kost">Kostnader ved kjøp og salg (kr):</label>
+<input type="number" id="gv-a-kost" placeholder="0" inputmode="decimal" min="0">
+<p class="gv-hint">Courtage og andre transaksjonskostnader.</p>
+</div>
+<div class="gv-field">
+<label for="gv-a-skj">Skjermingsfradrag (kr, valgfritt):</label>
+<input type="number" id="gv-a-skj" placeholder="0" inputmode="decimal" min="0">
+<p class="gv-hint">Samlet skjermingsfradrag du kan bruke på aksjene. Beløpet står i skattemeldingen din.</p>
+</div>
+<button type="button" class="gv-btn" id="gv-a-calc">Beregn gevinstskatt</button>
+<div class="gv-err" id="gv-a-err"></div>
+<div class="gv-res" id="gv-a-res"></div>
+</div>
+<div class="gv-panel" id="gv-panel-krypto">
+<div class="gv-field">
+<label for="gv-k-salg">Salgssum i kroner (kr):</label>
+<input type="number" id="gv-k-salg" placeholder="F.eks. 120000" inputmode="decimal" min="0">
+<p class="gv-hint">Verdien i norske kroner den dagen du solgte, byttet eller betalte med krypto.</p>
+</div>
+<div class="gv-field">
+<label for="gv-k-kjop">Kjøpesum / inngangsverdi i kroner (kr):</label>
+<input type="number" id="gv-k-kjop" placeholder="F.eks. 40000" inputmode="decimal" min="0">
+</div>
+<div class="gv-field">
+<label for="gv-k-kost">Transaksjonskostnader (kr):</label>
+<input type="number" id="gv-k-kost" placeholder="0" inputmode="decimal" min="0">
+<p class="gv-hint">Gebyrer hos kryptobørsen ved kjøp og salg.</p>
+</div>
+<button type="button" class="gv-btn" id="gv-k-calc">Beregn gevinstskatt</button>
+<div class="gv-err" id="gv-k-err"></div>
+<div class="gv-res" id="gv-k-res"></div>
+</div>
+<div class="gv-info">
+<strong>Satser for gevinstskatt 2026:</strong><br>
+• Bolig, hytte, tomt og krypto: 22 % av gevinsten<br>
+• Aksjer og fond: 37,84 % (22 % av gevinst × 1,72)<br>
+• Skattefritt boligsalg: eid i mer enn 1 år og bodd der 12 av de siste 24 månedene<br>
+• Skattefritt hyttesalg: eid i minst 5 år og brukt 5 av de siste 8 årene<br>
+• Tap er fradragsberettiget, unntatt ved skattefritt boligsalg<br>
+Veiledende beregning. Din egen skattesituasjon kan avvike.
+</div>
+</div>
+<script>
+(function() {
+  var BOLIG_SATS = 0.22;
+  var KRYPTO_SATS = 0.22;
+  var AKSJE_OPPJUSTERING = 1.72;
+  var AKSJE_SATS = 0.22 * AKSJE_OPPJUSTERING;
+  function el(id) { return document.getElementById(id); }
+  function num(id) {
+    var v = parseFloat(el(id).value);
+    return isNaN(v) ? 0 : v;
+  }
+  function isPos(x) { return x === 0 ? false : Math.max(x, 0) === x; }
+  function isNeg(x) { return x === 0 ? false : Math.min(x, 0) === x; }
+  function fmt(n) {
+    var r = Math.round(n);
+    var s = String(Math.abs(r)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return (isNeg(r) ? '\u2212' : '') + s + ' kr';
+  }
+  function pct(n) {
+    return (n * 100).toFixed(2).replace(/\.?0+$/, '').replace('.', ',') + ' %';
+  }
+  function showError(prefix, msg) {
+    el('gv-' + prefix + '-res').className = 'gv-res';
+    var e = el('gv-' + prefix + '-err');
+    e.textContent = msg;
+    e.style.display = 'block';
+  }
+  function clearError(prefix) {
+    el('gv-' + prefix + '-err').style.display = 'none';
+  }
+  function addRow(card, label, value, big) {
+    var row = document.createElement('div');
+    row.className = big ? 'gv-row gv-big' : 'gv-row';
+    var a = document.createElement('span');
+    a.textContent = label;
+    var b = document.createElement('span');
+    b.textContent = value;
+    row.appendChild(a);
+    row.appendChild(b);
+    card.appendChild(row);
+  }
+  function showResult(prefix, status, rows) {
+    var r = el('gv-' + prefix + '-res');
+    while (r.firstChild) { r.removeChild(r.firstChild); }
+    var s = document.createElement('div');
+    s.className = 'gv-status';
+    s.textContent = status;
+    var card = document.createElement('div');
+    card.className = 'gv-card';
+    rows.forEach(function(x) { addRow(card, x[0], x[1], x[2]); });
+    r.appendChild(s);
+    r.appendChild(card);
+    r.className = 'gv-res gv-show';
+  }
+  function anyNegative(ids) {
+    return ids.some(function(id) { return isNeg(num(id)); });
+  }
+  var tabs = document.querySelectorAll('.gv-tab');
+  var names = ['bolig', 'aksjer', 'krypto'];
+  function activateTab(name) {
+    Array.prototype.forEach.call(tabs, function(tab) {
+      var on = tab.getAttribute('data-gv-tab') === name;
+      tab.className = on ? 'gv-tab gv-active' : 'gv-tab';
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    names.forEach(function(n) {
+      el('gv-panel-' + n).className = n === name ? 'gv-panel gv-show' : 'gv-panel';
+    });
+  }
+  Array.prototype.forEach.call(tabs, function(tab) {
+    tab.addEventListener('click', function() {
+      activateTab(tab.getAttribute('data-gv-tab'));
+    });
+  });
+  function updateBoligQuestions() {
+    var type = el('gv-b-type').value;
+    var q = el('gv-b-q');
+    if (type === 'egen') {
+      q.style.display = 'block';
+      el('gv-b-eid-l').textContent = 'Har du eid boligen i mer enn 1 år?';
+      el('gv-b-bo-l').textContent = 'Har du bodd i boligen minst 12 av de siste 24 månedene?';
+    } else if (type === 'fritid') {
+      q.style.display = 'block';
+      el('gv-b-eid-l').textContent = 'Har du eid hytten i minst 5 år?';
+      el('gv-b-bo-l').textContent = 'Har du brukt hytten som fritidsbolig i minst 5 av de siste 8 årene?';
+    } else {
+      q.style.display = 'none';
+    }
+  }
+  function calcBolig() {
+    clearError('b');
+    var ids = ['gv-b-salg', 'gv-b-kjop', 'gv-b-kjopsk', 'gv-b-pk', 'gv-b-salgsk'];
+    if (anyNegative(ids)) { showError('b', 'Beløpene kan ikke være negative.'); return; }
+    var salg = num('gv-b-salg');
+    var kjop = num('gv-b-kjop');
+    if (!isPos(salg) || !isPos(kjop)) { showError('b', 'Fyll inn salgssum og kjøpesum.'); return; }
+    var type = el('gv-b-type').value;
+    var utgang = salg - num('gv-b-salgsk');
+    var inngang = kjop + num('gv-b-kjopsk') + num('gv-b-pk');
+    var gevinst = utgang - inngang;
+    var skattefritt = false;
+    if (type === 'egen' || type === 'fritid') {
+      skattefritt = el('gv-b-eid').value === 'ja' ? el('gv-b-bo').value === 'ja' : false;
+    }
+    var rows = [
+      ['Utgangsverdi (salgssum \u2212 salgskostnader)', fmt(utgang)],
+      ['Inngangsverdi (kjøp + kostnader + påkostninger)', fmt(inngang)]
+    ];
+    if (skattefritt) {
+      rows.push([isNeg(gevinst) ? 'Tap' : 'Gevinst', fmt(gevinst)]);
+      rows.push(['Gevinstskatt', fmt(0), true]);
+      var status = isNeg(gevinst)
+        ? 'Salget er skattefritt. Tapet er derfor ikke fradragsberettiget.'
+        : 'Salget er skattefritt. Du betaler ingen skatt av gevinsten.';
+      showResult('b', status, rows);
+      return;
+    }
+    if (isPos(gevinst)) {
+      var skatt = gevinst * BOLIG_SATS;
+      rows.push(['Skattepliktig gevinst', fmt(gevinst)]);
+      rows.push(['Gevinstskatt (' + pct(BOLIG_SATS) + ')', fmt(skatt), true]);
+      rows.push(['Gevinst etter skatt', fmt(gevinst - skatt)]);
+      showResult('b', 'Salget er skattepliktig. Du betaler ' + pct(BOLIG_SATS) + ' skatt av gevinsten.', rows);
+    } else {
+      var fordel = -gevinst * BOLIG_SATS;
+      rows.push(['Fradragsberettiget tap', fmt(gevinst)]);
+      rows.push(['Skattefordel (' + pct(BOLIG_SATS) + ')', fmt(fordel), true]);
+      showResult('b', 'Salget er skattepliktig, så tapet er fradragsberettiget og gir lavere skatt.', rows);
+    }
+  }
+  function calcAksjer() {
+    clearError('a');
+    var ids = ['gv-a-salg', 'gv-a-kjop', 'gv-a-kost', 'gv-a-skj'];
+    if (anyNegative(ids)) { showError('a', 'Beløpene kan ikke være negative.'); return; }
+    var salg = num('gv-a-salg');
+    var kjop = num('gv-a-kjop');
+    if (!isPos(salg) || !isPos(kjop)) { showError('a', 'Fyll inn salgssum og kjøpesum.'); return; }
+    var gevinst = salg - kjop - num('gv-a-kost');
+    var rows = [
+      ['Salgssum', fmt(salg)],
+      ['Kjøpesum og kostnader', fmt(kjop + num('gv-a-kost'))]
+    ];
+    if (isPos(gevinst)) {
+      var skjerm = Math.min(num('gv-a-skj'), gevinst);
+      var pliktig = gevinst - skjerm;
+      var oppjustert = pliktig * AKSJE_OPPJUSTERING;
+      var skatt = pliktig * AKSJE_SATS;
+      rows.push(['Gevinst før skjermingsfradrag', fmt(gevinst)]);
+      rows.push(['Skjermingsfradrag brukt', fmt(skjerm)]);
+      rows.push(['Skattepliktig gevinst', fmt(pliktig)]);
+      rows.push(['Oppjustert inntekt (\u00d7 ' + String(AKSJE_OPPJUSTERING).replace('.', ',') + ')', fmt(oppjustert)]);
+      rows.push(['Gevinstskatt (' + pct(AKSJE_SATS) + ')', fmt(skatt), true]);
+      rows.push(['Gevinst etter skatt', fmt(gevinst - skatt)]);
+      showResult('a', 'Gevinsten er skattepliktig med en effektiv sats på ' + pct(AKSJE_SATS) + '.', rows);
+    } else {
+      var fordel = -gevinst * AKSJE_SATS;
+      rows.push(['Fradragsberettiget tap', fmt(gevinst)]);
+      rows.push(['Skattefordel (' + pct(AKSJE_SATS) + ')', fmt(fordel), true]);
+      showResult('a', 'Tap på aksjer er fradragsberettiget og gir lavere skatt.', rows);
+    }
+  }
+  function calcKrypto() {
+    clearError('k');
+    var ids = ['gv-k-salg', 'gv-k-kjop', 'gv-k-kost'];
+    if (anyNegative(ids)) { showError('k', 'Beløpene kan ikke være negative.'); return; }
+    var salg = num('gv-k-salg');
+    var kjop = num('gv-k-kjop');
+    if (!isPos(salg) || !isPos(kjop)) { showError('k', 'Fyll inn salgssum og kjøpesum.'); return; }
+    var kost = num('gv-k-kost');
+    var gevinst = salg - kjop - kost;
+    var rows = [
+      ['Utgangsverdi', fmt(salg)],
+      ['Inngangsverdi', fmt(kjop)],
+      ['Transaksjonskostnader', fmt(kost)]
+    ];
+    if (isPos(gevinst)) {
+      var skatt = gevinst * KRYPTO_SATS;
+      rows.push(['Skattepliktig gevinst', fmt(gevinst)]);
+      rows.push(['Gevinstskatt (' + pct(KRYPTO_SATS) + ')', fmt(skatt), true]);
+      rows.push(['Gevinst etter skatt', fmt(gevinst - skatt)]);
+      showResult('k', 'Gevinsten er skattepliktig. Du betaler ' + pct(KRYPTO_SATS) + ' skatt.', rows);
+    } else {
+      var fordel = -gevinst * KRYPTO_SATS;
+      rows.push(['Fradragsberettiget tap', fmt(gevinst)]);
+      rows.push(['Skattefordel (' + pct(KRYPTO_SATS) + ')', fmt(fordel), true]);
+      showResult('k', 'Tap ved salg av krypto er fradragsberettiget og gir lavere skatt.', rows);
+    }
+  }
+  el('gv-b-type').addEventListener('change', updateBoligQuestions);
+  el('gv-b-calc').addEventListener('click', calcBolig);
+  el('gv-a-calc').addEventListener('click', calcAksjer);
+  el('gv-k-calc').addEventListener('click', calcKrypto);
+  Array.prototype.forEach.call(document.querySelectorAll('#gv-calc input'), function(input) {
+    input.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        var btn = input.parentNode.parentNode.querySelector('.gv-btn');
+        if (btn) { btn.click(); }
+      }
+    });
+  });
+  updateBoligQuestions();
+})();
+</script>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://norskalkulator.com/gevinstskatt-kalkulator/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Grader til radianer kalkulator</title>
+		<link>https://norskalkulator.com/grader-til-radianer-kalkulator/</link>
+					<comments>https://norskalkulator.com/grader-til-radianer-kalkulator/#respond</comments>
+		
+		<dc:creator><![CDATA[Sohail Shaikh]]></dc:creator>
+		<pubDate>Wed, 02 Dec 2026 05:37:16 +0000</pubDate>
+				<category><![CDATA[Matematikk]]></category>
+		<category><![CDATA[grader til radianer]]></category>
+		<category><![CDATA[grader til radianer kalkulator]]></category>
+		<guid isPermaLink="false">https://norskalkulator.com/?p=5052</guid>
+
+					<description><![CDATA[Grader til radianer kalkulator Regn om mellom grader og radianer. Skriv vinkelen i ett av feltene, så oppdateres det andre. Du får også svaret som brøk av π, gon, sinus, cosinus og tangens. 0°90°180°270° Grader (°) Radianer (rad) Skriv et tall eller et π-uttrykk, for eksempel 1,5708, π/3, 2π/3 eller 0,25π. Antall desimaler246810 Kopier resultatNullstill ... <a title="Grader til radianer kalkulator" class="read-more" href="https://norskalkulator.com/grader-til-radianer-kalkulator/" aria-label="Read more about Grader til radianer kalkulator">Les mer</a>]]></description>
+										<content:encoded><![CDATA[
+<style>
+#gtr-wrap,#gtr-wrap *{box-sizing:border-box}
+#gtr-wrap{max-width:780px;margin:20px auto;padding:16px;border:2px solid #2b2b2b;font-family:inherit;line-height:1.45}
+#gtr-wrap h2{background:#10396b;color:#fff;margin:0 0 14px;padding:12px 14px;font-size:24px}
+#gtr-wrap .gtr-hint{font-size:14px;margin:0 0 14px}
+#gtr-wrap label{display:block;font-size:14px;font-weight:700;margin-bottom:3px}
+#gtr-wrap input[type=text],#gtr-wrap select{width:100%;min-width:0;height:46px;padding:0 10px;border:2px solid #2b2b2b;border-radius:4px;font-size:18px;background:#fff;color:#000}
+#gtr-wrap .gtr-top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+#gtr-wrap .gtr-svgbox{flex:1 1 220px;max-width:260px;border:2px solid #2b2b2b;padding:4px}
+#gtr-wrap .gtr-svgbox svg{width:100%;height:auto;display:block}
+#gtr-wrap .gtr-form{flex:2 1 300px;min-width:0}
+#gtr-wrap .gtr-slot{margin-bottom:10px}
+#gtr-wrap .gtr-help{font-size:13px;margin-top:3px}
+#gtr-wrap .gtr-bar{display:flex;flex-wrap:wrap;gap:8px}
+#gtr-wrap button{cursor:pointer;padding:0 16px;height:40px;border:2px solid #2b2b2b;border-radius:4px;background:#fff;color:#10396b;font-size:15px}
+#gtr-wrap button:disabled{opacity:.5;cursor:not-allowed}
+#gtr-wrap button:focus-visible,#gtr-wrap input:focus-visible,#gtr-wrap select:focus-visible{outline:3px solid #10396b;outline-offset:2px}
+#gtr-wrap #gtr-msg{min-height:22px;margin:10px 0;font-weight:700}
+#gtr-wrap .gtr-card{background:#10396b;color:#fff;padding:16px;margin-top:6px;border:2px solid #2b2b2b}
+#gtr-wrap .gtr-ct{font-size:14px}
+#gtr-wrap .gtr-head{font-size:28px;font-weight:700;margin:4px 0 12px;line-height:1.3;overflow-wrap:anywhere}
+#gtr-wrap .gtr-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 14px}
+#gtr-wrap .gtr-g div{min-width:0}
+#gtr-wrap .gtr-g span{display:block;font-size:13px}
+#gtr-wrap .gtr-g b{display:block;font-size:16px;overflow-wrap:anywhere}
+#gtr-wrap .gtr-box{border:2px solid #2b2b2b;padding:12px 14px;margin-top:16px;font-size:14px}
+#gtr-wrap .gtr-t{font-weight:700;margin:0 0 8px;font-size:16px}
+#gtr-wrap .gtr-st{margin:5px 0;overflow-wrap:anywhere}
+#gtr-wrap .gtr-scroll{overflow-x:auto}
+#gtr-wrap table{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+#gtr-wrap th,#gtr-wrap td{border:2px solid #2b2b2b;padding:6px 8px}
+@media (max-width:380px){#gtr-wrap{padding:10px}#gtr-wrap .gtr-head{font-size:22px}#gtr-wrap .gtr-bar button{flex:1 1 100%}}
+</style>
+<div id="gtr-wrap">
+<h2>Grader til radianer kalkulator</h2>
+<p class="gtr-hint">Regn om mellom grader og radianer. Skriv vinkelen i ett av feltene, så oppdateres det andre. Du får også svaret som brøk av π, gon, sinus, cosinus og tangens.</p>
+<div class="gtr-top">
+<div class="gtr-svgbox"><svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#10396b"><circle cx="110" cy="110" r="90" fill="#f4f7fb" stroke="#10396b" stroke-width="2"></circle><line x1="10" y1="110" x2="210" y2="110" stroke="#10396b" stroke-width="1"></line><line x1="110" y1="10" x2="110" y2="210" stroke="#10396b" stroke-width="1"></line><path id="gtr-arc" d="" fill="none" stroke="#10396b" stroke-width="3"></path><line id="gtr-ray" x1="110" y1="110" x2="200" y2="110" stroke="#10396b" stroke-width="3"></line><circle id="gtr-dot" cx="200" cy="110" r="5" fill="#10396b"></circle><text x="204" y="124">0°</text><text x="116" y="20">90°</text><text x="4" y="124">180°</text><text x="116" y="212">270°</text><text id="gtr-svt" x="110" y="104" text-anchor="middle"></text></svg></div>
+<div class="gtr-form">
+<div class="gtr-slot"><label for="gtr-d">Grader (°)</label><input type="text" inputmode="decimal" id="gtr-d" autocomplete="off" value="180"></div>
+<div class="gtr-slot"><label for="gtr-r">Radianer (rad)</label><input type="text" inputmode="decimal" id="gtr-r" autocomplete="off"><p class="gtr-help">Skriv et tall eller et π-uttrykk, for eksempel 1,5708, π/3, 2π/3 eller 0,25π.</p></div>
+<div class="gtr-slot"><label for="gtr-dec">Antall desimaler</label><select id="gtr-dec"><option value="2">2</option><option value="4">4</option><option value="6" selected>6</option><option value="8">8</option><option value="10">10</option></select></div>
+<div class="gtr-bar"><button type="button" id="gtr-copy" disabled>Kopier resultat</button><button type="button" id="gtr-clr">Nullstill</button></div>
+</div>
+</div>
+<div id="gtr-msg" role="alert"></div>
+<div id="gtr-res"></div>
+<div id="gtr-steps"></div>
+<div class="gtr-box"><div class="gtr-t">Formler</div><div class="gtr-st">Radianer = grader × π ÷ 180</div><div class="gtr-st">Grader = radianer × 180 ÷ π</div><div class="gtr-st">180° = π rad, og 1 rad er omtrent 57,2958°. En hel sirkel er 360° eller 2π rad.</div><div class="gtr-st">I norsk Excel gjør RADIANER() om fra grader til radianer, og GRADER() gjør om fra radianer til grader.</div></div>
+<div class="gtr-box"><div class="gtr-t">Vanlige vinkler</div><div class="gtr-scroll"><table id="gtr-tb"></table></div></div>
+</div>
+<script>
+(function(){
+var started=false;
+function boot(){
+if(started){return true;}
+var $=function(i){return document.getElementById(i);};
+if(!$('gtr-tb')){return false;}
+started=true;
+var PI=Math.PI,st={src:'d',text:''},PIC='\u03c0';
+function fmt(x,d){
+if(0.5*Math.pow(10,-d)>Math.abs(x)){x=0;}
+var neg=0>x,s,p;x=Math.abs(x);s=x.toFixed(d);
+if(s.indexOf('.')>-1){s=s.replace(/0+$/,'').replace(/\.$/,'');}
+p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+return (neg?'\u2212':'')+p.join(',');
+}
+function plain(x,d){var s=x.toFixed(d);if(s.indexOf('.')>-1){s=s.replace(/0+$/,'').replace(/\.$/,'');}if(s==='-0'){s='0';}return s.replace('.',',');}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b>0){var t=a%b;a=b;b=t;}return a;}
+function piStr(p,q){
+if(p===0){return '0';}
+var sg=0>p?'\u2212':'',ap=Math.abs(p),nm=ap===1?'':String(ap);
+if(q===1){return sg+nm+PIC;}
+return sg+nm+PIC+'/'+q;
+}
+function degFrac(s){
+var m=/^(-?)(\d*)\.?(\d*)$/.exec(s);
+if(!m){return null;}
+if(m[3].length>6){return null;}
+var n=Number(m[2]+m[3]),den=Math.pow(10,m[3].length),g,p,q;
+if(m[1]==='-'){n=-n;}
+if(n===0){return [0,1];}
+g=gcd(n,180*den);p=n/g;q=180*den/g;
+if(q>10000){return null;}
+return [p,q];
+}
+function ratApprox(x,maxD){
+var sg=0>x?-1:1,a=Math.abs(x),h1=1,h0=0,k1=0,k0=1,b=a,i,ai,h2,k2;
+for(i=0;40>i;i++){
+ai=Math.floor(b);h2=ai*h1+h0;k2=ai*k1+k0;
+if(k2>maxD){break;}
+h0=h1;h1=h2;k0=k1;k1=k2;
+if(1e-12>Math.abs(b-ai)){break;}
+b=1/(b-ai);
+}
+if(k1===0){return null;}
+if(Math.abs(a-h1/k1)>1e-9*Math.max(1,a)){return null;}
+return [sg*h1,k1];
+}
+function evalExpr(src,P){
+var s=src.replace(/[\s\u00a0]/g,'').replace(/,/g,'.').replace(/\u00d7/g,'*').replace(/\u00f7/g,'/').replace(/:/g,'/').replace(/\u2212/g,'-').replace(/pi/gi,PIC),i=0,fail=false;
+function ch(){return s.charAt(i);}
+function isDig(c){return c>='0'?('9'>=c):false;}
+function startsAtom(c){return isDig(c)||c==='.'||c===PIC||c==='(';}
+function num(){var b=i;while(isDig(ch())||ch()==='.'){i++;}var t=s.slice(b,i);if(!/^(\d+\.?\d*|\.\d+)$/.test(t)){fail=true;return 0;}return parseFloat(t);}
+function atom(){
+var c=ch(),v;
+if(c==='('){i++;v=expr();if(ch()===')'){i++;}else{fail=true;}return v;}
+if(c===PIC){i++;return P;}
+if(isDig(c)||c==='.'){return num();}
+fail=true;return 0;
+}
+function factor(){var c=ch();if(c==='-'){i++;return -factor();}if(c==='+'){i++;return factor();}return atom();}
+function term(){
+var v=factor(),c;
+while(!fail){
+c=ch();
+if(c==='*'){i++;v=v*factor();}
+else if(c==='/'){i++;v=v/factor();}
+else if(startsAtom(c)){v=v*factor();}
+else{break;}
+}
+return v;
+}
+function expr(){
+var v=term(),c;
+while(!fail){
+c=ch();
+if(c==='+'){i++;v=v+term();}
+else if(c==='-'){i++;v=v-term();}
+else{break;}
+}
+return v;
+}
+var r=expr();
+if(i!==s.length){fail=true;}
+return fail?NaN:r;
+}
+function dms(d){
+var neg=0>d,t=Math.round(Math.abs(d)*3600*100)/100,dd=Math.floor(t/3600),r=t-dd*3600,mm=Math.floor(r/60),ss=Math.round((r-mm*60)*100)/100;
+if(ss>=60){ss=0;mm=mm+1;}
+if(mm>=60){mm=0;dd=dd+1;}
+return (neg?'\u2212':'')+dd+'° '+mm+'\u2032 '+fmt(ss,2)+'\u2033';
+}
+function place(n){
+var ax=[[0,'På positiv x-akse (0°)'],[90,'På positiv y-akse (90°)'],[180,'På negativ x-akse (180°)'],[270,'På negativ y-akse (270°)']],i;
+for(i=0;4>i;i++){if(1e-9>Math.abs(n-ax[i][0])){return ax[i][1];}}
+if(1e-9>Math.abs(n-360)){return ax[0][1];}
+return n>270?'Kvadrant IV':(n>180?'Kvadrant III':(n>90?'Kvadrant II':'Kvadrant I'));
+}
+function clean(x){return 1e-12>Math.abs(x)?0:x;}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls){e.className=cls;}if(txt!==undefined){e.textContent=txt;}return e;}
+function clear(n){while(n.firstChild){n.removeChild(n.firstChild);}}
+function cell(box,l,v){var d=mk('div','');d.appendChild(mk('span','',l));d.appendChild(mk('b','',v));box.appendChild(d);}
+function draw(n){
+var rn=n*PI/180,c=Math.cos(rn),s=Math.sin(rn),x=110+90*c,y=110-90*s,ex=110+30*c,ey=110-30*s,large=n>180?1:0;
+$('gtr-ray').setAttribute('x2',x);$('gtr-ray').setAttribute('y2',y);
+$('gtr-dot').setAttribute('cx',x);$('gtr-dot').setAttribute('cy',y);
+if(n>0.0001){if(359.9999>n){$('gtr-arc').setAttribute('d','M140,110 A30,30 0 '+large+' 0 '+ex+','+ey);}else{$('gtr-arc').setAttribute('d','');}}else{$('gtr-arc').setAttribute('d','');}
+$('gtr-svt').textContent=fmt(n,2)+'°';
+}
+function clearOut(m){
+st.text='';$('gtr-msg').textContent=m;clear($('gtr-res'));clear($('gtr-steps'));$('gtr-copy').disabled=true;
+$('gtr-ray').setAttribute('x2',200);$('gtr-ray').setAttribute('y2',110);$('gtr-dot').setAttribute('cx',200);$('gtr-dot').setAttribute('cy',110);$('gtr-arc').setAttribute('d','');$('gtr-svt').textContent='';
+}
+function render(deg,rad,frac,dec,srcText){
+var n=((deg%360)+360)%360,rn=n*PI/180,sn=clean(Math.sin(rn)),cs=clean(Math.cos(rn)),tn=1e-12>Math.abs(Math.cos(rn))?'Ikke definert':fmt(clean(Math.tan(rn)),dec);
+var fs=frac?piStr(frac[0],frac[1])+' rad':null,head=fmt(deg,dec)+'° = '+(fs?fs:fmt(rad,dec)+' rad');
+clear($('gtr-res'));
+var card=mk('div','gtr-card'),g=mk('div','gtr-g');
+card.appendChild(mk('div','gtr-ct','Resultat'));card.appendChild(mk('div','gtr-head',head));
+cell(g,'Radianer (desimal)',fmt(rad,dec)+' rad');
+cell(g,'Radianer som π-brøk',fs?fs:'Ikke et enkelt π-forhold');
+cell(g,'Grader',fmt(deg,dec)+'°');
+cell(g,'Grader, minutter, sekunder',dms(deg));
+cell(g,'Gon (gradianer)',fmt(deg*10/9,dec)+' gon');
+cell(g,'Omdreininger',fmt(deg/360,dec));
+cell(g,'Normalisert vinkel (0–360°)',fmt(n,dec)+'°');
+cell(g,'Plassering',place(n));
+cell(g,'sin',fmt(sn,dec));cell(g,'cos',fmt(cs,dec));cell(g,'tan',tn);
+card.appendChild(g);$('gtr-res').appendChild(card);
+clear($('gtr-steps'));
+var sb=mk('div','gtr-box');sb.appendChild(mk('div','gtr-t','Utregning'));
+if(srcText==='d'){
+sb.appendChild(mk('div','gtr-st','radianer = grader × π ÷ 180'));
+sb.appendChild(mk('div','gtr-st','radianer = '+fmt(deg,dec)+' × π ÷ 180'+(fs?' = '+fs:'')+' ≈ '+fmt(rad,dec)+' rad'));
+}else{
+sb.appendChild(mk('div','gtr-st','grader = radianer × 180 ÷ π'));
+sb.appendChild(mk('div','gtr-st','grader = '+(fs?fs:fmt(rad,dec))+' × 180 ÷ π = '+fmt(deg,dec)+'°'));
+}
+$('gtr-steps').appendChild(sb);
+draw(n);
+st.text='Grader til radianer: '+head+(fs?' (≈ '+fmt(rad,dec)+' rad)':'')+'. norskalkulator.com';
+$('gtr-msg').textContent='';$('gtr-copy').disabled=false;
+}
+function calc(src){
+st.src=src;
+var dec=+$('gtr-dec').value,deg,rad,frac=null,raw;
+if(src==='d'){
+raw=$('gtr-d').value.trim();
+if(raw===''){clearOut('');$('gtr-r').value='';return;}
+var s=raw.replace(/[\s\u00a0]/g,'').replace(/°$/,'').replace(/\u2212/g,'-').replace(',','.');
+if(!/^-?(\d+\.?\d*|\.\d+)$/.test(s)){clearOut('Ugyldig tall i «Grader». Skriv for eksempel 45 eller 22,5.');return;}
+deg=parseFloat(s);
+if(Math.abs(deg)>1e9){clearOut('Tallet er for stort. Skriv en vinkel under 1 000 000 000 grader.');return;}
+rad=deg*PI/180;frac=degFrac(s);
+$('gtr-r').value=plain(rad,dec);
+}else{
+raw=$('gtr-r').value.trim();
+if(raw===''){clearOut('');$('gtr-d').value='';return;}
+var v1=evalExpr(raw,1),v2=evalExpr(raw,2),vp=evalExpr(raw,PI);
+if(!isFinite(vp)){clearOut('Ugyldig uttrykk i «Radianer». Skriv for eksempel 1,5708, π/3 eller 2π/3.');return;}
+if(Math.abs(vp)>1e8){clearOut('Tallet er for stort. Skriv en vinkel under 100 000 000 radianer.');return;}
+var lin=isFinite(v1)?(v1!==0?(1e-9*Math.max(1,Math.abs(v2))>=Math.abs(v2-2*v1)):false):false;
+if(lin){rad=v1*PI;deg=v1*180;frac=ratApprox(v1,10000);}else{rad=vp;deg=vp*180/PI;}
+$('gtr-d').value=plain(deg,dec);
+}
+render(deg,rad,frac,dec,src);
+}
+(function(){
+var t=$('gtr-tb'),hr=document.createElement('tr'),L=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330,360],i,f,tr;
+['Grader','Radianer (π)','Radianer (desimal)'].forEach(function(x){hr.appendChild(mk('th','',x));});
+t.appendChild(hr);
+for(i=0;L.length>i;i++){
+f=degFrac(String(L[i]));tr=document.createElement('tr');
+[L[i]+'°',piStr(f[0],f[1])+' rad',fmt(L[i]*PI/180,4)+' rad'].forEach(function(x){tr.appendChild(mk('td','',x));});
+t.appendChild(tr);
+}
+})();
+$('gtr-d').addEventListener('input',function(){calc('d');});
+$('gtr-r').addEventListener('input',function(){calc('r');});
+$('gtr-dec').addEventListener('change',function(){calc(st.src);});
+$('gtr-clr').addEventListener('click',function(){$('gtr-d').value='';$('gtr-r').value='';clearOut('');});
+$('gtr-copy').addEventListener('click',function(){
+if(!st.text){return;}
+var btn=$('gtr-copy'),t=st.text;
+function ok(){var o=btn.textContent;btn.textContent='Kopiert';setTimeout(function(){btn.textContent=o;},1600);}
+function fb(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(x);}
+var cw=navigator.clipboard?navigator.clipboard.writeText:null;
+if(cw){navigator.clipboard.writeText(t).then(ok,fb);}else{fb();}
+});
+calc('d');
+return true;
+}
+if(!boot()){var tries=0,timer=setInterval(function(){tries++;if(boot()||tries>300){clearInterval(timer);}},50);}
+})();
+</script>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://norskalkulator.com/grader-til-radianer-kalkulator/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>teoriprøven kalkulator</title>
+		<link>https://norskalkulator.com/teoriproeven-kalkulator/</link>
+					<comments>https://norskalkulator.com/teoriproeven-kalkulator/#respond</comments>
+		
+		<dc:creator><![CDATA[Sohail Shaikh]]></dc:creator>
+		<pubDate>Wed, 02 Dec 2026 05:25:13 +0000</pubDate>
+				<category><![CDATA[Matematikk]]></category>
+		<category><![CDATA[teoriprøven kalkulator]]></category>
+		<guid isPermaLink="false">https://norskalkulator.com/?p=5049</guid>
+
+					<description><![CDATA[Teoriprøve kalkulator Velg førerkortklasse og skriv inn hvor mange riktige svar du har. Du ser med en gang om du består, hvor mange feil du kan ha, og hvilke datoer som gjelder. Bestått eller ikke?Datoer Førerkortklasse Jeg oppgirAntall riktigeAntall feil Antall riktige Fødselsdato Dato for teoriprøven (valgfritt) Resultat på prøvenBeståttIkke bestått Teoriprøven i alle klasser ... <a title="teoriprøven kalkulator" class="read-more" href="https://norskalkulator.com/teoriproeven-kalkulator/" aria-label="Read more about teoriprøven kalkulator">Les mer</a>]]></description>
+										<content:encoded><![CDATA[
+<style>
+#tp-wrap{box-sizing:border-box;max-width:780px;margin:20px auto;background:#fff;border:1px solid #cfcfcf;padding:16px;font-family:Arial,Helvetica,sans-serif;color:#222;line-height:1.45}
+#tp-wrap *{box-sizing:border-box}
+#tp-wrap h2.tp-h2{background:#10396b;color:#fff;margin:0 0 14px;padding:10px 14px;font-size:20px;line-height:1.3}
+#tp-wrap .tp-hint{font-size:14px;margin:0 0 14px;color:#444}
+#tp-wrap label{display:block;font-size:13px;font-weight:700;margin-bottom:3px}
+#tp-wrap input,#tp-wrap select{width:100%;padding:9px;border:1px solid #bdbdbd;font-size:16px;background:#fff;color:#222;border-radius:0;height:auto}
+#tp-wrap .tp-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+#tp-wrap .tp-tab{flex:1 1 140px;padding:11px 8px;border:1px solid #cfcfcf;background:#fff;color:#10396b;font-size:15px;font-weight:700;cursor:pointer;border-radius:0}
+#tp-wrap .tp-tab.tp-on{background:#10396b;color:#fff;border-color:#10396b}
+#tp-wrap .tp-slot{margin-bottom:10px}
+#tp-wrap .tp-two2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+#tp-wrap .tp-info{font-size:14px;margin:0 0 12px;padding:8px 10px;border:1px solid #e2e2e2}
+#tp-wrap .tp-msg{color:#b00020;font-size:14px;margin:8px 0}
+#tp-wrap .tp-card{background:#10396b;color:#fff;padding:16px;margin-top:14px}
+#tp-wrap .tp-ct{font-size:13px;opacity:.85}
+#tp-wrap .tp-head{font-size:26px;font-weight:700;margin:4px 0 4px;line-height:1.3;word-break:break-word}
+#tp-wrap .tp-sub{font-size:15px;margin-bottom:12px}
+#tp-wrap .tp-bar{position:relative;height:18px;background:#fff;margin:0 0 14px;border:1px solid #fff}
+#tp-wrap .tp-fill{height:100%;background:#7fa3d1}
+#tp-wrap .tp-mark{position:absolute;top:-4px;bottom:-4px;width:3px;background:#10396b;border-left:1px solid #fff;border-right:1px solid #fff}
+#tp-wrap .tp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px}
+#tp-wrap .tp-g span{display:block;font-size:12px;opacity:.85}
+#tp-wrap .tp-g b{font-size:16px;display:block;word-break:break-word}
+#tp-wrap .tp-box{border:1px solid #e2e2e2;padding:12px 14px;margin-top:16px;font-size:14px}
+#tp-wrap .tp-t{font-weight:700;color:#10396b;margin:0 0 8px;font-size:16px}
+#tp-wrap .tp-scroll{overflow-x:auto}
+#tp-wrap table.tp-tbl{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+#tp-wrap .tp-tbl th{background:#10396b;color:#fff;padding:7px 8px;border:1px solid #10396b}
+#tp-wrap .tp-tbl td{border:1px solid #e2e2e2;padding:7px 8px}
+#tp-wrap .tp-tbl td.tp-l{text-align:left}
+#tp-wrap .tp-tbl tr.tp-hl td{background:#e8eef7;font-weight:700}
+#tp-wrap .tp-box ul{margin:6px 0 0;padding-left:18px}
+#tp-wrap .tp-box li{margin:4px 0}
+#tp-wrap .tp-ver{font-size:11px;color:#888;margin-top:10px;text-align:right}
+@media(max-width:480px){#tp-wrap .tp-two2{grid-template-columns:1fr}}
+</style>
+<div id="tp-wrap"><h2 class="tp-h2">Teoriprøve kalkulator</h2>
+<p class="tp-hint">Velg førerkortklasse og skriv inn hvor mange riktige svar du har. Du ser med en gang om du består, hvor mange feil du kan ha, og hvilke datoer som gjelder.</p>
+<div class="tp-tabs"><button type="button" class="tp-tab tp-on" id="tp-tb1">Bestått eller ikke?</button><button type="button" class="tp-tab" id="tp-tb2">Datoer</button></div>
+<div class="tp-slot"><label for="tp-cls">Førerkortklasse</label><select id="tp-cls"></select></div>
+<div class="tp-info" id="tp-info"></div>
+<div id="tp-p1"><div class="tp-two2"><div><label for="tp-md">Jeg oppgir</label><select id="tp-md"><option value="c">Antall riktige</option><option value="w">Antall feil</option></select></div>
+<div><label for="tp-n" id="tp-ln">Antall riktige</label><input type="text" inputmode="numeric" id="tp-n" autocomplete="off"></div>
+</div>
+<div class="tp-msg" id="tp-msg"></div>
+<div id="tp-res"></div>
+</div>
+<div id="tp-p2" style="display:none"><div class="tp-two2"><div><label for="tp-bd">Fødselsdato</label><input type="date" id="tp-bd" min="1930-01-01" max="2100-12-31"></div>
+<div><label for="tp-td">Dato for teoriprøven (valgfritt)</label><input type="date" id="tp-td" min="2000-01-01" max="2100-12-31"></div>
+</div>
+<div class="tp-slot"><label for="tp-rs">Resultat på prøven</label><select id="tp-rs"><option value="p">Bestått</option><option value="f">Ikke bestått</option></select></div>
+<div class="tp-msg" id="tp-msg2"></div>
+<div id="tp-res2"></div>
+</div>
+<div class="tp-box"><div class="tp-t">Teoriprøven i alle klasser</div>
+<div class="tp-scroll"><table class="tp-tbl" id="tp-tbl"></table>
+</div>
+</div>
+<div class="tp-box"><div class="tp-t">Dette bør du vite</div>
+<ul><li>Tallene i tabellen er hentet fra <a href="https://www.vegvesen.no/forerkort/ta-forerkort/teoriprove/" target="_blank" rel="noopener nofollow">Statens vegvesen</a>. Reglene kan endres, så sjekk alltid de nyeste kravene der.</li>
+<li>Du kan ta teoriprøven tidligst 6 måneder før du fyller alderskravet for klassen. For moped og snøscooter må du ha fylt 16 år.</li>
+<li>Dato-beregningen er veiledende. Datoen du faktisk kan ta prøven avhenger også av at førerkortsøknaden er godkjent.</li>
+</ul>
+</div>
+<div class="tp-ver">Versjon 1</div>
+</div>
+<script>
+(function(){
+var CL=[
+['A1','A1 – Lett motorsykkel',90,40,34,'drive'],
+['A2','A2 – Mellomtung motorsykkel',90,40,34,'drive'],
+['A','A – Motorsykkel',90,40,34,'drive'],
+['B','B – Personbil/varebil',90,45,38,'drive'],
+['C1','C1 – Lett lastebil',75,30,25,'drive'],
+['C','C – Lastebil',120,45,38,'drive'],
+['CE','CE – Lastebil med tilhenger',120,30,25,'drive'],
+['D','D – Buss',120,45,38,'drive'],
+['D1','D1 – Minibuss',75,30,25,'drive'],
+['AM146','AM 146 – Moped med to hjul',60,30,25,'final'],
+['AM147','AM 147 – Moped med tre eller fire hjul',60,30,25,'final'],
+['U','U – Utrykningskjøretøy',60,25,21,'other'],
+['T','T – Traktor',90,45,38,'drive'],
+['S','S – Snøscooter',60,30,25,'final'],
+['YSKFP','YSKFP – Yrkessjåfør, persontransport',120,50,42,'other'],
+['YSKUP','YSKUP – Yrkessjåfør, utvidelse fra gods til persontransport',60,25,21,'other']];
+var AGE={B:[18,6],A1:[16,6],T:[16,6],AM146:[16,0],AM147:[16,0],S:[16,0]};
+var WAIT7={C:1,CE:1,D:1};
+var MN=['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
+var NB=String.fromCharCode(160);
+function g(id){return document.getElementById(id)}
+function trimZ(s){var i=s.length;while(i>0&&s.charAt(i-1)==='0')i--;if(i>0&&s.charAt(i-1)==='.')i--;return s.substring(0,i)}
+function fmt(x,d){var s=x.toFixed(d);if(s.indexOf('.')>-1)s=trimZ(s);return s.split('.').join(',')}
+function find(k){var i;for(i=0;i<CL.length;i++){if(CL[i][0]===k)return CL[i]}return CL[3]}
+function pd(v){var p,o;if(!v)return null;p=v.split('-');if(p.length!==3)return null;o={y:+p[0],m:+p[1],d:+p[2]};return(isNaN(o.y)||isNaN(o.m)||isNaN(o.d))?null:o}
+function addM(o,n){var t=o.y*12+(o.m-1)+n,y=Math.floor(t/12),m=t-y*12+1,dim=new Date(Date.UTC(y,m,0)).getUTCDate();return{y:y,m:m,d:Math.min(o.d,dim)}}
+function addD(o,n){var dt=new Date(Date.UTC(o.y,o.m-1,o.d+n));return{y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate()}}
+function key(o){return o.y*10000+o.m*100+o.d}
+function daysTo(a,b){return Math.round((Date.UTC(b.y,b.m-1,b.d)-Date.UTC(a.y,a.m-1,a.d))/86400000)}
+function fd(o){return o.d+'. '+MN[o.m-1]+' '+o.y}
+function nowD(){var n=new Date();return{y:n.getFullYear(),m:n.getMonth()+1,d:n.getDate()}}
+function cell(l,v){return '<div><span>'+l+'</span><b>'+v+'</b></div>'}
+function info(){var c=find(g('tp-cls').value);g('tp-info').textContent=c[3]+' oppgaver, '+c[2]+' minutter, '+c[4]+' riktige for å bestå (maks '+(c[3]-c[4])+' feil).'}
+function calc1(){
+var c=find(g('tp-cls').value),q=c[3],p=c[4],mode=g('tp-md').value,raw=g('tp-n').value.split(' ').join(''),msg=g('tp-msg'),res=g('tp-res'),n,cor,wr,ok,pct,wait,h;
+msg.textContent='';res.innerHTML='';
+g('tp-ln').textContent=mode==='c'?'Antall riktige':'Antall feil';
+if(raw==='')return;
+n=Number(raw);
+if(isNaN(n)||n<0||Math.floor(n)!==n){msg.textContent='Skriv inn et helt tall, 0 eller større.';return}
+if(n>q){msg.textContent='Prøven har bare '+q+' oppgaver.';return}
+cor=mode==='c'?n:q-n;wr=q-cor;ok=cor>=p;pct=cor/q*100;wait=WAIT7[c[0]]?'1 uke':'2 uker';
+h='<div class="tp-card"><div class="tp-ct">Resultat for klasse '+c[1]+'</div><div class="tp-head">'+(ok?'✓ Bestått':'✗ Ikke bestått')+'</div><div class="tp-sub">Du har '+cor+' av '+q+' riktige ('+fmt(pct,1)+' %)</div>';
+h+='<div class="tp-bar"><div class="tp-fill" style="width:'+pct+'%"></div><div class="tp-mark" style="left:'+(p/q*100)+'%"></div></div><div class="tp-g">';
+h+=cell('Riktige',cor+' av '+q)+cell('Feil',wr)+cell('Krav for å bestå',p+' riktige ('+fmt(p/q*100,1)+' %)')+cell('Maks feil tillatt',q-p);
+h+=cell(ok?'Margin':'Mangler',ok?(cor-p===0?'Akkurat nok, ingen margin':(cor-p)+' riktige over kravet'):(p-cor)+' flere riktige');
+h+=cell('Tid på prøven',c[2]+' minutter ('+fmt(c[2]/q,2)+' min per oppgave)')+cell('Hvis du stryker','Vent '+wait+' før nytt forsøk')+'</div></div>';
+res.innerHTML=h}
+function calc2(){
+var cls=g('tp-cls').value,c=find(cls),bd=pd(g('tp-bd').value),td=pd(g('tp-td').value),rs=g('tp-rs').value,msg=g('tp-msg2'),res=g('tp-res2'),h='',cells=[],head='',tdy=nowD(),a=AGE[cls],turn,early,days,dl;
+msg.textContent='';res.innerHTML='';
+if(bd&&(key(bd)>key(tdy))){msg.textContent='Fødselsdatoen kan ikke være i fremtiden.';return}
+if(bd&&a){
+turn=addM(bd,a[0]*12);early=addM(turn,-a[1]);
+cells.push(['Du fyller '+a[0]+' år',fd(turn)]);
+cells.push(['Tidligste dato for teoriprøven',fd(early)]);
+days=daysTo(tdy,early);
+cells.push(['Status',days<=0?'Du kan ta teoriprøven nå':'Om '+days+(days===1?' dag':' dager')]);
+head='Tidligst '+fd(early)}
+else if(bd){cells.push(['Aldersgrense','Finn aldersgrensen for denne klassen hos Statens vegvesen'])}
+if(td){
+if(rs==='p'){
+if(c[5]==='drive'){dl=addM(td,36);cells.push(['Bestå oppkjøringen innen',fd(dl)]);if(!head)head='Oppkjøring innen '+fd(dl)}
+else if(c[5]==='final'){dl=addM(td,60);cells.push(['Teoriprøven er gyldig til',fd(dl)]);cells.push(['Neste steg','Bestill førerkort på Din side']);if(!head)head='Gyldig til '+fd(dl)}
+else{cells.push(['Frister for denne klassen','Se Statens vegvesen']);if(!head)head='Bestått'}}
+else{dl=addD(td,WAIT7[cls]?7:14);cells.push(['Tidligste nye forsøk',fd(dl)]);cells.push(['Husk','Bestill time og betal på nytt']);if(!head)head='Nytt forsøk fra '+fd(dl)}}
+if(!cells.length){return}
+h='<div class="tp-card"><div class="tp-ct">Datoer for klasse '+c[1]+'</div><div class="tp-head">'+head+'</div><div class="tp-g">'+cells.map(function(x){return cell(x[0],x[1])}).join('')+'</div></div>';
+res.innerHTML=h}
+function calc(){try{info();calc1();calc2()}catch(err){g('tp-msg').textContent='Feil i verktøyet: '+err.message}}
+function tab(n){
+g('tp-p1').style.display=n===1?'block':'none';
+g('tp-p2').style.display=n===2?'block':'none';
+g('tp-tb1').className='tp-tab'+(n===1?' tp-on':'');
+g('tp-tb2').className='tp-tab'+(n===2?' tp-on':'')}
+function init(){
+var i,o='',h='<tr><th>Klasse</th><th>Kjøretøy</th><th>Tid (min)</th><th>Oppgaver</th><th>Riktige for å bestå</th><th>Maks feil</th><th>Min per oppgave</th></tr>',c,parts;
+for(i=0;i<CL.length;i++){
+c=CL[i];o+='<option value="'+c[0]+'">'+c[1]+'</option>';
+parts=c[1].split(' – ');
+h+='<tr id="tp-r'+i+'"><td>'+parts[0]+'</td><td class="tp-l">'+parts[1]+'</td><td>'+c[2]+'</td><td>'+c[3]+'</td><td>'+c[4]+'</td><td>'+(c[3]-c[4])+'</td><td>'+fmt(c[2]/c[3],2)+'</td></tr>'}
+g('tp-cls').innerHTML=o;g('tp-cls').value='B';g('tp-tbl').innerHTML=h;g('tp-n').value='40'}
+function mark(){var i,k=g('tp-cls').value;for(i=0;i<CL.length;i++){g('tp-r'+i).className=CL[i][0]===k?'tp-hl':''}}
+try{
+init();
+g('tp-cls').addEventListener('change',function(){mark();calc()});
+['tp-md','tp-rs','tp-bd','tp-td'].forEach(function(id){g(id).addEventListener('change',calc)});
+['tp-n','tp-bd','tp-td'].forEach(function(id){g(id).addEventListener('input',calc)});
+g('tp-tb1').addEventListener('click',function(){tab(1)});
+g('tp-tb2').addEventListener('click',function(){tab(2)});
+mark();calc()
+}catch(err){g('tp-msg').textContent='Feil i verktøyet: '+err.message}
+})();
+</script>
+
+
+
+<p></p>
+
+
+
+<h2 class="wp-block-heading"><strong>Får man kalkulator på teoriprøven</strong></h2>
+
+
+
+<p>Det avhenger av førerkortklassen. I klasse C1 og D1 kan du bruke kalkulator, kladdeark og penn eller blyant. I klasse C, CE og D kan du i tillegg bruke en vegliste merket «Teoriprøven» og kladdeark til lastberegning. Det samme gjelder prøven for yrkessjåførkompetanse. For personbil (klasse B) er det ikke oppgitt noen hjelpemidler, så du får ikke bruke kalkulator der. Sjekk alltid de nyeste reglene hos Statens vegvesen før du går opp til prøven.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://norskalkulator.com/teoriproeven-kalkulator/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Fortynningskalkulator</title>
+		<link>https://norskalkulator.com/fortynningskalkulator/</link>
+					<comments>https://norskalkulator.com/fortynningskalkulator/#respond</comments>
+		
+		<dc:creator><![CDATA[Sohail Shaikh]]></dc:creator>
+		<pubDate>Sun, 29 Nov 2026 10:25:22 +0000</pubDate>
+				<category><![CDATA[Helse kropp]]></category>
+		<guid isPermaLink="false">https://norskalkulator.com/?p=5045</guid>
+
+					<description><![CDATA[]]></description>
+										<content:encoded><![CDATA[
+<p></p>
+
+
+
+<style>
+#fk-wrap{box-sizing:border-box;max-width:780px;margin:20px auto;background:#fff;border:1px solid #cfcfcf;padding:16px;font-family:Arial,Helvetica,sans-serif;color:#222;line-height:1.45}
+#fk-wrap *{box-sizing:border-box}
+#fk-wrap h2.fk-h2{background:#10396b;color:#fff;margin:0 0 14px;padding:10px 14px;font-size:20px;line-height:1.3}
+#fk-wrap .fk-hint{font-size:14px;margin:0 0 14px;color:#444}
+#fk-wrap label{display:block;font-size:13px;font-weight:700;margin-bottom:3px}
+#fk-wrap input,#fk-wrap select{width:100%;padding:9px;border:1px solid #bdbdbd;font-size:16px;background:#fff;color:#222;border-radius:0;height:auto}
+#fk-wrap .fk-slot{margin-bottom:10px}
+#fk-wrap .fk-two{display:flex;gap:8px}
+#fk-wrap .fk-two input{flex:1.3;min-width:0}
+#fk-wrap .fk-two select{flex:1;min-width:0}
+#fk-wrap .fk-two2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#fk-wrap .fk-btn{margin:4px 8px 0 0;padding:10px 16px;border:1px solid #10396b;background:#fff;color:#10396b;font-size:14px;cursor:pointer;border-radius:0}
+#fk-wrap .fk-msg{color:#b00020;font-size:14px;margin:10px 0}
+#fk-wrap .fk-svg{border:1px solid #e2e2e2;padding:4px;margin-top:12px}
+#fk-wrap .fk-svg svg{width:100%;height:auto;display:block}
+#fk-wrap .fk-card{background:#10396b;color:#fff;padding:16px;margin-top:16px}
+#fk-wrap .fk-ct{font-size:13px;opacity:.85}
+#fk-wrap .fk-head{font-size:24px;font-weight:700;margin:4px 0 6px;line-height:1.3;word-break:break-word}
+#fk-wrap .fk-sub{font-size:15px;margin-bottom:12px}
+#fk-wrap .fk-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px}
+#fk-wrap .fk-g span{display:block;font-size:12px;opacity:.85}
+#fk-wrap .fk-g b{font-size:16px;display:block;word-break:break-word}
+#fk-wrap .fk-box{border:1px solid #e2e2e2;padding:12px 14px;margin-top:16px;font-size:14px}
+#fk-wrap .fk-t{font-weight:700;color:#10396b;margin:0 0 8px;font-size:16px}
+#fk-wrap .fk-st{margin:5px 0;word-break:break-word}
+#fk-wrap .fk-scroll{overflow-x:auto}
+#fk-wrap table.fk-tbl{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+#fk-wrap .fk-tbl th{background:#10396b;color:#fff;padding:7px 8px;border:1px solid #10396b}
+#fk-wrap .fk-tbl td{border:1px solid #e2e2e2;padding:7px 8px}
+#fk-wrap .fk-f{font-family:"Times New Roman",Times,serif;font-size:18px;margin:6px 0}
+#fk-wrap .fk-fr{display:inline-block;vertical-align:middle;text-align:center}
+#fk-wrap .fk-fr span{display:block;padding:0 5px}
+#fk-wrap .fk-fr span:first-child{border-bottom:1px solid #222}
+#fk-wrap .fk-box ul{margin:6px 0 0;padding-left:18px}
+#fk-wrap .fk-box li{margin:4px 0}
+#fk-wrap .fk-ver{font-size:11px;color:#888;margin-top:10px;text-align:right}
+</style>
+<div id="fk-wrap"><h2 class="fk-h2">Fortynningskalkulator</h2><p class="fk-hint">Regn ut hvor mye vann eller annet løsemiddel du må tilsette for å nå ønsket konsentrasjon. Du kan også finne hvor mye stamløsning du trenger for et gitt sluttvolum, eller regne med blandingsforhold.</p><div class="fk-slot"><label for="fk-mode">Regne ut</label><select id="fk-mode"><option value="a">Hvor mye løsemiddel som skal tilsettes</option><option value="b">Hvor mye stamløsning jeg trenger (fra sluttvolum)</option><option value="c">Sluttkonsentrasjon (fra tilsatt volum)</option><option value="d">Startkonsentrasjon (fra tilsatt volum)</option><option value="e">Blandingsforhold (konsentrat og vann)</option></select></div><div class="fk-slot" id="fk-w-cu"><label for="fk-cu">Konsentrasjonsenhet</label><select id="fk-cu"><option value="pct">%</option><option value="ppm">ppm</option><option value="mgl">mg/L</option><option value="gl">g/L</option><option value="mol">mol/L</option><option value="mmol">mmol/L</option></select></div><div class="fk-slot" id="fk-w-c1"><label for="fk-c1">Konsentrasjon før fortynning (C₁)</label><input type="text" inputmode="decimal" id="fk-c1" autocomplete="off"></div><div class="fk-slot" id="fk-w-c2"><label for="fk-c2">Konsentrasjon etter fortynning (C₂)</label><input type="text" inputmode="decimal" id="fk-c2" autocomplete="off"></div><div class="fk-slot" id="fk-w-v1"><label for="fk-v1">Volum før fortynning (V₁)</label><div class="fk-two"><input type="text" inputmode="decimal" id="fk-v1" autocomplete="off"><select id="fk-v1u" aria-label="Enhet for V1"></select></div></div><div class="fk-slot" id="fk-w-vs"><label for="fk-vs">Volum løsemiddel som tilsettes</label><div class="fk-two"><input type="text" inputmode="decimal" id="fk-vs" autocomplete="off"><select id="fk-vsu" aria-label="Enhet for tilsatt volum"></select></div></div><div class="fk-slot" id="fk-w-v2"><label for="fk-v2">Ønsket sluttvolum (V₂)</label><div class="fk-two"><input type="text" inputmode="decimal" id="fk-v2" autocomplete="off"><select id="fk-v2u" aria-label="Enhet for V2"></select></div></div><div class="fk-slot" id="fk-w-rt"><label>Blandingsforhold (deler konsentrat : deler løsemiddel)</label><div class="fk-two2"><input type="text" inputmode="decimal" id="fk-ra" aria-label="Deler konsentrat" autocomplete="off"><input type="text" inputmode="decimal" id="fk-rb" aria-label="Deler løsemiddel" autocomplete="off"></div></div><div class="fk-slot"><label for="fk-ru">Vis volum i</label><select id="fk-ru"></select></div><button type="button" class="fk-btn" id="fk-clr">Nullstill</button><div class="fk-msg" id="fk-msg"></div><div class="fk-svg" id="fk-svg"></div><div id="fk-res"></div><div id="fk-oth"></div><div id="fk-steps"></div><div class="fk-box"><div class="fk-t">Beregningsformel</div><div class="fk-f"><i>C</i>₁ × <i>V</i>₁ = <i>C</i>₂ × <i>V</i>₂</div><div class="fk-f"><i>V</i>₂ = <span class="fk-fr"><span><i>C</i>₁ × <i>V</i>₁</span><span><i>C</i>₂</span></span></div><div class="fk-f">Løsemiddel som tilsettes: <i>V</i>s = <i>V</i>₂ − <i>V</i>₁</div><div class="fk-f"><i>C</i>₂ = <span class="fk-fr"><span><i>C</i>₁ × <i>V</i>₁</span><span><i>V</i>₁ + <i>V</i>s</span></span></div><div class="fk-st">C₁ er konsentrasjonen før fortynning, C₂ konsentrasjonen etter, V₁ volumet av stamløsningen og V₂ sluttvolumet. Konsentrasjonene må være oppgitt i samme enhet.</div></div><div class="fk-box"><div class="fk-t">Eksempler</div><div class="fk-scroll"><table class="fk-tbl" id="fk-ex"></table></div></div><div class="fk-box"><div class="fk-t">Dette bør du vite</div><ul><li>Kalkulatoren regner som om volumene bare legges sammen. Ved noen blandinger, for eksempel sprit og vann, blir sluttvolumet litt mindre.</li><li>Du kan bruke den på alle fortynninger, også med andre løsemidler enn vann.</li><li>Les alltid sikkerhetsdatabladet. Ved sterke syrer og baser tilsetter du konsentratet til vannet, ikke omvendt.</li></ul></div><div class="fk-ver">Versjon 3</div></div><script>
+(function(){
+var VU={ml:1,cl:10,dl:100,l:1000,m3:1000000,usgal:3785.411784,ukgal:4546.09,usoz:29.5735295625,ts:5,ss:15};
+var VS={ml:'ml',cl:'cl',dl:'dl',l:'L',m3:'m³',usgal:'gal (US)',ukgal:'gal (UK)',usoz:'fl oz (US)',ts:'ts',ss:'ss'};
+var VN={ml:'milliliter',cl:'centiliter',dl:'deciliter',l:'liter',m3:'m³',usgal:'gallon [US]',ukgal:'gallon [UK]',usoz:'fl oz [US]',ts:'teskje (5 ml)',ss:'spiseskje (15 ml)'};
+var CUN={pct:'%',ppm:'ppm',mgl:'mg/L',gl:'g/L',mol:'mol/L',mmol:'mmol/L'};
+var NB=String.fromCharCode(160);
+var MODES={
+a:{f:['c1','c2','v1'],ex:{c1:'50',c2:'40',v1:'1',v1u:'l'}},
+b:{f:['c1','c2','v2'],ex:{c1:'50',c2:'40',v2:'5',v2u:'l'}},
+c:{f:['c1','v1','vs'],ex:{c1:'50',v1:'1',v1u:'l',vs:'0,25',vsu:'l'}},
+d:{f:['c2','v1','vs'],ex:{c2:'40',v1:'1',v1u:'l',vs:'0,25',vsu:'l'}},
+e:{f:['c1','rt','v2'],ex:{c1:'100',ra:'1',rb:'9',v2:'1',v2u:'l'}}};
+var SLOTS=['c1','c2','v1','vs','v2','rt'];
+function g(id){return document.getElementById(id)}
+function trimZ(s){var i=s.length;while(i>0&&s.charAt(i-1)==='0')i--;if(i>0&&s.charAt(i-1)==='.')i--;return s.substring(0,i)}
+function grp(s){var o='',n=0,i;for(i=s.length-1;i>=0;i--){o=s.charAt(i)+o;n++;if(n%3===0&&i>0)o=NB+o}return o}
+function fmt(x,d){var neg,s,p;if(Math.abs(x)<0.5*Math.pow(10,-d))x=0;neg=x<0;x=Math.abs(x);s=x.toFixed(d);if(s.indexOf('.')>-1)s=trimZ(s);p=s.split('.');p[0]=grp(p[0]);return(neg?'−':'')+p.join(',')}
+function fv(x){var a;if(x===0)return '0';a=Math.abs(x);if(a>=1e15||a<1e-10)return x.toExponential(4).split('.').join(',');return fmt(x,Math.max(2,Math.min(12,4-Math.floor(Math.log10(a)))))}
+function clean(t){var o='',i,c,k;for(i=0;i<t.length;i++){c=t.charAt(i);k=c.charCodeAt(0);if(k>32&&k!==160)o+=c}return o.split(',').join('.')}
+function rd(id){var v=clean(g(id).value),n;if(v==='')return null;n=Number(v);return isNaN(n)?NaN:n}
+function cell(l,v){return '<div><span>'+l+'</span><b>'+v+'</b></div>'}
+function opts(map,lab){var k,s='';for(k in map)s+='<option value="'+k+'">'+lab[k]+'</option>';return s}
+function bar(V1,Vs,V2,l1,l2,l3){
+var w=260,a=V2>0?w*V1/V2:w*0.8,b=w-a,s='<svg viewBox="0 0 300 110" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#10396b">';
+s+='<rect x="20" y="34" width="'+a+'" height="26" fill="#10396b"/><rect x="'+(20+a)+'" y="34" width="'+b+'" height="26" fill="#7fa3d1"/>';
+s+='<rect x="20" y="34" width="'+w+'" height="26" fill="none" stroke="#10396b" stroke-width="1.5"/>';
+s+='<text x="150" y="22" text-anchor="middle" font-weight="bold">'+l3+'</text>';
+s+='<text x="20" y="78">'+l1+'</text><text x="280" y="98" text-anchor="end">'+l2+'</text></svg>';
+g('fk-svg').innerHTML=s}
+function setMode(pre){
+var m=g('fk-mode').value,M=MODES[m],i,k,ex=M.ex;
+for(i=0;i<SLOTS.length;i++)g('fk-w-'+SLOTS[i]).style.display=M.f.indexOf(SLOTS[i])>-1?'block':'none';
+if(pre){
+['c1','c2','v1','vs','v2','ra','rb'].forEach(function(id){g('fk-'+id).value=ex[id]===undefined?'':ex[id]});
+['v1u','vsu','v2u'].forEach(function(id){g('fk-'+id).value=ex[id]===undefined?'l':ex[id]})}}
+function run(){
+var m=g('fk-mode').value,M=MODES[m],ru=g('fk-ru').value,cu=CUN[g('fk-cu').value],msg=g('fk-msg'),i,f,miss=false,bad=false,vals={},c1,c2,V1,Vs,V2,st=[],head,sub,cells,ra,rb,oth='',k,h,r=function(x){return x/VU[ru]},u=VS[ru];
+msg.textContent='';g('fk-res').innerHTML='';g('fk-oth').innerHTML='';g('fk-steps').innerHTML='';
+for(i=0;i<M.f.length;i++){
+f=M.f[i];
+if(f==='rt'){ra=rd('fk-ra');rb=rd('fk-rb');if(ra===null||rb===null)miss=true;else if(isNaN(ra)||isNaN(rb)||ra<=0||rb<0)bad=true}
+else{vals[f]=rd('fk-'+f);if(vals[f]===null)miss=true;else if(isNaN(vals[f])||vals[f]<=0)bad=true}}
+if(miss){bar(4,1,5,'Konsentrat','Løsemiddel','Sluttvolum');return}
+if(bad){bar(4,1,5,'Konsentrat','Løsemiddel','Sluttvolum');msg.textContent='Bruk positive tall i alle felt.';return}
+c1=vals.c1;c2=vals.c2;
+if(vals.v1!==undefined)V1=vals.v1*VU[g('fk-v1u').value];
+if(vals.vs!==undefined)Vs=vals.vs*VU[g('fk-vsu').value];
+if(vals.v2!==undefined)V2=vals.v2*VU[g('fk-v2u').value];
+if(g('fk-cu').value==='pct'&&((c1!==undefined&&c1>100)||(c2!==undefined&&c2>100))){bar(4,1,5,'Konsentrat','Løsemiddel','Sluttvolum');msg.textContent='Prosent kan ikke være over 100.';return}
+if((m==='a'||m==='b')&&c2>c1){bar(4,1,5,'Konsentrat','Løsemiddel','Sluttvolum');msg.textContent='Konsentrasjonen etter fortynning kan ikke være høyere enn før fortynning.';return}
+if(m==='a'){
+V2=c1*V1/c2;Vs=V2-V1;
+st.push('C₁ × V₁ = C₂ × V₂ ger V₂ = C₁ × V₁ / C₂');
+if(g('fk-v1u').value!==ru)st.push('V₁ omregnet til '+u+': '+fv(vals.v1)+' '+VS[g('fk-v1u').value]+' = '+fv(r(V1))+' '+u);
+st.push('V₂ = '+fv(c1)+' × '+fv(r(V1))+' / '+fv(c2)+' = '+fv(r(V2))+' '+u);
+st.push('Løsemiddel som tilsettes = V₂ − V₁ = '+fv(r(V2))+' − '+fv(r(V1))+' = '+fv(r(Vs))+' '+u)
+}else if(m==='b'){
+V1=c2*V2/c1;Vs=V2-V1;
+st.push('C₁ × V₁ = C₂ × V₂ ger V₁ = C₂ × V₂ / C₁');
+if(g('fk-v2u').value!==ru)st.push('V₂ omregnet til '+u+': '+fv(vals.v2)+' '+VS[g('fk-v2u').value]+' = '+fv(r(V2))+' '+u);
+st.push('V₁ = '+fv(c2)+' × '+fv(r(V2))+' / '+fv(c1)+' = '+fv(r(V1))+' '+u);
+st.push('Løsemiddel som tilsettes = V₂ − V₁ = '+fv(r(V2))+' − '+fv(r(V1))+' = '+fv(r(Vs))+' '+u)
+}else if(m==='c'){
+V2=V1+Vs;c2=c1*V1/V2;
+st.push('V₂ = V₁ + tilsatt volum = '+fv(r(V1))+' + '+fv(r(Vs))+' = '+fv(r(V2))+' '+u);
+st.push('C₂ = C₁ × V₁ / V₂ = '+fv(c1)+' × '+fv(r(V1))+' / '+fv(r(V2))+' = '+fv(c2)+' '+cu)
+}else if(m==='d'){
+V2=V1+Vs;c1=c2*V2/V1;
+st.push('V₂ = V₁ + tilsatt volum = '+fv(r(V1))+' + '+fv(r(Vs))+' = '+fv(r(V2))+' '+u);
+st.push('C₁ = C₂ × V₂ / V₁ = '+fv(c2)+' × '+fv(r(V2))+' / '+fv(r(V1))+' = '+fv(c1)+' '+cu)
+}else{
+V1=V2*ra/(ra+rb);Vs=V2*rb/(ra+rb);c2=c1*ra/(ra+rb);
+st.push('Totalt antall deler = '+fv(ra)+' + '+fv(rb)+' = '+fv(ra+rb));
+st.push('V₁ = V₂ × '+fv(ra)+' / '+fv(ra+rb)+' = '+fv(r(V1))+' '+u);
+st.push('Løsemiddel = V₂ × '+fv(rb)+' / '+fv(ra+rb)+' = '+fv(r(Vs))+' '+u);
+st.push('C₂ = C₁ × '+fv(ra)+' / '+fv(ra+rb)+' = '+fv(c2)+' '+cu)}
+if(m==='a'||m==='b'||m==='e'){head=m==='b'?'Bruk '+fv(r(V1))+' '+u+' stamløsning':(m==='e'?'Bland '+fv(r(V1))+' '+u+' konsentrat':'Tilsett '+fv(r(Vs))+' '+u+' løsemiddel');sub=m==='a'?'Sluttvolum: '+fv(r(V2))+' '+u:'Tilsett '+fv(r(Vs))+' '+u+' løsemiddel, sluttvolum '+fv(r(V2))+' '+u}
+else if(m==='c'){head='Sluttkonsentrasjon (C₂) = '+fv(c2)+' '+cu;sub='Sluttvolum: '+fv(r(V2))+' '+u}
+else{head='Startkonsentrasjon (C₁) = '+fv(c1)+' '+cu;sub='Sluttvolum: '+fv(r(V2))+' '+u}
+cells=[['Konsentrat / stamløsning (V₁)',fv(r(V1))+' '+u],['Løsemiddel som tilsettes',fv(r(Vs))+' '+u],['Sluttvolum (V₂)',fv(r(V2))+' '+u],['Konsentrasjon før (C₁)',fv(c1)+' '+cu],['Konsentrasjon etter (C₂)',fv(c2)+' '+cu],['Fortynningsfaktor',fv(V2/V1)+' ×'],['Blandingsforhold (konsentrat : løsemiddel)','1 : '+fv(Vs/V1)],['Andel konsentrat i blandingen',fmt(V1/V2*100,2)+' %']];
+g('fk-res').innerHTML='<div class="fk-card"><div class="fk-ct">Resultat</div><div class="fk-head">'+head+'</div><div class="fk-sub">'+sub+'</div><div class="fk-g">'+cells.map(function(c){return cell(c[0],c[1])}).join('')+'</div></div>';
+h='<tr><th>Enhet</th><th>Konsentrat (V₁)</th><th>Løsemiddel</th><th>Sluttvolum (V₂)</th></tr>';
+for(k in VU)h+='<tr><td>'+VN[k]+'</td><td>'+fv(V1/VU[k])+'</td><td>'+fv(Vs/VU[k])+'</td><td>'+fv(V2/VU[k])+'</td></tr>';
+g('fk-oth').innerHTML='<div class="fk-box"><div class="fk-t">Volumene i andre enheter</div><div class="fk-scroll"><table class="fk-tbl">'+h+'</table></div></div>';
+g('fk-steps').innerHTML='<div class="fk-box"><div class="fk-t">Slik regnet vi</div>'+st.map(function(t,n){return '<div class="fk-st">'+(n+1)+'. '+t+'</div>'}).join('')+'</div>';
+bar(V1,Vs,V2,'Konsentrat: '+fv(r(V1))+' '+u,'Løsemiddel: '+fv(r(Vs))+' '+u,'Sluttvolum: '+fv(r(V2))+' '+u)}
+function calc(){try{run()}catch(err){g('fk-msg').textContent='Feil i verktøyet: '+err.message}}
+function init(){
+var vo=opts(VU,VN),ex=[[50,40,1,'l'],[96,70,500,'ml'],[10,1,100,'ml'],[30,3,2,'l']],h='<tr><th>Før</th><th>Etter</th><th>Volum før</th><th>Tilsett løsemiddel</th><th>Sluttvolum</th></tr>';
+g('fk-v1u').innerHTML=vo;g('fk-vsu').innerHTML=vo;g('fk-v2u').innerHTML=vo;g('fk-ru').innerHTML=vo;g('fk-ru').value='l';
+ex.forEach(function(e){var V2=e[0]*e[2]/e[1],Vs=V2-e[2];h+='<tr><td>'+e[0]+' %</td><td>'+e[1]+' %</td><td>'+e[2]+' '+VS[e[3]]+'</td><td>'+fv(Vs)+' '+VS[e[3]]+'</td><td>'+fv(V2)+' '+VS[e[3]]+'</td></tr>'});
+g('fk-ex').innerHTML=h;setMode(true)}
+try{
+init();
+['fk-c1','fk-c2','fk-v1','fk-vs','fk-v2','fk-ra','fk-rb'].forEach(function(id){g(id).addEventListener('input',calc)});
+['fk-v1u','fk-vsu','fk-v2u','fk-ru','fk-cu'].forEach(function(id){g(id).addEventListener('change',calc)});
+g('fk-mode').addEventListener('change',function(){setMode(true);calc()});
+g('fk-clr').addEventListener('click',function(){['fk-c1','fk-c2','fk-v1','fk-vs','fk-v2','fk-ra','fk-rb'].forEach(function(id){g(id).value=''});calc()});
+calc()
+}catch(err){g('fk-msg').textContent='Feil i verktøyet: '+err.message}
+})();
+</script>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://norskalkulator.com/fortynningskalkulator/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Skalakalkulator</title>
+		<link>https://norskalkulator.com/skalakalkulator/</link>
+					<comments>https://norskalkulator.com/skalakalkulator/#respond</comments>
+		
+		<dc:creator><![CDATA[Sohail Shaikh]]></dc:creator>
+		<pubDate>Sat, 21 Nov 2026 04:25:38 +0000</pubDate>
+				<category><![CDATA[Matematikk]]></category>
+		<category><![CDATA[Skalakalkulator]]></category>
+		<guid isPermaLink="false">https://norskalkulator.com/?p=5020</guid>
+
+					<description><![CDATA[Skalakalkulator Regn om mellom virkelig lengde og lengde på tegning, kart eller modell. Skriv inn målestokken, for eksempel 1:50 eller 1:50 000, og en lengde. Du får svaret med en gang, og kan regne begge veier. Målestokk Velg en vanlig målestokk Egen målestokk1:101:201:501:1001:2001:5001:1000 1:5 0001:10 0001:25 0001:50 0001:100 000 1:160 (N-skala)1:87 (H0-skala)1:43,5 (0-skala)1:24 2:15:110:1 Din ... <a title="Skalakalkulator" class="read-more" href="https://norskalkulator.com/skalakalkulator/" aria-label="Read more about Skalakalkulator">Les mer</a>]]></description>
+										<content:encoded><![CDATA[
+<!-- PLACEMENT: Add ONE "Custom HTML" block where the tool should appear (directly under the page's H1, before the article text) and paste this whole block. Do not add blank lines and do not edit it in the Visual or Classic editor. -->
+<style>
+  #sklTool * { box-sizing: border-box; }
+  #sklTool {
+    max-width: 760px;
+    margin: 0 auto;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #1a1a1a;
+    background: #ffffff;
+  }
+  #sklTool h2 {
+    background: #10396b;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding: 0.9rem 1.1rem;
+    margin: 0 0 1rem 0;
+    border-radius: 4px;
+  }
+  #sklTool h3 { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.7rem 0; }
+  #sklTool .skl_intro { font-size: 0.95rem; line-height: 1.55; margin: 0 0 1.2rem 0; }
+  #sklTool .skl_panel { border: 1px solid #2b2b2b; border-radius: 4px; padding: 1rem; margin-bottom: 1.2rem; }
+  #sklTool .skl_grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  #sklTool .skl_field { margin-bottom: 1rem; }
+  #sklTool label.skl_label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.9rem; }
+  #sklTool .skl_hint { font-size: 0.8rem; margin-top: 0.3rem; line-height: 1.45; }
+  #sklTool select,
+  #sklTool input[type="text"] {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    font-size: 1rem;
+    background: #ffffff;
+    color: #1a1a1a;
+    border: 1px solid #2b2b2b;
+    border-radius: 4px;
+    min-width: 0;
+  }
+  #sklTool select:focus,
+  #sklTool input:focus { outline: none; border-color: #10396b; }
+  #sklTool .skl_ratio { display: grid; grid-template-columns: 1fr 30px 1fr; align-items: center; gap: 0.4rem; }
+  #sklTool .skl_colon { text-align: center; font-weight: 700; font-size: 1.3rem; }
+  #sklTool .skl_lenBox { display: grid; gap: 0.5rem; }
+  #sklTool button {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    background: #ffffff;
+    color: #1a1a1a;
+    border: 1px solid #2b2b2b;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 0.2rem 0 0.4rem 0;
+  }
+  #sklTool button:hover { background: #f2f2f2; }
+  #sklTool .skl_error {
+    display: none;
+    border: 1px solid #2b2b2b;
+    border-radius: 4px;
+    padding: 0.7rem 0.9rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  #sklTool .skl_resultSection { display: none; margin-bottom: 1.2rem; }
+  #sklTool .skl_card {
+    background: #10396b;
+    color: #ffffff;
+    border: 1px solid #2b2b2b;
+    border-radius: 4px;
+    padding: 1.1rem;
+    margin-bottom: 1rem;
+  }
+  #sklTool .skl_card h3 { color: #ffffff; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.35); margin-bottom: 0.9rem; }
+  #sklTool .skl_cardGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.4rem; }
+  #sklTool .skl_cardLabel { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; color: rgba(255,255,255,0.8); margin-bottom: 0.25rem; }
+  #sklTool .skl_cardValue { font-size: 1.45rem; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+  #sklTool .skl_cardUnit { font-size: 0.8rem; color: rgba(255,255,255,0.78); margin-top: 0.15rem; }
+  #sklTool .skl_note {
+    margin-top: 1rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.95);
+  }
+  #sklTool .skl_note div { margin-bottom: 0.3rem; }
+  #sklTool .skl_barRow { margin-bottom: 0.9rem; }
+  #sklTool .skl_barHead { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; margin-bottom: 0.3rem; }
+  #sklTool .skl_barHead span:first-child { font-weight: 600; }
+  #sklTool .skl_bar { height: 18px; border: 1px solid #2b2b2b; border-radius: 4px; background: #ffffff; overflow: hidden; }
+  #sklTool .skl_fillA { height: 100%; width: 100%; min-width: 3px; background: #10396b; }
+  #sklTool .skl_fillS { height: 100%; width: 2%; min-width: 3px; background: repeating-linear-gradient(45deg, #10396b 0, #10396b 5px, #ffffff 5px, #ffffff 10px); }
+  #sklTool .skl_allGrid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6rem 1rem; font-size: 0.88rem; }
+  #sklTool .skl_allVal { font-weight: 700; display: block; overflow-wrap: anywhere; }
+  #sklTool .skl_allUnit { font-size: 0.78rem; }
+  #sklTool .skl_findOut { font-size: 1.5rem; font-weight: 700; margin: 0.5rem 0 0.3rem 0; }
+  #sklTool .skl_findSub { font-size: 0.9rem; line-height: 1.55; margin-bottom: 0.6rem; }
+  #sklTool .skl_tableWrap { overflow-x: auto; border: 1px solid #2b2b2b; border-radius: 4px; margin-bottom: 1.2rem; }
+  #sklTool table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 420px; }
+  #sklTool th { background: #10396b; color: #ffffff; text-align: left; padding: 0.55rem 0.7rem; font-weight: 600; }
+  #sklTool td { border-top: 1px solid #2b2b2b; padding: 0.55rem 0.7rem; }
+  #sklTool .skl_text p { font-size: 0.93rem; line-height: 1.65; margin: 0 0 0.8rem 0; }
+  #sklTool .skl_method { font-size: 0.85rem; line-height: 1.55; border: 1px solid #2b2b2b; border-radius: 4px; padding: 0.8rem 1rem; margin-bottom: 1rem; }
+  #sklTool .skl_method summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; }
+  #sklTool .skl_method p { margin: 0.6rem 0 0 0; }
+  @media (min-width: 768px) {
+    #sklTool h2 { font-size: 1.65rem; padding: 1rem 1.3rem; }
+    #sklTool .skl_cardGrid { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    #sklTool .skl_allGrid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 380px) {
+    #sklTool h2 { font-size: 1.2rem; }
+    #sklTool .skl_grid,
+    #sklTool .skl_cardGrid { grid-template-columns: 1fr; }
+  }
+</style>
+<div id="sklTool">
+  <h2>Skalakalkulator</h2>
+  <p class="skl_intro">Regn om mellom virkelig lengde og lengde på tegning, kart eller modell. Skriv inn målestokken, for eksempel 1:50 eller 1:50 000, og en lengde. Du får svaret med en gang, og kan regne begge veier.</p>
+  <div class="skl_panel">
+    <h3>Målestokk</h3>
+    <div class="skl_field">
+      <label class="skl_label" for="skl_preset">Velg en vanlig målestokk</label>
+      <select id="skl_preset">
+        <option value="custom">Egen målestokk</option>
+        <optgroup label="Bygg og tegning">
+          <option value="1:10">1:10</option>
+          <option value="1:20">1:20</option>
+          <option value="1:50" selected>1:50</option>
+          <option value="1:100">1:100</option>
+          <option value="1:200">1:200</option>
+          <option value="1:500">1:500</option>
+          <option value="1:1000">1:1000</option>
+        </optgroup>
+        <optgroup label="Kart">
+          <option value="1:5000">1:5 000</option>
+          <option value="1:10000">1:10 000</option>
+          <option value="1:25000">1:25 000</option>
+          <option value="1:50000">1:50 000</option>
+          <option value="1:100000">1:100 000</option>
+        </optgroup>
+        <optgroup label="Modell">
+          <option value="1:160">1:160 (N-skala)</option>
+          <option value="1:87">1:87 (H0-skala)</option>
+          <option value="1:43,5">1:43,5 (0-skala)</option>
+          <option value="1:24">1:24</option>
+        </optgroup>
+        <optgroup label="Forstørrelse">
+          <option value="2:1">2:1</option>
+          <option value="5:1">5:1</option>
+          <option value="10:1">10:1</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="skl_field">
+      <label class="skl_label" for="skl_a">Din målestokk (tegning : virkelighet)</label>
+      <div class="skl_ratio">
+        <input type="text" inputmode="decimal" id="skl_a" value="1" aria-label="Tegning" autocomplete="off">
+        <span class="skl_colon">:</span>
+        <input type="text" inputmode="decimal" id="skl_b" value="50" aria-label="Virkelighet" autocomplete="off">
+      </div>
+      <div class="skl_hint">1:50 betyr at 1 cm på tegningen er 50 cm i virkeligheten. 2:1 betyr at tegningen er dobbelt så stor som virkeligheten.</div>
+    </div>
+    <div class="skl_grid">
+      <div class="skl_field">
+        <label class="skl_label" for="skl_act">Faktisk lengde</label>
+        <div class="skl_lenBox">
+          <input type="text" inputmode="decimal" id="skl_act" value="10" autocomplete="off">
+          <select id="skl_actUnit" aria-label="Enhet for faktisk lengde"></select>
+        </div>
+      </div>
+      <div class="skl_field">
+        <label class="skl_label" for="skl_sc">Lengde på tegning, kart eller modell</label>
+        <div class="skl_lenBox">
+          <input type="text" inputmode="decimal" id="skl_sc" autocomplete="off">
+          <select id="skl_scUnit" aria-label="Enhet for lengde på tegning"></select>
+        </div>
+      </div>
+    </div>
+    <div class="skl_hint">Skriv i begge feltene: endrer du den ene, regnes den andre ut automatisk.</div>
+    <button type="button" id="skl_resetBtn">Nullstill</button>
+  </div>
+  <div class="skl_error" id="skl_error"></div>
+  <div id="skl_results" class="skl_resultSection">
+    <div class="skl_card">
+      <h3>Resultat</h3>
+      <div class="skl_cardGrid">
+        <div>
+          <div class="skl_cardLabel">Faktisk lengde</div>
+          <div class="skl_cardValue" id="skl_outAct">—</div>
+          <div class="skl_cardUnit">i virkeligheten</div>
+        </div>
+        <div>
+          <div class="skl_cardLabel">Lengde på tegning</div>
+          <div class="skl_cardValue" id="skl_outSc">—</div>
+          <div class="skl_cardUnit">på tegning, kart eller modell</div>
+        </div>
+        <div>
+          <div class="skl_cardLabel">Målestokk</div>
+          <div class="skl_cardValue" id="skl_outScale">—</div>
+          <div class="skl_cardUnit">tegning : virkelighet</div>
+        </div>
+        <div>
+          <div class="skl_cardLabel">Faktor</div>
+          <div class="skl_cardValue" id="skl_outFactor">—</div>
+          <div class="skl_cardUnit">tegning delt på virkelighet</div>
+        </div>
+      </div>
+      <div class="skl_note">
+        <div id="skl_step"></div>
+        <div id="skl_line1"></div>
+        <div id="skl_line2"></div>
+        <div id="skl_line3"></div>
+        <div id="skl_line4"></div>
+      </div>
+    </div>
+    <div class="skl_panel">
+      <h3>Forholdet i bilde</h3>
+      <div class="skl_barRow">
+        <div class="skl_barHead"><span>Faktisk lengde</span><span id="skl_barActTxt">—</span></div>
+        <div class="skl_bar"><div class="skl_fillA" id="skl_barAct"></div></div>
+      </div>
+      <div class="skl_barRow" style="margin-bottom:0;">
+        <div class="skl_barHead"><span>Lengde på tegning</span><span id="skl_barScTxt">—</span></div>
+        <div class="skl_bar"><div class="skl_fillS" id="skl_barSc"></div></div>
+      </div>
+      <div class="skl_hint">Stolpene viser forholdet mellom virkelighet og tegning.</div>
+    </div>
+    <div class="skl_panel">
+      <h3>Faktisk lengde i alle enheter</h3>
+      <div class="skl_allGrid" id="skl_allAct"></div>
+    </div>
+    <div class="skl_panel">
+      <h3>Lengde på tegning i alle enheter</h3>
+      <div class="skl_allGrid" id="skl_allSc"></div>
+    </div>
+  </div>
+  <div class="skl_panel">
+    <h3>Målestokk kalkulator: finn målestokken</h3>
+    <p class="skl_hint" style="margin-top:0; margin-bottom:0.8rem;">Kjenner du lengden på tegningen og lengden i virkeligheten? Da finner du målestokken her.</p>
+    <div class="skl_grid">
+      <div class="skl_field">
+        <label class="skl_label" for="skl_fDraw">Lengde på tegning</label>
+        <div class="skl_lenBox">
+          <input type="text" inputmode="decimal" id="skl_fDraw" value="2" autocomplete="off">
+          <select id="skl_fDrawUnit" aria-label="Enhet for lengde på tegning"></select>
+        </div>
+      </div>
+      <div class="skl_field">
+        <label class="skl_label" for="skl_fReal">Faktisk lengde</label>
+        <div class="skl_lenBox">
+          <input type="text" inputmode="decimal" id="skl_fReal" value="1" autocomplete="off">
+          <select id="skl_fRealUnit" aria-label="Enhet for faktisk lengde"></select>
+        </div>
+      </div>
+    </div>
+    <div class="skl_findOut" id="skl_fOut">—</div>
+    <div class="skl_findSub" id="skl_fSub"></div>
+    <button type="button" id="skl_fUse">Bruk denne målestokken i kalkulatoren over</button>
+  </div>
+  <h3>Eksempler</h3>
+  <div class="skl_tableWrap">
+    <table>
+      <thead>
+        <tr><th>Målestokk</th><th>Faktisk lengde</th><th>Lengde på tegning, kart eller modell</th></tr>
+      </thead>
+      <tbody id="skl_examples">
+        <tr><td>1:50</td><td>4,5 m</td><td>9 cm</td></tr>
+        <tr><td>1:100</td><td>12 m</td><td>12 cm</td></tr>
+        <tr><td>1:200</td><td>36 m</td><td>18 cm</td></tr>
+        <tr><td>1:500</td><td>150 m</td><td>30 cm</td></tr>
+        <tr><td>1:25 000</td><td>500 m</td><td>2 cm</td></tr>
+        <tr><td>1:50 000</td><td>2 km</td><td>4 cm</td></tr>
+        <tr><td>1:87</td><td>8,7 m</td><td>10 cm</td></tr>
+        <tr><td>1:160</td><td>16 m</td><td>10 cm</td></tr>
+        <tr><td>2:1</td><td>3 mm</td><td>6 mm</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="skl_text">
+    <h3>Slik leser du målestokk</h3>
+    <p>Målestokk er forholdet mellom en avstand på tegningen eller kartet og den samme avstanden i virkeligheten. Ved målestokk 1:50 000 er 1 cm på kartet 50 000 cm i terrenget, altså 500 meter. Ved 1:100 000 tilsvarer 1 cm på kartet 1 kilometer.</p>
+    <p>Stor målestokk, for eksempel 1:50, viser et lite område med mange detaljer. Liten målestokk, for eksempel 1:100 000, viser et stort område med færre detaljer. Er det første tallet større enn det andre, for eksempel 2:1, er tegningen en forstørrelse.</p>
+  </div>
+  <details class="skl_method">
+    <summary>Slik beregnes det</summary>
+    <p>1. Målestokken a:b gir faktoren a delt på b. Ved 1:50 er faktoren 1 delt på 50, altså 0,02.</p>
+    <p>2. Lengde på tegning = faktisk lengde × a ÷ b. Faktisk lengde = lengde på tegning × b ÷ a.</p>
+    <p>3. Alle enheter regnes om via meter: 1 in = 0,0254 m, 1 ft = 0,3048 m, 1 yd = 0,9144 m og 1 mi = 1609,344 m.</p>
+    <p>4. Målestokk fra to lengder = faktisk lengde ÷ lengde på tegning, målt i samme enhet. Areal endres med faktoren i andre potens, og volum med faktoren i tredje potens.</p>
+  </details>
+</div>
+<script>
+  var SKL_UNITS = [
+    { id: 'mm', f: 0.001 },
+    { id: 'cm', f: 0.01 },
+    { id: 'm', f: 1 },
+    { id: 'km', f: 1000 },
+    { id: 'in', f: 0.0254 },
+    { id: 'ft', f: 0.3048 },
+    { id: 'yd', f: 0.9144 },
+    { id: 'mi', f: 1609.344 }
+  ];
+  var SKL_STD = [1, 2, 5, 10, 20, 25, 50, 75, 100, 125, 150, 200, 250, 500, 1000, 1250, 2000, 2500, 5000, 10000, 12500, 20000, 25000, 50000, 100000, 250000, 1000000];
+  var skl_presetEl = document.getElementById('skl_preset');
+  var skl_aEl = document.getElementById('skl_a');
+  var skl_bEl = document.getElementById('skl_b');
+  var skl_actEl = document.getElementById('skl_act');
+  var skl_actUnitEl = document.getElementById('skl_actUnit');
+  var skl_scEl = document.getElementById('skl_sc');
+  var skl_scUnitEl = document.getElementById('skl_scUnit');
+  var skl_resetBtn = document.getElementById('skl_resetBtn');
+  var skl_errorEl = document.getElementById('skl_error');
+  var skl_resultsEl = document.getElementById('skl_results');
+  var skl_outAct = document.getElementById('skl_outAct');
+  var skl_outSc = document.getElementById('skl_outSc');
+  var skl_outScale = document.getElementById('skl_outScale');
+  var skl_outFactor = document.getElementById('skl_outFactor');
+  var skl_stepEl = document.getElementById('skl_step');
+  var skl_line1 = document.getElementById('skl_line1');
+  var skl_line2 = document.getElementById('skl_line2');
+  var skl_line3 = document.getElementById('skl_line3');
+  var skl_line4 = document.getElementById('skl_line4');
+  var skl_barAct = document.getElementById('skl_barAct');
+  var skl_barSc = document.getElementById('skl_barSc');
+  var skl_barActTxt = document.getElementById('skl_barActTxt');
+  var skl_barScTxt = document.getElementById('skl_barScTxt');
+  var skl_allAct = document.getElementById('skl_allAct');
+  var skl_allSc = document.getElementById('skl_allSc');
+  var skl_fDraw = document.getElementById('skl_fDraw');
+  var skl_fDrawUnit = document.getElementById('skl_fDrawUnit');
+  var skl_fReal = document.getElementById('skl_fReal');
+  var skl_fRealUnit = document.getElementById('skl_fRealUnit');
+  var skl_fOut = document.getElementById('skl_fOut');
+  var skl_fSub = document.getElementById('skl_fSub');
+  var skl_fUse = document.getElementById('skl_fUse');
+  var skl_last = 'actual';
+  var skl_fLast = null;
+  function skl_num(v) {
+    if (v === null || v === undefined) return NaN;
+    var s = String(v).replace(/[\s\u00a0]/g, '').replace(',', '.');
+    if (s === '') return NaN;
+    var n = Number(s);
+    if (!isFinite(n)) return NaN;
+    return n;
+  }
+  function skl_factor(id) {
+    for (var i = 0; i < SKL_UNITS.length; i++) {
+      if (SKL_UNITS[i].id === id) return SKL_UNITS[i].f;
+    }
+    return 1;
+  }
+  function skl_fixed(n, sig) {
+    if (n === 0) return '0';
+    var abs = Math.abs(n);
+    if (abs >= 1e15 || abs < 1e-9) return n.toPrecision(sig);
+    var mag = Math.floor(Math.log10(abs));
+    var dec = Math.max(0, Math.min(15, sig - 1 - mag));
+    var s = n.toFixed(dec);
+    if (s.indexOf('.') >= 0) {
+      s = s.replace(/0+$/, '');
+      s = s.replace(/\.$/, '');
+    }
+    return s;
+  }
+  function skl_fmt(n) {
+    if (!isFinite(n)) return '—';
+    var s = skl_fixed(n, 6);
+    if (s.indexOf('e') >= 0) return s.replace('.', ',');
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+    return parts.join(',');
+  }
+  function skl_inp(n) {
+    return skl_fixed(n, 8).replace('.', ',');
+  }
+  function skl_nice(m) {
+    var abs = Math.abs(m) * (1 + 1e-9);
+    if (abs >= 1000) return skl_fmt(m / 1000) + ' km';
+    if (abs >= 1) return skl_fmt(m) + ' m';
+    if (abs >= 0.01) return skl_fmt(m * 100) + ' cm';
+    return skl_fmt(m * 1000) + ' mm';
+  }
+  function skl_fillUnits(sel, def) {
+    while (sel.firstChild) { sel.removeChild(sel.firstChild); }
+    for (var i = 0; i < SKL_UNITS.length; i++) {
+      var o = document.createElement('option');
+      o.value = SKL_UNITS[i].id;
+      o.textContent = SKL_UNITS[i].id;
+      sel.appendChild(o);
+    }
+    sel.value = def;
+  }
+  function skl_clear(el) {
+    while (el.firstChild) { el.removeChild(el.firstChild); }
+  }
+  function skl_fillAll(el, meters) {
+    skl_clear(el);
+    for (var i = 0; i < SKL_UNITS.length; i++) {
+      var box = document.createElement('div');
+      var v = document.createElement('span');
+      v.className = 'skl_allVal';
+      v.textContent = skl_fmt(meters / SKL_UNITS[i].f);
+      var u = document.createElement('span');
+      u.className = 'skl_allUnit';
+      u.textContent = SKL_UNITS[i].id;
+      box.appendChild(v);
+      box.appendChild(u);
+      el.appendChild(box);
+    }
+  }
+  function skl_showError(msg) {
+    skl_errorEl.textContent = msg;
+    skl_errorEl.style.display = 'block';
+    skl_resultsEl.style.display = 'none';
+  }
+  function skl_hideError() {
+    skl_errorEl.style.display = 'none';
+    skl_errorEl.textContent = '';
+  }
+  function skl_setWidth(el, pct) {
+    el.style.width = pct + '%';
+  }
+  function skl_calc() {
+    skl_hideError();
+    var a = skl_num(skl_aEl.value);
+    var b = skl_num(skl_bEl.value);
+    if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) {
+      skl_showError('Skriv inn en målestokk med to tall som er større enn 0, for eksempel 1 og 50.');
+      return;
+    }
+    var k = a / b;
+    var actUnit = skl_actUnitEl.value;
+    var scUnit = skl_scUnitEl.value;
+    var fa = skl_factor(actUnit);
+    var fs = skl_factor(scUnit);
+    var actVal, scVal;
+    if (skl_last === 'actual') {
+      actVal = skl_num(skl_actEl.value);
+      if (isNaN(actVal)) {
+        skl_scEl.value = '';
+        skl_resultsEl.style.display = 'none';
+        return;
+      }
+      if (actVal < 0) { skl_showError('Lengden kan ikke være negativ.'); return; }
+      scVal = actVal * fa * k / fs;
+      skl_scEl.value = skl_inp(scVal);
+    } else {
+      scVal = skl_num(skl_scEl.value);
+      if (isNaN(scVal)) {
+        skl_actEl.value = '';
+        skl_resultsEl.style.display = 'none';
+        return;
+      }
+      if (scVal < 0) { skl_showError('Lengden kan ikke være negativ.'); return; }
+      actVal = scVal * fs / k / fa;
+      skl_actEl.value = skl_inp(actVal);
+    }
+    skl_outAct.textContent = skl_fmt(actVal) + ' ' + actUnit;
+    skl_outSc.textContent = skl_fmt(scVal) + ' ' + scUnit;
+    if (a === b) {
+      skl_outScale.textContent = '1 : 1';
+    } else if (a < b) {
+      skl_outScale.textContent = '1 : ' + skl_fmt(b / a);
+    } else {
+      skl_outScale.textContent = skl_fmt(a / b) + ' : 1';
+    }
+    skl_outFactor.textContent = skl_fmt(k);
+    if (skl_last === 'actual') {
+      skl_stepEl.textContent = 'Slik regnet vi: ' + skl_fmt(actVal) + ' ' + actUnit + ' × ' + skl_fmt(a) + ' ÷ ' + skl_fmt(b) + ' = ' + skl_fmt(scVal) + ' ' + scUnit;
+    } else {
+      skl_stepEl.textContent = 'Slik regnet vi: ' + skl_fmt(scVal) + ' ' + scUnit + ' × ' + skl_fmt(b) + ' ÷ ' + skl_fmt(a) + ' = ' + skl_fmt(actVal) + ' ' + actUnit;
+    }
+    skl_line1.textContent = '1 cm på tegningen = ' + skl_nice(0.01 / k) + ' i virkeligheten';
+    skl_line2.textContent = '1 m i virkeligheten = ' + skl_nice(k) + ' på tegningen';
+    if (k < 0.01) {
+      skl_line3.textContent = '1 km i virkeligheten = ' + skl_nice(1000 * k) + ' på tegningen';
+    } else {
+      skl_line3.textContent = '';
+    }
+    if (k <= 1) {
+      skl_line4.textContent = 'Areal 1 : ' + skl_fmt(1 / (k * k)) + ', volum 1 : ' + skl_fmt(1 / (k * k * k));
+    } else {
+      skl_line4.textContent = 'Areal ' + skl_fmt(k * k) + ' : 1, volum ' + skl_fmt(k * k * k) + ' : 1';
+    }
+    var wA = 100;
+    var wS = k * 100;
+    if (k > 1) {
+      wA = 100 / k;
+      wS = 100;
+    }
+    skl_setWidth(skl_barAct, wA);
+    skl_setWidth(skl_barSc, wS);
+    skl_barActTxt.textContent = skl_fmt(actVal) + ' ' + actUnit;
+    skl_barScTxt.textContent = skl_fmt(scVal) + ' ' + scUnit;
+    skl_fillAll(skl_allAct, actVal * fa);
+    skl_fillAll(skl_allSc, scVal * fs);
+    skl_resultsEl.style.display = 'block';
+  }
+  function skl_findScale() {
+    var d = skl_num(skl_fDraw.value);
+    var r = skl_num(skl_fReal.value);
+    if (isNaN(d) || isNaN(r) || d <= 0 || r <= 0) {
+      skl_fOut.textContent = '—';
+      skl_fSub.textContent = 'Skriv inn begge lengdene, og la dem være større enn 0.';
+      skl_fLast = null;
+      return;
+    }
+    var dm = d * skl_factor(skl_fDrawUnit.value);
+    var rm = r * skl_factor(skl_fRealUnit.value);
+    var n = rm / dm;
+    var x = n;
+    if (n >= 1) {
+      skl_fOut.textContent = '1 : ' + skl_fmt(n);
+      skl_fLast = { a: 1, b: n };
+    } else {
+      x = 1 / n;
+      skl_fOut.textContent = skl_fmt(x) + ' : 1';
+      skl_fLast = { a: x, b: 1 };
+    }
+    var best = SKL_STD[0];
+    var bestDiff = Math.abs(Math.log(x / best));
+    for (var i = 1; i < SKL_STD.length; i++) {
+      var diff = Math.abs(Math.log(x / SKL_STD[i]));
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        best = SKL_STD[i];
+      }
+    }
+    var dev = (x / best - 1) * 100;
+    var std = (n >= 1) ? '1 : ' + skl_fmt(best) : skl_fmt(best) + ' : 1';
+    var msg = 'Faktor ' + skl_fmt(1 / x) + (n >= 1 ? '' : ' (forstørrelse)') + '. ';
+    if (Math.abs(dev) < 0.05) {
+      msg += 'Dette er en vanlig målestokk.';
+    } else if (Math.abs(dev) <= 15) {
+      msg += 'Nærmeste vanlige målestokk: ' + std + ' (avviker ' + skl_fmt(Math.abs(dev)) + ' %).';
+    } else {
+      msg += 'Ingen vanlig målestokk ligger i nærheten.';
+    }
+    skl_fSub.textContent = msg;
+  }
+  function skl_onPreset() {
+    var v = skl_presetEl.value;
+    if (v !== 'custom') {
+      var parts = v.split(':');
+      skl_aEl.value = parts[0];
+      skl_bEl.value = parts[1];
+    }
+    skl_calc();
+  }
+  function skl_onScaleInput() {
+    skl_presetEl.value = 'custom';
+    skl_calc();
+  }
+  function skl_onAct() {
+    skl_last = 'actual';
+    skl_calc();
+  }
+  function skl_onSc() {
+    skl_last = 'scaled';
+    skl_calc();
+  }
+  function skl_useScale() {
+    if (!skl_fLast) return;
+    skl_aEl.value = skl_inp(skl_fLast.a);
+    skl_bEl.value = skl_inp(skl_fLast.b);
+    skl_presetEl.value = 'custom';
+    skl_last = 'actual';
+    skl_calc();
+  }
+  function skl_reset() {
+    skl_presetEl.value = '1:50';
+    skl_aEl.value = '1';
+    skl_bEl.value = '50';
+    skl_actEl.value = '10';
+    skl_actUnitEl.value = 'm';
+    skl_scUnitEl.value = 'cm';
+    skl_scEl.value = '';
+    skl_last = 'actual';
+    skl_fDraw.value = '2';
+    skl_fReal.value = '1';
+    skl_fDrawUnit.value = 'cm';
+    skl_fRealUnit.value = 'km';
+    skl_calc();
+    skl_findScale();
+  }
+  skl_fillUnits(skl_actUnitEl, 'm');
+  skl_fillUnits(skl_scUnitEl, 'cm');
+  skl_fillUnits(skl_fDrawUnit, 'cm');
+  skl_fillUnits(skl_fRealUnit, 'km');
+  skl_presetEl.addEventListener('change', skl_onPreset);
+  skl_aEl.addEventListener('input', skl_onScaleInput);
+  skl_bEl.addEventListener('input', skl_onScaleInput);
+  skl_actEl.addEventListener('input', skl_onAct);
+  skl_scEl.addEventListener('input', skl_onSc);
+  skl_actUnitEl.addEventListener('change', skl_calc);
+  skl_scUnitEl.addEventListener('change', skl_calc);
+  skl_resetBtn.addEventListener('click', skl_reset);
+  skl_fDraw.addEventListener('input', skl_findScale);
+  skl_fReal.addEventListener('input', skl_findScale);
+  skl_fDrawUnit.addEventListener('change', skl_findScale);
+  skl_fRealUnit.addEventListener('change', skl_findScale);
+  skl_fUse.addEventListener('click', skl_useScale);
+  skl_calc();
+  skl_findScale();
+</script>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://norskalkulator.com/skalakalkulator/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Gjærkalkulator</title>
+		<link>https://norskalkulator.com/gjaerkalkulator/</link>
+					<comments>https://norskalkulator.com/gjaerkalkulator/#respond</comments>
+		
+		<dc:creator><![CDATA[Sohail Shaikh]]></dc:creator>
+		<pubDate>Fri, 20 Nov 2026 04:55:23 +0000</pubDate>
+				<category><![CDATA[Matematikk]]></category>
+		<category><![CDATA[Gjærkalkulator]]></category>
+		<guid isPermaLink="false">https://norskalkulator.com/?p=5015</guid>
+
+					<description><![CDATA[Gjærkalkulator g Fersk gjærTørket gjær (instant) Resultat: g Fersk gjærTørket gjær (instant)]]></description>
+										<content:encoded><![CDATA[
+<style>
+#yk-calc{max-width:640px;margin:20px auto;border:1px solid #3c3c3c;border-radius:12px;overflow:hidden;font-family:inherit;box-sizing:border-box;background:#fff}
+#yk-calc *{box-sizing:border-box}
+#yk-calc .yk-h2{margin:0;padding:16px 20px;background:#10396b;color:#fff;font-size:24px;line-height:1.3}
+#yk-calc .yk-col{padding:20px;display:flex;gap:12px;align-items:stretch}
+#yk-calc .yk-group{display:flex;flex:1 1 50%;min-width:0}
+#yk-calc .yk-input{flex:1;min-width:0;height:48px;padding:0 12px;font-size:16px;color:#222;background:#fff;border:1px solid #3c3c3c;border-right:0;border-radius:8px 0 0 8px;outline:none}
+#yk-calc .yk-unit{display:flex;align-items:center;justify-content:center;width:44px;height:48px;font-size:16px;color:#222;background:#e9ecef;border:1px solid #3c3c3c;border-radius:0 8px 8px 0}
+#yk-calc .yk-select{flex:1 1 50%;min-width:0;height:48px;padding:0 10px;font-size:16px;color:#222;background:#fff;border:1px solid #3c3c3c;border-radius:8px;outline:none;cursor:pointer}
+#yk-calc .yk-input:focus,#yk-calc .yk-select:focus{border-color:#000;box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+#yk-calc .yk-result{margin:0 20px 20px;padding:20px;background:#10396b;color:#fff;border:1px solid #3c3c3c;border-radius:10px}
+#yk-calc .yk-label{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;font-size:16px;font-weight:600;color:#fff}
+#yk-calc .yk-dot{width:12px;height:12px;border-radius:50%;background:#fff;display:inline-block}
+#yk-calc .yk-row{display:flex;gap:12px;align-items:stretch}
+#yk-calc .yk-out{flex:1;min-width:0;height:48px;padding:0 12px;font-size:18px;font-weight:600;color:#fff;background:rgba(255,255,255,.12);border:1px solid #3c3c3c;border-right:0;border-radius:8px 0 0 8px;outline:none}
+#yk-calc .yk-unit-out{display:flex;align-items:center;justify-content:center;width:44px;height:48px;font-size:16px;color:#fff;background:rgba(255,255,255,.2);border:1px solid #3c3c3c;border-radius:0 8px 8px 0}
+#yk-calc .yk-select-out{flex:1 1 50%;min-width:0;height:48px;padding:0 10px;font-size:16px;color:#fff;background:rgba(255,255,255,.12);border:1px solid #3c3c3c;border-radius:8px;outline:none;cursor:pointer}
+#yk-calc .yk-select-out:focus{border-color:#000;box-shadow:0 0 0 2px rgba(255,255,255,.3)}
+#yk-calc .yk-select-out option,#yk-calc .yk-select option{color:#222;background:#fff}
+#yk-calc .yk-group-out{display:flex;flex:1 1 50%;min-width:0}
+@media (max-width:520px){
+#yk-calc .yk-col,#yk-calc .yk-row{flex-direction:column}
+#yk-calc .yk-h2{font-size:20px}
+}
+</style>
+
+<div id="yk-calc">
+  <h2 class="yk-h2">Gjærkalkulator</h2>
+
+  <div class="yk-col">
+    <div class="yk-group">
+      <input type="text" id="yk-amount" class="yk-input" inputmode="decimal" value="25" autocomplete="off" aria-label="Mengde gjær">
+      <span class="yk-unit">g</span>
+    </div>
+    <select id="yk-from" class="yk-select" aria-label="Fra gjærtype">
+      <option value="fresh" selected>Fersk gjær</option>
+      <option value="dry">Tørket gjær (instant)</option>
+    </select>
+  </div>
+
+  <div class="yk-result">
+    <div class="yk-label"><span class="yk-dot"></span>Resultat:</div>
+    <div class="yk-row">
+      <div class="yk-group-out">
+        <input type="text" id="yk-result-value" class="yk-out" readonly aria-live="polite" aria-label="Resultat">
+        <span class="yk-unit-out">g</span>
+      </div>
+      <select id="yk-to" class="yk-select-out" aria-label="Til gjærtype">
+        <option value="fresh">Fersk gjær</option>
+        <option value="dry" selected>Tørket gjær (instant)</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var amountEl = document.getElementById('yk-amount');
+  var fromEl = document.getElementById('yk-from');
+  var toEl = document.getElementById('yk-to');
+  var resultEl = document.getElementById('yk-result-value');
+
+  function format(n) {
+    var r = Math.round(n * 100) / 100;
+    return String(r).replace('.', ',');
+  }
+
+  function calculate() {
+    var raw = amountEl.value.replace(/\s/g, '').replace(',', '.');
+    var value = parseFloat(raw);
+
+    if (isNaN(value) || value < 0) {
+      resultEl.value = '';
+      return;
+    }
+
+    // Conversion ratio: 7 g instant dry yeast = 25 g fresh yeast
+    var fresh = fromEl.value === 'fresh' ? value : value / 7 * 25;
+    var result = toEl.value === 'fresh' ? fresh : fresh / 25 * 7;
+
+    resultEl.value = format(result);
+  }
+
+  amountEl.addEventListener('input', calculate);
+  fromEl.addEventListener('change', calculate);
+  toEl.addEventListener('change', calculate);
+
+  calculate();
+})();
+</script>
+
+
+
+<p></p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://norskalkulator.com/gjaerkalkulator/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+	</channel>
+</rss>

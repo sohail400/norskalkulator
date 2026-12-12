@@ -1,0 +1,96 @@
+{
+  "slug": "personvernerklaering",
+  "kind": "page",
+  "wpId": 29,
+  "url": "https://norskalkulator.com/personvernerklaering/",
+  "path": "/personvernerklaering/",
+  "lastmod": "2026-08-10T01:48:27+00:00",
+  "bodyClass": "wp-singular page-template-default page page-id-29 wp-custom-logo wp-embed-responsive wp-theme-generatepress right-sidebar nav-float-right one-container header-aligned-left dropdown-click dropdown-click-menu-item",
+  "bodyTag": "<body class=\"wp-singular page-template-default page page-id-29 wp-custom-logo wp-embed-responsive wp-theme-generatepress right-sidebar nav-float-right one-container header-aligned-left dropdown-click dropdown-click-menu-item\" itemtype=\"https://schema.org/WebPage\" itemscope>",
+  "head": {
+    "title": "Personvernerklæring",
+    "description": "Personvernerklæring for Norskalkulator.com – hvordan vi behandler personopplysninger, bruker cookies og annonser, og dine rettigheter etter GDPR.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "canonical": "https://norskalkulator.com/personvernerklaering/",
+    "prev": null,
+    "next": null,
+    "meta": [
+      {
+        "property": "og:locale",
+        "content": "nb_NO"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Personvernerklæring"
+      },
+      {
+        "property": "og:description",
+        "content": "Personvernerklæring for Norskalkulator.com – hvordan vi behandler personopplysninger, bruker cookies og annonser, og dine rettigheter etter GDPR."
+      },
+      {
+        "property": "og:url",
+        "content": "https://norskalkulator.com/personvernerklaering/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "norskalkulator"
+      },
+      {
+        "property": "article:author",
+        "content": "https://www.facebook.com/profile.php?id=100010404078688"
+      },
+      {
+        "property": "og:updated_time",
+        "content": "2026-08-10T03:48:27+02:00"
+      },
+      {
+        "property": "article:published_time",
+        "content": "2025-12-24T15:01:57+01:00"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2026-08-10T03:48:27+02:00"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Personvernerklæring"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Personvernerklæring for Norskalkulator.com – hvordan vi behandler personopplysninger, bruker cookies og annonser, og dine rettigheter etter GDPR."
+      },
+      {
+        "name": "twitter:creator",
+        "content": "@SohailS95519135"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Time to read"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "5 minutes"
+      }
+    ],
+    "jsonld": [
+      {
+        "className": "rank-math-schema",
+        "json": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":[\"Person\",\"Organization\"],\"@id\":\"https://norskalkulator.com/#person\",\"name\":\"norskalkulator\",\"logo\":{\"@type\":\"ImageObject\",\"@id\":\"https://norskalkulator.com/#logo\",\"url\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"contentUrl\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"caption\":\"norskalkulator\",\"inLanguage\":\"nb-NO\",\"width\":\"350\",\"height\":\"70\"},\"image\":{\"@type\":\"ImageObject\",\"@id\":\"https://norskalkulator.com/#logo\",\"url\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"contentUrl\":\"https://norskalkulator.com/wp-content/uploads/2025/12/cropped-Norskalkulator-logo.png\",\"caption\":\"norskalkulator\",\"inLanguage\":\"nb-NO\",\"width\":\"350\",\"height\":\"70\"}},{\"@type\":\"WebSite\",\"@id\":\"https://norskalkulator.com/#website\",\"url\":\"https://norskalkulator.com\",\"name\":\"norskalkulator\",\"alternateName\":\"norskalkulator\",\"publisher\":{\"@id\":\"https://norskalkulator.com/#person\"},\"inLanguage\":\"nb-NO\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://norskalkulator.com/personvernerklaering/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":\"1\",\"item\":{\"@id\":\"https://norskalkulator.com\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"position\":\"2\",\"item\":{\"@id\":\"https://norskalkulator.com/personvernerklaering/\",\"name\":\"Personvernerkl\\u00e6ring\"}}]},{\"@type\":\"WebPage\",\"@id\":\"https://norskalkulator.com/personvernerklaering/#webpage\",\"url\":\"https://norskalkulator.com/personvernerklaering/\",\"name\":\"Personvernerkl\\u00e6ring\",\"datePublished\":\"2025-12-24T15:01:57+01:00\",\"dateModified\":\"2026-08-10T03:48:27+02:00\",\"isPartOf\":{\"@id\":\"https://norskalkulator.com/#website\"},\"inLanguage\":\"nb-NO\",\"breadcrumb\":{\"@id\":\"https://norskalkulator.com/personvernerklaering/#breadcrumb\"}},{\"@type\":\"Person\",\"@id\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"name\":\"Sohail Shaikh\",\"url\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"image\":{\"@type\":\"ImageObject\",\"@id\":\"https://secure.gravatar.com/avatar/2e657e03167e1d312bc1000afec0ecdc97cf1fb8f17b09a81218b58ac50cc894?s=96&amp;d=mm&amp;r=g\",\"url\":\"https://secure.gravatar.com/avatar/2e657e03167e1d312bc1000afec0ecdc97cf1fb8f17b09a81218b58ac50cc894?s=96&amp;d=mm&amp;r=g\",\"caption\":\"Sohail Shaikh\",\"inLanguage\":\"nb-NO\"},\"sameAs\":[\"http://norskalkulator.com\",\"https://www.facebook.com/profile.php?id=100010404078688\",\"https://twitter.com/https://x.com/SohailS95519135\",\"http://www.linkedin.com/in/sohail-shaikh29\",\"https://medium.com/@sohailshaikhhh\",\"https://www.reddit.com/user/Alive-Pianist7836/\",\"https://dev.to/sohail_shaikh_3caceea9fc9\"]},{\"@type\":\"BlogPosting\",\"headline\":\"Personvernerkl\\u00e6ring\",\"keywords\":\"Personvernerkl\\u00e6ring\",\"datePublished\":\"2025-12-24T15:01:57+01:00\",\"dateModified\":\"2026-08-10T03:48:27+02:00\",\"author\":{\"@id\":\"https://norskalkulator.com/author/shaikhsohail5900gmail-com/\",\"name\":\"Sohail Shaikh\"},\"publisher\":{\"@id\":\"https://norskalkulator.com/#person\"},\"description\":\"Personvernerkl\\u00e6ring for Norskalkulator.com \\u2013 hvordan vi behandler personopplysninger, bruker cookies og annonser, og dine rettigheter etter GDPR.\",\"name\":\"Personvernerkl\\u00e6ring\",\"@id\":\"https://norskalkulator.com/personvernerklaering/#richSnippet\",\"isPartOf\":{\"@id\":\"https://norskalkulator.com/personvernerklaering/#webpage\"},\"inLanguage\":\"nb-NO\",\"mainEntityOfPage\":{\"@id\":\"https://norskalkulator.com/personvernerklaering/#webpage\"}}]}"
+      }
+    ]
+  },
+  "breadcrumbsHtml": null,
+  "articleHtml": "<article id=\"post-29\" class=\"post-29 page type-page status-publish\" itemtype=\"https://schema.org/CreativeWork\" itemscope=\"\"><div class=\"inside-article\"><header class=\"entry-header\"><h1 class=\"entry-title\" itemprop=\"headline\">Personvernerklæring</h1></header><div class=\"entry-content\" itemprop=\"text\">\n<p><em>Sist oppdatert: 7. august 2026</em></p>\n\n\n\n<p>Denne personvernerklæringen forklarer hvordan Norskalkulator.com (&laquo;Nettstedet&raquo;, &laquo;vi&raquo;, &laquo;oss&raquo;) samler inn, bruker, lagrer og beskytter personopplysninger når du besøker og bruker Nettstedet. Vi er opptatt av å behandle dine personopplysninger på en trygg og lovlig måte, i tråd med personopplysningsloven og EUs personvernforordning (GDPR), slik den er gjennomført i Norge.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>1. Behandlingsansvarlig</strong></h2>\n\n\n\n<p>Behandlingsansvarlig for personopplysninger som samles inn gjennom Nettstedet er:</p>\n\n\n\n<p><strong>Sohail Shaikh</strong><br>Norskalkulator.com<br>E-post: <a href=\"mailto:Shaikhsohail5900@gmail.com\">Shaikhsohail5900@gmail.com</a></p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>2. Hvilke opplysninger vi samler inn</strong></h2>\n\n\n\n<p>Vi samler inn følgende kategorier av informasjon når du besøker og bruker Nettstedet:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Teknisk informasjon:</strong> IP-adresse, nettlesertype og -versjon, enhetstype, operativsystem, skjermoppløsning og lignende teknisk informasjon som automatisk sendes av nettleseren din.</li>\n\n\n\n<li><strong>Bruksinformasjon:</strong> Hvilke sider og kalkulatorer du besøker, hvor lenge du er på siden, hvilken side du kom fra (henvisningskilde), og generelle bruksmønstre, samlet inn gjennom analyseverktøy som Google Analytics.</li>\n\n\n\n<li><strong>Informasjon du oppgir frivillig:</strong> Navn, e-postadresse og eventuelt annet innhold du sender oss via kontaktskjema eller e-post.</li>\n\n\n\n<li><strong>Kalkulatorinput:</strong> Tallverdier og informasjon du taster inn i de enkelte kalkulatorene. Denne informasjonen behandles i din nettleser for å generere et resultat, og lagres normalt ikke på våre servere med mindre annet er eksplisitt opplyst på den aktuelle kalkulatoren.</li>\n</ul>\n\n\n\n<p>Vi samler <strong>ikke</strong> bevisst inn sensitive personopplysninger som fødselsnummer, bankkontonummer, passord eller helseopplysninger. Vi ber deg om å ikke oppgi slik informasjon i kontaktskjemaer eller kalkulatorfelt.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>3. Hvorfor og på hvilket rettslig grunnlag vi behandler opplysningene</strong></h2>\n\n\n\n<p>Vi behandler personopplysninger på følgende rettslige grunnlag:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Berettiget interesse</strong> – for å analysere og forbedre Nettstedet, sikre teknisk stabilitet, og forhindre misbruk.</li>\n\n\n\n<li><strong>Samtykke</strong> – for bruk av ikke-nødvendige cookies, som analyse- og annonsecookies, i tråd med valgene du gjør i vårt samtykkeverktøy for cookies.</li>\n\n\n\n<li><strong>Oppfyllelse av forespørsel</strong> – når du kontakter oss via e-post eller kontaktskjema, behandler vi opplysningene for å kunne besvare din henvendelse.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>4. Informasjonskapsler (cookies)</strong></h2>\n\n\n\n<p>Nettstedet bruker cookies og lignende teknologier til å sikre teknisk funksjonalitet, analysere trafikk, og vise relevante annonser. En fullstendig oversikt over hvilke typer cookies vi bruker, og hvordan du kan administrere dem, finner du i vår <a href=\"https://norskalkulator.com/informasjonskapsler/\">cookieerklæring</a>.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>5. Annonser og Google AdSense</strong></h2>\n\n\n\n<p>Norskalkulator.com bruker, eller planlegger å bruke, tredjeparts annonsetjenester, inkludert <strong>Google AdSense</strong>, for å finansiere driften av Nettstedet slik at kalkulatorene kan forbli gratis for deg som bruker.</p>\n\n\n\n<p>Google, som tredjepartsleverandør, bruker cookies til å vise annonser basert på dine tidligere besøk på Nettstedet og andre nettsteder på internett. Googles bruk av annonsecookies gjør at Google og deres partnere kan vise deg annonser basert på ditt besøk på dette og andre nettsteder.</p>\n\n\n\n<p>Du kan velge bort personlig tilpasset annonsering ved å besøke <a href=\"https://adssettings.google.com/\" target=\"_blank\" rel=\"noreferrer noopener nofollow\">Googles annonseinnstillinger</a>. Alternativt kan du velge bort bruk av tredjepartsleverandørers cookies for personlig tilpassede annonser ved å besøke <a href=\"https://www.aboutads.info/choices/\" target=\"_blank\" rel=\"noreferrer noopener nofollow\">www.aboutads.info</a>.</p>\n\n\n\n<p>For mer informasjon om hvordan Google behandler data, se <a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noreferrer noopener nofollow\">Googles personvernpolicy for partnernettsteder</a>.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>6. Hvordan vi bruker informasjonen</strong></h2>\n\n\n\n<p>Informasjonen vi samler inn brukes til å:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Levere og forbedre funksjonaliteten til kalkulatorene og Nettstedet</li>\n\n\n\n<li>Analysere trafikk og bruksmønstre for å prioritere hvilke kalkulatorer og innhold vi bør videreutvikle</li>\n\n\n\n<li>Vise relevante annonser gjennom annonsenettverk som Google AdSense</li>\n\n\n\n<li>Besvare henvendelser sendt via e-post eller kontaktskjema</li>\n\n\n\n<li>Oppdage, forebygge og håndtere tekniske problemer, misbruk eller sikkerhetshendelser</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>7. Deling av opplysninger med tredjeparter</strong></h2>\n\n\n\n<p>Vi selger aldri personopplysningene dine. Vi kan dele begrenset informasjon med følgende kategorier av tredjeparter, i den grad det er nødvendig for å drifte Nettstedet:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Analyseverktøy</strong> (som Google Analytics og Google Search Console) – for å forstå trafikk og bruksmønstre</li>\n\n\n\n<li><strong>Annonsenettverk</strong> (som Google AdSense) – for å vise annonser og finansiere driften av Nettstedet</li>\n\n\n\n<li><strong>Hostingleverandør</strong> – for teknisk drift og lagring av Nettstedet</li>\n</ul>\n\n\n\n<p>Enkelte av disse tredjepartene, herunder Google, er etablert i USA. Overføring av data til slike tredjeparter skjer i tråd med gjeldende overføringsmekanismer under GDPR, som EU-kommisjonens standardavtaleklausuler, der dette er relevant.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>8. Lagringstid</strong></h2>\n\n\n\n<p>Vi lagrer personopplysninger kun så lenge det er nødvendig for formålet de ble samlet inn for, eller så lenge vi er pålagt å oppbevare dem etter gjeldende lov. Teknisk logg- og analysedata slettes eller anonymiseres normalt etter en begrenset periode, i tråd med innstillingene i de analyseverktøyene vi benytter. E-post og henvendelser via kontaktskjema oppbevares så lenge det er nødvendig for å håndtere din henvendelse, og deretter slettes de innen rimelig tid.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>9. Dine rettigheter</strong></h2>\n\n\n\n<p>Som bruker har du følgende rettigheter etter personvernregelverket:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Rett til innsyn</strong> – du kan be om å få vite hvilke personopplysninger vi har lagret om deg</li>\n\n\n\n<li><strong>Rett til retting</strong> – du kan be om at uriktige opplysninger om deg rettes</li>\n\n\n\n<li><strong>Rett til sletting</strong> – du kan be om at personopplysninger om deg slettes, der dette ikke er i strid med annen lovgivning</li>\n\n\n\n<li><strong>Rett til begrensning</strong> – du kan be om at behandlingen av dine opplysninger begrenses i visse tilfeller</li>\n\n\n\n<li><strong>Rett til dataportabilitet</strong> – du kan be om å få utlevert dine opplysninger i et strukturert, maskinlesbart format</li>\n\n\n\n<li><strong>Rett til å protestere</strong> – du kan protestere mot behandling som er basert på berettiget interesse</li>\n\n\n\n<li><strong>Rett til å trekke tilbake samtykke</strong> – der behandlingen er basert på samtykke, som for enkelte cookies, kan du når som helst trekke samtykket tilbake</li>\n</ul>\n\n\n\n<p>For å benytte deg av disse rettighetene, kontakt oss på e-postadressen oppgitt nederst på denne siden. Du har også rett til å klage til <a href=\"https://www.datatilsynet.no/\" target=\"_blank\" rel=\"noreferrer noopener nofollow\">Datatilsynet</a> dersom du mener vi behandler dine personopplysninger i strid med regelverket.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>10. Barns personvern</strong></h2>\n\n\n\n<p>Nettstedet er ikke spesifikt rettet mot barn under 13 år, og vi samler ikke bevisst inn personopplysninger fra barn under 13 år. Dersom du er forelder eller foresatt og har grunn til å tro at ditt barn har oppgitt personopplysninger til oss, ber vi deg kontakte oss slik at vi kan slette denne informasjonen.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>11. Datasikkerhet</strong></h2>\n\n\n\n<p>Vi iverksetter rimelige tekniske og organisatoriske tiltak for å beskytte personopplysningene dine mot uautorisert tilgang, endring, tap eller misbruk. Dette inkluderer blant annet bruk av kryptert forbindelse (HTTPS) på Nettstedet. Ingen metode for datalagring eller -overføring over internett er imidlertid 100 % sikker, og vi kan ikke garantere absolutt sikkerhet.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>12. Endringer i personvernerklæringen</strong></h2>\n\n\n\n<p>Vi kan oppdatere denne personvernerklæringen fra tid til annen, for eksempel som følge av endringer i regelverket eller i hvordan vi bruker tredjepartstjenester. Datoen øverst på siden viser når erklæringen sist ble oppdatert. Ved vesentlige endringer vil vi bestrebe oss på å gjøre dette tydelig synlig på Nettstedet.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>13. Kontaktinformasjon</strong></h2>\n\n\n\n<p>Har du spørsmål om denne personvernerklæringen, eller ønsker å benytte deg av dine rettigheter, kan du kontakte oss på:</p>\n\n\n\n<p><strong>E-post:</strong> <a href=\"mailto:Shaikhsohail5900@gmail.com\">Shaikhsohail5900@gmail.com</a></p>\n\n\n\n<p>Du kan også besøke vår <a href=\"https://norskalkulator.com/kontakt-oss/\">kontaktside</a> for mer informasjon.</p>\n</div></div></article>",
+  "commentsHtml": null,
+  "sidebarHtml": "<div class=\"widget-area sidebar is-right-sidebar\" id=\"right-sidebar\"><div class=\"inside-right-sidebar\"></div></div>",
+  "menuState": [],
+  "contentTextMatchesLive": true
+}
