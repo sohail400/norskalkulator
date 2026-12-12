@@ -14,7 +14,7 @@ SEO preservation is the highest priority. The site already ranks in Google and e
 7. **AdSense/tracking:** same publisher `ca-pub-2643830947802944` (Auto Ads + Google consent message), Google tag `GT-PJWL4FBM`, Ahrefs analytics, `ads.txt` byte-for-byte.
 8. **Never deploy to the production domain or change DNS.** Those steps are the site owner's.
 
-The only approved differences from WordPress: a real 404 page for unknown URLs, uppercase page URLs → 301 lowercase, AdSense script loaded once instead of twice, the 9-calculator `&#038;` fix (rule 6), no contact form on `/kontakt-oss/` (REPORT §12). Side effect, no code change: 2 calculators that LiteSpeed's JS minifier breaks on WordPress work on the new site.
+The only approved differences from WordPress: a real 404 page for unknown URLs, uppercase page URLs → 301 lowercase, AdSense script loaded once instead of twice, the 9-calculator `&#038;` fix (rule 6), no contact form on `/kontakt-oss/` (REPORT §12), no comment form under posts (REPORT §13). Side effect, no code change: 2 calculators that LiteSpeed's JS minifier breaks on WordPress work on the new site.
 
 ## How the site is built
 - `scripts/crawl.mjs`: saves raw HTML of every live page to `baseline/html/` (the "before" snapshot).

@@ -370,3 +370,8 @@ After the CSS change and fixes, the full URL comparison still shows **317/317 pa
 
 ## 12. Contact form decision (2026-12-12)
 **Owner decision: no contact form on the new site.** The Contact Form 7 block (name, email, subject, message, send button) is removed from `/kontakt-oss/` by `scripts/export-content.mjs`. Everything else on the page stays unchanged: title, URL, intro text, the "Kontakt oss" and "Kontaktinformasjon" headings, and the email address. The URL comparison ignores only that block; all 317 pages still match.
+
+---
+
+## 13. Comment form decision (2026-12-12)
+**Owner decision: no comment form on the new site.** No post has any comments (checked on all 272: the comment area holds only the "Legg igjen en kommentar" form), so the whole comment area is left out of every post by `scripts/export-content.mjs`. The export stops with an error if a post ever has real comments, so existing comments can never be dropped by accident. Everything above it (article, author box, categories/tags, next/previous links) is unchanged. The URL comparison ignores only the comment area; all 317 pages still match.

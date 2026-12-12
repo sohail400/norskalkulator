@@ -91,6 +91,7 @@ for (const item of [...posts, ...pages]) {
 
   const breadcrumbs = $('main#main > nav.rank-math-breadcrumb').first();
   const comments = $('main#main > .comments-area').first();
+  if (comments.find('.comment-list li, .comment').length) throw new Error(`${item.slug} has real comments: keep them (only the form may be removed)`);
 
   const out = {
     slug: item.slug,
@@ -104,7 +105,9 @@ for (const item of [...posts, ...pages]) {
     head: headTags($),
     breadcrumbsHtml: breadcrumbs.length ? $.html(breadcrumbs) : null,
     articleHtml: $.html(article).replace(MARK, () => bodyHtml),
-    commentsHtml: comments.length ? $.html(comments) : null,
+    // Approved by the owner (2026-12-12, audit/REPORT.md §13): no comment form on the static site. No post has any
+    // comments (checked: the comment area holds only the form), so the whole comment area is left out.
+    commentsHtml: null,
     sidebarHtml: sidebarHtml($),
     menuState: menuState($, layout),
   };

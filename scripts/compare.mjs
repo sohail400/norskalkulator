@@ -21,6 +21,7 @@ function facts(html) {
   const $ = cheerio.load(html);
   const main = $('main#main').first();
   main.find('.wpcf7').remove(); // approved: no contact form on the static site (audit/REPORT.md §12)
+  main.find('.comments-area').remove(); // approved: no comment form (no post has comments) (audit/REPORT.md §13)
   unLazy($, main);
   unDefer($, main);
   const h = headTags($);
