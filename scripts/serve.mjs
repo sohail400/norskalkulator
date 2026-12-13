@@ -35,7 +35,7 @@ function send(res, status, file, urlPath) {
 
 http.createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
-  const r = redirects.get(url.pathname);
+  const r = redirects.get(url.pathname.replace(/%[0-9a-f]{2}/gi, (c) => c.toUpperCase()));
   if (r) { res.writeHead(r.status, { location: r.to }); return res.end(); }
   const p = decodeURIComponent(url.pathname);
   const target = path.join(ROOT, p);

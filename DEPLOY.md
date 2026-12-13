@@ -55,7 +55,7 @@ Check a deployment: `node scripts/compare.mjs https://<host>` and `node scripts/
 - **Rules → Redirect Rules** (create in this order):
   1. *www → norskalkulator.com*: when hostname equals `www.norskalkulator.com` → dynamic redirect to `concat("https://norskalkulator.com", http.request.uri.path)`, status **301**, preserve query string.
   2. *Uppercase URLs → lowercase* (approved change): custom filter expression
-     `(http.host eq "norskalkulator.com" and lower(http.request.uri.path) ne http.request.uri.path and not starts_with(http.request.uri.path, "/wp-content/") and not starts_with(http.request.uri.path, "/_next/"))`
+     `(http.host eq "norskalkulator.com" and lower(http.request.uri.path) ne http.request.uri.path and not http.request.uri.path contains "%" and not starts_with(http.request.uri.path, "/wp-content/") and not starts_with(http.request.uri.path, "/_next/"))`
      → dynamic redirect to `concat("https://norskalkulator.com", lower(http.request.uri.path))`, status **301**, preserve query string.
 
 **Switch (about 5 minutes)**

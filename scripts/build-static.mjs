@@ -35,8 +35,10 @@ for (const p of ['/post_tag-sitemap.xml', '/kategori/hus-hjem/page/3/', '/duggpu
 // Never redirect a URL that is a real page.
 const pages = new Set(crawl.filter((r) => r.status === 200).map((r) => new URL(r.url).pathname));
 const lines = [];
-for (const p of [...sources].sort()) {
-  if (pages.has(p)) throw new Error(`refusing to redirect a live page: ${p}`);
+for (const src of [...sources].sort()) {
+  if (pages.has(src)) throw new Error(`refusing to redirect a live page: ${src}`);
+  // Cloudflare only matches percent-codes in capitals (%C2%A7, not %c2%a7); tested with wrangler dev 2026-12-13
+  const p = src.replace(/%[0-9a-f]{2}/gi, (c) => c.toUpperCase());
   lines.push(`${p} / 301`);
   if (p.endsWith('/') && p !== '/') lines.push(`${p.slice(0, -1)} / 301`); // WordPress: no-slash → slash → home
 }

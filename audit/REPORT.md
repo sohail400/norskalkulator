@@ -437,3 +437,18 @@ A check of every kind of `<head>` tag found three that the earlier comparison di
 **Not carried over (WordPress-only, none appear in the Search Console export):** comment, category, post and author feeds (`/<slug>/feed/`, `/comments/feed/`; now 404) and short links (`/?p=<id>`; show the homepage instead of redirecting to the post).
 
 **DNS:** no DNSSEC (DS) record, no CAA, MX or TXT records found, so changing nameservers is safe. Records: A and AAAA for the main name, CNAME `www`, A `ftp` (212.85.28.155).
+
+---
+
+## 17. Launch (Phase 8, 2026-12-13)
+`norskalkulator.com` and `www` connected to the Cloudflare Worker by the owner; the site was offline for a few minutes between deleting the old DNS records and adding the domain.
+
+| Check on the live domain | Result |
+|---|---|
+| `compare.mjs` pages / redirects / files | 317/317, 725/726, 7/7 |
+| `check-staging.mjs` content, no-slash 301s, no `noindex`, assets | 317/317, 317/317, 317/317, 289/289 |
+| www and http → https without www | correct, same steps as WordPress |
+
+The one redirect: `/kategori/husleieloven-%c2%a7-4-3/`. The Cloudflare uppercase rule looped on percent-codes (rule corrected by the owner), and `_redirects` needs percent-codes in capitals (`%C2%A7`; fixed in `build-static.mjs`).
+
+Open: Cloudflare Web Analytics script still injected (owner to disable); PageSpeed not measured. SEO audit: `audit/SEO-AUDIT-2026-12-13.md`.
