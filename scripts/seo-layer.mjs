@@ -7,6 +7,7 @@ import { titles, descriptions } from '../content/site/seo-overrides.mjs';
 
 const ORIGIN = 'https://norskalkulator.com';
 const IMAGES = JSON.parse(fs.readFileSync('content/site/images.json', 'utf8'));
+const ALT = JSON.parse(fs.readFileSync('content/site/alt-text.json', 'utf8')); // path -> { image file name: alt text }, for images WordPress left without one
 const LABELS = JSON.parse(fs.readFileSync('content/site/labels.json', 'utf8')); // path -> { inputId: label }, where no label is nearby
 const FAQ = JSON.parse(fs.readFileSync('content/site/faq-fixes.json', 'utf8')); // path -> { question: answer as shown on the page }
 const OG = { url: `${ORIGIN}/og/norskalkulator.png`, w: 1200, h: 630 };
@@ -95,6 +96,8 @@ export function applySeo(html, p, entry) {
     const sizes = fit(e.attribs.sizes);
     if (sizes !== e.attribs.sizes) setAttr(e, 'sizes', sizes);
     if (e === photo) { if (e.attribs.loading) edits.push([loc(e).attrs.loading.startOffset, loc(e).attrs.loading.endOffset, '']); if (!e.attribs.fetchpriority) addAttr(e, 'fetchpriority="high"'); }
+    const alt = ALT[p]?.[decodeURIComponent(src.split('/').pop())];
+    if (alt && !(e.attribs.alt || '').trim()) setAttr(e, 'alt', alt);
     const size = IMAGES[localPath(src)];
     if (/^http:\/\/norskalkulator\.com/.test(src)) setAttr(e, 'src', src.replace('http:', 'https:'));
     if (size && !(e.attribs.width && e.attribs.height)) { setAttr(e, 'width', size.w); setAttr(e, 'height', size.h); }
@@ -106,6 +109,9 @@ export function applySeo(html, p, entry) {
       edits.push([l.startOffset, l.startOffset, `<picture style="display:contents"><source type="image/webp" srcset="${srcset}"${sizes ? ` sizes="${esc(sizes)}"` : ''}/>`], [l.endOffset, l.endOffset, '</picture>']);
     }
   });
+
+  // ---- empty links WordPress left in the text (no words, no image): invisible, so hidden from screen readers and the keyboard
+  $('main a[href]').each((_, e) => { if (!$(e).text().trim() && !$(e).find('img, svg').length && !e.attribs['aria-label'] && !e.attribs['aria-hidden']) addAttr(e, 'aria-hidden="true" tabindex="-1"'); });
 
   // ---- inputs without a label get the visible text next to them as aria-label
   const labelled = (e) => { const a = e.attribs; return a['aria-label']?.trim() || a['aria-labelledby'] || a.title?.trim() || $(e).closest('label').text().trim() || (a.id && $('label').filter((_, l) => l.attribs.for === a.id).length); }; // an empty <label for> is filled in by the calculator itself
@@ -130,6 +136,7 @@ export function applySeo(html, p, entry) {
       if (n['@id'] === `${ORIGIN}/#person`) { n['@type'] = 'Organization'; n.url ||= `${ORIGIN}/`; }
       if (Array.isArray(n.sameAs)) n.sameAs = n.sameAs.map((u) => u.replace('https://twitter.com/https://x.com/', 'https://x.com/'));
       if (n.review || n.aggregateRating) { delete n.review; delete n.aggregateRating; }
+      if (['Article', 'BlogPosting', 'NewsArticle'].some((t) => has(n, t)) && !n.image && og?.url) n.image = og.url; // Google needs an image for an article
       if (PAGE.some((t) => has(n, t))) {
         if (!page) { page = n; return true; }
         // one page node: take over the FAQ from a second one
