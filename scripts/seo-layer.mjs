@@ -7,6 +7,7 @@ import { titles, descriptions } from '../content/site/seo-overrides.mjs';
 
 const ORIGIN = 'https://norskalkulator.com';
 const IMAGES = JSON.parse(fs.readFileSync('content/site/images.json', 'utf8'));
+const EXTRA = JSON.parse(fs.readFileSync('content/site/extra-text.json', 'utf8')); // path -> explanatory HTML for thin pages (owner's request 2026-12-14)
 const ALT = JSON.parse(fs.readFileSync('content/site/alt-text.json', 'utf8')); // path -> { image file name: alt text }, for images WordPress left without one
 const LABELS = JSON.parse(fs.readFileSync('content/site/labels.json', 'utf8')); // path -> { inputId: label }, where no label is nearby
 const FAQ = JSON.parse(fs.readFileSync('content/site/faq-fixes.json', 'utf8')); // path -> { question: answer as shown on the page }
@@ -114,6 +115,17 @@ export function applySeo(html, p, entry) {
   $('main a[href]').each((_, e) => { if (!$(e).text().trim() && !$(e).find('img, svg').length && !e.attribs['aria-label'] && !e.attribs['aria-hidden']) addAttr(e, 'aria-hidden="true" tabindex="-1"'); });
   // ---- the author box links to LinkedIn over http: https (owner's request 2026-12-14)
   $('a[href^="http://www.linkedin.com/"], a[href^="http://linkedin.com/"]').each((_, e) => setAttr(e, 'href', e.attribs.href.replace(/^http:/, 'https:')));
+
+  // ---- explanatory text for thin pages: before the author box of an article, under the tool cards of a category
+  if (EXTRA[p]) {
+    const box = $('main .saboxplugin-wrap').first()[0];
+    const cards = $('main .nk-tools').first()[0];
+    const body = $('main .entry-content').first()[0];
+    if (cards) edits.push([loc(cards).endOffset, loc(cards).endOffset, `<div class="nk-prose nk-category-text tw:max-w-[760px] tw:mt-12">${EXTRA[p]}</div>`]);
+    else if (box) edits.push([loc(box).startOffset, loc(box).startOffset, EXTRA[p]]);
+    else if (body) edits.push([loc(body).endTag.startOffset, loc(body).endTag.startOffset, EXTRA[p]]);
+    else throw new Error(`extra-text: no place for ${p}`);
+  }
 
   // ---- inputs without a label get the visible text next to them as aria-label
   const labelled = (e) => { const a = e.attribs; return a['aria-label']?.trim() || a['aria-labelledby'] || a.title?.trim() || $(e).closest('label').text().trim() || (a.id && $('label').filter((_, l) => l.attribs.for === a.id).length); }; // an empty <label for> is filled in by the calculator itself
