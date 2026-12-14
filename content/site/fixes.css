@@ -18,3 +18,5 @@
 /* these two calculators show their result box a moment after loading: its room is kept, so the text below does not move */
 #tk-wrap { min-height: 1170px } #ft-calc-wrap { min-height: 1460px }
 @media (min-width: 600px) { #tk-wrap { min-height: 1035px } #ft-calc-wrap { min-height: 1260px } }
+/* /km-t-kalkulator/: its unit buttons can take one more row on phones once the font has arrived: that row is kept free */
+@media (max-width: 599px) { .nk_kmt_chips { min-height: 148px } }

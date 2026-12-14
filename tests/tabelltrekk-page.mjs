@@ -85,7 +85,7 @@ ok('page uses the data file', dataPages[page.slug] === page);
 
 // ---- the calculator in a real browser: what it shows = lib = official
 const { chromium } = await import('playwright-core');
-const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
+const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
 const ctx = await b.newContext({ viewport: { width: 375, height: 812 }, isMobile: true });
 await ctx.route('**/*', (r) => (r.request().url().startsWith('http://localhost:3000') ? r.continue() : r.abort()));
 const g = await ctx.newPage();
