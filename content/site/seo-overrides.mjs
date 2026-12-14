@@ -63,8 +63,6 @@ export const titles = {
   '/personvernerklaering/': "Personvernerklæring | Norskalkulator",
   '/informasjonskapsler/': "Informasjonskapsler (cookies) | Norskalkulator",
   '/ansvarsfraskrivelse/': "Ansvarsfraskrivelse | Norskalkulator",
-  '/kategori/lan-kreditt/': "Lån og kreditt – kalkulatorer for boliglån og billån",
-  '/kategori/skatt/': "Skattekalkulatorer 2026 – skatt på lønn, pensjon og formue",
   '/kategori/maltid/': "Måltid – kalkulatorer for kaffe, taco og pizza",
   '/aap-kalkulator/': 'AAP kalkulator: regn ut arbeidsavklaringspenger',
   '/aksjegevinst-skatt-kalkulator/': 'Aksjegevinst Skatt Kalkulator (2026) Beregn Skatt på Aksjer',
@@ -117,9 +115,6 @@ export const titles = {
   '/ufoeretrygd-kalkulator/': 'Uføretrygdkalkulator 2026 Beregn Uføretrygd Gratis',
   '/vanlige-feil-folk-gjor-nar-det-gjelder-lonn-skatt-og-trygd-i-norge/': 'Vanlige feil folk gjør med lønn, skatt og trygd i Norge',
   // pagination: same title as page 1 today
-  '/kategori/okonomi/page/2/': 'Økonomi Kalkulatorer – Side 2',
-  '/kategori/okonomi/page/3/': 'Økonomi Kalkulatorer – Side 3',
-  '/kategori/okonomi/page/4/': 'Økonomi Kalkulatorer – Side 4',
   '/kategori/hus-hjem/page/2/': 'Hus & Hjem Kalkulatorer – Side 2',
   '/kategori/helse-kropp/page/2/': 'Helse kropp – Side 2 - Norskalkulator',
   '/kategori/matematikk/page/2/': 'Matematikk – Side 2 - Norskalkulator',
@@ -127,7 +122,6 @@ export const titles = {
   '/kategori/matematikk/page/4/': 'Matematikk – Side 4 - Norskalkulator',
 };
 
-const okonomi = 'Gratis norske økonomikalkulatorer for lønn, feriepenger, skatt, renter og pensjon. Beregn din privatøkonomi på sekunder.';
 const husHjem = 'Gratis kalkulatorer for norske boligeiere og leietakere: strømkostnader, strømstøtte, oppvarming, vedlikehold og boligverdi.';
 const matte = 'Gratis matematikk-kalkulatorer på nett: hastighet, målestokk, diagonal, grader og radianer, tilfeldige tall og mer.';
 const helse = 'Gratis kalkulatorer for helse og kropp: makspuls, 1RM, vekttap, Cooper-test, BH-størrelse og mer.';
@@ -187,8 +181,6 @@ export const descriptions = {
   '/author/shaikhsohail5900gmail-com/': author,
   ...Object.fromEntries(Array.from({ length: 13 }, (_, i) => [`/author/shaikhsohail5900gmail-com/page/${i + 2}/`, `${author} Side ${i + 2}.`])),
   // broken on WordPress (whole page text, or CSS code)
-  '/kategori/skatt/': 'Skattekalkulatorer for 2026: beregn skatt på lønn, pensjon og formue raskt og enkelt, basert på gjeldende satser.',
-  '/kategori/lan-kreditt/': 'Boliglån, billån og forbrukslån: finn riktig kalkulator, sammenlign annuitetslån og serielån, og se om refinansiering lønner seg.',
   '/solcelle-kalkulator/': 'Test et konkret solcelletilbud: regn ut netto kontantstrøm, tilbakebetalingstid og internrente, inkludert mulig Enova-støtte.',
   // too long or cut off mid-sentence on WordPress
   '/airbnb-skatt-kalkulator/': 'Bruk vår gratis Airbnb Skatt Kalkulator 2026 og beregn estimert skatt på leieinntektene dine, for egen bolig og sekundærbolig.',
@@ -225,7 +217,6 @@ export const descriptions = {
   '/kalkulator-for-diagonalen-til-et-rektangel/': 'Bruk diagonalen kalkulator til å regne ut diagonalen i et rektangel, en kvadrat, en kasse, en terning eller en TV-skjerm.',
   '/kalkulator-for-pythagoras-teorem/': 'Bruk kalkulatoren til å regne ut hypotenusen eller en ukjent katet i en rettvinklet trekant med Pytagoras’ setning.',
   '/kategori/hus-hjem/': husHjem, '/kategori/hus-hjem/page/2/': husHjem + ' Side 2.',
-  '/kategori/okonomi/': okonomi, '/kategori/okonomi/page/2/': okonomi + ' Side 2.', '/kategori/okonomi/page/3/': okonomi + ' Side 3.', '/kategori/okonomi/page/4/': okonomi + ' Side 4.',
   '/kjoregodtgjorelse-kalkulator/': 'Kjøregodtgjørelse kalkulator 2026: skattefri sats 3,50 kr/km for bil. Se total godtgjørelse, skattefri del og trekkpliktig beløp.',
   '/kost-og-losji-kalkulator/': 'Kost og losji kalkulator for pendlere og yrkesreiser. Velg type opphold og losji, og regn ut fradraget med satser for 2026.',
   '/kpa-til-bar/': 'Konverter kPa til bar eller bar til kPa på sekunder. Se formelen og en tabell med vanlige verdier som 220, 250 og 290 kPa.',
