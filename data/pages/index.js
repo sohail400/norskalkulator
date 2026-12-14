@@ -7,5 +7,6 @@ export const dataPages = { [tabelltrekk.slug]: tabelltrekk };
 import okonomi from './kategori-okonomi.js';
 import skatt from './kategori-skatt.js';
 import lanKreditt from './kategori-lan-kreditt.js';
+import husHjem from './kategori-hus-hjem.js';
 
-export const categoryPages = { [okonomi.slug]: okonomi, [skatt.slug]: skatt, [lanKreditt.slug]: lanKreditt };
+export const categoryPages = { [okonomi.slug]: okonomi, [skatt.slug]: skatt, [lanKreditt.slug]: lanKreditt, [husHjem.slug]: husHjem };
