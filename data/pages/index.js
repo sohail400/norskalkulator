@@ -2,3 +2,8 @@
 import tabelltrekk from './tabelltrekk-kalkulator.js';
 
 export const dataPages = { [tabelltrekk.slug]: tabelltrekk };
+
+// Category pages (/kategori/<slug>/, page 1) whose text lives in a data file: pillar pages. Key = category slug.
+import okonomi from './kategori-okonomi.js';
+
+export const categoryPages = { [okonomi.slug]: okonomi };

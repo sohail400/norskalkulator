@@ -11,11 +11,18 @@
 import fs from 'node:fs/promises';
 import * as cheerio from 'cheerio';
 import { titles, descriptions } from '../content/site/seo-overrides.mjs';
-import { dataPages } from '../data/pages/index.js';
+import { dataPages, categoryPages } from '../data/pages/index.js';
+import { getTool } from '../lib/tools.js';
 import { unLazy, unDefer, headTags, visibleText } from './lib/snapshot.mjs';
 
 // pages rewritten at the owner's request: content checked by their own test (tests/tabelltrekk-page.mjs), here only the shell
-const REWRITTEN = new Set(Object.keys(dataPages).map((s) => `/${s}/`));
+const REWRITTEN = new Set([...Object.keys(dataPages).map((s) => `/${s}/`), ...Object.keys(categoryPages).map((s) => `/kategori/${s}/`)]);
+// pages merged into another page (owner approved 2026-12-14): they must 301 to it
+const RETIRED = Object.fromEntries(Object.entries(JSON.parse(await fs.readFile('content/site/retired-pages.json', 'utf8'))).filter(([k]) => k.startsWith('/')));
+const retiredTo = (p) => RETIRED[p] || RETIRED[p + '/'];
+const dropRetired = (xml) => xml.replace(/[ \t]*<url>\s*<loc>https:\/\/norskalkulator\.com([^<]+)<\/loc>[\s\S]*?<\/url>\r?\n?/g, (all, p) => (RETIRED[p] ? '' : all));
+// a link the old category page had to a tool that is now merged, hidden or in another category
+const leftCategory = (cat, l) => { if (retiredTo(l)) return true; const t = getTool(l.slice(1, -1)); return !!t && (t.category !== cat || !!t.hidden); };
 const REDIRECT_TO = JSON.parse(await fs.readFile('content/site/redirect-overrides.json', 'utf8'));
 const BASE = process.argv[2] || 'http://localhost:3000';
 const crawl = JSON.parse(await fs.readFile('baseline/crawl.json', 'utf8')).records;
@@ -79,7 +86,8 @@ await pool(pages, async (r) => {
   const path = new URL(r.url).pathname;
   const res = await get(BASE + path, { redirect: 'manual' });
   const entry = { path, status: res.status, diffs: [] };
-  if (res.status !== 200) entry.diffs.push(`status ${res.status}`);
+  if (RETIRED[path]) { if (res.status !== 301 || new URL(res.headers.get('location'), BASE).pathname !== RETIRED[path]) entry.diffs.push(`merged page: ${res.status} → ${res.headers.get('location')}, want 301 → ${RETIRED[path]}`); }
+  else if (res.status !== 200) entry.diffs.push(`status ${res.status}`);
   else {
     const wpHtml = await fs.readFile(`baseline/html/${r.file}`, 'utf8');
     const newHtml = await res.text();
@@ -97,7 +105,7 @@ await pool(pages, async (r) => {
     // share tags and schema are checked by scripts/audit.mjs; here: no WordPress share tag may be missing
     const keys = (j) => [...new Set(JSON.parse(j).map((x) => JSON.parse(x)).map((x) => x.property || x.name))];
     const haveMeta = new Set(keys(b.meta)); a.meta = ''; b.meta = keys(baseMeta).filter((x) => !haveMeta.has(x)).join(' '); delete a.jsonld;
-    if (REWRITTEN.has(path)) for (const k of ['title', 'description', 'headings', 'mainText', 'links', 'images', 'scripts', 'meta']) delete a[k];
+    if (REWRITTEN.has(path)) for (const k of ['title', 'description', 'headings', 'mainText', 'links', 'images', 'scripts', 'meta', 'prev', 'next']) delete a[k];
     // "Time to read" label of the old text is dropped on rewritten pages
     if (REWRITTEN.has(path)) b.missingHeadTags = b.missingHeadTags.split("; ").filter((k) => !/twitter:(label|data)2/.test(k)).join("; ");
     // links in the old footer must all be in the new one (the blog link now goes straight to the blog, not through its redirect)
@@ -108,8 +116,10 @@ await pool(pages, async (r) => {
       const now = new Set(b.links.split(' '));
       const want = a0.links.split(' ').filter((l) => /^\/[^/?#]+\/$/.test(l) && !deadLinks.has(l));
       for (const k of ['headings', 'mainText', 'links', 'images', 'scripts']) delete a[k];
-      a.lostLinks = ''; b.lostLinks = [...new Set(want)].filter((l) => !now.has(l)).join(' ');
+      a.lostLinks = ''; b.lostLinks = [...new Set(want)].filter((l) => !now.has(l) && !retiredTo(l)).join(' ');
       a.categoryText = categoryText(wpHtml); b.categoryText = categoryText(newHtml, true);
+      // a rewritten category (pillar page): new text; links to tools that moved category, were merged or hidden may go
+      if (REWRITTEN.has(path)) { delete a.categoryText; delete b.categoryText; b.lostLinks = b.lostLinks.split(' ').filter((l) => l && !leftCategory(path.split('/')[2], l)).join(' '); }
     }
     for (const k of Object.keys(a)) if (a[k] !== b[k]) entry.diffs.push(k);
     if (entry.diffs.length) entry.detail = Object.fromEntries(entry.diffs.map((k) => [k, { wp: String(a[k]).slice(0, 300), next: String(b[k]).slice(0, 300) }]));
@@ -131,7 +141,7 @@ async function finalHop(url) {
 await pool(crawl.filter((x) => x.status === 301), async (r) => {
   const u = new URL(r.url);
   if (u.hostname !== 'norskalkulator.com' || u.protocol !== 'https:') return; // host/http variants: Cloudflare settings (Phase 6)
-  const want = REDIRECT_TO[u.pathname] || new URL(r.location, r.url).pathname.replace(/^$/, '/');
+  const want = retiredTo(u.pathname) || REDIRECT_TO[u.pathname] || new URL(r.location, r.url).pathname.replace(/^$/, '/');
   const wantPath = want === '' ? '/' : want;
   const first = await get(BASE + u.pathname, { redirect: 'manual' });
   const got = await finalHop(BASE + u.pathname);
@@ -146,7 +156,7 @@ await pool(crawl.filter((x) => x.status === 301), async (r) => {
 for (const [f, p] of [['robots.txt', '/robots.txt'], ['ads.txt', '/ads.txt'], ['sitemap_index.xml', '/sitemap_index.xml'], ['post-sitemap.xml', '/post-sitemap.xml'], ['page-sitemap.xml', '/page-sitemap.xml'], ['category-sitemap.xml', '/category-sitemap.xml'], ['feed.txt', '/feed/']]) {
   const res = await get(BASE + p);
   // sitemap: only the date of rewritten pages may differ
-  const drop = (t) => [...REWRITTEN].reduce((x, p2) => x.replace(new RegExp(`(${p2}</loc>\\s*<lastmod>)[^<]+`), '$1'), f === 'sitemap_index.xml' ? t.replace(/(post-sitemap\.xml<\/loc>\s*<lastmod>)[^<]+/, '$1') : t);
+  const drop = (t) => [...REWRITTEN].reduce((x, p2) => x.replace(new RegExp(`(${p2}</loc>\\s*<lastmod>)[^<]+`), '$1'), dropRetired(f === 'sitemap_index.xml' ? t.replace(/((post|category)-sitemap\.xml<\/loc>\s*<lastmod>)[^<]+/g, '$1') : t));
   const same = res.status === 200 && drop(Buffer.from(await res.arrayBuffer()).toString('latin1')) === drop((await fs.readFile(`baseline/files/${f}`)).toString('latin1'));
   results.files.push({ path: p, identical: same });
   if (!same) failures.push(`file ${p} differs`);

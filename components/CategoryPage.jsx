@@ -6,8 +6,10 @@ import Shell from './Shell';
 import SeoHead from './SeoHead';
 import Breadcrumb from './Breadcrumb';
 import { ToolCard } from './Cards';
-import { getEntryBySlug } from '@/lib/content';
+import { getEntryBySlug, retired } from '@/lib/content';
 import { getTool, getCategory, toolsIn } from '@/lib/tools';
+import { categoryPages } from '@/data/pages';
+import CategoryPillar from './CategoryPillar';
 
 const clean = (s) => s.replace(/\s+/g, ' ').trim();
 
@@ -25,7 +27,8 @@ export default function CategoryPage({ archive }) {
   const [, base, slug, , page] = archive.path.match(/^\/(kategori|author)\/([^/]+)\/(page\/(\d+)\/)?$/);
   const category = base === 'kategori' ? getCategory(slug) : null;
   const n = Number(page || 1);
-  const listed = $('article .entry-title a').map((_, a) => new URL(a.attribs.href).pathname.split('/')[1]).get();
+  if (base === 'kategori' && n === 1 && categoryPages[slug]) return <CategoryPillar page={categoryPages[slug]} archive={archive} />; // pillar page with its own text
+  const listed = $('article .entry-title a').map((_, a) => new URL(a.attribs.href).pathname.split('/')[1]).get().filter((s) => !retired[`/${s}/`]); // merged pages are gone (they 301)
   const all = category ? toolsIn(slug) : [];
   // page 1: everything in the category (pages moved out of WordPress' list, like the two page-type tools, included)
   const items = category && n === 1 && all.length ? all : listed.map(cardFor);

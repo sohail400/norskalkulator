@@ -146,7 +146,8 @@ for (const [p, html] of pages) {
 for (const t of tools) if (!indexable.has(toolPath(t.slug))) fail('tool-not-a-page', toolPath(t.slug));
 for (const c of allCategories) if (!pages.has(categoryPath(c.slug))) fail('category-not-a-page', categoryPath(c.slug));
 for (const s of [...categories.flatMap((c) => c.top), ...footerTools, ...home.chips.map((c) => c[1])]) if (!getTool(s)) fail('unknown-tool', s);
-for (const f of fs.readdirSync('content/posts')) { const s = f.slice(0, -5); if (!getTool(s) && !/\bcategory-blog\b/.test(fs.readFileSync(`content/posts/${f}`, 'utf8'))) fail('tool-not-in-data', s); }
+const RETIRED = JSON.parse(fs.readFileSync('content/site/retired-pages.json', 'utf8')); // merged pages: 301, not built
+for (const f of fs.readdirSync('content/posts')) { const s = f.slice(0, -5); if (RETIRED[`/${s}/`]) continue; if (!getTool(s) && !/\bcategory-blog\b/.test(fs.readFileSync(`content/posts/${f}`, 'utf8'))) fail('tool-not-in-data', s); }
 if (JSON.stringify(searchIndex()) !== fs.readFileSync(`${OUT}/search-index.json`, 'utf8')) fail('search-index-old', '/search-index.json');
 
 // 2. robots, sitemap, 404

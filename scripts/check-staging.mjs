@@ -14,9 +14,10 @@ const fails = [];
 async function pool(list, fn, size = 10) { const q = [...list]; await Promise.all(Array.from({ length: size }, async () => { while (q.length) await fn(q.shift()); })); }
 async function get(url, opts, tries = 3) { try { return await fetch(url, opts); } catch (e) { if (tries <= 1) throw e; await new Promise((r) => setTimeout(r, 1000)); return get(url, opts, tries - 1); } }
 
+const RETIRED = JSON.parse(await fs.readFile('content/site/retired-pages.json', 'utf8')); // merged pages: they 301 (checked by compare.mjs)
 const entries = [];
 for (const d of ['content/posts', 'content/pages', 'content/archives']) {
-  for (const f of await fs.readdir(d)) entries.push(JSON.parse(await fs.readFile(path.join(d, f), 'utf8')));
+  for (const f of await fs.readdir(d)) { const e = JSON.parse(await fs.readFile(path.join(d, f), 'utf8')); if (!RETIRED[e.path]) entries.push(e); }
 }
 let code = 0, slash = 0, robots = 0;
 await pool(entries, async (e) => {

@@ -9,7 +9,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { applySeo } from './seo-layer.mjs';
-import { dataPages } from '../data/pages/index.js';
+import { dataPages, categoryPages } from '../data/pages/index.js';
+import { retired } from '../lib/content.js';
 import { uiScript, uiScriptPath } from '../lib/ui-script.js';
 import { categories, otherCategories, categoryPath, toolPath } from '../lib/tools.js';
 import { footerTools } from '../data/site.js';
@@ -35,6 +36,7 @@ for (const dir of ['content/posts', 'content/pages', 'content/archives']) {
   for (const f of await fs.readdir(dir).catch(() => [])) {
     if (!f.endsWith('.json')) continue;
     const entry = JSON.parse(await fs.readFile(path.join(dir, f), 'utf8'));
+    if (retired[entry.path]) continue; // merged into another page: not built, 301 (content/site/retired-pages.json)
     const file = path.join(OUT, entry.path, 'index.html');
     let html;
     try { html = await fs.readFile(file, 'utf8'); } catch { problems.push(`missing ${file}`); continue; }
@@ -73,6 +75,23 @@ for (const page of Object.values(dataPages)) {
   await fs.writeFile(f, xml.replace(re, (_, a) => a + utc(page.updated)));
   const g = path.join(OUT, 'sitemap_index.xml');
   await fs.writeFile(g, (await fs.readFile(g, 'utf8')).replace(/(post-sitemap\.xml<\/loc>\s*<lastmod>)([^<]+)/, (_, a, old) => a + (new Date(old) > new Date(page.updated) ? old : utc(page.updated))));
+}
+// category pages with their own data file (data/pages/kategori-*.js): same, in category-sitemap.xml
+for (const page of Object.values(categoryPages)) {
+  const f = path.join(OUT, 'category-sitemap.xml');
+  const xml = await fs.readFile(f, 'utf8');
+  const re = new RegExp(`(<loc>https://norskalkulator\\.com/kategori/${page.slug}/</loc>\\s*<lastmod>)[^<]+`);
+  if (!re.test(xml)) { problems.push(`kategori/${page.slug} is not in category-sitemap.xml`); continue; }
+  await fs.writeFile(f, xml.replace(re, (_, a) => a + utc(page.updated)));
+  const g = path.join(OUT, 'sitemap_index.xml');
+  await fs.writeFile(g, (await fs.readFile(g, 'utf8')).replace(/(category-sitemap\.xml<\/loc>\s*<lastmod>)([^<]+)/, (_, a, old) => a + (new Date(old) > new Date(page.updated) ? old : utc(page.updated))));
+}
+// merged pages (content/site/retired-pages.json) leave the sitemaps: they 301 now
+for (const name of ['post-sitemap.xml', 'page-sitemap.xml', 'category-sitemap.xml']) {
+  const f = path.join(OUT, name);
+  const xml = await fs.readFile(f, 'utf8');
+  const out = xml.replace(/[ \t]*<url>\s*<loc>https:\/\/norskalkulator\.com([^<]+)<\/loc>[\s\S]*?<\/url>\r?\n?/g, (all, p) => (retired[p] ? '' : all));
+  if (out !== xml) await fs.writeFile(f, out);
 }
 // 404 page
 const nf = path.join(OUT, '404.html');

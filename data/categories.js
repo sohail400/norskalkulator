@@ -1,7 +1,7 @@
 // The categories, with their existing URLs at /kategori/<slug>/ (never change a slug: the pages are in Google).
 // top = the five tools shown in the "Kategorier" menu: the ones with most clicks in Search Console, then best known.
 export const categories = [
-  { slug: 'okonomi', name: 'Økonomi', icon: 'coin', blurb: 'Lønn, budsjett, sparing', top: ['feriepengekalkulator', 'lonnskalkulator', 'taxi-pris-kalkulator', 'klarna-delbetaling-kalkulator', 'ansiennitet-kalkulator'] },
+  { slug: 'okonomi', name: 'Økonomi', icon: 'coin', blurb: 'Lønn, budsjett, sparing', top: ['feriepengekalkulator', 'lonnskalkulator', 'hoeyrentekonto-kalkulator', 'klarna-delbetaling-kalkulator', 'ansiennitet-kalkulator'] },
   { slug: 'skatt', name: 'Skatt', icon: 'tax', blurb: 'Tabelltrekk, formue, gevinst', top: ['tabelltrekk-kalkulator', 'skattekalkulator', 'skattekalkulator-pensjonist', 'ufoeretrygd-kalkulator', 'formuesskatt-kalkulator'] },
   { slug: 'lan-kreditt', name: 'Lån og kreditt', short: 'Lån', icon: 'loan', blurb: 'Boliglån, billån, refinansiering', top: ['refinansiere-kalkulator', 'lanekasse-kalkulator', 'billan-kalkulator', 'leasing-kalkulator', 'egenkapital-kalkulator'] },
   { slug: 'hus-hjem', name: 'Hus og hjem', icon: 'home', blurb: 'Areal, maling, strøm', top: ['h-bjelke-kalkulator', 'trappekalkulator', 'downlights-kalkulator', 'kubikk-til-tonn-kalkulator', 'ipe-bjelke-kalkulator'] },
