@@ -8,7 +8,7 @@ export const footerTools = ['tabelltrekk-kalkulator', 'trappekalkulator', 'h-bje
 
 export const legalLinks = [['Om oss', '/om-oss/'], ['Kontakt', '/kontakt-oss/'], ['Ansvarsfraskrivelse', '/ansvarsfraskrivelse/'], ['Personvernerklæring', '/personvernerklaering/'], ['Vilkår', '/vilkar-og-betingelser/'], ['Informasjonskapsler', '/informasjonskapsler/']];
 
-export const social = [['LinkedIn', 'http://www.linkedin.com/in/sohail-shaikh29'], ['X (Twitter)', 'https://x.com/SohailS95519135'], ['Buy Me a Coffee', 'https://buymeacoffee.com/sohailshaikh'], ['DEV Community', 'https://dev.to/sohail_shaikh_3caceea9fc9']];
+export const social = [['LinkedIn', 'https://www.linkedin.com/in/sohail-shaikh29'], ['X (Twitter)', 'https://x.com/SohailS95519135'], ['Buy Me a Coffee', 'https://buymeacoffee.com/sohailshaikh'], ['DEV Community', 'https://dev.to/sohail_shaikh_3caceea9fc9']];
 export const email = 'Shaikhsohail5900@gmail.com';
 
 export const footerText = 'Norges kalkulatorer for skatt, lønn og sparing. Beregn nøyaktig på sekunder – helt gratis, ingen registrering.';

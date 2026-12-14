@@ -112,6 +112,8 @@ export function applySeo(html, p, entry) {
 
   // ---- empty links WordPress left in the text (no words, no image): invisible, so hidden from screen readers and the keyboard
   $('main a[href]').each((_, e) => { if (!$(e).text().trim() && !$(e).find('img, svg').length && !e.attribs['aria-label'] && !e.attribs['aria-hidden']) addAttr(e, 'aria-hidden="true" tabindex="-1"'); });
+  // ---- the author box links to LinkedIn over http: https (owner's request 2026-12-14)
+  $('a[href^="http://www.linkedin.com/"], a[href^="http://linkedin.com/"]').each((_, e) => setAttr(e, 'href', e.attribs.href.replace(/^http:/, 'https:')));
 
   // ---- inputs without a label get the visible text next to them as aria-label
   const labelled = (e) => { const a = e.attribs; return a['aria-label']?.trim() || a['aria-labelledby'] || a.title?.trim() || $(e).closest('label').text().trim() || (a.id && $('label').filter((_, l) => l.attribs.for === a.id).length); }; // an empty <label for> is filled in by the calculator itself
@@ -134,7 +136,7 @@ export function applySeo(html, p, entry) {
   const docsOut = docs.map((d) => {
     const nodes = listOf(d).filter((n) => {
       if (n['@id'] === `${ORIGIN}/#person`) { n['@type'] = 'Organization'; n.url ||= `${ORIGIN}/`; }
-      if (Array.isArray(n.sameAs)) n.sameAs = n.sameAs.map((u) => u.replace('https://twitter.com/https://x.com/', 'https://x.com/'));
+      if (Array.isArray(n.sameAs)) n.sameAs = n.sameAs.map((u) => u.replace('https://twitter.com/https://x.com/', 'https://x.com/').replace(/^http:\/\/(www\.)?linkedin\.com\//, 'https://www.linkedin.com/'));
       if (n.review || n.aggregateRating) { delete n.review; delete n.aggregateRating; }
       if (['Article', 'BlogPosting', 'NewsArticle'].some((t) => has(n, t)) && !n.image && og?.url) n.image = og.url; // Google needs an image for an article
       if (PAGE.some((t) => has(n, t))) {
