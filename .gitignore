@@ -24,3 +24,5 @@ tests/golden/*.log
 audit/last-audit.json
 audit/mobile-a11y.json
 public/search-index.json
+tests/calc-layout.json
+tests/calc-diff.json
