@@ -11,6 +11,8 @@ import { getTool, getCategory, toolsIn, toolPath, categoryPath } from '@/lib/too
 const ORIGIN = 'https://norskalkulator.com';
 const Html = ({ as: Tag = 'div', html, ...p }) => <Tag {...p} dangerouslySetInnerHTML={{ __html: html }} />;
 const id = (s) => s.toLowerCase().replace(/å/g, 'a').replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// no line break inside a number like 1 900 000
+const nb = (s) => s.replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0');
 const date = (d) => new Date(d).toLocaleDateString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Oslo' });
 
 /** The tools of each group, in A–Å order; every listed tool of the category must be in a group. */
@@ -54,7 +56,7 @@ function buildHead(page, archive, groups) {
 }
 
 // text blocks, FAQ and sources: the same look as on the data-file tool pages (data/calculators/tool-page.css)
-const CSS = '.nk-faq{border-top:1px solid #e5e9f0;padding:18px 0}.nk-faq h3{margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-0.02em;line-height:1.35;color:#14213d}.nk-faq p,.nk-text p{margin:0 0 14px}.nk-prose :is(.nk-text,.nk-sources) a{color:#1e5eff;text-decoration:underline;text-underline-offset:3px}.nk-sources{list-style:disc;padding-left:24px}.nk-sources a{display:inline-block;padding:10px 0}';
+const CSS = '.nk-faq{border-top:1px solid #e5e9f0;padding:18px 0}.nk-faq h3{margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-0.02em;line-height:1.35;color:#14213d}.nk-faq p,.nk-text p{margin:0 0 14px}.nk-prose :is(.nk-text,.nk-sources) a{color:#1e5eff;text-decoration:underline;text-underline-offset:3px}.nk-sources{list-style:disc;padding-left:24px}.nk-sources a{display:inline-block;padding:10px 0}.nk-text table{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:16px}.nk-text caption{text-align:left;font-size:15px;color:#5b6580;padding-bottom:8px}.nk-text :is(th,td){border-bottom:1px solid #e5e9f0;padding:10px 8px;text-align:left}.nk-text thead th{color:#14213d}';
 const grid = 'nk-tools tw:mt-5 tw:grid tw:sm:grid-cols-2 tw:lg:grid-cols-3 tw:gap-4';
 const h2 = 'tw:text-[24px] tw:md:text-[28px] tw:leading-tight tw:font-extrabold tw:tracking-tight tw:text-ink';
 
@@ -88,7 +90,7 @@ export default function CategoryPillar({ page, archive }) {
         </div>
         <div className="nk-prose nk-category-text tw:max-w-[760px] tw:mt-12">
           <style dangerouslySetInnerHTML={{ __html: CSS }} />
-          {page.sections.map((s) => <Fragment key={s.h2}><h2 id={id(s.h2)}>{s.h2}</h2><Html className="nk-text" html={s.html} /></Fragment>)}
+          {page.sections.map((s) => <Fragment key={s.h2}><h2 id={id(s.h2)}>{s.h2}</h2><Html className="nk-text" html={nb(s.html)} /></Fragment>)}
           <h2 id={id(page.faqTitle)}>{page.faqTitle}</h2>
           {page.faqs.map((f) => <div key={f.q} className="nk-faq"><h3>{f.q}</h3><p>{f.a}</p></div>)}
           <h2 id="kilder">Kilder</h2>
