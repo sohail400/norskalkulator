@@ -22,10 +22,9 @@ let code = 0, slash = 0, robots = 0;
 await pool(entries, async (e) => {
   const res = await get(BASE + e.path);
   const html = await res.text();
-  const inner = (e.articleHtml ?? e.mainHtml);
-  // the outer <article> tag is re-created by React (attribute order), so compare what is inside it
-  const body = e.articleHtml ? inner.slice(inner.indexOf('>') + 1, inner.lastIndexOf('</')) : inner;
-  if (html.includes(body)) code++; else fails.push(`content not byte-identical: ${e.path}`);
+  // the page as built and tested locally (run `npm run build` on the same commit first)
+  const built = await fs.readFile(path.join('out', e.path, 'index.html'), 'utf8');
+  if (html === built) code++; else fails.push(`page differs from the local build: ${e.path}`);
   const tag = /noindex/.test(res.headers.get('x-robots-tag') || '');
   if (tag === isStaging) robots++; else fails.push(`X-Robots-Tag ${tag ? 'present' : 'missing'}: ${e.path}`);
   if (e.path === '/') { slash++; return; }
@@ -44,7 +43,7 @@ await pool(files, async (f) => {
   if (r.status === 200 && Buffer.compare(Buffer.from(await r.arrayBuffer()), await fs.readFile(f)) === 0) ok++;
   else fails.push(`file ${url}: ${r.status}`);
 });
-console.log(`content byte-identical: ${code}/${entries.length}`);
+console.log(`pages identical to the tested build: ${code}/${entries.length}`);
 console.log(`no-slash → 301: ${slash}/${entries.length}`);
 console.log(`X-Robots-Tag noindex ${isStaging ? 'present (staging)' : 'absent (live)'}: ${robots}/${entries.length}`);
 console.log(`images/CSS/JS files identical: ${ok}/${files.length}`);

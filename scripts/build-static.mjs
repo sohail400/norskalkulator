@@ -34,13 +34,17 @@ for (const p of ['/post_tag-sitemap.xml', '/kategori/hus-hjem/page/3/', '/duggpu
 
 // Never redirect a URL that is a real page.
 const pages = new Set(crawl.filter((r) => r.status === 200).map((r) => new URL(r.url).pathname));
+// 3b. old variants of one page go to that page instead of the homepage (requested by the owner 2026-12-14)
+const TO = JSON.parse(await fs.readFile('content/site/redirect-overrides.json', 'utf8'));
+for (const p of Object.keys(TO)) sources.add(p);
 const lines = [];
 for (const src of [...sources].sort()) {
   if (pages.has(src)) throw new Error(`refusing to redirect a live page: ${src}`);
   // Cloudflare only matches percent-codes in capitals (%C2%A7, not %c2%a7); tested with wrangler dev 2026-12-13
   const p = src.replace(/%[0-9a-f]{2}/gi, (c) => c.toUpperCase());
-  lines.push(`${p} / 301`);
-  if (p.endsWith('/') && p !== '/') lines.push(`${p.slice(0, -1)} / 301`); // WordPress: no-slash → slash → home
+  const to = TO[src] || '/';
+  lines.push(`${p} ${to} 301`);
+  if (p.endsWith('/') && p !== '/') lines.push(`${p.slice(0, -1)} ${to} 301`); // WordPress: no-slash → slash → home
 }
 // 4. every page without its trailing slash → with slash, 301 as on WordPress (Cloudflare's own redirect is 307)
 for (const p of [...pages].sort()) if (p !== '/' && p.endsWith('/')) lines.push(`${p.slice(0, -1)} ${p} 301`);
@@ -71,6 +75,10 @@ await fs.writeFile('public/_headers', [
   '  Cache-Control: public, max-age=31536000, immutable',
   '/css/*',
   '  Cache-Control: public, max-age=31536000, immutable',
+  '',
+  '# Images and theme scripts: a changed file needs a new name, as browsers keep the old one for a year',
+  '/wp-content/*',
+  '  Cache-Control: public, max-age=31536000',
   '',
 ].join('\n'));
 

@@ -480,3 +480,20 @@ Requested by the owner after launch. URLs, article text, calculator code and the
 Kept on purpose: noindex pages and sitemaps as on WordPress (robots.txt points to `sitemap_index.xml`; `/sitemap.xml` redirects there), links that go through redirects, `/page/2/` (a copy of the homepage) with its canonical to `/`. Accepted cases with reasons: `content/site/audit-exceptions.json`.
 
 Checks: `scripts/audit.mjs` runs after every build and fails it on any error. `tests/mobile-a11y.mjs` (real browser, by hand) covers scroll, tap size, contrast and layout shift.
+
+## 19. PageSpeed follow-up (2026-12-14)
+Owner's PageSpeed run on the homepage after §18: mobile 94 (FCP 1.1 s, LCP 1.1 s, TBT 290 ms, CLS 0.008).
+- **Changed:** each page's CSS is inside the HTML (`#nk-css`, postbuild step 6) instead of a separate blocking file. Local test with slow phone settings, median of 5: first paint 1.44 s → 0.93 s. Files under `/wp-content/` are cached for a year.
+- **Not ours:** forced reflow, unused and legacy JavaScript and most of the blocking time come from the Google tag and AdSense scripts.
+- **Tried, not used:** `content-visibility` on off-screen sections: no clear gain, and it could change where Auto Ads appear.
+
+## 20. /tabelltrekk-kalkulator/ rewritten (2026-12-14)
+Requested by the owner; the only page whose text differs from WordPress. URL unchanged.
+
+Errors found in the WordPress text: an AI note ("har jeg ikke bekreftet"), an English "Pro Tip", trygdeavgift 7,8 % and 7,6 % on the same page, top trinnskatt 17,6 % (correct 17,8 %), tabell 8000 explained as prosenttrekk, 8220 called the highest table (8400 is), a link whose address was a sentence, words without æ/ø/å, no amounts.
+
+- Maths moved unchanged to `lib/tabelltrekk.js`; equal to Skatteetaten's 2026 tables for 30 597 amounts in 16 tables and to the original calculator for 24 112.
+- New text, 2 examples, table of 78 amounts, 5 FAQs, official sources, 6 related cards (was 14), no tag links (they only redirected).
+- Schema: WebPage + FAQPage, BreadcrumbList, WebApplication without rating.
+- 7 old address variants redirect to the page (6 went to the homepage, `/feed/` gave 404). `/?p=1489` cannot be redirected with static files and shows the homepage.
+- Skatteetaten has published the 2027 tables: rates and texts need an update for January.

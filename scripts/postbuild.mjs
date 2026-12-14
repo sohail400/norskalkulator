@@ -10,6 +10,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { applySeo } from './seo-layer.mjs';
+import { dataPages } from '../data/pages/index.js';
 
 const OUT = 'out';
 const CSS = JSON.parse(await fs.readFile('content/site/css.json', 'utf8'));
@@ -18,8 +19,20 @@ const CSS = JSON.parse(await fs.readFile('content/site/css.json', 'utf8'));
 function addCss(html, hash, file) {
   if (!hash) { problems.push(`no CSS mapped for ${file}`); return html; }
   const tag = `<link rel="stylesheet" href="/css/${hash}.css"/>`;
-  if (html.includes(tag)) return html;
+  if (html.includes(tag) || html.includes('id="nk-css"')) return html;
   return html.replace(/<meta charSet="utf-8"\/>/i, (m) => m + tag);
+}
+// 6. that CSS inside the page instead of as a separate file: nothing blocks the first paint (audit/REPORT.md §19)
+const cssText = new Map();
+async function inlineCss(html) {
+  const m = html.match(/<link rel="stylesheet" href="\/css\/(\w+)\.css"\/>/);
+  if (!m) return html;
+  if (!cssText.has(m[1])) {
+    const css = await fs.readFile(`public/css/${m[1]}.css`, 'utf8');
+    if (/<\/style/i.test(css)) throw new Error(`/css/${m[1]}.css cannot be inlined`);
+    cssText.set(m[1], css);
+  }
+  return html.replace(m[0], () => `<style id="nk-css">${cssText.get(m[1])}</style>`);
 }
 let updated = 0;
 const problems = [];
@@ -62,14 +75,25 @@ for (const dir of ['content/posts', 'content/pages', 'content/archives']) {
       try { html = applySeo(html, entry.path, entry); } catch (e) { problems.push(`seo layer failed for ${file}: ${e.message}`); }
     }
 
-    await fs.writeFile(file, html);
+    await fs.writeFile(file, await inlineCss(html));
     updated++;
   }
+}
+// 7. sitemap: pages with their own data file get the date their content last changed
+const utc = (d) => new Date(d).toISOString().replace('.000Z', '+00:00');
+for (const page of Object.values(dataPages)) {
+  const f = path.join(OUT, 'post-sitemap.xml');
+  const xml = await fs.readFile(f, 'utf8');
+  const re = new RegExp(`(<loc>https://norskalkulator\\.com/${page.slug}/</loc>\\s*<lastmod>)[^<]+`);
+  if (!re.test(xml)) { problems.push(`${page.slug} is not in post-sitemap.xml`); continue; }
+  await fs.writeFile(f, xml.replace(re, (_, a) => a + utc(page.updated)));
+  const g = path.join(OUT, 'sitemap_index.xml');
+  await fs.writeFile(g, (await fs.readFile(g, 'utf8')).replace(/(post-sitemap\.xml<\/loc>\s*<lastmod>)([^<]+)/, (_, a, old) => a + (new Date(old) > new Date(page.updated) ? old : utc(page.updated))));
 }
 // 404 page: same CSS as the homepage
 const nf = path.join(OUT, '404.html');
 const strip = (h) => h.replace(/<script[^>]*src="\/_next\/[^>]*><\/script>/g, '').replace(/<link[^>]*href="\/_next\/[^>]*>/g, '').replace(/<script>(\(self\.__next_f|self\.__next_f|\(globalThis\["TURBOPACK"\])[\s\S]*?<\/script>/g, '');
-await fs.writeFile(nf, strip(addCss(await fs.readFile(nf, 'utf8'), CSS['/'], nf)));
+await fs.writeFile(nf, await inlineCss(strip(addCss(await fs.readFile(nf, 'utf8'), CSS['/'], nf))));
 console.log(`postbuild: body tag, menu state and CSS set on ${updated} pages (+ 404)`);
 if (problems.length) { console.error('postbuild problems:\n' + problems.join('\n')); process.exitCode = 1; }
 

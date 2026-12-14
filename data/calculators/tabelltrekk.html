@@ -1,0 +1,78 @@
+<div class="tax-calculator">
+  <div class="calculator-grid">
+    <!-- left column: inputs -->
+    <div class="input-panel">
+      <h2>Beregn tabelltrekk 2026</h2>
+
+      <div class="input-group">
+        <label for="monthlySalary">Månedslønn (brutto, kr)</label>
+        <input type="number" id="monthlySalary" value="45000" step="1000" min="0" inputmode="numeric">
+      </div>
+
+      <div class="input-group">
+        <label for="categorySelect">Tabellkategori</label>
+        <select id="categorySelect">
+          <option value="standard">Standardtabeller 2026 (8000–8400)</option>
+          <option value="tillegg">Tilleggstabeller 2026 (9010–9400)</option>
+          <option value="spesial">Spesialtabeller (trygdeavgift)</option>
+          <option value="sjømann">Sjømannstabeller (0100, 0101)</option>
+          <option value="utgått">Utgåtte tabeller (7100–7119)</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="tableNumberSelect">Tabellnummer</label>
+        <select id="tableNumberSelect"></select>
+        <div id="tableDescription" class="table-badge"></div>
+      </div>
+
+      <div id="warningMessage" class="warning-message" style="display: none;"></div>
+    </div>
+
+    <!-- right column: results -->
+    <div class="result-panel" id="resultPanel">
+      <div class="effective-rate-badge" id="effectiveRateBadge">Effektiv skatt: —</div>
+
+      <div class="result-card">
+        <div class="result-label">MÅNEDLIG SKATTETREKK</div>
+        <div class="result-value" id="monthlyTax">— kr</div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-label">NETTO UTBETALT PER MÅNED</div>
+        <div class="result-value" id="netMonthly">— kr</div>
+      </div>
+
+      <div class="inline-stats">
+        <div class="stat-block">
+          <div class="stat-label">ÅRLIG BRUTTO</div>
+          <div class="stat-number" id="annualGross">— kr</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">ÅRLIG NETTO</div>
+          <div class="stat-number" id="annualNet">— kr</div>
+        </div>
+      </div>
+
+      <div class="divider-light"></div>
+
+      <div class="inline-stats">
+        <div class="stat-block">
+          <div class="stat-label">Brutto per måned</div>
+          <div class="stat-number" id="bruttoMnd">— kr</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">Skattetrekk</div>
+          <div class="stat-number" id="taxAmountMnd">— kr</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">Netto utbetalt</div>
+          <div class="stat-number" id="nettoMnd">— kr</div>
+        </div>
+      </div>
+      <div class="info-footer">
+        Regner som Skatteetatens trekktabeller for 2026. Trekket er et forskudd. Endelig skatt får du i skatteoppgjøret.
+      </div>
+    </div>
+  </div>
+</div>

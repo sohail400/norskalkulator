@@ -48,7 +48,6 @@ export const titles = {
   '/snoelastkalkulator/': 'Snølast kalkulator: snølast på tak Etter NS-EN 1991-1-3',
   '/stroemstoette-kalkulator/': 'Strømstøtte Kalkulator 2026 Strømstøtte og Norgespris',
   '/stromforbruk-kalkulator/': 'Strømforbruk Kalkulator 2026 Forbruk og Kostnad Per Apparat',
-  '/tabelltrekk-kalkulator/': 'Tabelltrekk kalkulator måned 2026 Nettolønn, 8000–8230',
   '/trinnskattekalkulator/': 'Trinnskattekalkulator 2026 Beregn Trinnskatt Gratis',
   '/tv-storrelse-kalkulator/': 'TV Størrelse Kalkulator 55, 65, 43 Tommer i CM',
   '/ufoeretrygd-kalkulator/': 'Uføretrygdkalkulator 2026 Beregn Uføretrygd Gratis',

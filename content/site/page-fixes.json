@@ -137,7 +137,8 @@
   "contrast": {
    "html #page div.ofk2-field > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover) > span.ofk2-hint": "color:rgb(106,117,133)",
    "html #page div.ofk2-field > span.ofk2-help": "color:rgb(106,117,133)",
-   "html #page span.ofk2-breakdown-numbers > span.ofk2-breakdown-pct": "color:rgb(101,111,126)"
+   "html #page span.ofk2-breakdown-numbers > span.ofk2-breakdown-pct": "color:rgb(101,111,126)",
+   "html #page #ofk2-results > p.ofk2-note": "color:rgb(106,117,133)"
   }
  },
  "/egenkapital-kalkulator/": {

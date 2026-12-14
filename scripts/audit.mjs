@@ -95,6 +95,7 @@ for (const [p, html] of pages) {
   if (/\bcategory-blog\b/.test($('article.post').first().attr('class') || '') && p !== '/kategori/blog/' && p.split('/').length === 3 && !nodes.some((n) => is(n, 'Article') || is(n, 'BlogPosting'))) fail('schema-article', p);
 
   // 5. speed
+  $('head link[rel="stylesheet"]').each((_, l) => fail('css-render-blocking', p, l.attribs.href));
   $('script[src]').each((_, s) => { if (s.attribs.async === undefined && s.attribs.defer === undefined && s.attribs.type !== 'module') fail('script-render-blocking', p, s.attribs.src); });
   if (/\/_next\/static\//.test(html)) fail('unused-framework-js', p);
   $('link[href*="fonts.googleapis"], link[href*="fonts.gstatic"]').each((_, l) => fail('font-not-self-hosted', p, l.attribs.href));

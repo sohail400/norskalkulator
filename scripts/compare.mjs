@@ -10,8 +10,12 @@
 import fs from 'node:fs/promises';
 import * as cheerio from 'cheerio';
 import { titles, descriptions } from '../content/site/seo-overrides.mjs';
+import { dataPages } from '../data/pages/index.js';
 import { unLazy, unDefer, headTags, visibleText } from './lib/snapshot.mjs';
 
+// pages rewritten at the owner's request: content checked by their own test (tests/tabelltrekk-page.mjs), here only the shell
+const REWRITTEN = new Set(Object.keys(dataPages).map((s) => `/${s}/`));
+const REDIRECT_TO = JSON.parse(await fs.readFile('content/site/redirect-overrides.json', 'utf8'));
 const BASE = process.argv[2] || 'http://localhost:3000';
 const crawl = JSON.parse(await fs.readFile('baseline/crawl.json', 'utf8')).records;
 const results = { pages: [], redirects: [], files: [] };
@@ -80,6 +84,9 @@ await pool(pages, async (r) => {
     // share tags and schema are checked by scripts/audit.mjs; here: no WordPress share tag may be missing
     const keys = (j) => [...new Set(JSON.parse(j).map((x) => JSON.parse(x)).map((x) => x.property || x.name))];
     const haveMeta = new Set(keys(b.meta)); a.meta = ''; b.meta = keys(baseMeta).filter((x) => !haveMeta.has(x)).join(' '); delete a.jsonld;
+    if (REWRITTEN.has(path)) for (const k of ['title', 'description', 'headings', 'mainText', 'links', 'images', 'scripts', 'meta']) delete a[k];
+    // "Time to read" label of the old text is dropped on rewritten pages
+    if (REWRITTEN.has(path)) b.missingHeadTags = b.missingHeadTags.split("; ").filter((k) => !/twitter:(label|data)2/.test(k)).join("; ");
     for (const k of Object.keys(a)) if (a[k] !== b[k]) entry.diffs.push(k);
     if (entry.diffs.length) entry.detail = Object.fromEntries(entry.diffs.map((k) => [k, { wp: String(a[k]).slice(0, 300), next: String(b[k]).slice(0, 300) }]));
   }
@@ -100,7 +107,7 @@ async function finalHop(url) {
 await pool(crawl.filter((x) => x.status === 301), async (r) => {
   const u = new URL(r.url);
   if (u.hostname !== 'norskalkulator.com' || u.protocol !== 'https:') return; // host/http variants: Cloudflare settings (Phase 6)
-  const want = new URL(r.location, r.url).pathname.replace(/^$/, '/');
+  const want = REDIRECT_TO[u.pathname] || new URL(r.location, r.url).pathname.replace(/^$/, '/');
   const wantPath = want === '' ? '/' : want;
   const first = await get(BASE + u.pathname, { redirect: 'manual' });
   const got = await finalHop(BASE + u.pathname);
@@ -114,7 +121,9 @@ await pool(crawl.filter((x) => x.status === 301), async (r) => {
 // ---- files
 for (const [f, p] of [['robots.txt', '/robots.txt'], ['ads.txt', '/ads.txt'], ['sitemap_index.xml', '/sitemap_index.xml'], ['post-sitemap.xml', '/post-sitemap.xml'], ['page-sitemap.xml', '/page-sitemap.xml'], ['category-sitemap.xml', '/category-sitemap.xml'], ['feed.txt', '/feed/']]) {
   const res = await get(BASE + p);
-  const same = res.status === 200 && Buffer.compare(Buffer.from(await res.arrayBuffer()), await fs.readFile(`baseline/files/${f}`)) === 0;
+  // sitemap: only the date of rewritten pages may differ
+  const drop = (t) => [...REWRITTEN].reduce((x, p2) => x.replace(new RegExp(`(${p2}</loc>\\s*<lastmod>)[^<]+`), '$1'), f === 'sitemap_index.xml' ? t.replace(/(post-sitemap\.xml<\/loc>\s*<lastmod>)[^<]+/, '$1') : t);
+  const same = res.status === 200 && drop(Buffer.from(await res.arrayBuffer()).toString('latin1')) === drop((await fs.readFile(`baseline/files/${f}`)).toString('latin1'));
   results.files.push({ path: p, identical: same });
   if (!same) failures.push(`file ${p} differs`);
 }
