@@ -521,3 +521,20 @@ Requested by the owner, with the wish that no WordPress look remains on the home
 - An Auto Ad inside the sticky header stayed on the screen: now only `.nk-bar` sticks, and it stops sticking if an ad lands inside it.
 - PageSpeed mobile on `/tabelltrekk-kalkulator/`: 92 (FCP and LCP 2.7 s). Cause: Chrome holds the first paint until a preloaded font has arrived. Font preload removed; local test on a slow phone line: FCP 3.0 → 0.8 s, LCP 3.0 → 1.4 s, no extra layout shift. **Never preload the font again.**
 - Cache lifetimes, legacy and unused JavaScript in PageSpeed come from Google's and Ahrefs' scripts.
+
+## 22. Speed on every page type (2026-12-14, branch `speed`, not live yet)
+PageSpeed Insights, mobile, on the live site **before** this change:
+
+| Page | Performance | LCP | CLS | TBT |
+|---|---|---|---|---|
+| `/` | 100 | 0.9 s | 0.027 | 10 ms |
+| `/kategori/skatt/` | 100 (accessibility 98) | 0.9 s | 0.013 | 10 ms |
+| `/tommermannskledning-kalkulator/` | 99 (best practices 81, ad scripts) | 0.9 s | 0.001 | 120 ms |
+| `/tabelltrekk-kalkulator/` | 100 | 0.9 s | 0.014 | 10 ms |
+| `/foreldrepenger-i-norge/` (post with photo) | 90 (best practices 96, ad script) | 3.5 s | 0 | 70 ms |
+
+Changes (no URL, text or calculator code changed):
+- Photo at the top of 21 posts: loaded first instead of lazily, and at the width of the column.
+- Google tag, AdSense and Ahrefs start after the page has loaded, one after another. Same ids, keys and settings.
+- Stand-in fonts per weight with the width of Inter, and room kept for the results of `/taco-kalkulator/` and `/folt-temperatur-kalkulator/`. Before: 5 pages could shift more than 0.1 on a phone with a late font (`tests/layout-shift.mjs`).
+- Headings that skip a level get `aria-level`; the logo's label matches its visible text.

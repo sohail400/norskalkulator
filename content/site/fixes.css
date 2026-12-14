@@ -15,3 +15,6 @@
   .entry-content button { min-width: 44px; }
   .entry-content summary { padding-top: 10px; padding-bottom: 10px; }
 }
+/* these two calculators show their result box a moment after loading: its room is kept, so the text below does not move */
+#tk-wrap { min-height: 1170px } #ft-calc-wrap { min-height: 1460px }
+@media (min-width: 600px) { #tk-wrap { min-height: 1035px } #ft-calc-wrap { min-height: 1260px } }

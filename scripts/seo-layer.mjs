@@ -69,6 +69,15 @@ export function applySeo(html, p, entry) {
     if (e.attribs.class) setAttr(e, 'class', `${e.attribs.class} nk-was-h1`); else addAttr(e, 'class="nk-was-h1"');
   });
 
+  // ---- headings that skip a level (h2 followed by h4) tell screen readers the right level; tag and look stay
+  let level = 0;
+  $('h1, h2, h3, h4, h5, h6').each((i, e) => {
+    const own = i && e.tagName === 'h1' ? 2 : +e.tagName[1];
+    const now = level && own > level + 1 ? level + 1 : own;
+    if (now !== own && !e.attribs['aria-level'] && !e.attribs.role) addAttr(e, `aria-level="${now}"`);
+    level = now;
+  });
+
   // ---- "last updated" date, shown by components/layouts/ToolLayout.jsx
   const time = $('article.post .entry-header time.entry-date').first();
 
@@ -77,17 +86,24 @@ export function applySeo(html, p, entry) {
   $('.rank-math-total-wrapper').each((_, e) => cut(e));
 
   // ---- images: https, size (no layout shift), lazy, WebP with the original as fallback
+  // The photo at the top of an article is the largest thing on the screen: loaded first, not lazily.
+  const photo = $('article .featured-image img').first()[0];
+  // WordPress says "as wide as the window"; the text column is at most 832 px wide
+  const fit = (sizes) => sizes && sizes.replace(/^\(max-width: (\d+)px\) 100vw, \1px$/, (all, w) => (+w > 832 ? '(max-width: 872px) calc(100vw - 40px), 832px' : all));
   $('img').each((_, e) => {
     const src = e.attribs.src || '';
+    const sizes = fit(e.attribs.sizes);
+    if (sizes !== e.attribs.sizes) setAttr(e, 'sizes', sizes);
+    if (e === photo) { if (e.attribs.loading) edits.push([loc(e).attrs.loading.startOffset, loc(e).attrs.loading.endOffset, '']); if (!e.attribs.fetchpriority) addAttr(e, 'fetchpriority="high"'); }
     const size = IMAGES[localPath(src)];
     if (/^http:\/\/norskalkulator\.com/.test(src)) setAttr(e, 'src', src.replace('http:', 'https:'));
     if (size && !(e.attribs.width && e.attribs.height)) { setAttr(e, 'width', size.w); setAttr(e, 'height', size.h); }
-    if ($(e).closest('main, .site-footer').length && !e.attribs.loading && e.attribs.fetchpriority !== 'high') addAttr(e, 'loading="lazy"');
+    if ($(e).closest('main, .site-footer').length && e !== photo && !e.attribs.loading && e.attribs.fetchpriority !== 'high') addAttr(e, 'loading="lazy"');
     const set = e.attribs.srcset ? e.attribs.srcset.split(/,\s+/).map((x) => x.trim().split(/\s+/)) : [[src, '']];
     if (set.every(([u]) => IMAGES[localPath(u)]?.webp) && !$(e).parent('picture').length) {
       const l = loc(e);
       const srcset = set.map(([u, w]) => `${encodeURI(localPath(u))}.webp${w ? ' ' + w : ''}`).join(', ');
-      edits.push([l.startOffset, l.startOffset, `<picture style="display:contents"><source type="image/webp" srcset="${srcset}"${e.attribs.sizes ? ` sizes="${esc(e.attribs.sizes)}"` : ''}/>`], [l.endOffset, l.endOffset, '</picture>']);
+      edits.push([l.startOffset, l.startOffset, `<picture style="display:contents"><source type="image/webp" srcset="${srcset}"${sizes ? ` sizes="${esc(sizes)}"` : ''}/>`], [l.endOffset, l.endOffset, '</picture>']);
     }
   });
 

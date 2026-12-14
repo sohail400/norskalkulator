@@ -6,7 +6,7 @@ import { categories, otherCategories, getCategory, categoryPath } from '@/lib/to
 import { headerLinks } from '@/data/site';
 
 export const Logo = ({ className = '' }) => (
-  <a href="/" aria-label="Norskalkulator, til forsiden" className={`tw:inline-flex tw:items-center tw:min-h-[44px] tw:font-extrabold tw:tracking-tight tw:text-ink tw:text-[21px] ${className}`}>norsk<span className="tw:text-primary">kalkulator</span></a>
+  <a href="/" aria-label="norskkalkulator, til forsiden" className={`tw:inline-flex tw:items-center tw:min-h-[44px] tw:font-extrabold tw:tracking-tight tw:text-ink tw:text-[21px] ${className}`}>norsk<span className="tw:text-primary">kalkulator</span></a>
 );
 const round = 'tw:inline-flex tw:items-center tw:justify-center tw:w-[44px] tw:h-[44px] tw:p-0 tw:rounded-full tw:bg-transparent tw:text-ink tw:hover:bg-primary-soft';
 const SheetTop = ({ label }) => (

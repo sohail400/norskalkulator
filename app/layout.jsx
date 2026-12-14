@@ -6,8 +6,8 @@ import './globals.css';
 import SiteScripts from '@/components/SiteScripts';
 import SiteIcons from '@/components/SiteIcons';
 
-// No preload: Chrome waits for a preloaded font before the first paint (slow phone: 3.0 s instead of 0.8 s). The fallback has the same letter sizes, so nothing moves.
-const inter = localFont({ src: './fonts/inter-latin.woff2', weight: '400 800', variable: '--font-inter', display: 'swap', preload: false });
+// No preload: Chrome waits for a preloaded font before the first paint (slow phone: 3.0 s instead of 0.8 s). The stand-in fonts (globals.css) have the same widths, so nothing moves.
+const inter = localFont({ src: './fonts/inter-latin.woff2', weight: '400 800', variable: '--font-inter', display: 'swap', preload: false, adjustFontFallback: false, fallback: ['inter-a', 'inter-r', 'sans-serif'] });
 
 export const viewport = { width: 'device-width', initialScale: 1 };
 

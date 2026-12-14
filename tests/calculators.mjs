@@ -57,8 +57,7 @@ function snapshot() {
   const fields = [...root.querySelectorAll('input, select, textarea, output')]
     .map((e) => (e.type === 'checkbox' || e.type === 'radio') ? (e.checked ? '1' : '0') : (e.value ?? e.textContent ?? ''));
   const canvases = [...root.querySelectorAll('canvas')].map((c) => `${c.width}x${c.height}`);
-  // lower case: the design shows some labels in normal letters that WordPress showed in capitals (CSS only)
-  return { text: (root.innerText || '').replace(/\s+/g, '').toLowerCase(), fields: fields.join(' | '), canvases: canvases.join(',') };
+  return { text: (root.innerText || '').replace(/\s+/g, ''), fields: fields.join(' | '), canvases: canvases.join(',') };
 }
 
 // Wait until the visible state is the same 3 times in a row, 250 ms apart (max 8 s): count-up animations finish.
@@ -196,7 +195,8 @@ if (mode === 'check') {
     for (let k = 0; k < len; k++) {
       const a = g.states[k], b = n.states[k];
       if (!a || !b) { problems.push(`state ${k} missing on ${a ? 'new' : 'live'}`); continue; }
-      for (const f of ['text', 'fields', 'canvases']) if (a[f] !== b[f]) problems.push(`state ${k} ${f} differs`);
+      const same = (v) => String(v ?? '').toLowerCase(); // the design shows some WordPress capitals as normal letters (CSS only)
+      for (const f of ['text', 'fields', 'canvases']) if (same(a[f]) !== same(b[f])) problems.push(`state ${k} ${f} differs`);
     }
     if (problems.length) report.push({ slug, problems });
   }

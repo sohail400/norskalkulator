@@ -182,5 +182,11 @@ dialog.nk-sheet { width: 100%; height: 100%; max-width: none; max-height: none; 
 /* (in the first layer: there "!important" beats the Tailwind classes) */
 @layer theme { .nk-bar:has(> :not(:first-child, #nk-mega)), :is(.nk-bar, .nk-toc, .nk-calc-result):has(.google-auto-placed, .adsbygoogle) { position: relative !important; top: auto !important; max-height: none !important; } }
 .nk-toc { scrollbar-width: thin; scrollbar-color: #c9d1de transparent; }
-/* stand-in letters until Inter has loaded, for Android (no Arial there): Roboto scaled to the size of Inter */
-@font-face { font-family: "inter Fallback"; src: local("Roboto"), local("Roboto-Regular"); ascent-override: 90.48%; descent-override: 22.53%; line-gap-override: 0%; size-adjust: 107.07%; }
+/* stand-in letters until Inter has loaded: Arial (or Roboto on Android), each weight scaled to the width of Inter, measured
+   on our own titles. So lines break in the same place and nothing moves when Inter arrives. */
+@font-face { font-family: inter-a; font-weight: 400 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 106.43%; ascent-override: 91.02%; descent-override: 22.66%; line-gap-override: 0%; }
+@font-face { font-family: inter-a; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 100.85%; ascent-override: 96.06%; descent-override: 23.92%; line-gap-override: 0%; }
+@font-face { font-family: inter-a; font-weight: 700 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 103.41%; ascent-override: 93.68%; descent-override: 23.33%; line-gap-override: 0%; }
+@font-face { font-family: inter-r; font-weight: 400 500; src: local("Roboto"), local("Roboto-Regular"); size-adjust: 106.65%; ascent-override: 90.83%; descent-override: 22.62%; line-gap-override: 0%; }
+@font-face { font-family: inter-r; font-weight: 600; src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"); size-adjust: 106.92%; ascent-override: 90.61%; descent-override: 22.56%; line-gap-override: 0%; }
+@font-face { font-family: inter-r; font-weight: 700 900; src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"); size-adjust: 109.63%; ascent-override: 88.37%; descent-override: 22.00%; line-gap-override: 0%; }

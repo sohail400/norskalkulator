@@ -11,7 +11,7 @@ SEO preservation is the highest priority. The site already ranks in Google and e
 4. **Robots and sitemaps replicate today's live output per URL.** 8 main categories are `index` and in `category-sitemap.xml`; `/kategori/blog/` and `/kategori/dato-og-tid/` are `noindex`; author pages are `noindex`. Do not change this.
 5. **Redirects:** every URL that redirects on WordPress keeps the same redirect (tag URLs `/kategori/<tag>/` → homepage, missing pages → homepage as listed in audit data, no-slash → slash). Only genuinely unknown URLs get the real 404 page. No new redirects without approval.
 6. **Calculators:** the original Custom HTML and JS are output byte-for-byte. Their CSS gets the colours, fonts and corners of the design at build time (`lib/skin.js`, owner's request). Never edit, reformat, minify or "fix" calculator code. Golden tests compare outputs with the live site. Only exception, approved by the owner: `&#038;` → `&` inside `<script>` of the 9 calculators in `SCRIPT_AMP_FIX` (scripts/export-content.mjs, audit/REPORT.md §11).
-7. **AdSense/tracking:** same publisher `ca-pub-2643830947802944` (Auto Ads + Google consent message), Google tag `GT-PJWL4FBM`, Ahrefs analytics, `ads.txt` byte-for-byte.
+7. **AdSense/tracking:** same publisher `ca-pub-2643830947802944` (Auto Ads + Google consent message), Google tag `GT-PJWL4FBM`, Ahrefs analytics, `ads.txt` byte-for-byte. The three libraries are added one after another once the page has loaded (`components/SiteScripts.jsx`, REPORT §22); the ids, keys and settings are the same as on WordPress.
 8. **Never deploy to the production domain or change DNS.** Those steps are the site owner's (see `DEPLOY.md`). Cloudflare Workers (static assets, `wrangler.jsonc`) builds `main` automatically to the `*.workers.dev` staging address, which sends `X-Robots-Tag: noindex` (public/_headers). After launch a push to `main` goes live, so verify before pushing.
 
 The only approved differences from WordPress: a real 404 page for unknown URLs, uppercase page URLs → 301 lowercase, AdSense script loaded once instead of twice, the 9-calculator `&#038;` fix (rule 6), no contact form on `/kontakt-oss/` (REPORT §12), no comment form under posts (REPORT §13). Side effect, no code change: 2 calculators that LiteSpeed's JS minifier breaks on WordPress work on the new site.
@@ -36,6 +36,12 @@ Replaces the WordPress theme on every page. **No page addresses were added or ch
 - Menus and search run on one small plain script, `components/client/ui.js` → `/assets/ui-<hash>.js`. Pages carry no React code in the browser: keep it so (speed, and React would disturb the calculators).
 - `lib/article.js` cuts a WordPress article into header/intro/content without rewriting it.
 - Not used on pages any more: `public/css/`, `content/site/css.json`, `content/site/layout.json`.
+
+## Speed (audit/REPORT.md §22)
+- Never preload the font: it competes with the HTML and delayed the first text on phones from 0.8 to 3.0 s.
+- Stand-in fonts `inter-a`/`inter-r` (end of `app/globals.css`) have the width of Inter per weight, so nothing moves when it arrives. Another font = measure them again.
+- The photo at the top of an article has `fetchpriority="high"` and is never lazy; its `sizes` follows the column width (`scripts/seo-layer.mjs`).
+- Judge speed with PageSpeed Insights, not a local Lighthouse: on the owner's computer the blocking time is many times too high.
 
 ## How the site is built
 - `scripts/crawl.mjs`: saves raw HTML of every live page to `baseline/html/` (the "before" snapshot).
