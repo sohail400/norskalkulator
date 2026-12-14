@@ -69,6 +69,31 @@ const matte = 'Gratis matematikk-kalkulatorer på nett: hastighet, målestokk, d
 const helse = 'Gratis kalkulatorer for helse og kropp: makspuls, 1RM, vekttap, Cooper-test, BH-størrelse og mer.';
 const author = 'Alle kalkulatorer og artikler av Sohail Shaikh på Norskalkulator.';
 export const descriptions = {
+  // WordPress used a line of the calculator's code, a few words or another tool's text (SEO audit 2026-12-14)
+  '/timraknare/': 'Timräknare: räkna ut tiden mellan två klockslag i timmar och minuter, med paus avdragen. Räknar även tid mellan två datum.',
+  '/hvor-mange-uker-er-det-til-jul/': 'Hvor mange uker er det til jul? Se nedtellingen til julaften 24. desember i uker, dager, timer, minutter og sekunder.',
+  '/ligninger-med-to-ukjente/': 'Løs ligninger med to ukjente (x og y) med innsettingsmetoden eller addisjonsmetoden, og se trinnvis forklaring av løsningen.',
+  '/bokstavregning-oppgaver/': 'Bokstavregning oppgaver: forenkle uttrykk på tre nivåer, sjekk svaret ditt og se trinnvis forklaring. Ny oppgave med ett klikk.',
+  '/ja-og-nei-generator/': 'Ja og nei generator: få et tilfeldig «ja», «nei» eller «kanskje» med knapp eller hjul, og skriv gjerne inn spørsmålet ditt.',
+  '/hvilken-dag-i-aret-er-det-i-dag/': 'Hvilken dag i året er det i dag? Se dagnummeret, ukenummeret og hvor mange dager som er igjen av året, oppdatert automatisk.',
+  '/knop-til-km-t/': 'Knop til km/t: regn om knop til kilometer i timen og tilbake. 1 knop er 1,852 km/t. Viser også m/s, mph og Beaufort.',
+  '/pace-kalkulator-loping/': 'Pace kalkulator for løping: regn ut tempo per kilometer, sluttid eller distanse for løpeturen, fra 5 km til maraton.',
+  '/afp-kalkulator/': 'AFP kalkulator: regn ut AFP i privat sektor ut fra inntekten din, og sammenlign anslaget ved to ulike uttaksaldre.',
+  '/sosiale-kostnader-kalkulator/': 'Sosiale kostnader kalkulator: regn ut hva en ansatt koster med arbeidsgiveravgift per sone, feriepenger, OTP og forsikring.',
+  '/zakat-kalkulator/': 'Zakat kalkulator: regn ut zakat al-maal i kroner i fire steg, med nisab ut fra dagens gull- eller sølvpris. Alt regnes i nettleseren.',
+  '/jeg-regner-selv/': 'Jeg regner selv: regn ut matematiske uttrykk med de fire regneartene og parenteser, og se svaret med en gang.',
+  '/malingskalkulator/': 'Malingskalkulator: regn ut hvor mange liter maling du trenger og hva den koster, ut fra malingstype, dekkeevne og antall strøk.',
+  '/bsu-kalkulator/': 'BSU kalkulator 2026: se hvor mye du kan spare i BSU til du fyller 33, med renter og 10 % skattefradrag opptil 2 750 kr i året.',
+  '/fritt-testosteron-kalkulator/': 'Fritt testosteron kalkulator: regn ut fritt og biotilgjengelig testosteron fra total testosteron, SHBG og albumin (Vermeulen).',
+  '/folt-temperatur-kalkulator/': 'Følt temperatur kalkulator: regn ut hvor kaldt det føles ut fra lufttemperatur og vindstyrke (vindkjøling), med omregningstabell.',
+  '/lonnsutvikling-kalkulator/': 'Lønnsutvikling kalkulator: se hvordan lønnen din har utviklet seg mot prisveksten, eller lag en prognose for lønnen framover.',
+  '/pizza-kalkulator/': 'Pizza kalkulator: regn ut hvor mange pizzaer dere trenger, ut fra antall personer, hvor sultne dere er, størrelse og bunn.',
+  '/taco-kalkulator/': 'Taco kalkulator: regn ut hvor mye kjøttdeig, tortilla og tilbehør du trenger til fredagstacoen, ut fra antall personer.',
+  '/firmabil-kalkulator-skatteetaten/': 'Firmabil kalkulator 2026: regn ut skattepliktig fordel av firmabil etter Skatteetatens regler, og skattekostnaden per måned.',
+  '/barnetillegg-uforetrygd-kalkulator/': 'Barnetillegg uføretrygd kalkulator 2026: regn ut barnetillegget til uføretrygden ut fra trygdetid og husholdningens inntekt.',
+  '/kpi-kalkulator/': 'KPI kalkulator for kundesenter: regn ut kostnad per interaksjon (Cost Per Interaction) ut fra totale kostnader og antall henvendelser.',
+  '/hva-er-kpi/': 'Hva er KPI? Lær hva nøkkeltall (Key Performance Indicators) er, hvordan du velger og måler dem, og se eksempler fra norsk næringsliv.',
+  '/informasjonskapsler/': 'Slik bruker Norskalkulator.com informasjonskapsler (cookies): hvilke vi bruker, hvorfor, og hvordan du kan styre dem.',
   // missing on WordPress
   '/fortynningskalkulator/': 'Regn ut hvor mye vann eller annet løsemiddel du må tilsette for å nå ønsket konsentrasjon, eller regn med blandingsforhold.',
   '/hoyrentekonto-kalkulator/': 'Høyrentekonto kalkulator 2026: regn ut renteinntekten på sparepengene dine og se hva du sitter igjen med etter skatt.',
