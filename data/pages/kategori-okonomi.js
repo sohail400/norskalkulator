@@ -8,18 +8,18 @@ const a = (slug, text) => `<a href="/${slug}/">${text}</a>`;
 
 export default {
   slug: 'okonomi',
-  updated: '2026-12-14T12:00:00+00:00',
+  updated: '2026-12-14T20:00:00+00:00',
   title: 'Økonomi-kalkulatorer: lønn, sparing og budsjett',
   description: 'Gratis økonomikalkulatorer for Norge: lønn etter skatt, feriepenger, sparing, budsjett, NAV-ytelser, KPI og valuta. Oppdatert for 2026.',
   h1: 'Økonomi-kalkulatorer',
-  intro: 'Her finner du 51 gratis økonomikalkulatorer for privatøkonomien i Norge. Regn ut nettolønn og feriepenger, se hva sparingen vokser til med renters rente, lag et budsjett, anslå dagpenger, AAP og foreldrepenger fra Nav, juster beløp med KPI og omregn valuta. Kalkulatorene er sortert etter hva du skal gjøre, og under listen forklarer vi de viktigste begrepene.',
+  intro: 'Her finner du 53 gratis økonomikalkulatorer for privatøkonomien i Norge. Regn ut nettolønn og feriepenger, se hva sparingen vokser til med renters rente, lag et budsjett, anslå dagpenger, AAP og foreldrepenger fra Nav, juster beløp med KPI og omregn valuta. Kalkulatorene er sortert etter hva du skal gjøre, og under listen forklarer vi de viktigste begrepene.',
   popularTitle: 'Mest brukte økonomikalkulatorer',
   popular: ['lonnskalkulator', 'feriepengekalkulator', 'hoeyrentekonto-kalkulator', 'budsjett-kalkulator', 'klarna-delbetaling-kalkulator', 'prisindeks-kalkulator'],
   groups: [
     { key: 'lonn', h2: 'Lønn og inntekt', text: 'Fra bruttolønn til utbetalt lønn, timelønn, feriepenger og lønnsutvikling.' },
     { key: 'sparing', h2: 'Sparing og investering', text: 'Renters rente, høyrentekonto, BSU, IPS, fond og avkastning på investeringer.' },
     { key: 'budsjett', h2: 'Budsjett og gjeld', text: 'Månedsbudsjett, levekostnader, gjeld, delbetaling, forsinkelsesrente og husleie.' },
-    { key: 'nav', h2: 'NAV og trygd', text: 'Dagpenger, AAP, foreldrepenger, pensjon og andre ytelser fra folketrygden.' },
+    { key: 'nav', h2: 'NAV og trygd', text: 'Dagpenger, sykepenger, AAP, foreldrepenger, pensjon og andre ytelser fra folketrygden.' },
     { key: 'kpi', h2: 'Inflasjon og KPI', text: 'Juster beløp og lønn for prisveksten med konsumprisindeksen.' },
     { key: 'valuta', h2: 'Valuta og edelmetaller', text: 'Omregn euro, pund, svenske kroner og bitcoin, og regn ut verdien av gull og sølv.' },
     { key: 'forsikring', h2: 'Forsikring', text: 'Anslå hva båtforsikring og reiseforsikring koster.' },
