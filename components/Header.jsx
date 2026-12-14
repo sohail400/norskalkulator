@@ -17,7 +17,10 @@ const sheetLink = 'tw:flex tw:items-center tw:gap-3 tw:min-h-[52px] tw:border-b 
 export default function Header({ current }) {
   return (
     <>
-      <header className="nk-ui nk-header tw:sticky tw:top-0 tw:z-50 tw:bg-white tw:border-b tw:border-line">
+      {/* The bar sticks, not the <header> (which has no box of its own): Google's Auto Ads may put an ad inside <header>,
+          and it must scroll away with the page instead of covering the screen. */}
+      <header className="nk-ui nk-header tw:contents">
+        <div className="nk-bar tw:sticky tw:top-0 tw:z-50 tw:bg-white tw:border-b tw:border-line">
         <div className="tw:max-w-[1160px] tw:mx-auto tw:px-5 tw:h-[64px] tw:lg:h-[72px] tw:flex tw:items-center tw:gap-7">
           <Logo />
           <nav aria-label="Hovedmeny" className="tw:hidden tw:lg:flex tw:items-center tw:gap-6 tw:text-[16px]">
@@ -33,6 +36,7 @@ export default function Header({ current }) {
           </div>
         </div>
         <MegaMenu />
+        </div>
       </header>
       <dialog id="nk-menu" className="nk-ui nk-sheet" aria-label="Meny">
         <SheetTop label="Lukk menyen" />

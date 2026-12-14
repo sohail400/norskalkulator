@@ -178,3 +178,7 @@ dialog.nk-sheet { width: 100%; height: 100%; max-width: none; max-height: none; 
 #page .ibk-comparison-item { overflow: hidden; }
 /* author link in the line under the title: 44 px tall for thumbs */
 #page .entry-meta a { display: inline-flex; align-items: center; min-height: 44px; }
+/* an ad that Google puts inside something sticky must never follow the screen: then that part stops being sticky */
+/* (in the first layer: there "!important" beats the Tailwind classes) */
+@layer theme { .nk-bar:has(> :not(:first-child, #nk-mega)), :is(.nk-bar, .nk-toc, .nk-calc-result):has(.google-auto-placed, .adsbygoogle) { position: relative !important; top: auto !important; max-height: none !important; } }
+.nk-toc { scrollbar-width: thin; scrollbar-color: #c9d1de transparent; }
