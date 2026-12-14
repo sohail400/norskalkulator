@@ -1,19 +1,14 @@
 /* Small accessibility/mobile fixes on top of the WordPress CSS (added to every page by scripts/seo-layer.mjs) */
 /* second H1 on a page is now H2 (one H1 per page) but keeps the H1 look */
-.taxonomy-description h2.nk-was-h1 { font-size: 25px; line-height: 1.2em; font-weight: 400; margin-bottom: 20px; }
+.taxonomy-description h2.nk-was-h1 { margin-top: 0; }
 #page .about-card h2.nk-was-h1 { font-size: 2.6rem; line-height: 1.15; font-weight: 800; color: #14213d; margin: 0 0 0.4rem; }
 /* readable grey (WCAG AA) */
-.nk_footer_section_title, #nk_footer_connect_title, #nk_footer_col4_copyright, .rk-card .rk-card-cat { color: #667085 !important; }
+.rk-card .rk-card-cat { color: #667085 !important; }
 .rk-card .rk-arrow { color: #64748b !important; }
 /* finger-sized links and buttons on phones */
 @media (max-width: 768px) {
   #page .about-card h2.nk-was-h1 { font-size: 2.1rem; }
-  #nk_footer_tools_grid, #nk_footer_cat_list, #nk_footer_legal_list { gap: 0 24px !important; }
-  #nk_footer_tools_grid a, #nk_footer_cat_list a, #nk_footer_legal_list a, #nk_footer_email_link { display: flex !important; align-items: center; min-height: 44px; min-width: 44px; }
-  #nk_footer_social_row a { min-width: 44px; min-height: 44px; }
-  a.generate-back-to-top { width: 44px; height: 44px; line-height: 44px; }
-  .site-logo a, .main-title a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
-  .rank-math-breadcrumb a, .cat-links a, .tags-links a, .comments-link a, .nav-previous a, .nav-next a, .saboxplugin-authorname a, .rk-see-all, .nav-links a.page-numbers { display: inline-flex !important; align-items: center; min-height: 44px; min-width: 44px; }
+  .cat-links a, .tags-links a, .nav-previous a, .nav-next a, .saboxplugin-authorname a, .rk-see-all, .nav-links a.page-numbers { display: inline-flex !important; align-items: center; min-height: 44px; min-width: 44px; }
   .saboxplugin-socials a { display: inline-flex !important; align-items: center; justify-content: center; width: 44px !important; height: 44px !important; }
   .entry-meta .author a, .entry-title a { display: inline-block; padding: 11px 0; margin: -11px 0; min-width: 44px; }
   .entry-content button, .entry-content select, .entry-content textarea, .entry-content [role="button"], .entry-content input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) { min-height: 44px; }

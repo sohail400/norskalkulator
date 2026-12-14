@@ -497,3 +497,22 @@ Errors found in the WordPress text: an AI note ("har jeg ikke bekreftet"), an En
 - Schema: WebPage + FAQPage, BreadcrumbList, WebApplication without rating.
 - 7 old address variants redirect to the page (6 went to the homepage, `/feed/` gave 404). `/?p=1489` cannot be redirected with static files and shows the homepage.
 - Skatteetaten has published the 2027 tables: rates and texts need an update for January.
+
+## 21. New design "Search-first" (2026-12-14, branch `search-first`)
+Requested by the owner, with the wish that no WordPress look remains on the homepage or tool pages. URLs, titles, descriptions, article text, links, scripts and results are unchanged.
+
+- New: homepage, header with category menu, search (249 tools), category/author lists, footer, tool page layout (breadcrumb, date, "På denne siden", related tools), 404.
+- The WordPress theme CSS is gone. The calculators' own CSS is translated to the design at build time (`lib/skin.js`); warning and scale colours stay. Colours that a calculator sets from its script (charts, some highlights) stay as they were.
+- Homepage: new H1 "Hva vil du beregne?", the long lists are replaced by the A–Å section; 3 links to dead addresses that only redirected to the homepage are gone. Category H1s use the names in `data/categories.js`.
+- Only `/tabelltrekk-kalkulator/` has the result panel with PDF/share/copy; the other calculators keep their own fields and results.
+
+| Check | Result |
+|---|---|
+| Pages / redirects / files against WordPress | 317/317, 726/726, 7/7 |
+| Calculators against the WordPress recording | 237 identical (letter case ignored); 10 known "work only on the new site" (§14); `lonnskalkulator` (rating removed, §18); tabelltrekk and the homepage by design |
+| Calculator scripts | byte for byte |
+| Tracking and ads | same; the homepage now also sends GA's "scroll" in the test, because it is shorter |
+| Phone (291 pages): sideways scroll, tap size, contrast, layout shift | 0 findings |
+| Width 768/1024/1440, keyboard, menus, search (`tests/ui.mjs`) | all ok |
+| Size of a page, compressed | homepage 20 KB, median 24 KB |
+| Lighthouse | not run; check with PageSpeed |

@@ -4,14 +4,11 @@ const categorySelect = document.getElementById('categorySelect');
 const tableSelect = document.getElementById('tableNumberSelect');
 const tableDescDiv = document.getElementById('tableDescription');
 const warningDiv = document.getElementById('warningMessage');
-const resultPanel = document.getElementById('resultPanel');
 const monthlyTaxSpan = document.getElementById('monthlyTax');
 const netMonthlySpan = document.getElementById('netMonthly');
 const annualGrossSpan = document.getElementById('annualGross');
 const annualNetSpan = document.getElementById('annualNet');
 const bruttoMndSpan = document.getElementById('bruttoMnd');
-const taxAmountMndSpan = document.getElementById('taxAmountMnd');
-const nettoMndSpan = document.getElementById('nettoMnd');
 const effectiveBadge = document.getElementById('effectiveRateBadge');
 
 let currentCategory = "standard";
@@ -103,18 +100,13 @@ function calculateTax() {
   let annualNet = Math.max(0, annualGross - annualTaxWithheld);
   let effectiveRate = (annualGross > 0) ? (annualTaxWithheld / annualGross) * 100 : 0;
 
-  // animate results
-  resultPanel.classList.add('animate-results');
-  setTimeout(() => resultPanel.classList.remove('animate-results'), 250);
 
   monthlyTaxSpan.innerHTML = Math.round(monthlyTax).toLocaleString('no-NO') + ' kr';
   netMonthlySpan.innerHTML = Math.round(netMonthly).toLocaleString('no-NO') + ' kr';
   annualGrossSpan.innerHTML = Math.round(annualGross).toLocaleString('no-NO') + ' kr';
   annualNetSpan.innerHTML = Math.round(annualNet).toLocaleString('no-NO') + ' kr';
   bruttoMndSpan.innerHTML = Math.round(monthlyBrutto).toLocaleString('no-NO') + ' kr';
-  taxAmountMndSpan.innerHTML = Math.round(monthlyTax).toLocaleString('no-NO') + ' kr';
-  nettoMndSpan.innerHTML = Math.round(netMonthly).toLocaleString('no-NO') + ' kr';
-  effectiveBadge.innerHTML = `Effektiv skatt: ${effectiveRate.toFixed(1).replace(".", ",")} %`;
+  effectiveBadge.innerHTML = `${effectiveRate.toFixed(1).replace(".", ",")} %`;
 }
 
 function bindEvents() {
@@ -136,3 +128,19 @@ function bindEvents() {
 populateTableSelect('standard');
 bindEvents();
 calculateTax();
+
+// result as text, for the copy, share and PDF buttons (components shared by all pages with a data file: lib/result-actions.js)
+resultActions({
+  title: 'Tabelltrekk 2026',
+  rows: () => [
+    ['Tabell', tableSelect.selectedOptions[0].textContent],
+    ['Skattetrekk per måned', monthlyTaxSpan.textContent],
+    ['Brutto per måned', bruttoMndSpan.textContent],
+    ['Netto utbetalt per måned', netMonthlySpan.textContent],
+    ['Effektiv skatt', effectiveBadge.textContent],
+    ['Årlig brutto', annualGrossSpan.textContent],
+    ['Årlig netto', annualNetSpan.textContent],
+  ],
+  note: 'Regner som Skatteetatens trekktabeller for 2026. Trekket er et forskudd.',
+  file: 'tabelltrekk-2026.pdf',
+});

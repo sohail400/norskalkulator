@@ -1,0 +1,180 @@
+/* "Search-first" design. Tailwind with the prefix tw: and without its reset, because most pages also carry their
+   WordPress CSS and calculators with their own class names: nothing here may change how those look by accident.
+   "important" lets the utilities win over the theme's element rules (a, button, h2 …). */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(tw) important source(none);
+@source "../components";
+@source "../app";
+
+@theme {
+  --color-primary: #1e5eff;
+  --color-primary-dark: #174bd1;
+  --color-primary-soft: #eef3ff;
+  --color-ink: #14213d;
+  --color-ink-soft: #3b4660;
+  --color-muted: #5b6580;
+  --color-line: #e5e9f0;
+  --color-hero: #f4f7ff;
+  --color-dark-card: #14213d;
+  --color-on-dark: #c3cce0;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --shadow-search: 0 8px 28px rgb(30 94 255 / 0.12);
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+}
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+body { margin: 0; background: #fff; color: #3b4660; font-family: var(--font-inter), system-ui, sans-serif; font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+
+/* base for our own components only */
+.nk-ui, .nk-ui *, .nk-ui *::before, .nk-ui *::after { box-sizing: border-box; }
+.nk-ui { line-height: 1.5; }
+.nk-ui :is(h1, h2, h3, p, ul, ol, li, dl, dd, figure) { margin: 0; padding: 0; font-family: inherit; }
+.nk-ui :is(ul, ol) { list-style: none; }
+.nk-ui a { color: inherit; text-decoration: none; }
+.nk-ui :is(button, input) { font: inherit; color: inherit; margin: 0; background: none; border: 0; }
+.nk-ui button { cursor: pointer; }
+.nk-ui svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.nk-ui [hidden] { display: none; }
+.nk-ui :is(a, button, summary, input):focus-visible { outline: 3px solid #1e5eff; outline-offset: 2px; border-radius: 12px; }
+.nk-card { transition: border-color 0.15s; }
+.nk-card:hover { border-color: #1e5eff !important; }
+.nk-skip { position: absolute; left: 16px; top: -100px; z-index: 100; background: #14213d; color: #fff !important; padding: 12px 20px; border-radius: 999px; }
+.nk-skip:focus { top: 12px; }
+
+/* search */
+.nk-ui form[data-search] { position: relative; }
+.nk-ui form[data-search] input { outline: none; min-width: 0; -webkit-appearance: none; appearance: none; }
+.nk-ui form[data-search] input::-webkit-search-cancel-button { display: none; }
+.nk-ui form[data-search] input::placeholder { color: #5b6580; opacity: 1; }
+.nk-field { border: 1px solid #e5e9f0; }
+.nk-field:focus-within { border-color: #1e5eff; box-shadow: 0 0 0 1px #1e5eff; }
+.nk-field-big { border: 2px solid #1e5eff; }
+.nk-field-big:focus-within { box-shadow: 0 0 0 3px rgb(30 94 255 / 0.2), 0 8px 28px rgb(30 94 255 / 0.12); }
+.nk-list { position: absolute; z-index: 60; top: calc(100% + 10px); left: 0; right: 0; background: #fff; border: 1px solid #e5e9f0; border-radius: 16px; padding: 8px; text-align: left; box-shadow: 0 8px 28px rgb(20 33 61 / 0.08); }
+.nk-list-wide { left: auto; width: 440px; }
+.nk-ui .nk-option { display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 8px 14px; border-radius: 12px; color: #14213d; font-size: 16px; line-height: 1.35; }
+.nk-option svg { width: 20px; height: 20px; color: #5b6580; }
+.nk-option span { flex: 1; min-width: 0; }
+.nk-option b { font-weight: 800; }
+.nk-option small { font-size: 14px; color: #5b6580; white-space: nowrap; }
+.nk-option[aria-selected="true"] { background: #eef3ff; }
+.nk-option[aria-selected="true"] svg { color: #1e5eff; }
+.nk-ui .nk-none { padding: 12px 14px; font-size: 16px; }
+.nk-ui .nk-none a { color: #1e5eff; text-decoration: underline; }
+
+/* phone menu and search */
+dialog.nk-sheet { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: #14213d; overflow-y: auto; }
+
+/* A–Å list and FAQ */
+.nk-ui summary { cursor: pointer; list-style: none; }
+.nk-ui summary::-webkit-details-marker { display: none; }
+.nk-ui details[open] > summary .nk-chevron { transform: rotate(180deg); }
+.nk-az { columns: 1; column-gap: 32px; }
+.nk-az > div { break-inside: avoid-column; }
+@media (min-width: 640px) { .nk-az { columns: 2; } }
+@media (min-width: 1024px) { .nk-az { columns: 3; } }
+
+/* ---- text of articles and categories (WordPress HTML and data files). Only direct children: calculators keep their own look. */
+.nk-prose { color: #3b4660; font-size: 17px; line-height: 1.7; overflow-wrap: break-word; }
+.nk-prose > :is(h2, h3, h4) { color: #14213d; font-family: inherit; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; text-align: left; }
+.nk-prose > h2 { font-size: 28px; margin: 48px 0 16px; }
+.nk-prose > h3 { font-size: 21px; margin: 32px 0 12px; }
+.nk-prose > h4 { font-size: 18px; margin: 24px 0 8px; }
+.nk-prose > :is(h2, h3, h4) strong { font-weight: inherit; }
+.nk-prose > p { margin: 0 0 18px; }
+.nk-prose > :is(ul, ol) { margin: 0 0 20px; padding: 0 0 0 24px; }
+.nk-prose > ul { list-style: disc; }
+.nk-prose > ol { list-style: decimal; }
+.nk-prose > :is(ul, ol) > li { margin-bottom: 8px; padding-left: 4px; }
+.nk-prose > :is(p, ul, ol) a:not([class]) { color: #1e5eff; text-decoration: underline; text-underline-offset: 3px; }
+.nk-prose > :is(p, ul, ol) a:not([class]):hover { color: #174bd1; }
+.nk-prose > table, .nk-prose > figure.wp-block-table table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 0 0 24px; }
+.nk-prose > table :is(th, td), .nk-prose > figure.wp-block-table :is(th, td) { border: 0; border-bottom: 1px solid #e5e9f0; padding: 12px; text-align: left; vertical-align: top; }
+.nk-prose > table th, .nk-prose > figure.wp-block-table th { color: #14213d; }
+.nk-prose > figure.wp-block-table { margin: 0 0 24px; overflow-x: auto; }
+@media (max-width: 767px) { .nk-prose > h2 { font-size: 24px; margin-top: 36px; } .nk-prose > h3 { font-size: 19px; } .nk-prose > table { display: block; overflow-x: auto; } }
+
+/* ---- base for article content and calculators without own styles. Element rules keep the weight of a plain element
+   rule (":where"), so a calculator's own CSS always wins. */
+#page { box-sizing: border-box; }
+#page *, #page *::before, #page *::after { box-sizing: inherit; }
+:where(.entry-content) :is(h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dd, dt, figure, blockquote, fieldset, legend, pre, hr) { margin: 0; padding: 0; border: 0; }
+:where(.entry-content) :is(button, input, select, textarea) { font-family: inherit; font-size: 17px; line-height: 1.5; margin: 0; color: #14213d; max-width: 100%; }
+:where(.entry-content) button, :where(.entry-content) input:where([type="button"], [type="reset"], [type="submit"]) { background: #1e5eff; color: #fff; border: 1px solid transparent; border-radius: 22px; padding: 10px 20px; font-weight: 600; cursor: pointer; }
+:where(.entry-content) input:where(:not([type]), [type="number"], [type="text"], [type="tel"], [type="email"], [type="url"], [type="search"], [type="date"], [type="time"], [type="month"]), :where(.entry-content) :is(select, textarea) { border: 1px solid #7c869e; border-radius: 12px; padding: 10px 15px; background-color: #fff; }
+:where(.entry-content) textarea { width: 100%; }
+:where(.entry-content) :is(button, input, select, textarea, a, summary):focus-visible { outline: 3px solid #1e5eff; outline-offset: 2px; }
+:where(.entry-content) input:where([type="range"], [type="checkbox"], [type="radio"]) { accent-color: #1e5eff; }
+:where(.entry-content) p { margin-bottom: 1.5em; }
+:where(.entry-content) h2 { font-size: 28px; margin-bottom: 20px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
+:where(.entry-content) h3 { font-size: 21px; margin-bottom: 16px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; }
+:where(.entry-content) :is(h4, h5, h6) { font-size: 18px; margin-bottom: 16px; line-height: 1.3; font-weight: 700; }
+:where(.nk-prose, .nk-text) > :is(h2, h3, h4, h5, h6) { color: #14213d; }
+:where(.entry-content) :is(ul, ol) { margin: 0 0 1.5em 1.5em; }
+:where(.entry-content) li > :is(ul, ol) { margin-bottom: 0; }
+:where(.entry-content) table { border-collapse: separate; border-spacing: 0; margin: 0 0 1.5em; width: 100%; }
+:where(.entry-content) :is(td, th) { padding: 8px; border-bottom: 1px solid #e5e9f0; text-align: left; }
+:where(.entry-content) blockquote { border-left: 4px solid #1e5eff; padding: 4px 20px; margin: 0 0 1.5em; }
+:where(.entry-content) hr { height: 1px; background: #e5e9f0; margin: 40px 0; }
+:where(.entry-content) img { height: auto; max-width: 100%; }
+:where(.entry-content) a { color: #1e5eff; text-decoration: none; }
+:where(.entry-content) small { font-size: 75%; }
+:where(.entry-content) legend { margin-bottom: 1em; }
+:where(.nk-prose > :is(div, section, form):not(.nk-text)) { line-height: 1.5; }
+.nk-prose .wp-block-table table { table-layout: fixed; }
+.nk-prose .wp-block-table :is(td, th) { word-break: break-word; }
+.nk-prose .aligncenter { display: block; margin-left: auto; margin-right: auto; }
+.has-text-align-center { text-align: center; }
+.screen-reader-text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* questions and answers (Rank Math FAQ block) */
+.nk-prose .rank-math-list-item { border-top: 1px solid #e5e9f0; padding: 18px 0; }
+.nk-prose .rank-math-question { margin: 0 0 8px; font-size: 19px; line-height: 1.35; }
+.nk-prose .rank-math-answer p { margin: 0 0 12px; }
+.nk-prose .rank-math-answer p:last-child { margin: 0; }
+
+/* related tools inside an article: the same cards as elsewhere */
+#page .rk-wrap { max-width: none; margin: 40px 0 0; padding: 0; background: none; text-align: left; }
+#page .rk-title, #page .rk-heading { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; color: #14213d; text-align: left; }
+#page .rk-subtitle { margin: 0 0 16px; max-width: none; font-size: 15px; color: #5b6580; text-align: left; }
+#page .rk-grid { gap: 12px; margin-top: 16px; }
+#page .rk-card { border: 1px solid #e5e9f0; border-radius: 16px; box-shadow: none; padding: 16px 18px; background: #fff; }
+#page .rk-card:hover { border-color: #1e5eff; box-shadow: none; transform: none; }
+#page .rk-card-cat { font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; color: #5b6580; }
+#page .rk-card-title { font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 1.35; color: #14213d; }
+#page .rk-card-desc { font-size: 14px; color: #5b6580; }
+#page .rk-see-all { color: #1e5eff; font-size: 16px; }
+
+/* ---- boxes around an article */
+#page .featured-image { margin: 0 0 24px; }
+#page .featured-image img { display: block; border-radius: 16px; width: 100%; height: auto; }
+#page footer.entry-meta { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e9f0; font-size: 15px; color: #5b6580; }
+#page footer.entry-meta a { color: #3b4660; text-decoration: none; }
+#page footer.entry-meta a:hover { color: #1e5eff; }
+#page footer.entry-meta :is(.cat-links, .tags-links) { display: block; margin-bottom: 6px; }
+#page footer.entry-meta .gp-icon { display: inline-block; margin-right: 6px; }
+#page footer.entry-meta svg { width: 1em; height: 1em; vertical-align: -0.125em; fill: currentColor; }
+#page .post-navigation { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 16px; }
+#page .saboxplugin-wrap { margin: 40px 0 0; border: 1px solid #e5e9f0; border-radius: 16px; overflow: hidden; }
+
+/* author box (its own CSS is only on the WordPress pages) */
+.saboxplugin-wrap { padding: 20px; font-size: 15px; line-height: 1.6; }
+.saboxplugin-wrap .saboxplugin-gravatar { float: left; margin: 0 16px 8px 0; padding: 0; }
+.saboxplugin-wrap .saboxplugin-gravatar img { width: 64px; height: 64px; border-radius: 50%; display: block; }
+.saboxplugin-wrap .saboxplugin-authorname a { color: #14213d; font-weight: 800; font-size: 17px; text-decoration: none; }
+.saboxplugin-wrap .saboxplugin-desc { margin: 4px 0 0; }
+.saboxplugin-wrap .saboxplugin-desc p { margin: 0; }
+.saboxplugin-wrap .saboxplugin-socials { clear: both; display: flex; gap: 4px; padding-top: 8px; box-shadow: none; background: none; }
+.saboxplugin-wrap .saboxplugin-socials a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #14213d; }
+.saboxplugin-wrap .saboxplugin-socials svg { width: 20px; height: 20px; }
+.saboxplugin-wrap .clearfix { clear: both; }
+.nk-prose > h2:first-child { margin-top: 0; }
+/* two spots that were wider than the screen on tablets */
+#page .rk-grid > * { min-width: 0; }
+#page .rk-card-title, #page .rk-card-desc { white-space: normal; }
+#page .ibk-comparison-item { overflow: hidden; }
+/* author link in the line under the title: 44 px tall for thumbs */
+#page .entry-meta a { display: inline-flex; align-items: center; min-height: 44px; }

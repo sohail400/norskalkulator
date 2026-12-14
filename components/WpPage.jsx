@@ -1,30 +1,34 @@
-// One page template for every WordPress URL: SEO head tags + GeneratePress content wrapper +
-// the page's main content (and sidebar, on the 9 pages that have one), all copied verbatim.
+// A WordPress post or page in the new layout. Text, calculator, schema and internal links come from content/ untouched.
 import { notFound } from 'next/navigation';
-import { ContentShell } from './SiteLayout';
-import { RawInner } from './RawHtml';
-import SeoHead from './SeoHead';
+import ToolLayout, { PageHeader } from './layouts/ToolLayout';
+import { RawElement, toReactProps } from './RawHtml';
+import { splitArticle } from '@/lib/article';
+import { getTool, getCategory, categoryPath } from '@/lib/tools';
 
-/** For posts/pages: breadcrumbs + article + comments area, as siblings inside <main>. */
+const HUBS = ['skatt', 'oekonomi-kalkulatorer']; // info pages about calculators
+
 export function EntryView({ entry }) {
   if (!entry) notFound();
-  const mainHtml = [entry.breadcrumbsHtml, entry.articleHtml, entry.commentsHtml].filter(Boolean).join('');
-  return <View head={entry.head} mainHtml={mainHtml} sidebarHtml={entry.sidebarHtml} />;
-}
-
-/** For archive pages (categories, author, pagination): the whole <main> content. */
-export function ArchiveView({ archive }) {
-  if (!archive) notFound();
-  return <View head={archive.head} mainHtml={archive.mainHtml} sidebarHtml={archive.sidebarHtml} />;
-}
-
-function View({ head, mainHtml, sidebarHtml }) {
+  const a = splitArticle(entry.articleHtml);
+  const tool = getTool(entry.slug);
+  const isPost = entry.kind === 'post';
+  const slug = tool?.category || (isPost ? (entry.breadcrumbsHtml || '').match(/\/kategori\/([^/"]+)\//)?.[1] : null);
+  const category = getCategory(slug);
+  const item = tool || { slug: entry.slug, title: a.h1, description: '', category: slug, keywords: [] };
   return (
-    <>
-      <SeoHead head={head} />
-      <ContentShell sidebarHtml={sidebarHtml}>
-        <RawInner as="main" className="site-main" id="main" html={mainHtml} />
-      </ContentShell>
-    </>
+    <ToolLayout
+      head={entry.head}
+      category={slug}
+      crumbs={[['Hjem', '/'], ...(category ? [[category.name, categoryPath(slug)]] : []), [tool?.title || a.h1]]}
+      article={toReactProps(a.attribs)}
+      header={<PageHeader h1={a.h1} updated={a.updated} byline={a.byline} />}
+      toc={a.toc}
+      relatedTo={(isPost || tool || HUBS.includes(entry.slug)) && !a.hasRelated ? item : null}
+    >
+      {a.buttonCss ? <style dangerouslySetInnerHTML={{ __html: a.buttonCss }} /> : null}
+      {a.image ? <RawElement html={a.image} /> : null}
+      <div {...toReactProps({ ...a.content.attribs, class: `${a.content.attribs.class} nk-prose` })} dangerouslySetInnerHTML={{ __html: a.content.html }} suppressHydrationWarning />
+      {a.footer ? <RawElement html={a.footer} /> : null}
+    </ToolLayout>
   );
 }

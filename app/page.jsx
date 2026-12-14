@@ -1,7 +1,7 @@
-// Homepage (WordPress static front page "hjem").
+// Homepage, "Search-first" design. Head tags come from the WordPress front page ("hjem").
 import { getHome } from '@/lib/content';
-import { EntryView } from '@/components/WpPage';
+import HomePage from '@/components/HomePage';
 
 export default function Home() {
-  return <EntryView entry={getHome()} />;
+  return <HomePage head={getHome().head} />;
 }

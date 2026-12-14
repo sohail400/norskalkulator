@@ -5,6 +5,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
+import { tools, categories, allCategories, getTool, toolPath, categoryPath, searchIndex } from '../lib/tools.js';
+import { footerTools, home } from '../data/site.js';
 
 const ORIGIN = 'https://norskalkulator.com';
 const OUT = 'out';
@@ -22,7 +24,7 @@ const squash = (s) => cheerio.load(`<i>${s ?? ''}</i>`)('i').text().replace(/[\s
 
 // ---- pages
 const files = [];
-(function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) { if (!/^(_next|wp-content|css|fonts)$/.test(f.name)) walk(p); } else if (f.name === 'index.html') files.push(p); } })(OUT);
+(function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) { if (!/^(_next|wp-content|css|fonts|assets)$/.test(f.name)) walk(p); } else if (f.name === 'index.html') files.push(p); } })(OUT);
 const toPath = (f) => '/' + path.relative(OUT, path.dirname(f)).split(path.sep).filter(Boolean).map((s) => s + '/').join('');
 const pages = new Map();
 for (const f of files) { const p = toPath(f); if (p !== '/feed/' && p !== '/404/' && p !== '/_not-found/') pages.set(p, fs.readFileSync(f, 'utf8')); }
@@ -71,10 +73,11 @@ for (const [p, html] of pages) {
   const wps = nodes.filter((n) => WEB.some((t) => is(n, t)));
   const h1t = norm(h1.first().text());
   if (wps.length !== 1) fail('schema-webpage-count', p, wps.length);
-  else { if (squash(wps[0].name) !== squash(h1t)) fail('schema-webpage-name', p, `${wps[0].name} ≠ ${h1t}`); if (wps[0].url !== url) fail('schema-webpage-url', p, wps[0].url); }
+  else { if (squash(wps[0].name) !== squash(p === '/' || p === '/page/2/' ? title : h1t)) fail('schema-webpage-name', p, `${wps[0].name} ≠ ${h1t}`); if (wps[0].url !== url) fail('schema-webpage-url', p, wps[0].url); }
   if (p === '/' && !nodes.some((n) => is(n, 'Organization'))) fail('schema-organization', p);
   (function scan(v, k) { if (!v || typeof v !== 'object') return; if (!Array.isArray(v) && [].concat(v['@type'] || []).some((t) => /^(Aggregate)?Rating$|^Review$/.test(t))) fail('schema-rating', p, k + ' ' + JSON.stringify(v)); for (const [kk, c] of Object.entries(v)) scan(c, kk); })(nodes, '');
-  const crumbsV = $('.rank-math-breadcrumb, nav[aria-label="breadcrumbs"]').first();
+  const crumbsV = $('nav[aria-label="breadcrumbs"]').first();
+  if (p !== '/' && p !== '/page/2/' && !crumbsV.length) fail('breadcrumb-missing', p);
   const bl = nodes.filter((n) => is(n, 'BreadcrumbList'));
   if (bl.length > 1) fail('schema-breadcrumb-count', p, bl.length);
   if (crumbsV.length) {
@@ -97,7 +100,7 @@ for (const [p, html] of pages) {
   // 5. speed
   $('head link[rel="stylesheet"]').each((_, l) => fail('css-render-blocking', p, l.attribs.href));
   $('script[src]').each((_, s) => { if (s.attribs.async === undefined && s.attribs.defer === undefined && s.attribs.type !== 'module') fail('script-render-blocking', p, s.attribs.src); });
-  if (/\/_next\/static\//.test(html)) fail('unused-framework-js', p);
+  if (/\/_next\/static\/(?!media\/)/.test(html)) fail('unused-framework-js', p);
   $('link[href*="fonts.googleapis"], link[href*="fonts.gstatic"]').each((_, l) => fail('font-not-self-hosted', p, l.attribs.href));
   if (/@import[^;]*fonts\.googleapis/.test(html)) fail('font-not-self-hosted', p, '@import');
   $('img').each((i, e) => {
@@ -138,6 +141,13 @@ for (const [p, html] of pages) {
     if (!fs.existsSync(path.join(OUT, decodeURIComponent(d)))) fail('link-broken', p, a.attribs.href);
   });
 }
+
+// data/tools.js and data/categories.js: every entry is an indexable page, and no calculator is missing
+for (const t of tools) if (!indexable.has(toolPath(t.slug))) fail('tool-not-a-page', toolPath(t.slug));
+for (const c of allCategories) if (!pages.has(categoryPath(c.slug))) fail('category-not-a-page', categoryPath(c.slug));
+for (const s of [...categories.flatMap((c) => c.top), ...footerTools, ...home.chips.map((c) => c[1])]) if (!getTool(s)) fail('unknown-tool', s);
+for (const f of fs.readdirSync('content/posts')) { const s = f.slice(0, -5); if (!getTool(s) && !/\bcategory-blog\b/.test(fs.readFileSync(`content/posts/${f}`, 'utf8'))) fail('tool-not-in-data', s); }
+if (JSON.stringify(searchIndex()) !== fs.readFileSync(`${OUT}/search-index.json`, 'utf8')) fail('search-index-old', '/search-index.json');
 
 // 2. robots, sitemap, 404
 const robots = fs.readFileSync(`${OUT}/robots.txt`, 'utf8');

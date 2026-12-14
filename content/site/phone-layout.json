@@ -11,5 +11,6 @@
  "/permittering-lonn-kalkulator/": "html #page .pk-opp-val{white-space:normal;min-width:0}",
  "/broom-bruktbilkalkulator/": "html #page .bb-cond-grid{grid-template-columns:repeat(3,minmax(0,1fr))}html #page .bb-cond-btn{min-width:0;overflow-wrap:anywhere;hyphens:auto}",
  "/bilverdi-kalkulator/": "html #page .controls{grid-template-columns:minmax(0,1fr)}html #page .controls .control-group{min-width:0;max-width:100%}html #page .controls select{max-width:100%}html #page .button-group{flex-wrap:wrap;max-width:100%}",
- "/anstallningskostnad-kalkylator/": "html #page .entry-content div:has(> div > div > svg){max-width:100%;overflow-x:auto}"
+ "/anstallningskostnad-kalkylator/": "html #page .entry-content div:has(> div > div > svg){max-width:100%;overflow-x:auto}",
+ "/skattefradragskalkulator/": "html #page .sf-table{display:block;overflow-x:auto;max-width:100%}"
 }

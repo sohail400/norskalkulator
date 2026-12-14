@@ -28,7 +28,7 @@ ok('intro 35–80 words', words >= 35 && words <= 80, words);
 const main = $('main').clone(); main.find('script,style').remove();
 const heads = main.find('h1,h2,h3').map((_, e) => squash($(e).text()).toLowerCase()).get();
 ok('each heading used once', new Set(heads).size === heads.length);
-ok('visible date', /Sist oppdatert: \d\d\/\d\d\/\d{4}/.test(squash($('.entry-header').text())));
+ok('visible date', /Sist oppdatert: ?\d\d\.\d\d\.\d{4}/.test(squash($('.entry-header').text())));
 
 // ---- every number in the text has a known source
 const text = squash(main.find('.entry-content').clone().find('.tax-calculator, .saboxplugin-wrap').remove().end().text());
@@ -56,7 +56,7 @@ const wp = type('WebPage')[0], app = type('WebApplication')[0], crumb = type('Br
 ok('one WebPage, WebApplication, BreadcrumbList, FAQPage', ['WebPage', 'WebApplication', 'BreadcrumbList', 'FAQPage'].every((t) => type(t).length === 1));
 ok('WebPage name = H1, url = canonical, description = meta', wp.name === squash($('h1').text()) && wp.url === URL_ && wp.description === page.description);
 ok('no ratings, no HowTo', !/aggregateRating|"review"|HowTo/i.test(JSON.stringify(graph)));
-ok('breadcrumb = visible', crumb.itemListElement.map((i) => i.item.name).join(' » ') === squash($('.rank-math-breadcrumb').text()));
+ok('breadcrumb = visible', crumb.itemListElement.map((i) => i.item.name).join('›') === squash($('.nk-crumbs').text()));
 ok('4–6 FAQs, word for word', faq.mainEntity.length >= 4 && faq.mainEntity.length <= 6 && faq.mainEntity.every((q, i) => squash(q.name) === squash($('.nk-faq h3').eq(i).text()) && squash(q.acceptedAnswer.text) === squash($('.nk-faq p').eq(i).text())) && $('.nk-faq').length === faq.mainEntity.length);
 const norm = (s) => squash(s).toLowerCase().replace(/[^\p{L}\d]/gu, '');
 const mine = new Set(page.faqs.map((f) => norm(f.q)));
@@ -70,7 +70,7 @@ const internal = links.filter((l) => l.startsWith('https://norskalkulator.com'))
 ok(`internal links are real pages (${new Set(internal).size})`, internal.every((l) => fs.existsSync(`out${new URL(l).pathname}/index.html`)), internal.filter((l) => !fs.existsSync(`out${new URL(l).pathname}/index.html`)).join(' '));
 const inText = page.sections.flatMap((s) => [s.html, ...(s.sub || []).map((x) => x.html)]).join('').match(/href="https:\/\/norskalkulator\.com[^"]+/g);
 ok('2–4 internal links in the text', inText.length >= 2 && inText.length <= 4, inText.length);
-ok('6 related cards', $('.nk-related a').length === 6);
+ok('6 related cards', $('.nk-related-tools a').length === 6);
 if (process.argv.includes('--external')) {
   const get = async (u) => { const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0' } }); const c = cheerio.load(await r.text()); c('script,style').remove(); return [r.status, squash(c('body').text())]; };
   const [s1, t1] = await get(page.sources[0].url); ok('source 1 supports the text', s1 === 200 && ['én fast arbeidsgiver', 'flere arbeidsgivere', 'store variasjoner i inntekten', 'bare én utbetaler trekker skatt etter tabellen', 'krysse av for at du ønsker prosenttrekk'].every((x) => t1.includes(x)));

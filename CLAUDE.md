@@ -10,7 +10,7 @@ SEO preservation is the highest priority. The site already ranks in Google and e
 3. **Copy, never re-create** (except through the SEO layer below). Head tags (title, description, robots, canonical, OG/Twitter) and JSON-LD are copied verbatim from the WordPress snapshot. Never hand-write or "improve" them.
 4. **Robots and sitemaps replicate today's live output per URL.** 8 main categories are `index` and in `category-sitemap.xml`; `/kategori/blog/` and `/kategori/dato-og-tid/` are `noindex`; author pages are `noindex`. Do not change this.
 5. **Redirects:** every URL that redirects on WordPress keeps the same redirect (tag URLs `/kategori/<tag>/` → homepage, missing pages → homepage as listed in audit data, no-slash → slash). Only genuinely unknown URLs get the real 404 page. No new redirects without approval.
-6. **Calculators:** the original Custom HTML (HTML/CSS/JS) is output byte-for-byte. Never edit, reformat, minify or "fix" calculator code. Golden tests compare outputs with the live site. Only exception, approved by the owner: `&#038;` → `&` inside `<script>` of the 9 calculators in `SCRIPT_AMP_FIX` (scripts/export-content.mjs, audit/REPORT.md §11).
+6. **Calculators:** the original Custom HTML and JS are output byte-for-byte. Their CSS gets the colours, fonts and corners of the design at build time (`lib/skin.js`, owner's request). Never edit, reformat, minify or "fix" calculator code. Golden tests compare outputs with the live site. Only exception, approved by the owner: `&#038;` → `&` inside `<script>` of the 9 calculators in `SCRIPT_AMP_FIX` (scripts/export-content.mjs, audit/REPORT.md §11).
 7. **AdSense/tracking:** same publisher `ca-pub-2643830947802944` (Auto Ads + Google consent message), Google tag `GT-PJWL4FBM`, Ahrefs analytics, `ads.txt` byte-for-byte.
 8. **Never deploy to the production domain or change DNS.** Those steps are the site owner's (see `DEPLOY.md`). Cloudflare Workers (static assets, `wrangler.jsonc`) builds `main` automatically to the `*.workers.dev` staging address, which sends `X-Robots-Tag: noindex` (public/_headers). After launch a push to `main` goes live, so verify before pushing.
 
@@ -28,6 +28,15 @@ The owner asked for technical SEO fixes after launch. `content/` stays the verba
 - Tests: `node tests/tabelltrekk.mjs` (maths = Skatteetaten's official tables), `node tests/tabelltrekk-page.mjs --external` (built page, preview server on).
 - **New tax year:** update `RATES`, `tests/golden/trekktabell-<year>.json` and the year in the texts.
 
+## Design "Search-first" (audit/REPORT.md §21)
+Replaces the WordPress theme on every page. **No page addresses were added or changed; do not add any.**
+- Tokens and base styles: `app/globals.css` (Tailwind v4, prefix `tw:`, utilities are `!important`). Base rules for articles use `:where(.entry-content)` so a calculator's own CSS always wins.
+- Data: `data/tools.js` (249 tools; `node scripts/make-tools.mjs` adds new posts and keeps edits), `data/categories.js`, `data/site.js` (header, footer, homepage text). Menus, homepage, category cards, related tools, llms.txt and `public/search-index.json` (`scripts/build-search.mjs`, before every build) come from these; the audit fails if they do not match the pages.
+- Components: `components/` (Header, MegaMenu, SearchBox, HomePage, CategoryPage, Cards, Footer …), `components/layouts/ToolLayout.jsx`. The full A–Å list is the homepage section `/#alle-kalkulatorer`, not a page.
+- Menus and search run on one small plain script, `components/client/ui.js` → `/assets/ui-<hash>.js`. Pages carry no React code in the browser: keep it so (speed, and React would disturb the calculators).
+- `lib/article.js` cuts a WordPress article into header/intro/content without rewriting it.
+- Not used on pages any more: `public/css/`, `content/site/css.json`, `content/site/layout.json`.
+
 ## How the site is built
 - `scripts/crawl.mjs`: saves raw HTML of every live page to `baseline/html/` (the "before" snapshot).
 - `scripts/export-wp.mjs`: exports posts/pages/categories/tags/media via the REST API to `baseline/wp/`.
@@ -37,8 +46,8 @@ The owner asked for technical SEO fixes after launch. `content/` stays the verba
 - `scripts/export-archives.mjs`: categories, pagination and author pages from the snapshot to `content/archives/`.
 - `scripts/fetch-assets.mjs`: images/theme JS into `public/` at the same paths as WordPress.
 - `scripts/build-static.mjs`: robots.txt, ads.txt, sitemaps, feed (byte-for-byte) and `_redirects` into `public/`.
-- `scripts/postbuild.mjs`: runs after `next build`; writes each page's exact WordPress `<body>` tag and menu highlight into `out/`.
-- `scripts/compare.mjs`: compares every URL with the snapshot (run with the preview server on). Must show 0 differences.
+- `scripts/postbuild.mjs`: runs after `next build`; writes each page's exact WordPress `<body>` tag and the design's CSS into `out/`.
+- `scripts/compare.mjs`: compares every URL with the snapshot (run with the preview server on). Must show 0 differences. Homepage and lists: only title, meta, text of the category and that no linked page is lost.
 - `scripts/check-staging.mjs`: checks a deployed host (code byte-for-byte, no-slash 301s, noindex only on staging, files).
 - `components/RawHtml.jsx`: renders WordPress HTML without wrappers and without React touching the inner HTML, so calculator `<script>`s run exactly as on WordPress.
 
@@ -46,6 +55,7 @@ The owner asked for technical SEO fixes after launch. `content/` stays the verba
 - `npm run build`: static export to `out/` (+ postbuild)
 - `node scripts/serve.mjs 3000`: preview `out/` like Cloudflare (slash redirects, 404 status)
 - Re-crawl/re-export: `node scripts/crawl.mjs && node scripts/export-wp.mjs && node scripts/extract-layout.mjs && node scripts/export-content.mjs && node scripts/export-archives.mjs && node scripts/fetch-assets.mjs && node scripts/build-static.mjs`
+- Keyboard, menus, search and width check (preview server on): `node tests/ui.mjs`
 - Phone and accessibility check (with the preview server on): `node tests/mobile-a11y.mjs`
 - Verify: `npm run build`, then `node scripts/serve.mjs 3000`, `node scripts/compare.mjs`, `node tests/calculators.mjs check` and `node tests/tracking.mjs` (tracking test blocks all hits/ad requests: never remove that)
 

@@ -37,9 +37,9 @@ export function applySeo(html, p, entry) {
   $('script').each((_, s) => {
     const src = s.attribs.src || '';
     if (src.startsWith('/_next/') || (!src && !s.attribs.type && /^\s*(\(self\.__next_f|self\.__next_f|\(globalThis\["TURBOPACK"\])/.test($(s).html()))) return cut(s);
-    if (/generatepress\/assets\/js|jspdf\.umd|Chart\.js\/4\.4\.1\/chart\.umd/.test(src) && s.attribs.defer === undefined) addAttr(s, 'defer=""');
+    if (/jspdf\.umd|Chart\.js\/4\.4\.1\/chart\.umd/.test(src) && s.attribs.defer === undefined) addAttr(s, 'defer=""');
   });
-  $('link[href^="/_next/"]').each((_, l) => cut(l));
+  $('link[href^="/_next/"]').each((_, l) => { if (!/\.woff2$/.test(l.attribs.href)) cut(l); }); // the font stays
 
   // ---- meta
   const title = titles[p] || $('head title').text();
@@ -69,9 +69,8 @@ export function applySeo(html, p, entry) {
     if (e.attribs.class) setAttr(e, 'class', `${e.attribs.class} nk-was-h1`); else addAttr(e, 'class="nk-was-h1"');
   });
 
-  // ---- visible "last updated" date on posts
+  // ---- "last updated" date, shown by components/layouts/ToolLayout.jsx
   const time = $('article.post .entry-header time.entry-date').first();
-  if (isPost && time.length) edits.push([loc(time[0]).startOffset, loc(time[0]).startOffset, '<span class="nk-updated">Sist oppdatert: </span>']);
 
   // ---- links to a comment form that does not exist on this site; self-made star rating
   $('.comments-link').each((_, e) => cut(e));
@@ -136,7 +135,16 @@ export function applySeo(html, p, entry) {
     extra.push(page);
   }
   if (p !== '/page/2/') page.url = url;
-  page.name = name;
+  // the homepage is called Norskalkulator; its H1 is a question ("Hva vil du beregne?")
+  page.name = p === '/' || p === '/page/2/' ? clean(title) : name;
+  // breadcrumb schema = the visible breadcrumb
+  const steps = $('nav.nk-crumbs li').map((_, li) => ({ name: clean($(li).find('a, .last').text()), url: new URL($(li).find('a').attr('href') || p, ORIGIN).href })).get();
+  if (steps.length) {
+    if (!crumb) { crumb = { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb` }; extra.push(crumb); }
+    crumb['@id'] ||= `${url}#breadcrumb`;
+    crumb.itemListElement = steps.map((x, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@id': x.url, name: x.name } }));
+    page.breadcrumb = { '@id': crumb['@id'] };
+  }
   if (has(page, 'FAQPage')) {
     page.mainEntity = [].concat(page.mainEntity || []).filter((q) => {
       const a = [].concat(q.acceptedAnswer)[0];

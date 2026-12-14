@@ -1,19 +1,42 @@
-
-/* Shared by pages made with components/ToolPage.jsx */
-.nk-table { overflow-x: auto; }
-.nk-table table { width: 100%; font-size: 15px; border-collapse: collapse; }
-.nk-table caption { text-align: left; font-size: 14px; color: #4b5563; padding-bottom: 8px; }
-.nk-table th, .nk-table td { border: 1px solid #dfe5ec; padding: 8px; text-align: right; }
-.nk-table th:first-child, .nk-table td:only-child, .nk-table td:nth-child(2):last-child { text-align: left; }
-.nk-table thead th { background: #f3f6fa; }
-.nk-faq h3 { margin-bottom: 8px; }
-.nk-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 32px; }
-.nk-related a { display: flex; flex-direction: column; gap: 6px; border: 1px solid #dfe5ec; border-radius: 16px; padding: 18px; text-decoration: none; }
-.nk-related strong { color: #14213d; }
-.nk-related span { color: #4b5563; font-size: 14px; line-height: 1.45; }
-@media (max-width: 600px) {
-  .nk-table table { font-size: 13px; }
-  .nk-table th, .nk-table td { padding: 6px 4px; }
+/* Calculator area of pages with a data file: fields left, sticky result right; on phones the result comes right after the fields. */
+.nk-calc, .nk-calc * { box-sizing: border-box; }
+.nk-calc { display: grid; gap: 16px; margin: 0 0 8px; color: #3b4660; }
+.nk-calc > div { border: 1px solid #e5e9f0; border-radius: 16px; padding: 20px; background: #fff; min-width: 0; }
+.nk-calc h2 { margin: 0 0 16px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: #14213d; }
+.nk-calc .input-group { display: flex; flex-direction: column; gap: 6px; margin: 0 0 18px; }
+.nk-calc label { font-size: 15px; font-weight: 600; color: #14213d; }
+.nk-calc :is(input, select) { width: 100%; min-height: 52px; margin: 0; padding: 0 16px; border: 1px solid #7c869e; border-radius: 12px; background: #fff; color: #14213d; font-family: inherit; font-size: 17px; font-weight: 600; }
+.nk-calc :is(input, select):focus { outline: 3px solid rgb(30 94 255 / 0.25); border-color: #1e5eff; }
+.nk-calc .nk-calc-result { background: #f4f7ff; align-self: start; }
+.nk-result-label { font-size: 15px; font-weight: 600; }
+.nk-result-number { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: #1e5eff; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.nk-calc table { width: 100%; margin: 12px 0 18px; border-collapse: collapse; font-size: 15px; }
+.nk-calc :is(th, td) { padding: 10px 0; border: 0; border-top: 1px solid #d9e0ee; font-weight: 400; text-align: left; color: #3b4660; }
+.nk-calc td { text-align: right; white-space: nowrap; padding-left: 12px; font-weight: 600; color: #14213d; font-variant-numeric: tabular-nums; }
+.nk-calc .nk-strong :is(th, td) { font-weight: 800; color: #14213d; }
+.nk-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.nk-actions button { flex: 1 1 auto; min-height: 44px; margin: 0; padding: 0 18px; border: 1px solid #c9d3e8; border-radius: 999px; background: #fff; color: #14213d; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.nk-actions button:first-child { background: #1e5eff; border-color: #1e5eff; color: #fff; }
+.nk-actions button:first-child:hover { background: #174bd1; }
+.nk-actions button:not(:first-child):hover { border-color: #1e5eff; }
+.nk-actions button:focus-visible { outline: 3px solid #1e5eff; outline-offset: 2px; }
+.nk-status { min-height: 24px; margin: 8px 0 0; font-size: 14px; line-height: 24px; color: #14213d; }
+.info-footer { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #5b6580; }
+@media (min-width: 768px) {
+  .nk-calc { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 24px; }
+  .nk-calc > div { padding: 28px; }
+  .nk-calc .nk-calc-result { position: sticky; top: 96px; }
 }
-.nk-tool .tax-calculator { margin-bottom: 32px; }
-.nk-tool .tax-calculator h2 { margin-bottom: 1rem; }
+/* tables and FAQ in the text */
+.nk-table { overflow-x: auto; }
+.nk-table caption { text-align: left; font-size: 15px; color: #5b6580; padding-bottom: 8px; }
+.nk-prose > figure.nk-table :is(th, td) { text-align: right; }
+.nk-prose > figure.nk-table :is(th:first-child, td:nth-child(2):last-child, th:nth-child(2):last-child) { text-align: left; }
+.nk-faq { border-top: 1px solid #e5e9f0; padding: 18px 0; }
+.nk-faq h3, .nk-sub h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; color: #14213d; }
+.nk-sub h3 { margin-top: 28px; }
+.nk-faq p, .nk-text p { margin: 0 0 14px; }
+.nk-text :is(ul, ol) { margin: 0 0 18px; padding-left: 24px; }
+.nk-text li { margin-bottom: 8px; }
+.nk-prose :is(.nk-text, .nk-sources) a { color: #1e5eff; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) { .nk-prose > figure.nk-table table { font-size: 13px; } .nk-prose > figure.nk-table :is(th, td) { padding: 8px 4px; } }

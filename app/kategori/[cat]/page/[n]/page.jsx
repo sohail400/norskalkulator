@@ -1,6 +1,6 @@
 // /kategori/<cat>/page/<n>/ – category pagination, copied from WordPress.
 import { getArchive, getArchivePaths } from '@/lib/content';
-import { ArchiveView } from '@/components/WpPage';
+import CategoryPage from '@/components/CategoryPage';
 
 export const dynamicParams = false;
 
@@ -10,5 +10,5 @@ export function generateStaticParams() {
 
 export default async function Page({ params }) {
   const { cat, n } = await params;
-  return <ArchiveView archive={getArchive(`/kategori/${cat}/page/${n}/`)} />;
+  return <CategoryPage archive={getArchive(`/kategori/${cat}/page/${n}/`)} />;
 }

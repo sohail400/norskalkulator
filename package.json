@@ -6,17 +6,21 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out -l 3000",
-    "postbuild": "node scripts/postbuild.mjs"
+    "postbuild": "node scripts/postbuild.mjs",
+    "prebuild": "node scripts/build-search.mjs"
   },
   "type": "module",
   "dependencies": {
     "cheerio": "^1.2.0",
     "next": "^16.5.1",
+    "postcss": "^8.5.35",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "private": true,
   "devDependencies": {
-    "playwright-core": "^1.66.0"
+    "@tailwindcss/postcss": "^4.3.5",
+    "playwright-core": "^1.66.0",
+    "tailwindcss": "^4.3.5"
   }
 }

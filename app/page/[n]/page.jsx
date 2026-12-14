@@ -1,6 +1,6 @@
 // /page/<n>/ – WordPress homepage pagination (canonical points to /), kept as it is today.
 import { getArchive, getArchivePaths } from '@/lib/content';
-import { ArchiveView } from '@/components/WpPage';
+import HomePage from '@/components/HomePage';
 
 export const dynamicParams = false;
 
@@ -10,5 +10,5 @@ export function generateStaticParams() {
 
 export default async function Page({ params }) {
   const { n } = await params;
-  return <ArchiveView archive={getArchive(`/page/${n}/`)} />;
+  return <HomePage head={getArchive(`/page/${n}/`).head} />;
 }
