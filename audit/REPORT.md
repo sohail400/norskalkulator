@@ -516,3 +516,8 @@ Requested by the owner, with the wish that no WordPress look remains on the home
 | Width 768/1024/1440, keyboard, menus, search (`tests/ui.mjs`) | all ok |
 | Size of a page, compressed | homepage 20 KB, median 24 KB |
 | Lighthouse | not run; check with PageSpeed |
+
+### After launch (2026-12-14)
+- An Auto Ad inside the sticky header stayed on the screen: now only `.nk-bar` sticks, and it stops sticking if an ad lands inside it.
+- PageSpeed mobile on `/tabelltrekk-kalkulator/`: 92 (FCP and LCP 2.7 s). Cause: Chrome holds the first paint until a preloaded font has arrived. Font preload removed; local test on a slow phone line: FCP 3.0 → 0.8 s, LCP 3.0 → 1.4 s, no extra layout shift. **Never preload the font again.**
+- Cache lifetimes, legacy and unused JavaScript in PageSpeed come from Google's and Ahrefs' scripts.
