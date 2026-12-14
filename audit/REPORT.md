@@ -538,3 +538,16 @@ Changes (no URL, text or calculator code changed):
 - Google tag, AdSense and Ahrefs start after the page has loaded, one after another. Same ids, keys and settings.
 - Stand-in fonts per weight with the width of Inter, and room kept for the results of `/taco-kalkulator/` and `/folt-temperatur-kalkulator/`. Before: 5 pages could shift more than 0.1 on a phone with a late font (`tests/layout-shift.mjs`).
 - Headings that skip a level get `aria-level`; the logo's label matches its visible text.
+- Breadcrumb stays on one line (the last step is cut with "…"), and `/km-t-kalkulator/` keeps room for a third row of unit buttons on phones. These were the last two causes of a shift when the font arrives.
+
+Checked on this build (cloud, Chromium 1243, preview server; 2026-12-14):
+
+| Check | Result |
+|---|---|
+| `tests/layout-shift.mjs`, 291 pages × phone and desktop, font 700 ms late | over 0.1: 5 → **0**; over 0.05: 8 → 3 (calculators' own result boxes) |
+| `tests/tracking.mjs` (all hits blocked) | no differences; AdSense script once |
+| `tests/ui.mjs` | ok, except `/toll-kalkulator/` scrolls sideways 54 px at 768 px: the same on the live build, calculator code |
+| `tests/mobile-a11y.mjs` | 0 tap, contrast or CLS findings; 1 overflow (`/loepekalkulator/`) that does not repeat at 360–390 px on either build |
+| `tests/tabelltrekk.mjs`, `tests/tabelltrekk-page.mjs --external` | all equal / all ok |
+| `tests/calculators.mjs check` | 233/250 equal to the WordPress record, the same 17 as the live build (charts, dates); results identical to the live build 250/250 |
+| `scripts/compare.mjs` | not run: `baseline/html` is only on the owner's computer and the domain now serves this site. Instead every page of this build was compared with the live build (commit 5cd6c76): title, meta, canonical, JSON-LD, text, links and calculator scripts identical on 321 pages; only difference is the loader of the three libraries |
