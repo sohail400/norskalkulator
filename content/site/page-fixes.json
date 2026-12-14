@@ -1,0 +1,826 @@
+{
+ "/teoriproeven-kalkulator/": {
+  "contrast": {
+   "html #page #tp-wrap > div.tp-ver": "color:rgb(114,114,114)"
+  }
+ },
+ "/fortynningskalkulator/": {
+  "contrast": {
+   "html #page #fk-wrap > div.fk-ver": "color:rgb(114,114,114)"
+  }
+ },
+ "/tabelltrekk-kalkulator/": {
+  "contrast": {
+   "html #page div.result-card > div.result-label": "color:rgb(92,115,136)",
+   "html #page div.stat-block > div.stat-label": "color:rgb(90,116,141)",
+   "html #page #resultPanel > div.info-footer": "color:rgb(96,113,130)"
+  }
+ },
+ "/matteregner/": {
+  "contrast": {
+   "html #page #mr-clear-x:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"])": "color:rgb(26,26,26)"
+  }
+ },
+ "/tilfeldig-tall-generator/": {
+  "tap": {
+   "html #page #rg-wrap > label.rg-chk:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/oeke-masker-jevnt-fordelt-kalkulator/": {
+  "contrast": {
+   "html #page #squareKnittingTool > div.footnote-sq": "color:rgb(91,119,143)"
+  }
+ },
+ "/hundear-til-menneskear-kalkulator/": {
+  "contrast": {
+   "html #page div.seo-content > p > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "color:rgb(0,98,245)"
+  }
+ },
+ "/kw-til-hk/": {
+  "contrast": {
+   "html #page #kwhk-mode-hktokw:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"])": "color:rgb(26,26,26)"
+  }
+ },
+ "/mensen-kalkulator/": {
+  "tap": {
+   "html #page #mnsTool > label.mns_check:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:2px;padding-bottom:2px"
+  }
+ },
+ "/trappekalkulator/": {
+  "contrast": {
+   "html #page div.tk_field > span.tk_unit_hint": "color:rgb(109,116,130)",
+   "html #page #tk_hint_foresla": "color:rgb(109,116,130)",
+   "html #page #tk_f_traplengde > span.tk_unit_hint": "color:rgb(109,116,130)",
+   "html #page div.tk_metric > div.tk_metric_label": "color:rgb(109,116,130)",
+   "html #page #tk_res_lengde_lbl": "color:rgb(109,116,130)",
+   "html #page div.tk_results_section > p.tk_footnote": "color:rgb(103,110,124)",
+   "html #page #tk_svg_wrap > div.tk_svg_caption": "color:rgb(103,110,124)"
+  }
+ },
+ "/alkohol-amming-kalkulator/": {
+  "tap": {
+   "html #page #amkTool > label.amk_check:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:2px;padding-bottom:2px"
+  }
+ },
+ "/bilforsikring-kalkulator-uten-fodselsnummer/": {
+  "contrast": {
+   "html #page div.bfk-input-box > span.bfk-unit": "color:rgb(103,109,123)"
+  }
+ },
+ "/pace-kalkulator-loping/": {
+  "tap": {
+   "html #page div.nkpc-radios > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/ukekalkulator/": {
+  "tap": {
+   "html #page div.uke-card > label.uke-check:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:10px;padding-bottom:10px"
+  }
+ },
+ "/varebil-til-personbil-kalkulator/": {
+  "contrast": {
+   "html #page div.vbpb_field > span.vbpb_hint": "color:rgb(114,114,114)"
+  }
+ },
+ "/dekk-kalkulator/": {
+  "contrast": {
+   "html #page #dekk_updated": "color:rgb(105,105,105)",
+   "html #page div.dekk_input_row > span.dekk_unit": "color:rgb(116,116,116)",
+   "html #page #dekk_size_orig": "color:rgb(116,116,116)",
+   "html #page div.dekk_slider_wrap > span.dekk_slider_label": "color:rgb(116,116,116)",
+   "html #page #dekk_sidewall_orig": "color:rgb(166,91,24)",
+   "html #page #dekk_diameter_orig": "color:rgb(166,91,24)",
+   "html #page #dekk_circumference_orig": "color:rgb(166,91,24)",
+   "html #page #dekk_size_alt": "color:rgb(116,116,116)",
+   "html #page #dekk_sidewall_alt": "color:rgb(166,91,24)",
+   "html #page #dekk_diameter_alt": "color:rgb(166,91,24)",
+   "html #page #dekk_circumference_alt": "color:rgb(166,91,24)",
+   "html #page #dekk_calculation_info > p > strong": "color:rgb(114,114,114)",
+   "html #page #dekk_calculation_info > p": "color:rgb(114,114,114)"
+  }
+ },
+ "/skattekalkulator-pensjonist/": {
+  "contrast": {
+   "html #page div.seo-content > p > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "color:rgb(0,98,245)"
+  },
+  "tap": {
+   "html #page div.entry-content > div > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/kattear-kalkulator/": {
+  "contrast": {
+   "html #page #katk-stagebar > div.katk-stage.katk-stage-kattunge": "background-color:rgb(52,131,80)",
+   "html #page #katk-stagebar > div.katk-stage.katk-stage-junior": "background-color:rgb(82,129,44)",
+   "html #page #katk-stagebar > div.katk-stage.katk-stage-voksen.katk-active": "background-color:rgb(54,114,197)",
+   "html #page #katk-stagebar > div.katk-stage.katk-stage-moden": "background-color:rgb(134,92,208)",
+   "html #page #katk-stagebar > div.katk-stage.katk-stage-senior": "background-color:rgb(150,108,19)",
+   "html #page #katk-stagebar > div.katk-stage.katk-stage-geriatrisk": "background-color:rgb(197,73,57)"
+  }
+ },
+ "/rammelans-kalkulator/": {
+  "contrast": {
+   "html #page div.rlk-input-unit-row > span.rlk-unit-suffix": "color:rgb(114,114,114)",
+   "html #page #rlk-checklist > div": "color:rgb(109,109,109)",
+   "html #page div.rlk-chart-section > div.rlk-chart-sub": "color:rgb(114,114,114)"
+  }
+ },
+ "/sek-til-nok-kalkulator/": {
+  "contrast": {
+   "html #page #stn-retning-toggle > button:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"])": "color:rgb(26,26,26)",
+   "html #page #stn-belop-unit": "color:rgb(114,114,114)",
+   "html #page div.stn-range-labels > span": "color:rgb(114,114,114)",
+   "html #page #stn-kurs-unit": "color:rgb(114,114,114)",
+   "html #page div.stn-input-unit-row > span.stn-unit-suffix": "color:rgb(114,114,114)"
+  }
+ },
+ "/odin-fond-kalkulator/": {
+  "contrast": {
+   "html #page div.ofk2-field > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover) > span.ofk2-hint": "color:rgb(106,117,133)",
+   "html #page div.ofk2-field > span.ofk2-help": "color:rgb(106,117,133)",
+   "html #page span.ofk2-breakdown-numbers > span.ofk2-breakdown-pct": "color:rgb(101,111,126)"
+  }
+ },
+ "/egenkapital-kalkulator/": {
+  "contrast": {
+   "html #page div.ekk-input-unit-row > span.ekk-unit-suffix": "color:rgb(114,114,114)"
+  }
+ },
+ "/hvor-mye-vann-om-dagen-kalkulator/": {
+  "tap": {
+   "html #page div.vk-checkbox-row > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px;min-width:44px"
+  }
+ },
+ "/tommermannskledning-kalkulator/": {
+  "contrast": {
+   "html #page div.cc-result-header > span.cc-badge.cc-badge-error": "color:rgb(194,33,33)",
+   "html #page div.cc-stat-small > span.cc-stat-label": "color:rgb(108,108,117)",
+   "html #page #cc-results > p.cc-result-text": "color:rgb(108,108,117)",
+   "html #page div.cc-alt-header > div > span.cc-badge.cc-badge-warning": "color:rgb(145,99,3)",
+   "html #page div.cc-alt-header > div > span.cc-alt-score.negative": "color:rgb(194,33,33)",
+   "html #page div.cc-alt-card > div": "color:rgb(154,105,3)",
+   "html #page div.cc-alt-header > div > span.cc-badge.cc-badge-error": "color:rgb(194,33,33)"
+  },
+  "tap": {
+   "html #page div.entry-content > div > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/garasje-pris-kalkulator/": {
+  "contrast": {
+   "html #page div.gpk-range-labels > span": "color:rgb(114,114,114)"
+  },
+  "tap": {
+   "html #page div.gpk-checkbox-row > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:11px;padding-bottom:11px"
+  }
+ },
+ "/kubikk-til-tonn-kalkulator/": {
+  "tap": {
+   "html #page #ktt-related > ul > li > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:11px;padding-bottom:11px"
+  }
+ },
+ "/pytagoras-kalkulator/": {
+  "contrast": {
+   "html #page div.pyt-stat-box > div.pyt-stat-label": "color:rgb(114,114,114)"
+  }
+ },
+ "/lan-til-sekundaerbolig-kalkulator/": {
+  "contrast": {
+   "html #page div.lsb-input-unit-row > span.lsb-unit-suffix": "color:rgb(114,114,114)"
+  }
+ },
+ "/ladetid-elbil-kalkulator/": {
+  "contrast": {
+   "html #page div.lek-input-unit-row > span.lek-unit-suffix": "color:rgb(114,114,114)",
+   "html #page div.lek-range-labels > span": "color:rgb(114,114,114)",
+   "html #page #lek-amps-range-labels > span": "color:rgb(114,114,114)"
+  }
+ },
+ "/snowboard-lengde-kalkulator/": {
+  "contrast": {
+   "html #page #sbl-enhet-toggle > button:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"])": "color:rgb(26,26,26)",
+   "html #page #sbl-hoyde-metric > span.sbl-unit-suffix": "color:rgb(114,114,114)",
+   "html #page #sbl-vekt-unit": "color:rgb(114,114,114)",
+   "html #page div.sbl-input-unit-row > span.sbl-unit-suffix": "color:rgb(114,114,114)",
+   "html #page div.sbl-chart-section > div.sbl-chart-sub": "color:rgb(114,114,114)"
+  }
+ },
+ "/jeg-regner-selv/": {
+  "contrast": {
+   "html #page div.nk-jrs-hefte-select > button.nk-jrs-hefte-btn:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"])": "color:rgb(26,26,26)"
+  }
+ },
+ "/diett-kalkulator/": {
+  "contrast": {
+   "html #page div.dk-range-labels > span": "color:rgb(114,114,114)",
+   "html #page #dk-t-skattefri2": "color:rgb(28,132,72)",
+   "html #page #dk-t-skattepliktig2": "color:rgb(174,97,28)"
+  },
+  "tap": {
+   "html #page div.dk-meals-row > label.dk-meal-check:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:10px;padding-bottom:10px"
+  }
+ },
+ "/bsu-kalkulator/": {
+  "contrast": {
+   "html #page div.bsu-input-unit-row > span.bsu-unit-suffix": "color:rgb(114,114,114)",
+   "html #page div.bsu-chart-section > div.bsu-chart-sub": "color:rgb(114,114,114)"
+  },
+  "tap": {
+   "html #page div.bsu-checkbox-row > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:10px;padding-bottom:10px"
+  }
+ },
+ "/startlan-kalkulator/": {
+  "contrast": {
+   "html #page div.slk-input-unit-row > span.slk-unit-suffix": "color:rgb(114,114,114)",
+   "html #page div.slk-range-labels > span": "color:rgb(114,114,114)"
+  }
+ },
+ "/lanekasse-kalkulator/": {
+  "tap": {
+   "html #page div.lnk-box > p > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "display:inline-block;padding-top:2px;padding-bottom:2px"
+  }
+ },
+ "/ordteller/": {
+  "contrast": {
+   "html #page #otLongest > div.ot-empty": "color:rgb(114,114,114)",
+   "html #page #otShortest > div.ot-empty": "color:rgb(114,114,114)",
+   "html #page #otCommonWords > div.ot-empty": "color:rgb(114,114,114)",
+   "html #page #otCommonLetters > div.ot-empty": "color:rgb(114,114,114)",
+   "html #page #otCommonNonLetters > div.ot-empty": "color:rgb(114,114,114)"
+  }
+ },
+ "/brutto-vs-netto/": {
+  "contrast": {
+   "html #page #bnk-mode-nb:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"])": "color:rgb(26,26,26)",
+   "html #page div.bnk-bigmac > div.bnk-bigmac-note": "color:rgb(105,105,105)"
+  }
+ },
+ "/dokumentavgift-kalkulator/": {
+  "contrast": {
+   "html #page #dav_table_body > tr > td.dav_num.dav_positive": "color:rgb(56,127,86)"
+  }
+ },
+ "/loepekalkulator/": {
+  "contrast": {
+   "html #page div.nk-lope-time-field > span.unit": "color:rgb(114,114,114)",
+   "html #page div.nk-lope-preset-row > button.nk-lope-preset-btn:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "background-color:rgb(203,67,81)",
+   "html #page #nk-lope-splits-toggle:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"])": "color:rgb(26,26,26)"
+  }
+ },
+ "/makspuls-kalkulator/": {
+  "tap": {
+   "html #page div.nk-puls-radio-group > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:10px;padding-bottom:10px"
+  }
+ },
+ "/pusse-opp-bad-pris-kalkulator/": {
+  "contrast": {
+   "html #page div.nk-bad-slider-labels > span": "color:rgb(114,114,114)",
+   "html #page div.nk-bad-mini-card > div.msub": "color:rgb(114,114,114)",
+   "html #page div.nk-bad-tip-box > span.checkmark": "color:rgb(23,123,55)"
+  }
+ },
+ "/nettleie-kalkulator/": {
+  "contrast": {
+   "html #page div.nk-nett-total-card.winter > div.season-period": "color:rgb(105,105,105)",
+   "html #page #nk-nett-winter-trinn": "color:rgb(105,105,105)",
+   "html #page div.nk-nett-total-card.summer > div.season-period": "color:rgb(109,109,109)",
+   "html #page #nk-nett-summer-trinn": "color:rgb(109,109,109)",
+   "html #page div.nk-nett-breakdown > div.nk-nett-b-period": "color:rgb(114,114,114)",
+   "html #page #nk-nett-w-trinn-2": "color:rgb(114,114,114)",
+   "html #page #nk-nett-w-range": "color:rgb(114,114,114)",
+   "html #page #nk-nett-s-trinn-2": "color:rgb(114,114,114)",
+   "html #page #nk-nett-s-range": "color:rgb(114,114,114)"
+  }
+ },
+ "/bytte-kledning-kalkulator/": {
+  "contrast": {
+   "html #page div.bk_field > span.bk_unit_hint": "color:rgb(109,116,130)",
+   "html #page #bk_results_section > p.bk_footnote": "color:rgb(103,110,124)"
+  }
+ },
+ "/barnebidrag-kalkulator/": {
+  "contrast": {
+   "html #page div.input-field > span.hint": "color:rgb(87,117,145)",
+   "html #page div.bidrag-square > div > div.footnote": "color:rgb(86,114,141)"
+  }
+ },
+ "/innpress-felg-kalkulator/": {
+  "contrast": {
+   "html #page div.nk-felg-row > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover) > span.nk-felg-unit": "color:rgb(114,114,114)"
+  }
+ },
+ "/lonnsutvikling-kalkulator/": {
+  "contrast": {
+   "html #page div.lu-inputbox > span.lu-unit": "color:rgb(114,114,114)",
+   "html #page div.lu-rangelabels > span": "color:rgb(110,110,110)",
+   "html #page div.lu-field > p.lu-hint": "color:rgb(163,93,39)",
+   "html #page #lu-naavarende-field > p.lu-hint": "color:rgb(163,93,39)",
+   "html #page div.lu-inputbox.lu-smallbox > span.lu-unit": "color:rgb(114,114,114)",
+   "html #page div.lu-bargroup > div.lu-barlabel": "color:rgb(109,109,109)",
+   "html #page #lu-table > thead > tr > th": "color:rgb(109,109,109)",
+   "html #page div.lu-disclaimer > div.lu-sources": "color:rgb(103,103,103)"
+  }
+ },
+ "/soelvpris-kalkulator/": {
+  "contrast": {
+   "html #page div.sv_spot_item > div.sv_helper": "color:rgb(101,111,125)"
+  }
+ },
+ "/byggelan-kalkulator/": {
+  "contrast": {
+   "html #page #bgk_bd_egenkapital": "color:rgb(56,127,86)"
+  }
+ },
+ "/varmepumpe-kalkulator/": {
+  "contrast": {
+   "html #page div.vp_card > div.vp_section_label": "color:rgb(109,116,130)",
+   "html #page div.vp_ticks > span": "color:rgb(109,116,130)",
+   "html #page div.vp_card.vp_card_full > div.vp_section_label": "color:rgb(109,116,130)",
+   "html #page div.vp_metric > div.vp_metric_label": "color:rgb(103,110,124)",
+   "html #page #vp_leg_note": "color:rgb(109,116,130)"
+  }
+ },
+ "/biologisk-alder-kalkulator/": {
+  "tap": {
+   "html #page div.nk-ba-radio-group > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:10px;padding-bottom:10px"
+  }
+ },
+ "/referansebudsjettet-kalkulator/": {
+  "tap": {
+   "html #page div.rb-person > label.rb-checkrow:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px",
+   "html #page div.rb-person > label.rb-checkrow.rb-gravid-wrap:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:2px;padding-bottom:2px",
+   "html #page div.rb-person > label.rb-checkrow.rb-sfo-wrap:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/brok-kalkulator/": {
+  "contrast": {
+   "html #page div.bk-tips > span.bk-tips-icon": "color:rgb(109,109,109)"
+  }
+ },
+ "/bmi-kalkulator/": {
+  "tap": {
+   "html #page div.bmk-radio-row > label.bmk-radio-item:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/hyttekalkulator/": {
+  "tap": {
+   "html #page div.htk_checkboxrow > label.htk_checkbox_text:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/taco-kalkulator/": {
+  "tap": {
+   "html #page #tk-minus:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "min-width:44px",
+   "html #page #tk-plus:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "min-width:44px"
+  }
+ },
+ "/refinansiere-kalkulator/": {
+  "tap": {
+   "html #page div.refi-loan-head > label.refi-toggle-label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:13px;padding-bottom:13px"
+  }
+ },
+ "/mellomfinansiering-kalkulator/": {
+  "tap": {
+   "html #page div.mfk-checkbox-row > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/sparekalkulator/": {
+  "contrast": {
+   "html #page #sk-advtoggle:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"])": "color:rgb(26,26,26)"
+  }
+ },
+ "/permittering-lonn-kalkulator/": {
+  "contrast": {
+   "html #page div.pk-slider-range > span": "color:rgb(116,116,116)"
+  }
+ },
+ "/toll-kalkulator/": {
+  "tap": {
+   "html #page div.tk-sources > a.tk-link:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:13px;padding-bottom:13px"
+  }
+ },
+ "/fettprosent-kalkulator/": {
+  "tap": {
+   "html #page div.fpk-genderrow > label.fpk-genderopt:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/areal-kalkulator/": {
+  "contrast": {
+   "html #page p.arlk-disc > strong": "color:rgb(114,114,114)",
+   "html #page div.arlk > p.arlk-disc": "color:rgb(114,114,114)"
+  }
+ },
+ "/terminkalkulator/": {
+  "tap": {
+   "html #page div.tk_radio_row > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/bmi-kalkulator-barn/": {
+  "tap": {
+   "html #page div.bmb-radio-row > label.bmb-radio-item:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/indeksregulerings-kalkulator/": {
+  "contrast": {
+   "html #page div.slider-labels > span": "color:rgb(107,118,118)",
+   "html #page div.comparison-card > div.comparison-label": "color:rgb(102,112,113)",
+   "html #page div.monthly-change > div.monthly-label": "color:rgb(203,67,53)",
+   "html #page div.details-row > span.details-label": "color:rgb(107,118,118)",
+   "html #page #detailStartKPILabel": "color:rgb(107,118,118)",
+   "html #page #detailEndKPILabel": "color:rgb(107,118,118)"
+  }
+ },
+ "/snitt-kalkulator-ungdomsskolen/": {
+  "contrast": {
+   "html #page #snk_head > p": "color:rgb(92,107,128)",
+   "html #page #snk_info": "color:rgb(92,107,128)"
+  }
+ },
+ "/volum-kalkulator/": {
+  "contrast": {
+   "html #page p.volk-disc > strong": "color:rgb(114,114,114)",
+   "html #page div.volk > p.volk-disc": "color:rgb(114,114,114)"
+  }
+ },
+ "/renters-rente-kalkulator/": {
+  "contrast": {
+   "html #page div.gr-info-section > p.gr-info-note": "color:rgb(104,112,120)"
+  }
+ },
+ "/pund-til-nok-kalkulator/": {
+  "tap": {
+   "html #page div.pnk-radiorow > label.pnk-radioopt:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:11px;padding-bottom:11px"
+  }
+ },
+ "/grunnbelop-kalkulator/": {
+  "contrast": {
+   "html #page div.gk-range-labels > span": "color:rgb(102,115,134)"
+  }
+ },
+ "/budsjett-kalkulator/": {
+  "contrast": {
+   "html #page div.bk-range-labels > span": "color:rgb(102,115,134)"
+  }
+ },
+ "/samlivsbrudd-kalkulator/": {
+  "contrast": {
+   "html #page div.sb-range-labels > span": "color:rgb(102,115,134)"
+  }
+ },
+ "/levekostnad-kalkulator/": {
+  "contrast": {
+   "html #page div.lk-range-labels > span": "color:rgb(102,115,134)",
+   "html #page tr.lk-sub-row > td": "color:rgb(102,117,148)",
+   "html #page #lk-source-note": "color:rgb(102,115,134)"
+  }
+ },
+ "/manedslonn-kalkulator/": {
+  "tap": {
+   "html #page div.mlk_checkboxRow > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/timelonn-kalkulator/": {
+  "contrast": {
+   "html #page #sliderMinLabel": "color:rgb(107,118,118)",
+   "html #page #sliderMaxLabel": "color:rgb(107,118,118)",
+   "html #page div.slider-labels > span": "color:rgb(107,118,118)"
+  },
+  "tap": {
+   "html #page div.radio-option > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/bostoette-kalkulator/": {
+  "contrast": {
+   "html #page div.bs-range-labels > span": "color:rgb(102,115,134)",
+   "html #page div.bs-netto-box > div.bs-netto-sub": "color:rgb(97,109,128)"
+  }
+ },
+ "/mva-kalkulator/": {
+  "contrast": {
+   "html #page div.slider-labels > span": "color:rgb(107,118,118)",
+   "html #page div.input-group > div.select-note": "color:rgb(107,118,118)",
+   "html #page #vatRateNote": "color:rgb(107,118,118)"
+  }
+ },
+ "/husleiekalkulator/": {
+  "contrast": {
+   "html #page #calculate:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "background-color:rgb(41,120,173)",
+   "html #page #change": "background-color:rgb(41,120,173)"
+  }
+ },
+ "/lanekalkulator-2026/": {
+  "contrast": {
+   "html #page div.lk-range-labels > span": "color:rgb(114,114,114)",
+   "html #page #lk-rate-typical": "color:rgb(114,114,114)"
+  }
+ },
+ "/prisindeks-kalkulator/": {
+  "contrast": {
+   "html #page div.pi_field > div.pi_hint": "color:rgb(102,112,113)",
+   "html #page #pi_results > div.pi_src": "color:rgb(101,112,113)"
+  }
+ },
+ "/eurobonus-kalkulator/": {
+  "contrast": {
+   "html #page #ebk > div.ebk-foot": "color:rgb(116,116,116)"
+  }
+ },
+ "/hoeyrentekonto-kalkulator/": {
+  "contrast": {
+   "html #page div.hk-input-wrapper > span.hk-input-unit": "color:rgb(116,116,116)",
+   "html #page div.hk-input-group > span.hk-input-hint": "color:rgb(116,116,116)",
+   "html #page #hk-result-rente": "color:rgb(0,131,98)"
+  }
+ },
+ "/kpi-kalkulator-lonn/": {
+  "contrast": {
+   "html #page #kpi_result_container > div.kpi_result_source": "color:rgb(112,117,126)"
+  }
+ },
+ "/feriepengekalkulator/": {
+  "contrast": {
+   "html #page div.fp-range-labels > span": "color:rgb(102,115,134)",
+   "html #page div.fp-sats-btn.active > div.fp-sats-lbl:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "color:rgb(94,108,134)",
+   "html #page div.fp-sats-btn > div.fp-sats-lbl:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "color:rgb(99,113,141)"
+  }
+ },
+ "/airbnb-skatt-kalkulator/": {
+  "contrast": {
+   "html #page div.abk-input-row > span.abk-unit": "color:rgb(109,109,109)",
+   "html #page div.abk-slider-labels > span": "color:rgb(116,116,116)",
+   "html #page div.abk-field > p.abk-field-hint": "color:rgb(114,114,114)",
+   "html #page #abk-wrap > p.abk-bk-title": "color:rgb(114,114,114)",
+   "html #page #abk-wrap > p.abk-disclaimer": "color:rgb(116,116,116)"
+  }
+ },
+ "/aksjegevinst-skatt-kalkulator/": {
+  "contrast": {
+   "html #page div.range_labels > span": "color:rgb(114,114,114)",
+   "html #page #ask_kalk > div.disclaimer": "color:rgb(114,114,114)"
+  }
+ },
+ "/forsinkelsesrente-kalkulator/": {
+  "contrast": {
+   "html #page div.frc-card > button.frc-btn.frc-btn-primary:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "background-color:rgb(39,125,120)",
+   "html #page div.frc-row > button.frc-btn.frc-btn-secondary:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "background-color:rgb(52,121,178)",
+   "html #page #frcInputSection > p.frc-info-text": "color:rgb(99,113,132)",
+   "html #page p.frc-info-text > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "color:rgb(40,128,124)"
+  },
+  "tap": {
+   "html #page div.frc-checkbox-row > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:10px;padding-bottom:10px"
+  }
+ },
+ "/marginalskatt-kalkulator/": {
+  "contrast": {
+   "html #page div.mk-range-labels > span": "color:rgb(114,114,114)",
+   "html #page #mk-calc > p.mk-disclaimer": "color:rgb(114,114,114)"
+  }
+ },
+ "/pendlerfradrag-kalkulator/": {
+  "contrast": {
+   "html #page div.pf-range-labels > span": "color:rgb(114,114,114)",
+   "html #page #pf-calc > p.pf-disclaimer": "color:rgb(114,114,114)"
+  }
+ },
+ "/rentefradrag-kalkulator/": {
+  "contrast": {
+   "html #page div.rk-range-labels > span": "color:rgb(114,114,114)",
+   "html #page #rk-calc > p.rk-disclaimer": "color:rgb(114,114,114)",
+   "html #page #rk-calc > p.rk-sources": "color:rgb(114,114,114)"
+  }
+ },
+ "/skattefradragskalkulator/": {
+  "contrast": {
+   "html #page div.sf-range-labels > span": "color:rgb(114,114,114)",
+   "html #page #sf-table-body > tr > td > span.sf-status-no": "color:rgb(116,116,116)",
+   "html #page #sf-calc > p.sf-disclaimer": "color:rgb(114,114,114)"
+  }
+ },
+ "/trinnskattekalkulator/": {
+  "contrast": {
+   "html #page div.ts-range-labels > span": "color:rgb(114,114,114)",
+   "html #page #ts-calc > p.ts-disclaimer": "color:rgb(114,114,114)"
+  }
+ },
+ "/reisefradragskalkulator/": {
+  "contrast": {
+   "html #page div.rf-range-labels > span": "color:rgb(114,114,114)",
+   "html #page #rf-stat-daglig-detail": "color:rgb(109,109,109)",
+   "html #page #rf-stat-manedlig-detail": "color:rgb(109,109,109)",
+   "html #page #rf-calc > p.rf-disclaimer": "color:rgb(114,114,114)"
+  }
+ },
+ "/formuesskatt-kalkulator/": {
+  "contrast": {
+   "html #page div.fs-range-labels > span": "color:rgb(114,114,114)",
+   "html #page div.fs-secondary-stat > span.fs-secondary-label": "color:rgb(109,109,109)",
+   "html #page #fs-calc > p.fs-disclaimer": "color:rgb(114,114,114)"
+  }
+ },
+ "/barnetillegg-uforetrygd-kalkulator/": {
+  "contrast": {
+   "html #page div.bt-range-labels > span": "color:rgb(114,114,114)",
+   "html #page #bt-calc > p.bt-disclaimer": "color:rgb(114,114,114)",
+   "html #page p.bt-disclaimer > strong": "color:rgb(114,114,114)"
+  }
+ },
+ "/ufoeretrygd-kalkulator/": {
+  "contrast": {
+   "html #page div.ut-range-labels > span": "color:rgb(114,114,114)"
+  },
+  "tap": {
+   "html #page div.ut-field > label.ut-checkbox-row:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/firmabil-kalkulator-skatteetaten/": {
+  "tap": {
+   "html #page div.checkbox-group > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:10px;padding-bottom:10px"
+  }
+ },
+ "/tommer-kubikk-kalkulator/": {
+  "contrast": {
+   "html #page div.tkk_tabs > div.tkk_tab:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "color:rgb(114,114,114)",
+   "html #page div.tkk_grid > div > div.tkk_hint": "color:rgb(114,114,114)"
+  },
+  "tap": {
+   "html #page div.tkk_togglerow > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/takvinkel-kalkulator/": {
+  "contrast": {
+   "html #page div.wrap > span.unit": "color:rgb(116,116,116)",
+   "html #page #tak_wrap > p.note": "color:rgb(116,116,116)"
+  }
+ },
+ "/henger-kalkulator/": {
+  "contrast": {
+   "html #page div.hk2026-numwrap > span.hk2026-unit": "color:rgb(114,114,114)",
+   "html #page div.hk2026-mm > span": "color:rgb(116,116,116)",
+   "html #page p.hk2026-disc > strong": "color:rgb(114,114,114)",
+   "html #page div.hk2026 > p.hk2026-disc": "color:rgb(114,114,114)"
+  }
+ },
+ "/innbyttepris-bil-kalkulator/": {
+  "contrast": {
+   "html #page div.ibk-input-group > span.ibk-input-hint": "color:rgb(116,116,116)",
+   "html #page #ibk-private-price": "color:rgb(0,122,92)",
+   "html #page div.ibk-comparison-card > p.ibk-comparison-note": "color:rgb(110,110,110)"
+  }
+ },
+ "/bom-og-bensin-kalkulator/": {
+  "tap": {
+   "html #page div.bg_checkbox_row > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:11px;padding-bottom:11px"
+  }
+ },
+ "/elbil-rekkevidde-kalkulator/": {
+  "contrast": {
+   "html #page div.er_header_box > div.er_badge": "color:rgb(94,100,113)",
+   "html #page div.er_input_row > span.er_unit_suffix": "color:rgb(111,116,124)",
+   "html #page div.er_field > div.er_range_hint": "color:rgb(111,116,124)",
+   "html #page div.er_slider_ends > span": "color:rgb(111,116,124)",
+   "html #page #elbilrek_qs_energy": "color:rgb(163,94,53)",
+   "html #page #elbilrek_qs_wltp": "color:rgb(163,94,53)",
+   "html #page #elbilrek_qs_consumption": "color:rgb(163,94,53)"
+  }
+ },
+ "/broom-bruktbilkalkulator/": {
+  "contrast": {
+   "html #page div.bb-range-labels > span": "color:rgb(102,115,134)",
+   "html #page div.bb-seller-btn.active > div.bb-seller-sub:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "color:rgb(97,109,128)",
+   "html #page div.bb-seller-btn > div.bb-seller-sub:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "color:rgb(102,115,134)"
+  }
+ },
+ "/bompenge-kalkulator/": {
+  "contrast": {
+   "html #page div.result-row > div > div.result-col-label": "color:rgb(205,221,236)"
+  },
+  "tap": {
+   "html #page #autopass:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "min-height:44px"
+  }
+ },
+ "/kjoregodtgjorelse-kalkulator/": {
+  "contrast": {
+   "html #page div.kg-range-labels > span": "color:rgb(102,115,134)"
+  }
+ },
+ "/bilkostnad-kalkulator/": {
+  "contrast": {
+   "html #page div.bk-input-box > span.bk-unit": "color:rgb(103,109,123)",
+   "html #page #bk-forbruk-unit": "color:rgb(103,109,123)",
+   "html #page #bk-pris-unit": "color:rgb(103,109,123)"
+  }
+ },
+ "/bilverdi-kalkulator/": {
+  "contrast": {
+   "html #page div.result-row-item > div.result-row-label": "color:rgb(205,221,236)"
+  }
+ },
+ "/svangerskap-kalkulator/": {
+  "contrast": {
+   "html #page tr.sv_past > td": "color:rgb(107,117,132)"
+  },
+  "tap": {
+   "html #page div.sv_radio_group > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:1px;padding-bottom:1px"
+  }
+ },
+ "/foreldrepenger-kalkulator/": {
+  "contrast": {
+   "html #page div.inline-section-title > span.inline-step-number": "background-color:rgb(52,114,216)",
+   "html #page div.inline-option.selected > div.inline-option-subtitle:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "color:rgb(96,111,133)",
+   "html #page div.inline-split-item > div.inline-split-label": "color:rgb(96,111,133)",
+   "html #page #inline-calculate-btn:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "background-color:rgb(52,114,216)"
+  }
+ },
+ "/boligpriskalkulator/": {
+  "contrast": {
+   "html #page div.bpk-card > p.bpk-source": "color:rgb(106,111,119)"
+  }
+ },
+ "/momskalkylator/": {
+  "tap": {
+   "html #page div.moms-radio-group > label:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:10px;padding-bottom:10px"
+  }
+ },
+ "/arbetstidskalkylator/": {
+  "contrast": {
+   "html #page div.arb-rate-label > span.arb-hint": "color:rgb(86,116,144)"
+  }
+ },
+ "/anstallningskostnad-kalkylator/": {
+  "contrast": {
+   "html #page #decreaseDays:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"])": "color:rgb(26,26,26)",
+   "html #page #increaseDays:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"])": "color:rgb(26,26,26)",
+   "html #page div.form-buttons > button.calculate-btn:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "background-color:rgb(45,118,187)"
+  },
+  "tap": {
+   "html #page div.radio-group > label.radio-option:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/kpi-kalkulator/": {
+  "contrast": {
+   "html #page #calculate-btn:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "background-color:rgb(0,112,232)",
+   "html #page #cost-error": "color:rgb(202,49,63)",
+   "html #page #interactions-error": "color:rgb(202,49,63)"
+  }
+ },
+ "/": {
+  "contrast": {
+   "html #page div.nk-xmas-wrap > p.nk-xmas-share-title": "color:rgb(112,117,126)",
+   "html #page #nk_xmas_whatsapp:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "background-color:rgb(16,127,115)",
+   "html #page #nk_xmas_facebook:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "background-color:rgb(23,112,227)",
+   "html #page a.nk_tool_card > span.nk_card_cat:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "color:rgb(112,117,126)",
+   "html #page #nk_trust_card > p.nk_trust_updated": "color:rgb(112,117,126)"
+  },
+  "tap": {
+   "html #page #nk_pill_row > a.nk_pill:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:11px;padding-bottom:11px"
+  }
+ },
+ "/om-oss/": {
+  "tap": {
+   "html #page div.contact > div > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "display:inline-block;padding-top:12px;padding-bottom:12px",
+   "html #page p.coffee-text > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "display:inline-block;padding-top:12px;padding-bottom:12px"
+  }
+ },
+ "/informasjonskapsler/": {
+  "tap": {
+   "html #page ul.wp-block-list > li > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "display:inline-block;padding-top:11px;padding-bottom:11px;min-width:44px"
+  }
+ },
+ "/kategori/lan-kreditt/": {
+  "tap": {
+   "html #page h2.entry-title > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:13px;padding-bottom:13px"
+  }
+ },
+ "/kategori/okonomi/": {
+  "tap": {
+   "html #page h2.entry-title > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:13px;padding-bottom:13px"
+  }
+ },
+ "/kategori/hus-hjem/": {
+  "tap": {
+   "html #page h2.entry-title > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:13px;padding-bottom:13px"
+  }
+ },
+ "/kategori/skatt/": {
+  "tap": {
+   "html #page h2.entry-title > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:13px;padding-bottom:13px"
+  }
+ },
+ "/kategori/matematikk/": {
+  "tap": {
+   "html #page h2.entry-title > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:13px;padding-bottom:13px"
+  }
+ },
+ "/kategori/bil-motor/": {
+  "tap": {
+   "html #page h2.entry-title > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:13px;padding-bottom:13px"
+  }
+ },
+ "/kategori/helse-kropp/": {
+  "tap": {
+   "html #page h2.entry-title > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:13px;padding-bottom:13px"
+  }
+ },
+ "/kategori/maltid/": {
+  "tap": {
+   "html #page h2.entry-title > a:not([class*=\"active\"]):not([class*=\"selected\"]):not([class*=\"is-on\"]):not([aria-pressed=\"true\"]):not(:hover)": "padding-top:13px;padding-bottom:13px"
+  }
+ }
+}

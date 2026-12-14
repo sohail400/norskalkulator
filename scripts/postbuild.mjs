@@ -9,6 +9,7 @@
 // Only these small strings are replaced; the rest of the HTML (incl. calculator code) is not touched.
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { applySeo } from './seo-layer.mjs';
 
 const OUT = 'out';
 const CSS = JSON.parse(await fs.readFile('content/site/css.json', 'utf8'));
@@ -56,12 +57,32 @@ for (const dir of ['content/posts', 'content/pages', 'content/archives']) {
       html = html.slice(0, i) + tags + html.slice(i);
     } else if (!entry.siteKitContentEvents) problems.push(`no Site Kit content events settings for ${file}`);
 
+    // 5. technical SEO layer: meta, schema, images, labels, no unused framework code (scripts/seo-layer.mjs)
+    if (!html.includes('id="nk-fixes"')) {
+      try { html = applySeo(html, entry.path, entry); } catch (e) { problems.push(`seo layer failed for ${file}: ${e.message}`); }
+    }
+
     await fs.writeFile(file, html);
     updated++;
   }
 }
 // 404 page: same CSS as the homepage
 const nf = path.join(OUT, '404.html');
-await fs.writeFile(nf, addCss(await fs.readFile(nf, 'utf8'), CSS['/'], nf));
+const strip = (h) => h.replace(/<script[^>]*src="\/_next\/[^>]*><\/script>/g, '').replace(/<link[^>]*href="\/_next\/[^>]*>/g, '').replace(/<script>(\(self\.__next_f|self\.__next_f|\(globalThis\["TURBOPACK"\])[\s\S]*?<\/script>/g, '');
+await fs.writeFile(nf, strip(addCss(await fs.readFile(nf, 'utf8'), CSS['/'], nf)));
 console.log(`postbuild: body tag, menu state and CSS set on ${updated} pages (+ 404)`);
 if (problems.length) { console.error('postbuild problems:\n' + problems.join('\n')); process.exitCode = 1; }
+
+// 6. llms.txt for AI crawlers: key pages with their final titles and descriptions
+const cheerio = await import('cheerio');
+const line = async (u) => { const $ = cheerio.load(await fs.readFile(path.join(OUT, u, 'index.html'), 'utf8')); return `- [${$('h1').first().text().replace(/\s+/g, ' ').trim()}](https://norskalkulator.com${u}): ${$('meta[name=description]').attr('content')}`; };
+const layout = JSON.parse(await fs.readFile('content/site/layout.json', 'utf8')).footerHtml;
+const footer = [...new Set([...cheerio.load(layout)('#nk_footer_tools_grid a, #nk_footer_cat_list a').map((_, a) => new URL(a.attribs.href.trim()).pathname).get()])];
+const cats = [...new Set([...footer.filter((u) => u.startsWith('/kategori/')), '/kategori/maltid/'])];
+const llms = ['# Norskalkulator', '', '> Gratis norske kalkulatorer for skatt, lønn, økonomi, lån, hus og hjem, bil, helse og matematikk. Innholdet er på norsk (bokmål).', '',
+  '## Kategorier', ...(await Promise.all(cats.map(line))), '', '## Populære kalkulatorer', ...(await Promise.all(footer.filter((u) => !u.startsWith('/kategori/')).map(line))), '',
+  '## Om nettstedet', ...(await Promise.all(['/om-oss/', '/kontakt-oss/'].map(line))), '', '## Alle sider', '- [Sitemap](https://norskalkulator.com/sitemap_index.xml)', ''];
+await fs.writeFile(path.join(OUT, 'llms.txt'), llms.join('\n').replace('](https://norskalkulator.com/sitemap_index.xml)', ': https://norskalkulator.com/sitemap_index.xml').replace('[Sitemap', 'Sitemap'));
+
+// 7. the audit: any error fails the build, so a broken version is never deployed
+if (!process.exitCode) await import('./audit.mjs');

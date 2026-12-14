@@ -1,0 +1,183 @@
+{
+ "/arbetstidskalkylator/": {
+  "hourlyRate": "Timpris (SEK)"
+ },
+ "/bmr-kalkulator/": {
+  "bmk_age_number": "Alder (år)",
+  "bmk_age_slider": "Alder (år)",
+  "bmk_weight_number": "Vekt (kg)",
+  "bmk_weight_slider": "Vekt (kg)",
+  "bmk_height_number": "Høyde (cm)",
+  "bmk_height_slider": "Høyde (cm)",
+  "bmk_customfactor_slider": "Egendefinert faktor"
+ },
+ "/boligpriskalkulator/": {
+  "bpk-inflasjon": "Juster for inflasjon"
+ },
+ "/garasje-pris-kalkulator/": {
+  "gpk-areal-slider": "Areal"
+ },
+ "/kpi-kalkulator-lonn/": {
+  "kpi_year_from": "År for lønn",
+  "kpi_year_to": "Sammenlign med år",
+  "kpi_original_salary": "Din opprinnelige lønn",
+  "kpi_custom_rate": "Egendefinert prosent"
+ },
+ "/kubikk-kalkulator/": {
+  "lengthUnit": "Enhet for lengde",
+  "widthUnit": "Enhet for bredde",
+  "heightUnit": "Enhet for høyde",
+  "lengthVal": "Lengde",
+  "widthVal": "Bredde",
+  "heightVal": "Høyde"
+ },
+ "/lanekasse-kalkulator/": {
+  "lnk-utvidet-toggle": "Utvidet stipend til skolepenger"
+ },
+ "/ligninger-med-to-ukjente/": {
+  "ltu-input-a1": "Ligning 1: a₁",
+  "ltu-input-b1": "Ligning 1: b₁",
+  "ltu-input-c1": "Ligning 1: c₁",
+  "ltu-input-a2": "Ligning 2: a₂",
+  "ltu-input-b2": "Ligning 2: b₂",
+  "ltu-input-c2": "Ligning 2: c₂"
+ },
+ "/sek-til-nok-kalkulator/": {
+  "stn-belop": "Beløp",
+  "stn-belop-slider": "Beløp",
+  "stn-kurs": "Valutakurs",
+  "stn-kurs-slider": "Valutakurs",
+  "stn-margin": "Valutamargin/påslag",
+  "stn-margin-slider": "Valutamargin/påslag"
+ },
+ "/timraknare/": {
+  "startTime": "Starttid",
+  "endTime": "Sluttid",
+  "breakMinutes": "Paustid (valfritt)"
+ },
+ "/alderskalkulator/": {
+  "adk-customdate-toggle": "Beregn alder på en annen dato"
+ },
+ "/batforsikring-kalkulator/": {
+  "bfk-value-range": "Båtens verdi",
+  "bfk-claimsfree-range": "Skadefrie år",
+  "bfk-license": "Har båtførerbevis",
+  "bfk-safety": "GPS-sporing / alarm på båten",
+  "bfk-membership": "Medlem båtforening / Redningsselskapet"
+ },
+ "/bh-kalkulator/": {
+  "bhBustUnit": "Enhet for bystemål",
+  "bhBandUnit": "Enhet for undermål"
+ },
+ "/bitcoin-kalkulator-nok/": {
+  "btcFromAmount": "Beløp fra",
+  "btcFromUnit": "Valuta fra",
+  "btcToAmount": "Beløp til",
+  "btcToUnit": "Valuta til"
+ },
+ "/bmi-kalkulator-barn/": {
+  "bmb-alder-ar-num": "Alder (år)",
+  "bmb-alder-mnd-num": "Alder (måneder)"
+ },
+ "/bompenge-kalkulator/": {
+  "autopass": "AutoPASS-avtale"
+ },
+ "/brok-kalkulator/": {
+  "bkNum1": "Første brøk: teller",
+  "bkDen1": "Første brøk: nevner",
+  "bkNum2": "Andre brøk: teller",
+  "bkDen2": "Andre brøk: nevner"
+ },
+ "/dato-kalkulator/": {
+  "dtk-diff-weekday-toggle": "Kun hverdager (mandag-fredag)",
+  "dtk-diff-holiday-toggle": "Ekskluder norske helligdager",
+  "dtk-add-slider": "Antall",
+  "dtk-add-weekday-toggle": "Kun hverdager (mandag-fredag)",
+  "dtk-add-holiday-toggle": "Ekskluder norske helligdager"
+ },
+ "/diett-kalkulator/": {
+  "dk-dogn-slider": "Antall døgn"
+ },
+ "/downlights-kalkulator/": {
+  "dlk_customLumen": "Egendefinert lumen per downlight"
+ },
+ "/fritt-testosteron-kalkulator/": {
+  "tt-testosterone-unit": "Enhet for total testosteron",
+  "tt-shbg-unit": "Enhet for SHBG",
+  "tt-albumin-unit": "Enhet for albumin"
+ },
+ "/gullkalkulator/": {
+  "gkMarginHigh": "Høyeste forventet kjøpesum ved salg (% av metallverdi)"
+ },
+ "/husleiekalkulator/": {
+  "month": "Måned husleien sist ble justert",
+  "year": "År husleien sist ble justert",
+  "method=12months": "12 måneder etter forrige justering",
+  "method=*": "Nyeste tall"
+ },
+ "/indeksregulerings-kalkulator/": {
+  "amountSlider": "Beløp"
+ },
+ "/innpress-felg-kalkulator/": {
+  "nk-felg-old-width": "Nåværende felg: bredde (tommer)",
+  "nk-felg-old-et": "Nåværende felg: ET / offset (mm)",
+  "nk-felg-new-width": "Ny felg: bredde (tommer)",
+  "nk-felg-new-et": "Ny felg: ET / offset (mm)"
+ },
+ "/kattear-kalkulator/": {
+  "katk-housing": "Innekatt eller utekatt"
+ },
+ "/kjoregodtgjorelse-kalkulator/": {
+  "kg-tilhenger": "Med tilhenger"
+ },
+ "/kw-til-hk/": {
+  "kwhk-hk-type": "Type hestekraft"
+ },
+ "/loepekalkulator/": {
+  "nk-lope-conv-pace-min": "Tempo: minutter per km",
+  "nk-lope-conv-pace-sec": "Tempo: sekunder per km",
+  "nk-lope-hours": "Tid: timer",
+  "nk-lope-minutes": "Tid: minutter",
+  "nk-lope-seconds": "Tid: sekunder",
+  "nk-lope-pace-min": "Tempo: minutter per km",
+  "nk-lope-pace-sec": "Tempo: sekunder per km"
+ },
+ "/lonnsutvikling-kalkulator/": {
+  "lu-forecast-toggle": "Jeg kjenner ikke nåværende lønn, prognoser fremover i stedet"
+ },
+ "/malepris-kalkulator/": {
+  "mpk-primer-toggle": "Inkluder grunning"
+ },
+ "/oeke-masker-jevnt-fordelt-kalkulator/": {
+  "sqCurrent": "Antall masker nå",
+  "sqTarget": "Ønsket antall masker"
+ },
+ "/ohms-lov-kalkulator/": {
+  "olk_v_unit": "Enhet for spenning",
+  "olk_i_unit": "Enhet for strøm",
+  "olk_r_unit": "Enhet for resistans",
+  "olk_p_unit": "Enhet for effekt"
+ },
+ "/pytagoras-kalkulator/": {
+  "pyt-a-rad": "Katet a",
+  "pyt-b-rad": "Katet b",
+  "pyt-c-rad": "Hypotenus c"
+ },
+ "/snoelastkalkulator/": {
+  "slAngleSlider": "Takhelling (grader)",
+  "slHeightSlider": "Høyde over havet (meter)"
+ },
+ "/snowboard-lengde-kalkulator/": {
+  "sbl-fot": "Høyde: fot",
+  "sbl-tommer": "Høyde: tommer"
+ },
+ "/toll-kalkulator/": {
+  "tk-delivery": "Leveringsmodell"
+ },
+ "/varmepumpe-kalkulator/": {
+  "vp_num_forbruk": "Totalt forbruk per år (kWh)",
+  "vp_sl_forbruk": "Totalt forbruk per år (kWh)",
+  "vp_num_pris": "Strømpris inkl. nettleie (kr/kWh)",
+  "vp_sl_pris": "Strømpris inkl. nettleie (kr/kWh)"
+ }
+}

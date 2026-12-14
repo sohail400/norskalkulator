@@ -1,0 +1,23 @@
+{
+ "_about": "Known cases the audit accepts. { check: { path: reason } }",
+ "canonical-not-self": {
+  "/page/2/": "A second copy of the homepage. WordPress points its canonical to /, which is right for a duplicate."
+ },
+ "schema-webpage-url": {
+  "/page/2/": "Same: the schema URL matches its canonical, the homepage."
+ },
+ "title-duplicate": {
+  "/": "/page/2/ is a copy of the homepage with canonical to /."
+ },
+ "description-duplicate": {
+  "/": "/page/2/ is a copy of the homepage with canonical to /."
+ },
+ "link-broken-anchor": {
+  "/hundear-til-menneskear-kalkulator/": "The link has an onclick that focuses the cat age field; it does not use the anchor."
+ },
+ "script-render-blocking": {
+  "/annuitetslaan-kalkulator/": "Draws its chart while loading: Chart.js must be there first. Placed after the calculator.",
+  "/prisindeks-kalkulator/": "Draws its chart while loading: Chart.js must be there first.",
+  "/anstallningskostnad-kalkylator/": "Google Charts loader is used by the next script right away."
+ }
+}

@@ -21,3 +21,5 @@ audit/compare.json
 tests/golden/new.json
 tests/golden/diff.json
 tests/golden/*.log
+audit/last-audit.json
+audit/mobile-a11y.json

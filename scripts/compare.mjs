@@ -9,6 +9,7 @@
 // Writes audit/compare.json and prints a summary. Exit code 1 if anything differs.
 import fs from 'node:fs/promises';
 import * as cheerio from 'cheerio';
+import { titles, descriptions } from '../content/site/seo-overrides.mjs';
 import { unLazy, unDefer, headTags, visibleText } from './lib/snapshot.mjs';
 
 const BASE = process.argv[2] || 'http://localhost:3000';
@@ -26,6 +27,8 @@ function facts(html) {
   const main = $('main#main').first();
   main.find('.wpcf7').remove(); // approved: no contact form on the static site (audit/REPORT.md §12)
   main.find('.comments-area').remove(); // approved: no comment form (no post has comments) (audit/REPORT.md §13)
+  // approved technical SEO layer (audit/REPORT.md §18): date label, no links to the missing comment form, no self-made rating, one H1
+  main.find('.nk-updated, .comments-link, .rank-math-total-wrapper').remove();
   unLazy($, main);
   unDefer($, main);
   const h = headTags($);
@@ -34,12 +37,12 @@ function facts(html) {
     title: h.title, description: h.description, robots: h.robots, canonical: h.canonical, prev: h.prev, next: h.next,
     meta: JSON.stringify(h.meta.map((m) => JSON.stringify(m)).sort()),
     jsonld: JSON.stringify(h.jsonld.map((j) => j.json.trim())),
-    headings: main.find('h1,h2,h3,h4,h5,h6').map((_, e) => e.tagName + ':' + $(e).text().replace(/\s+/g, ' ').trim()).get().join('|'),
+    headings: main.find('h1,h2,h3,h4,h5,h6').map((_, e) => (e.tagName === 'h1' && !$(e).is(main.find('h1').first()) ? 'h2' : e.tagName) + ':' + $(e).text().replace(/\s+/g, ' ').trim()).get().join('|'),
     mainText: visibleText($, main),
     sidebarText: visibleText($, $('#right-sidebar')),
     links: main.find('a[href]').map((_, a) => norm(a.attribs.href)).get().join(' '),
     images: main.find('img').map((_, i) => norm(i.attribs.src)).get().join(' '),
-    scripts: main.find('script').length,
+    scripts: main.find('script:not([type="application/ld+json"])').length,
     menu: $('#primary-menu li').map((_, li) => li.attribs.id + '=' + (li.attribs.class || '').split(/\s+/).filter((c) => /^current/.test(c)).sort().join(',')).get().join(' '),
     headerText: visibleText($, $('#masthead')),
     footerText: visibleText($, $('footer.site-info, .site-footer').first()),
@@ -66,9 +69,17 @@ await pool(pages, async (r) => {
     const newHtml = await res.text();
     const a = facts(wpHtml);
     const b = facts(newHtml);
+    const baseMeta = a.meta;
     const have = kinds(newHtml);
     a.missingHeadTags = '';
     b.missingHeadTags = [...kinds(wpHtml)].filter((k) => !have.has(k)).join('; ');
+    // title/description: the approved new text where there is one, otherwise exactly WordPress
+    if (titles[path]) a.title = titles[path];
+    if (descriptions[path]) a.description = descriptions[path];
+    if (/noindex/.test(a.robots)) a.canonical ??= 'https://norskalkulator.com' + path;
+    // share tags and schema are checked by scripts/audit.mjs; here: no WordPress share tag may be missing
+    const keys = (j) => [...new Set(JSON.parse(j).map((x) => JSON.parse(x)).map((x) => x.property || x.name))];
+    const haveMeta = new Set(keys(b.meta)); a.meta = ''; b.meta = keys(baseMeta).filter((x) => !haveMeta.has(x)).join(' '); delete a.jsonld;
     for (const k of Object.keys(a)) if (a[k] !== b[k]) entry.diffs.push(k);
     if (entry.diffs.length) entry.detail = Object.fromEntries(entry.diffs.map((k) => [k, { wp: String(a[k]).slice(0, 300), next: String(b[k]).slice(0, 300) }]));
   }

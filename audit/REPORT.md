@@ -452,3 +452,31 @@ A check of every kind of `<head>` tag found three that the earlier comparison di
 The one redirect: `/kategori/husleieloven-%c2%a7-4-3/`. The Cloudflare uppercase rule looped on percent-codes (rule corrected by the owner), and `_redirects` needs percent-codes in capitals (`%C2%A7`; fixed in `build-static.mjs`).
 
 Open: Cloudflare Web Analytics script still injected (owner to disable); PageSpeed not measured. SEO audit: `audit/SEO-AUDIT-2026-12-13.md`.
+
+## 18. Technical SEO layer (2026-12-14, branch `seo-technical`)
+Requested by the owner after launch. URLs, article text, calculator code and the WordPress copies in `content/` are unchanged; everything is added at build time by `scripts/seo-layer.mjs`.
+
+| Area | Before | After |
+|---|---|---|
+| Titles of 60+ characters | 51 | 0 (`content/site/seo-overrides.mjs`) |
+| Descriptions missing / 155+ characters | 30 / 71 (two held the whole page text, one held CSS code) | 0 |
+| Duplicate titles (category page 2, 3, 4) | 4 groups | 0 |
+| Share image (Open Graph) | missing on 291 pages | all pages, 1200 px |
+| Pages with two H1s | 10 | 0 (second one is H2, same look) |
+| WebPage schema named as the H1, URL as canonical | missing on 268 pages | all pages |
+| FAQ schema not word for word as on the page | 32 questions | 0 |
+| Duplicate breadcrumb/FAQ schema | 4 pages | 0 |
+| Article schema | missing on blog posts | on all blog posts |
+| Self-made star rating (`/lonnskalkulator/`) | in schema and visible | removed |
+| Browser JavaScript from Next.js | about 570 KB per page (unpacked) | 0 (pages are plain HTML) |
+| Images without size, over http, not WebP | 317 pages | 0 |
+| Fields without a label | 624 | 0 |
+| Sideways scroll at 375 px | 12 pages | 0 |
+| Low contrast, including invisible button text on 10 calculators | all pages | 0 |
+| Tap targets under 44 px | all pages | 0 (not counted: sliders; on/off switches may be 20 px high) |
+| Links to a comment form that does not exist | 34 list pages | removed |
+| llms.txt, "Sist oppdatert" label | no | yes |
+
+Kept on purpose: noindex pages and sitemaps as on WordPress (robots.txt points to `sitemap_index.xml`; `/sitemap.xml` redirects there), links that go through redirects, `/page/2/` (a copy of the homepage) with its canonical to `/`. Accepted cases with reasons: `content/site/audit-exceptions.json`.
+
+Checks: `scripts/audit.mjs` runs after every build and fails it on any error. `tests/mobile-a11y.mjs` (real browser, by hand) covers scroll, tap size, contrast and layout shift.

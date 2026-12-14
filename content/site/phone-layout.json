@@ -1,0 +1,15 @@
+{
+ "/skattekalkulator-pensjonist/": ".seo-content > table{display:block;overflow-x:auto;max-width:100%}",
+ "/annuitetslaan-kalkulator/": ".seo-content > table{display:block;overflow-x:auto;max-width:100%}",
+ "/kategori/hus-hjem/": ".taxonomy-description table{display:block;overflow-x:auto;max-width:100%}",
+ "/kategori/hus-hjem/page/2/": ".taxonomy-description table{display:block;overflow-x:auto;max-width:100%}",
+ "/mellomfinansiering-kalkulator/": "#mfk-compare-table{display:block;overflow-x:auto;max-width:100%}",
+ "/tommermannskledning-kalkulator/": "html #page .cc-grid{grid-template-columns:minmax(0,1fr)}html #page .cc-grid > *{min-width:0;max-width:100%}html #page .cc-alt-card{max-width:100%;overflow-x:auto}html #page *:has(> .cc-stat-small){grid-template-columns:repeat(2,minmax(0,1fr));flex-wrap:wrap}html #page .cc-stat-small{min-width:0}",
+ "/startlan-kalkulator/": "html #page #slk-hush-grid,html #page .slk-grid2{grid-template-columns:minmax(0,1fr)!important}",
+ "/bytte-kledning-kalkulator/": "html #page .bk_tooltip_text{left:auto;right:-20px;transform:none;max-width:200px}",
+ "/serielan-kalkulator/": "html #page .sl-compare-grid{grid-template-columns:minmax(0,1fr)}",
+ "/permittering-lonn-kalkulator/": "html #page .pk-opp-val{white-space:normal;min-width:0}",
+ "/broom-bruktbilkalkulator/": "html #page .bb-cond-grid{grid-template-columns:repeat(3,minmax(0,1fr))}html #page .bb-cond-btn{min-width:0;overflow-wrap:anywhere;hyphens:auto}",
+ "/bilverdi-kalkulator/": "html #page .controls{grid-template-columns:minmax(0,1fr)}html #page .controls .control-group{min-width:0;max-width:100%}html #page .controls select{max-width:100%}html #page .button-group{flex-wrap:wrap;max-width:100%}",
+ "/anstallningskostnad-kalkylator/": "html #page .entry-content div:has(> div > div > svg){max-width:100%;overflow-x:auto}"
+}
