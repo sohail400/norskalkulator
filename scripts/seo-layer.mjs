@@ -174,6 +174,8 @@ export function applySeo(html, p, entry) {
       if (['Article', 'BlogPosting', 'NewsArticle'].some((t) => has(n, t)) && !n.image && og?.url) n.image = og.url; // Google needs an image for an article
       if (PAGE.some((t) => has(n, t))) {
         if (!page) { page = n; return true; }
+        // a pillar page's own FAQ node next to its CollectionPage (components/CategoryPillar.jsx): kept as it is
+        if (n['@id'] === `${url}#faq` && has(page, 'CollectionPage') && page.mainEntity) return true;
         // one page node: take over the FAQ from a second one
         if (has(n, 'FAQPage') && !has(page, 'FAQPage')) { page['@type'] = ['WebPage', 'FAQPage']; page.mainEntity = n.mainEntity; }
         return false;

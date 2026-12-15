@@ -28,6 +28,15 @@ The owner asked for technical SEO fixes after launch. `content/` stays the verba
 - Tests: `node tests/tabelltrekk.mjs` (maths = Skatteetaten's official tables), `node tests/tabelltrekk-page.mjs --external` (built page, preview server on).
 - **New tax year:** update `RATES`, `tests/golden/trekktabell-<year>.json` and the year in the texts.
 
+## Category pillar pages (owner approved 2026-12-14)
+`/kategori/okonomi/` page 1 is a pillar page: content `data/pages/kategori-okonomi.js` (registered in `categoryPages`), template `components/CategoryPillar.jsx` (H1, intro, jump links, popular tools, all tools by `group` from data/tools.js, guide text, FAQ, sources, related categories; schema CollectionPage + ItemList + FAQPage + BreadcrumbList). Figures in the text come from the listed Norwegian sources (Arbeidstilsynet, Nav, SSB); refresh them when G (1 May) or KPI changes and update `updated`.
+- Økonomi = 54 tools in 8 groups (51 + sykepenger and kpi-kalkulator from Lån og kreditt, barnebidrag from Hus og hjem, 2026-12-14). Moved out (category only, URLs unchanged): mva, toll, formuesverdi → skatt; lanekalkulator-2026 → lan-kreditt; nettleie, norgespris → hus-hjem; taxi-pris → bil-motor.
+- `/kategori/skatt/` is a pillar page too (`data/pages/kategori-skatt.js`, 23 tools in 6 groups (sosiale-kostnader moved in from Lån og kreditt), figures from Skatteetaten's 2026 rates: trinnskatt, trygdeavgift, minstefradrag, formuesskatt; refresh each new tax year). No merges or moves there; `momskalkylator` (Swedish) is hidden.
+- `/kategori/lan-kreditt/` pillar: `data/pages/kategori-lan-kreditt.js`, 16 tools in 5 groups; lending rules from utlånsforskriften (Lovdata). svangerskap-kalkulator moved to helse-kropp.
+- `/kategori/hus-hjem/` pillar: `data/pages/kategori-hus-hjem.js`, 37 tools in 7 groups (sources Skatteetaten dokumentavgift, Enova). drivstoffkalkulator moved to bil-motor; `/kategori/hus-hjem/page/2/` 301 → page 1 (retired-pages.json).
+- `hidden: true` in data/tools.js (the two Swedish pages): live and in the sitemap, but not in category lists, menus, search or related tools.
+- **Merged pages:** `content/site/retired-pages.json` (approved 301s): `/hoyrentekonto-kalkulator/` → `/hoeyrentekonto-kalkulator/`, `/lonnsutvikling-kalkulator/` → `/loennsutvikling-kalkulator/`, `/kpi-kalkulator-inflasjonskalkulator-for-norge/` → `/prisindeks-kalkulator/`, `/kategori/okonomi/page/2–4/` → `/kategori/okonomi/`. They are not built, leave the sitemaps (postbuild) and 301 in `public/_redirects` (build-static.mjs adds them; baseline/ here lacks wp/tags.json, so the 12 lines were added to `_redirects` by hand in the same order the script uses).
+
 ## Design "Search-first" (audit/REPORT.md §21)
 Replaces the WordPress theme on every page. **No page addresses were added or changed; do not add any.**
 - Tokens and base styles: `app/globals.css` (Tailwind v4, prefix `tw:`, utilities are `!important`). Base rules for articles use `:where(.entry-content)` so a calculator's own CSS always wins.

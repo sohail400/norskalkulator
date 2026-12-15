@@ -11,6 +11,8 @@
 /forsinkelsesrente / 301
 /geometrikalkylatorer-area-kalkylator/ / 301
 /geometrikalkylatorer-area-kalkylator / 301
+/hoyrentekonto-kalkulator/ /hoeyrentekonto-kalkulator/ 301
+/hoyrentekonto-kalkulator /hoeyrentekonto-kalkulator/ 301
 /hva-er-inflasjon-hvordan-beregnes-inflasjon-i-norge/ / 301
 /hva-er-inflasjon-hvordan-beregnes-inflasjon-i-norge / 301
 /kategori/0-25-liter-til-dl/ / 301
@@ -483,6 +485,8 @@
 /kategori/hoyrentekonto / 301
 /kategori/hundear-til-menneskear-kalkulator/ / 301
 /kategori/hundear-til-menneskear-kalkulator / 301
+/kategori/hus-hjem/page/2/ /kategori/hus-hjem/ 301
+/kategori/hus-hjem/page/2 /kategori/hus-hjem/ 301
 /kategori/hus-hjem/page/3/ / 301
 /kategori/hus-hjem/page/3 / 301
 /kategori/husleiekalkulator-kpi/ / 301
@@ -987,6 +991,12 @@
 /kategori/odin-fond-kalkulator / 301
 /kategori/ohms-lov-kalkulator/ / 301
 /kategori/ohms-lov-kalkulator / 301
+/kategori/okonomi/page/2/ /kategori/okonomi/ 301
+/kategori/okonomi/page/2 /kategori/okonomi/ 301
+/kategori/okonomi/page/3/ /kategori/okonomi/ 301
+/kategori/okonomi/page/3 /kategori/okonomi/ 301
+/kategori/okonomi/page/4/ /kategori/okonomi/ 301
+/kategori/okonomi/page/4 /kategori/okonomi/ 301
 /kategori/omkostninger-bolig-kalkulator/ / 301
 /kategori/omkostninger-bolig-kalkulator / 301
 /kategori/omkrets-til-areal-kalkulator/ / 301
@@ -1528,6 +1538,10 @@
 /kategori/zakat-kalkulator/ / 301
 /kategori/zakat-kalkulator / 301
 /post_tag-sitemap.xml / 301
+/kpi-kalkulator-inflasjonskalkulator-for-norge/ /prisindeks-kalkulator/ 301
+/kpi-kalkulator-inflasjonskalkulator-for-norge /prisindeks-kalkulator/ 301
+/lonnsutvikling-kalkulator/ /loennsutvikling-kalkulator/ 301
+/lonnsutvikling-kalkulator /loennsutvikling-kalkulator/ 301
 /promillekalkulator-2026-alkoholniva-kalkulator/ / 301
 /promillekalkulator-2026-alkoholniva-kalkulator / 301
 /refinansiere-boliglan-kalkulator/ / 301
@@ -1653,7 +1667,6 @@
 /hastighetskalkulator /hastighetskalkulator/ 301
 /henger-kalkulator /henger-kalkulator/ 301
 /hoeyrentekonto-kalkulator /hoeyrentekonto-kalkulator/ 301
-/hoyrentekonto-kalkulator /hoyrentekonto-kalkulator/ 301
 /hundear-kalkulator /hundear-kalkulator/ 301
 /hundear-til-menneskear-kalkulator /hundear-til-menneskear-kalkulator/ 301
 /husleiekalkulator /husleiekalkulator/ 301
@@ -1700,7 +1713,6 @@
 /kategori/helse-kropp /kategori/helse-kropp/ 301
 /kategori/helse-kropp/page/2 /kategori/helse-kropp/page/2/ 301
 /kategori/hus-hjem /kategori/hus-hjem/ 301
-/kategori/hus-hjem/page/2 /kategori/hus-hjem/page/2/ 301
 /kategori/lan-kreditt /kategori/lan-kreditt/ 301
 /kategori/maltid /kategori/maltid/ 301
 /kategori/matematikk /kategori/matematikk/ 301
@@ -1708,9 +1720,6 @@
 /kategori/matematikk/page/3 /kategori/matematikk/page/3/ 301
 /kategori/matematikk/page/4 /kategori/matematikk/page/4/ 301
 /kategori/okonomi /kategori/okonomi/ 301
-/kategori/okonomi/page/2 /kategori/okonomi/page/2/ 301
-/kategori/okonomi/page/3 /kategori/okonomi/page/3/ 301
-/kategori/okonomi/page/4 /kategori/okonomi/page/4/ 301
 /kategori/skatt /kategori/skatt/ 301
 /kattear-kalkulator /kattear-kalkulator/ 301
 /kilometer-kalkulator /kilometer-kalkulator/ 301
@@ -1724,7 +1733,6 @@
 /kontakt-oss /kontakt-oss/ 301
 /kost-og-losji-kalkulator /kost-og-losji-kalkulator/ 301
 /kpa-til-bar /kpa-til-bar/ 301
-/kpi-kalkulator-inflasjonskalkulator-for-norge /kpi-kalkulator-inflasjonskalkulator-for-norge/ 301
 /kpi-kalkulator-lonn /kpi-kalkulator-lonn/ 301
 /kpi-kalkulator /kpi-kalkulator/ 301
 /kpi-vs-kjerneinflasjon-forskjell /kpi-vs-kjerneinflasjon-forskjell/ 301
@@ -1747,7 +1755,6 @@
 /loepekalkulator /loepekalkulator/ 301
 /lonnskalkulator /lonnskalkulator/ 301
 /lonnsokning-vs-inflasjon-tjener-du-faktisk-mer /lonnsokning-vs-inflasjon-tjener-du-faktisk-mer/ 301
-/lonnsutvikling-kalkulator /lonnsutvikling-kalkulator/ 301
 /makspuls-kalkulator /makspuls-kalkulator/ 301
 /malepris-kalkulator /malepris-kalkulator/ 301
 /malingskalkulator /malingskalkulator/ 301

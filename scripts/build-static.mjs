@@ -37,6 +37,9 @@ const pages = new Set(crawl.filter((r) => r.status === 200).map((r) => new URL(r
 // 3b. old variants of one page go to that page instead of the homepage (requested by the owner 2026-12-14)
 const TO = JSON.parse(await fs.readFile('content/site/redirect-overrides.json', 'utf8'));
 for (const p of Object.keys(TO)) sources.add(p);
+// 3c. pages merged into another page (content/site/retired-pages.json, owner approved 2026-12-14): no longer pages
+const RETIRED = Object.fromEntries(Object.entries(JSON.parse(await fs.readFile('content/site/retired-pages.json', 'utf8'))).filter(([k]) => k.startsWith('/')));
+for (const [p, to] of Object.entries(RETIRED)) { pages.delete(p); sources.add(p); TO[p] = to; }
 const lines = [];
 for (const src of [...sources].sort()) {
   if (pages.has(src)) throw new Error(`refusing to redirect a live page: ${src}`);
