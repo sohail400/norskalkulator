@@ -1,0 +1,39 @@
+{
+ "_note": "Calculator bug fixes the owner asked for (2026-12-15). Each [old, new] must occur in the built page (every occurrence is replaced), or the build fails. Rules: Nav, foreldrepenger for barn født fra 1. juli 2024 (also stated in the page's own text); G 136 549 kr from 1 May 2026.",
+ "/foreldrepenger-kalkulator/": [
+  [
+   "<div class=\"inline-option-subtitle\">59 uker totalt</div>",
+   "<div class=\"inline-option-subtitle\">61 uker totalt</div>"
+  ],
+  [
+   "    if (selectedChildren === '2') {\n      // Twins: Each parent gets 30 weeks reserved quota\n      const fatherQuota = 30;\n      const motherQuota = 30;\n      const jointQuota = Math.max(0, totalAvailableWeeks - 60); // 30 + 30 = 60\n      return { fatherQuota, motherQuota, jointQuota };\n    } else {\n      // Single child: Each parent gets 15 weeks reserved quota\n      const fatherQuota = 15;\n      const motherQuota = 15;\n      const jointQuota = Math.max(0, totalAvailableWeeks - 30); // 15 + 15 = 30\n      return { fatherQuota, motherQuota, jointQuota };\n    }",
+   "    // Nav: 15 weeks each at 100 %, 19 at 80 %, the same for twins (the extra weeks go to the shared period).\n    // The mother also has 3 weeks before birth.\n    const fatherQuota = paymentPercent === '100' ? 15 : 19;\n    const motherQuota = fatherQuota + 3;\n    const jointQuota = Math.max(0, totalAvailableWeeks - fatherQuota - motherQuota);\n    return { fatherQuota, motherQuota, jointQuota };"
+  ],
+  [
+   "    let baseWeeks = paymentPercent === '100' ? 49 : 59;\n    \n    // Add extra weeks for twins\n    if (selectedChildren === '2') {\n      // Twins add extra weeks: +10 for 100% pay, +14 for 80% pay\n      baseWeeks += paymentPercent === '100' ? 10 : 14;\n    }",
+   "    let baseWeeks = paymentPercent === '100' ? 49 : 61;\n    \n    // Add extra weeks for twins\n    if (selectedChildren === '2') {\n      // Twins add extra weeks: +17 for 100% pay, +21 for 80% pay (Nav)\n      baseWeeks += paymentPercent === '100' ? 17 : 21;\n    }"
+  ],
+  [
+   "    const dailyRate = (income * (parseInt(paymentPercent) / 100)) / 260;\n    \n    // Apply minimum (1G = 118,620 NOK annually)\n    const minDailyRate = 118620 / 260; // ~456 kr\n    \n    // Adjust for payment percentage\n    const actualMinDailyRate = minDailyRate * (parseInt(paymentPercent) / 100);\n    \n    return Math.max(dailyRate, actualMinDailyRate);",
+   "    // Nav covers income up to 6 G (G = 136 549 kr from 1 May 2026); there is no minimum rate\n    const base = Math.min(income, 6 * 136549);\n    return (base * (parseInt(paymentPercent) / 100)) / 260;"
+  ],
+  [
+   "    if (selectedChildren === '2') {\n      quotaInfo.textContent = `Hver forelder må ta minst 30 uker (reservert kvote). Du kan ta mellom ${quotas.fatherQuota} og ${quotas.fatherQuota + quotas.jointQuota} uker.`;\n    } else {\n      quotaInfo.textContent = `Hver forelder må ta minst 15 uker (reservert kvote). Du kan ta mellom ${quotas.fatherQuota} og ${quotas.fatherQuota + quotas.jointQuota} uker.`;\n    }",
+   "    quotaInfo.textContent = `Hver forelder har ${quotas.fatherQuota} uker reservert kvote, og mor har i tillegg 3 uker før fødsel. Du kan ta mellom ${quotas.fatherQuota} og ${quotas.fatherQuota + quotas.jointQuota} uker.`;"
+  ]
+ ],
+ "/barnebidrag-kalkulator/": [
+  [
+   "<input type=\"number\" id=\"housingCost\" value=\"-2948\" step=\"100\">",
+   "<input type=\"number\" id=\"housingCost\" value=\"0\" step=\"100\">"
+  ],
+  [
+   "housingInput.value = -2948;",
+   "housingInput.value = 0;"
+  ],
+  [
+   "BEREGNET BARNETILSYNSBIDRAG / BAREBIDRAG",
+   "BEREGNET BARNEBIDRAG"
+  ]
+ ]
+}

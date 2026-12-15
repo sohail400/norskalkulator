@@ -10,6 +10,7 @@ const ORIGIN = 'https://norskalkulator.com';
 const IMAGES = JSON.parse(fs.readFileSync('content/site/images.json', 'utf8'));
 const EXTRA = JSON.parse(fs.readFileSync('content/site/extra-text.json', 'utf8')); // path -> explanatory HTML for thin pages (owner's request 2026-12-14)
 const NEWFAQ = JSON.parse(fs.readFileSync('content/site/new-faqs.json', 'utf8')); // path -> { title?, qa: [[question, answer]] }: written FAQ for calculators that had none (owner's request 2026-12-15)
+const CALCFIX = JSON.parse(fs.readFileSync('content/site/calculator-fixes.json', 'utf8')); // path -> [[old, new]]: calculator bugs fixed at the owner's request (2026-12-15)
 const SHORT = JSON.parse(fs.readFileSync('content/site/short-answers.json', 'utf8')); // path -> one-sentence answer under the H1; every number is the calculator's own output for the inputs named (2026-12-15)
 const ALT = JSON.parse(fs.readFileSync('content/site/alt-text.json', 'utf8')); // path -> { image file name: alt text }, for images WordPress left without one
 const LABELS = JSON.parse(fs.readFileSync('content/site/labels.json', 'utf8')); // path -> { inputId: label }, where no label is nearby
@@ -30,6 +31,10 @@ const rules = (o) => Object.entries(o || {}).map(([s, c]) => `${s}{${c.split(';'
 export const FIX_CSS = fs.readFileSync('content/site/fixes.css', 'utf8');
 
 export function applySeo(html, p, entry) {
+  for (const [a, b] of Array.isArray(CALCFIX[p]) ? CALCFIX[p] : []) {
+    if (!html.includes(a)) throw new Error(`calculator-fixes: text not found on ${p}: ${a.slice(0, 60)}`);
+    html = html.split(a).join(b); // also the page's data copy of the same code
+  }
   const $ = cheerio.load(html, { sourceCodeLocationInfo: true });
   const url = ORIGIN + p;
   const edits = [];
