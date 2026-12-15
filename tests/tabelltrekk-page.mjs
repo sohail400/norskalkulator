@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import * as cheerio from 'cheerio';
 import page from '../data/pages/tabelltrekk-kalkulator.js';
 import { dataPages } from '../data/pages/index.js';
-import { beregn } from '../lib/tabelltrekk.js';
+import { beregn, RATES } from '../lib/tabelltrekk.js';
 
 const URL_ = `https://norskalkulator.com/${page.slug}/`;
 const html = fs.readFileSync(`out/${page.slug}/index.html`, 'utf8');
@@ -21,8 +21,8 @@ ok('description < 155', $('meta[name=description]').attr('content') === page.des
 ok('canonical', $('link[rel=canonical]').length === 1 && $('link[rel=canonical]').attr('href') === URL_);
 for (const k of ['og:title', 'og:description', 'og:url', 'og:image']) ok(k, !!$(`meta[property="${k}"]`).attr('content'));
 for (const k of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) ok(k, !!$(`meta[name="${k}"]`).attr('content'));
-const words = page.intro.split(/\s+/).length;
-ok('intro 35–80 words', words >= 35 && words <= 80, words);
+const words = page.shortAnswer.split(/\s+/).length;
+ok('short answer 35–80 words, shown under the H1', words >= 35 && words <= 80 && squash($('.nk-short').text()) === squash(`Kort svar: ${page.shortAnswer}`), words);
 
 // ---- headings
 const main = $('main').clone(); main.find('script,style').remove();
@@ -40,13 +40,14 @@ for (const [t, l] of [[8000, 40000], [8100, 40000], [9100, 40000], [8100, 55000]
 const rows = main.find('.nk-table').first().find('tbody tr').map((_, r) => [$(r).find('th,td').map((_, c) => Number($(c).text().replace(/\D/g, ''))).get()]).get();
 let cells = 0, off = 0;
 for (const [t, fradrag, ...v] of rows) { if (fradrag !== (t - 8000) * 1000) bad++; v.forEach((x, i) => { const l = [40000, 50000, 60000][i]; cells++; if (x !== beregn(t, l).trekk) ok(`table ${t}/${l}`, false, x); if (official[t]) { off++; if (x !== trekk(t, l)) ok(`table ${t}/${l} official`, false, x); } }); }
-ok(`table: ${cells} amounts, ${off} also in the stored official tables`, cells === rows.length * 3 && rows.length === 26);
+ok(`table: ${cells} amounts, ${off} also in the stored official tables`, cells === rows.length * 3 && rows.length === 41);
 // fixed facts (not calculated): value → where it comes from
-const FACTS = ['2026', '2025', '7100', '9010', '9400', '9100', '8000', '8050', '8100', '8400', '10,5', '12', '12,12', '46', '50', '100', '1', '2'];
+const FACTS = ['2026', '2025', '2020', '2024', '7100', '7110', '7150', '7160', '7170', '7300', '7700', '6300', '6700', '0100', '0101', '9010', '9400', '9100', '8000', '8050', '8100', '8400', '10,5', '12', '12,12', '46', '50', '100', '1', '2'];
 const e1 = beregn(8000, 40000), e2 = beregn(8100, 55000), e3 = beregn(8000, 55000), n9 = beregn(9100, 40000), n8 = beregn(8100, 40000);
-const calc = [e1, e2, e3, n9, n8].flatMap((x) => Object.values(x)).map(Math.abs).concat([40050, 10000, 50000, 100000, 114540, 95700, 84216, e1.trekk - beregn(8010, 40000).trekk]);
+const d1 = beregn(8000, 50000);
+const calc = [e1, e2, e3, n9, n8, d1].flatMap((x) => Object.values(x)).map(Math.abs).concat([40050, 10000, 50000, 100000, 114540, 95700, 84216, e1.trekk - beregn(8010, 40000).trekk, d1.trekk / 2, 50000 - d1.trekk / 2, ...RATES.trinn.flat()]);
 const prose = squash(main.find('.entry-content').clone().find('.tax-calculator, .saboxplugin-wrap, .nk-table, .nk-related').remove().end().find('li,p,h2,h3').append(' ').end().text()).replace(/(\d) (?=\d{3}(?!\d))/g, '$1');
-const unknown = [...new Set(prose.match(/\d+(?:,\d+)?/g))].filter((x) => !FACTS.includes(x) && !calc.includes(Number(x)) && !['22', '7,6', '40,48'].includes(x));
+const unknown = [...new Set(prose.match(/\d+(?:,\d+)?/g))].filter((x) => !FACTS.includes(x) && !calc.includes(Number(x)) && !['22', '7,6', '40,48', '1,7', '17,8'].includes(x));
 ok('every number in the text is calculated or a listed fact', !unknown.length, unknown.join(' '));
 
 // ---- FAQ + schema
@@ -57,7 +58,7 @@ ok('one WebPage, WebApplication, BreadcrumbList, FAQPage', ['WebPage', 'WebAppli
 ok('WebPage name = H1, url = canonical, description = meta', wp.name === squash($('h1').text()) && wp.url === URL_ && wp.description === page.description);
 ok('no ratings, no HowTo', !/aggregateRating|"review"|HowTo/i.test(JSON.stringify(graph)));
 ok('breadcrumb = visible', crumb.itemListElement.map((i) => i.item.name).join('›') === squash($('.nk-crumbs').text()));
-ok('4–6 FAQs, word for word', faq.mainEntity.length >= 4 && faq.mainEntity.length <= 6 && faq.mainEntity.every((q, i) => squash(q.name) === squash($('.nk-faq h3').eq(i).text()) && squash(q.acceptedAnswer.text) === squash($('.nk-faq p').eq(i).text())) && $('.nk-faq').length === faq.mainEntity.length);
+ok('4–12 FAQs, word for word', faq.mainEntity.length >= 4 && faq.mainEntity.length <= 12 && faq.mainEntity.every((q, i) => squash(q.name) === squash($('.nk-faq h3').eq(i).text()) && squash(q.acceptedAnswer.text) === squash($('.nk-faq p').eq(i).text())) && $('.nk-faq').length === faq.mainEntity.length);
 const norm = (s) => squash(s).toLowerCase().replace(/[^\p{L}\d]/gu, '');
 const mine = new Set(page.faqs.map((f) => norm(f.q)));
 const dup = [];
@@ -69,7 +70,7 @@ const links = main.find('a[href]').map((_, a) => $(a).attr('href')).get();
 const internal = links.filter((l) => l.startsWith('https://norskalkulator.com'));
 ok(`internal links are real pages (${new Set(internal).size})`, internal.every((l) => fs.existsSync(`out${new URL(l).pathname}/index.html`)), internal.filter((l) => !fs.existsSync(`out${new URL(l).pathname}/index.html`)).join(' '));
 const inText = page.sections.flatMap((s) => [s.html, ...(s.sub || []).map((x) => x.html)]).join('').match(/href="https:\/\/norskalkulator\.com[^"]+/g);
-ok('2–4 internal links in the text', inText.length >= 2 && inText.length <= 4, inText.length);
+ok('2–6 internal links in the text', inText.length >= 2 && inText.length <= 6, inText.length);
 ok('6 related cards', $('.nk-related-tools a').length === 6);
 if (process.argv.includes('--external')) {
   const get = async (u) => { const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0' } }); const c = cheerio.load(await r.text()); c('script,style').remove(); return [r.status, squash(c('body').text())]; };

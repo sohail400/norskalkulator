@@ -84,7 +84,10 @@ export default function ToolPage({ page, entry }) {
       category={slug}
       crumbs={[['Hjem', '/'], [page.category.name, new URL(page.category.url).pathname], [page.breadcrumb]]}
       article={{ id: `post-${entry.wpId}`, className: $('article').attr('class'), itemType: 'https://schema.org/CreativeWork', itemScope: true }}
-      header={<PageHeader h1={page.h1} intro={page.intro} updated={page.updated} byline={$('.byline').html()} source={{ name: page.sources[0].name.split(':')[0], url: page.sources[0].url }} />}
+      header={<>
+        <PageHeader h1={page.h1} intro={page.shortAnswer ? null : page.intro} updated={page.updated} byline={$('.byline').html()} source={{ name: page.sources[0].name.split(':')[0], url: page.sources[0].url }} />
+        {page.shortAnswer ? <p className="nk-short"><strong>Kort svar:</strong> {page.shortAnswer}</p> : null}
+      </>}
       calculator={<>
         <style dangerouslySetInnerHTML={{ __html: read('data/calculators/tool-page.css') + read(`data/calculators/${file}.css`) }} />
         <Html className="nk-tool" html={read(`data/calculators/${file}.html`)} />
