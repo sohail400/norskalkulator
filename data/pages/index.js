@@ -1,7 +1,14 @@
 // Pages whose content lives in a data file instead of the WordPress copy in content/posts. Key = slug.
 import tabelltrekk from './tabelltrekk-kalkulator.js';
 
-export const dataPages = { [tabelltrekk.slug]: tabelltrekk };
+// Brand-new pages (owner's request 2026-12-15): no WordPress copy, lib/new-pages.js builds their entry.
+import hvilkenUke from './hvilken-uke-er-det.js';
+import gangetabell from './gangetabell.js';
+import helligdager from './helligdager.js';
+
+export const newPages = { [hvilkenUke.slug]: hvilkenUke, [gangetabell.slug]: gangetabell, [helligdager.slug]: helligdager };
+
+export const dataPages = { [tabelltrekk.slug]: tabelltrekk, ...newPages };
 
 // Category pages (/kategori/<slug>/, page 1) whose text lives in a data file: pillar pages. Key = category slug.
 import okonomi from './kategori-okonomi.js';

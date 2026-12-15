@@ -9,8 +9,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { applySeo } from './seo-layer.mjs';
-import { dataPages, categoryPages } from '../data/pages/index.js';
+import { dataPages, categoryPages, newPages } from '../data/pages/index.js';
 import { retired } from '../lib/content.js';
+import { newEntries } from '../lib/new-pages.js';
 import { uiScript, uiScriptPath } from '../lib/ui-script.js';
 import { categories, otherCategories, categoryPath, toolPath } from '../lib/tools.js';
 import { footerTools } from '../data/site.js';
@@ -32,10 +33,11 @@ await fs.writeFile(path.join(OUT, uiScriptPath), uiScript);
 let updated = 0;
 const problems = [];
 
-for (const dir of ['content/posts', 'content/pages', 'content/archives']) {
-  for (const f of await fs.readdir(dir).catch(() => [])) {
-    if (!f.endsWith('.json')) continue;
-    const entry = JSON.parse(await fs.readFile(path.join(dir, f), 'utf8'));
+const sources = [];
+for (const dir of ['content/posts', 'content/pages', 'content/archives']) for (const f of await fs.readdir(dir).catch(() => [])) if (f.endsWith('.json')) sources.push(path.join(dir, f));
+for (const src of [...sources, ...newEntries()]) { // + brand-new pages (lib/new-pages.js)
+  {
+    const entry = typeof src === 'string' ? JSON.parse(await fs.readFile(src, 'utf8')) : src;
     if (retired[entry.path]) continue; // merged into another page: not built, 301 (content/site/retired-pages.json)
     const file = path.join(OUT, entry.path, 'index.html');
     let html;
@@ -71,8 +73,9 @@ for (const page of Object.values(dataPages)) {
   const f = path.join(OUT, 'post-sitemap.xml');
   const xml = await fs.readFile(f, 'utf8');
   const re = new RegExp(`(<loc>https://norskalkulator\\.com/${page.slug}/</loc>\\s*<lastmod>)[^<]+`);
-  if (!re.test(xml)) { problems.push(`${page.slug} is not in post-sitemap.xml`); continue; }
-  await fs.writeFile(f, xml.replace(re, (_, a) => a + utc(page.updated)));
+  if (newPages[page.slug]) { // brand-new page: add it to the sitemap
+    if (!re.test(xml)) await fs.writeFile(f, xml.replace(/<\/urlset>/, () => `\t<url>\n\t\t<loc>https://norskalkulator.com/${page.slug}/</loc>\n\t\t<lastmod>${utc(page.updated)}</lastmod>\n\t</url>\n</urlset>`));
+  } else if (!re.test(xml)) { problems.push(`${page.slug} is not in post-sitemap.xml`); continue; } else await fs.writeFile(f, xml.replace(re, (_, a) => a + utc(page.updated)));
   const g = path.join(OUT, 'sitemap_index.xml');
   await fs.writeFile(g, (await fs.readFile(g, 'utf8')).replace(/(post-sitemap\.xml<\/loc>\s*<lastmod>)([^<]+)/, (_, a, old) => a + (new Date(old) > new Date(page.updated) ? old : utc(page.updated))));
 }

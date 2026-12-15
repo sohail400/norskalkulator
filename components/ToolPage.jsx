@@ -39,7 +39,7 @@ function buildHead(page, entry) {
     },
     {
       '@type': 'WebApplication', '@id': `${url}#calculator`, name: page.calculator.name, description: page.calculator.description, url,
-      applicationCategory: 'FinanceApplication', operatingSystem: 'All', browserRequirements: 'Requires JavaScript', inLanguage: 'nb-NO', isAccessibleForFree: true,
+      applicationCategory: page.calculator.category || 'FinanceApplication', operatingSystem: 'All', browserRequirements: 'Requires JavaScript', inLanguage: 'nb-NO', isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'NOK' }, author: { '@id': author['@id'] }, publisher: { '@id': `${ORIGIN}/#person` },
     },
   ];

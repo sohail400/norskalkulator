@@ -1,0 +1,35 @@
+<div class="nk-calc nk-hd">
+  <div class="nk-calc-inputs">
+    <h2>Velg år</h2>
+    <div class="input-group">
+      <label for="hdAar">År</label>
+      <select id="hdAar"></select>
+    </div>
+    <table class="nk-hd-liste">
+      <caption id="hdTittel">Helligdager</caption>
+      <thead><tr><th scope="col">Helligdag</th><th scope="col">Dato</th></tr></thead>
+      <tbody id="hdListe"></tbody>
+    </table>
+  </div>
+
+  <div class="nk-calc-result" id="resultPanel">
+    <div class="nk-result-label" id="hdNesteLabel">Neste helligdag</div>
+    <div class="nk-result-number" id="hdNeste">—</div>
+    <p class="nk-hd-om" id="hdOm">&nbsp;</p>
+    <table>
+      <tbody>
+        <tr><th scope="row">Helligdager i året</th><td id="hdAntall">—</td></tr>
+        <tr><th scope="row">Fridager på hverdager</th><td id="hdHverdag">—</td></tr>
+        <tr><th scope="row">Arbeidsdager (man–fre)</th><td id="hdArbeid">—</td></tr>
+        <tr><th scope="row">Inneklemte dager</th><td id="hdInneklemt">—</td></tr>
+      </tbody>
+    </table>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Helligdager etter helligdagsloven, pluss 1. og 17. mai. Søndager er også helligdager, men er ikke med i listen. Arbeidsdager er mandag til fredag minus helligdager på hverdager.</p>
+  </div>
+</div>

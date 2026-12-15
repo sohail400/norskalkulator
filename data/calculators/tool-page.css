@@ -39,4 +39,5 @@
 .nk-text :is(ul, ol) { margin: 0 0 18px; padding-left: 24px; }
 .nk-text li { margin-bottom: 8px; }
 .nk-prose :is(.nk-text, .nk-sources) a { color: #1e5eff; text-decoration: underline; text-underline-offset: 3px; }
+.nk-sources a { display: inline-block; padding: 10px 0; }
 @media (max-width: 600px) { .nk-prose > figure.nk-table table { font-size: 13px; } .nk-prose > figure.nk-table :is(th, td) { padding: 8px 4px; } }

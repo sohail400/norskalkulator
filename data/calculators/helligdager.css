@@ -1,0 +1,9 @@
+.nk-hd-liste { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 15px; }
+.nk-hd-liste caption { text-align: left; font-weight: 700; padding: 0 0 8px; color: #14213d; }
+.nk-hd-liste th, .nk-hd-liste td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e5e9f0; }
+.nk-hd-liste thead th { font-size: 13px; color: #5b6475; font-weight: 600; }
+.nk-hd-liste td:last-child { white-space: nowrap; }
+.nk-hd-liste tr.nk-hd-helg td { color: #5b6475; }
+.nk-hd-liste tr.nk-hd-neste td { background: #eef3ff; font-weight: 600; }
+.nk-hd-om { margin: 4px 0 0; font-size: 16px; color: #14213d; }
+@media (max-width: 480px) { .nk-hd-liste { font-size: 14px; } .nk-hd-liste th, .nk-hd-liste td { padding: 7px 4px; } }

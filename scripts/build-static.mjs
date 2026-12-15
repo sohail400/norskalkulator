@@ -49,6 +49,8 @@ for (const src of [...sources].sort()) {
   lines.push(`${p} ${to} 301`);
   if (p.endsWith('/') && p !== '/') lines.push(`${p.slice(0, -1)} ${to} 301`); // WordPress: no-slash → slash → home
 }
+// 3d. new pages that WordPress never had (data/pages/index.js newPages): real pages too
+for (const slug of Object.keys((await import('../data/pages/index.js')).newPages)) pages.add(`/${slug}/`);
 // 4. every page without its trailing slash → with slash, 301 as on WordPress (Cloudflare's own redirect is 307)
 for (const p of [...pages].sort()) if (p !== '/' && p.endsWith('/')) lines.push(`${p.slice(0, -1)} ${p} 301`);
 
