@@ -3,9 +3,22 @@
     <h2>Beregn trappen</h2>
 
     <div class="input-group">
-      <label for="tpHoyde">Etasjehøyde, gulv til gulv (mm)</label>
-      <input type="number" id="tpHoyde" value="2700" min="300" max="6000" step="10" inputmode="numeric" aria-describedby="tpHoydeHelp">
-      <span class="tp-help" id="tpHoydeHelp">Mål fra ferdig gulv nede til ferdig gulv oppe.</span>
+      <label for="tpHoyde">Etasjehøyde, gulv til gulv</label>
+      <div class="tp-unit"><input type="number" id="tpHoyde" value="270" min="30" max="600" step="0.5" inputmode="decimal" aria-describedby="tpHoydeHelp"><span aria-hidden="true">cm</span></div>
+      <input type="range" id="tpRange" min="50" max="400" step="1" value="270" class="tp-range" aria-label="Etasjehøyde i cm, skyveknapp">
+      <div class="tp-scale" aria-hidden="true"><span>50 cm</span><span>400 cm</span></div>
+      <span class="tp-help" id="tpHoydeHelp">Mål fra ferdig gulv nede til ferdig gulv oppe, med gulvbelegg.</span>
+    </div>
+
+    <div class="tp-box">
+      <button type="button" class="tp-switch" id="tpPlass" role="switch" aria-checked="false" aria-describedby="tpPlassHelp">
+        <span class="tp-switch-text"><strong>Begrenset plass i lengden</strong><span id="tpPlassHelp">Slå på hvis trappen må få plass innenfor en bestemt lengde.</span></span>
+        <span class="tp-knob" aria-hidden="true"></span>
+      </button>
+      <div class="input-group tp-in" id="tpLengdeGroup" hidden>
+        <label for="tpLengde">Plass til trappen, lengde</label>
+        <div class="tp-unit"><input type="number" id="tpLengde" value="350" min="50" max="1500" step="1" inputmode="decimal"><span aria-hidden="true">cm</span></div>
+      </div>
     </div>
 
     <div class="input-group">
@@ -14,57 +27,51 @@
         <button type="button" id="tpMinus" aria-label="Ett trinn færre">−</button>
         <output id="tpAntall" aria-live="polite">15</output>
         <button type="button" id="tpPluss" aria-label="Ett trinn flere">+</button>
-        <button type="button" id="tpForeslaa" class="tp-suggest">Foreslå</button>
+        <button type="button" id="tpForeslaa" class="tp-suggest">Bruk forslaget</button>
       </div>
       <span class="tp-help" id="tpHint"></span>
     </div>
 
-    <div class="input-group">
-      <label for="tpType">Trappetype</label>
-      <select id="tpType">
-        <option value="rett">Rett trapp</option>
-        <option value="l">L-trapp (90°) med repos</option>
-        <option value="u">U-trapp (180°) med repos</option>
-      </select>
-    </div>
-
-    <div class="tp-row">
-      <div class="input-group">
-        <label for="tpBredde">Trappebredde (mm)</label>
-        <input type="number" id="tpBredde" value="900" min="300" max="3000" step="10" inputmode="numeric">
-      </div>
-      <div class="input-group">
-        <label for="tpBruk">Hvor er trappen?</label>
-        <select id="tpBruk">
-          <option value="bolig">Inne i en bolig</option>
-          <option value="annen">Annen trapp</option>
-          <option value="felles">Fellestrapp, flere boliger</option>
-        </select>
-      </div>
-    </div>
-
-    <details class="tp-more">
-      <summary>Flere valg</summary>
-      <div class="input-group" id="tpLengdeGroup">
-        <label for="tpLengde">Plass til trappen, lengde (mm)</label>
-        <input type="number" id="tpLengde" min="0" step="10" inputmode="numeric" placeholder="Valgfritt" aria-describedby="tpLengdeHelp">
-        <span class="tp-help" id="tpLengdeHelp">Inntrinnet blir lengden delt på antall inntrinn. Trykk Foreslå for å finne antall trinn som passer.</span>
-      </div>
-      <div class="input-group">
-        <label for="tpInntrinn">Eget inntrinn (mm)</label>
-        <input type="number" id="tpInntrinn" min="0" step="1" inputmode="numeric" placeholder="Valgfritt" aria-describedby="tpInntrinnHelp">
-        <span class="tp-help" id="tpInntrinnHelp">Står feltet tomt, blir inntrinnet 620 − 2 × opptrinn.</span>
+    <details class="tp-more" id="tpMore">
+      <summary>Flere valg: L-trapp, U-trapp, bredde</summary>
+      <fieldset class="tp-types">
+        <legend>Trappetype</legend>
+        <div class="tp-seg">
+          <label><input type="radio" name="tpType" value="rett" checked><span>Rett</span></label>
+          <label><input type="radio" name="tpType" value="l"><span>L-trapp</span></label>
+          <label><input type="radio" name="tpType" value="u"><span>U-trapp</span></label>
+        </div>
+      </fieldset>
+      <div class="tp-row">
+        <div class="input-group">
+          <label for="tpBredde">Bredde</label>
+          <div class="tp-unit"><input type="number" id="tpBredde" value="90" min="30" max="300" step="1" inputmode="decimal"><span aria-hidden="true">cm</span></div>
+        </div>
+        <div class="input-group">
+          <label for="tpBruk">Hvor er trappen?</label>
+          <select id="tpBruk">
+            <option value="bolig">Inne i en bolig</option>
+            <option value="annen">Annen trapp</option>
+            <option value="felles">Fellestrapp, flere boliger</option>
+          </select>
+        </div>
       </div>
       <div class="input-group" id="tpReposGroup" hidden>
         <label for="tpForRepos">Opptrinn før repos</label>
         <input type="number" id="tpForRepos" min="1" step="1" inputmode="numeric" placeholder="Jevn fordeling">
       </div>
-      <div class="input-group">
-        <label for="tpModus">Øverste trinn</label>
-        <select id="tpModus">
-          <option value="standard">Gulvet oppe er siste trinn (vanlig)</option>
-          <option value="flush">Like mange inntrinn som opptrinn</option>
-        </select>
+      <div class="tp-row">
+        <div class="input-group">
+          <label for="tpInntrinn">Eget inntrinn</label>
+          <div class="tp-unit"><input type="number" id="tpInntrinn" min="0" step="1" inputmode="numeric" placeholder="Auto"><span aria-hidden="true">mm</span></div>
+        </div>
+        <div class="input-group">
+          <label for="tpModus">Øverste trinn</label>
+          <select id="tpModus">
+            <option value="standard">Gulvet oppe</option>
+            <option value="flush">Eget inntrinn</option>
+          </select>
+        </div>
       </div>
     </details>
 
@@ -72,44 +79,55 @@
   </div>
 
   <div class="nk-calc-result" id="tpResult">
-    <div class="nk-result-label">Trappen din</div>
+    <div class="nk-result-label" id="tpMainLabel">Færrest trinn som oppfyller kravene</div>
     <div class="nk-result-number" id="tpMain">15 opptrinn</div>
-    <p class="tp-sub" id="tpSub">Opptrinn 180 mm, inntrinn 260 mm</p>
-    <ul class="tp-checks" id="tpChecks" aria-label="Krav i TEK17"></ul>
-    <table>
+    <p class="tp-sub" id="tpSub">Opptrinn 180 mm og inntrinn 260 mm</p>
+    <div class="tp-stats">
+      <div><span>Inntrinn</span><strong id="tpT">14</strong></div>
+      <div><span id="tpLengdeLabel">Trappelengde</span><strong id="tpL">3,64 m</strong></div>
+      <div><span>Stigning</span><strong id="tpVinkel">34,7°</strong></div>
+    </div>
+    <p class="tp-formula" id="tpFormula"></p>
+
+    <div class="tp-verdict" id="tpVerdict" role="status"></div>
+    <table class="tp-checks">
+      <caption>Kontroll mot TEK17 § 12-14</caption>
+      <tbody id="tpChecks"></tbody>
+    </table>
+    <table class="tp-extra">
       <tbody>
-        <tr><th scope="row">Opptrinn (o)</th><td id="tpO">—</td></tr>
-        <tr><th scope="row">Inntrinn (i)</th><td id="tpI">—</td></tr>
-        <tr><th scope="row">Trappeformel (2o + i)</th><td id="tpSum">—</td></tr>
-        <tr><th scope="row">Antall inntrinn</th><td id="tpT">—</td></tr>
-        <tr class="nk-strong"><th scope="row" id="tpLengdeLabel">Trappelengde</th><td id="tpL">—</td></tr>
-        <tr><th scope="row">Stigningsvinkel</th><td id="tpVinkel">—</td></tr>
         <tr><th scope="row">Vangelengde (ca.)</th><td id="tpVange">—</td></tr>
         <tr class="tp-lu" hidden><th scope="row">Fordeling</th><td id="tpFordeling">—</td></tr>
         <tr class="tp-lu" hidden><th scope="row">Repos</th><td id="tpRepos">—</td></tr>
         <tr class="tp-lu" hidden><th scope="row">Fotavtrykk</th><td id="tpFot">—</td></tr>
       </tbody>
     </table>
+
     <div class="nk-actions">
       <button type="button" id="nkPdf">Last ned PDF</button>
       <button type="button" id="nkShare">Del</button>
       <button type="button" id="nkCopy">Kopier utregning</button>
     </div>
     <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
-    <p class="info-footer">Kravene er fra DiBKs veiledning til TEK17 § 12-14. Resultatet er veiledende. Kontroller målene på stedet før du bygger.</p>
+    <p class="tp-trust"><span aria-hidden="true">✓</span> Kravene er hentet fra <a href="https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/12/iii/12-14" target="_blank" rel="noopener">DiBKs veiledning til TEK17 § 12-14</a>. Sist kontrollert 15.12.2026. Resultatet er veiledende: kontroller målene på stedet før du bygger.</p>
   </div>
 
   <div class="tp-wide">
-    <h3>Tegning av trappen</h3>
-    <div id="tpSide"></div>
-    <div id="tpPlan" hidden></div>
-    <h3 id="tpAltTitle">Andre antall trinn</h3>
-    <div class="tp-alt">
-      <table>
-        <caption id="tpAltCaption">Samme høyde og innstillinger med flere eller færre trinn</caption>
-        <thead><tr><th scope="col">Opptrinn</th><th scope="col">Opptrinn (mm)</th><th scope="col">Inntrinn (mm)</th><th scope="col">2o + i</th><th scope="col">Lengde</th><th scope="col">Vinkel</th><th scope="col">TEK17</th></tr></thead>
-        <tbody id="tpAlt"></tbody>
-      </table>
+    <div class="tp-draw">
+      <h3>Slik blir trappen</h3>
+      <div id="tpSide"></div>
+      <div id="tpPlan" hidden></div>
+    </div>
+    <div class="tp-compare">
+      <h3>Sammenlign antall trinn</h3>
+      <p class="tp-help">Flere trinn gir lavere opptrinn, dypere inntrinn og lengre trapp.</p>
+      <div class="tp-alt">
+        <table>
+          <caption class="tp-sr">Samme høyde med ulikt antall opptrinn</caption>
+          <thead><tr><th scope="col">Opptrinn</th><th scope="col">Høyde, mm</th><th scope="col">Inntrinn, mm</th><th scope="col">Formel, mm</th><th scope="col">Lengde</th><th scope="col">Status</th><th scope="col"><span class="tp-sr">Velg</span></th></tr></thead>
+          <tbody id="tpAlt"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 </div>

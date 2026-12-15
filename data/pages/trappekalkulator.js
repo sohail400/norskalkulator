@@ -71,7 +71,7 @@ const page = {
     },
     {
       h2: 'Antall trinn for vanlige etasjehøyder',
-      html: `<p>Tabellen viser det laveste antallet opptrinn som følger trappeformelen med 620 mm og et inntrinn på minst ${mm(KRAV.inntrinnMin)}. Det gir den korteste trappen. Vil du ha en slakere trapp, legger du til ett eller flere trinn i kalkulatoren.</p>`,
+      html: `<p>Tabellen viser det laveste antallet opptrinn som følger trappeformelen med 620 mm og et inntrinn på minst ${mm(KRAV.inntrinnMin)}. Det gir den korteste trappen. Vil du ha en slakere trapp, velger du flere trinn i tabellen «Sammenlign antall trinn» i kalkulatoren.</p>`,
       table: {
         caption: 'Rett trapp der gulvet oppe er siste trinn',
         head: ['Etasjehøyde', 'Opptrinn', 'Opptrinn (mm)', 'Inntrinn (mm)', 'Lengde (mm)', 'Vinkel'],
@@ -102,7 +102,7 @@ const page = {
     },
     {
       h2: 'Har du begrenset plass?',
-      html: `<p>Skriv inn lengden du har til rådighet under «Flere valg», og trykk Foreslå. Da finner kalkulatoren antallet trinn som gir en trappeformel nærmest 620 mm, med inntrinn på minst ${mm(KRAV.inntrinnMin)}.</p>
+      html: `<p>Slå på «Begrenset plass i lengden» og skriv inn lengden du har. Da finner kalkulatoren antallet trinn som gir en trappeformel nærmest 620 mm, med inntrinn på minst ${mm(KRAV.inntrinnMin)}.</p>
 <p>Eksempel: Med ${mm(2700)} høyde og ${mm(lengdeEx)} lengde gir ${medLengde.n} opptrinn et opptrinn på ${mm(medLengde.o)} og et inntrinn på ${mm(medLengde.i)}. Summen blir ${mm(medLengde.sum)}, som er innenfor kravet. Finnes det ikke noe antall trinn som passer, er plassen for kort for en rett trapp. Da kan en L-trapp eller U-trapp være et alternativ.</p>`,
     },
     {

@@ -83,21 +83,28 @@ const pos = await g.evaluate(() => ({ w: document.documentElement.scrollWidth, f
 ok('no sideways scroll at 375 px', pos.w <= 375, pos.w);
 ok(`calculator above the fold on mobile (first field ends ${pos.field} of 812)`, pos.field <= 812);
 const num = async (id) => Number((await g.textContent(id)).replace(/[^\d,]/g, '').replace(',', '.'));
+const fails = async () => (await g.$$('#tpChecks tr.tp-fail')).length;
+ok('default 270 cm: 15 opptrinn, 180 / 260 mm, 3,64 m, verdict ok', (await num('#tpAntall')) === 15 && (await g.textContent('#tpSub')).replace(/\s/g, ' ') === 'Opptrinn 180 mm og inntrinn 260 mm' && (await g.textContent('#tpL')).replace(/\s/g, ' ') === '3,64 m' && /Oppfyller kravene/.test(await g.textContent('#tpVerdict')));
+await g.click('#tpMore summary');
 let n = 0;
-for (const h of [1200, 2400, 2700, 2950, 3300, 3600]) {
-  await g.fill('#tpHoyde', String(h)); await g.click('#tpForeslaa');
+for (const h of [120, 240, 270, 295, 330, 360]) {
+  await g.fill('#tpHoyde', String(h));
   for (const type of ['rett', 'l', 'u']) {
-    await g.selectOption('#tpType', type);
-    const shownN = await num('#tpAntall'); const r = beregn({ hoyde: h, antall: shownN, type });
+    await g.check(`input[name="tpType"][value="${type}"]`, { force: true });
+    const shownN = await num('#tpAntall'); const r = beregn({ hoyde: h * 10, antall: shownN, type });
     n++;
-    if (shownN !== farrestTrinn(h) || (await num('#tpO')) !== r1(r.o) || (await num('#tpI')) !== r1(r.i) || (await num('#tpL')) !== Math.round(r.lengde) || (await g.$$('#tpChecks .tp-fail')).length !== r.sjekk.filter((s) => !s.ok).length) ok(`browser ${h} ${type}`, false);
+    const want = Math.max(type === 'rett' ? 2 : 3, farrestTrinn(h * 10));
+    if (shownN !== want || (await num('#tpL')) !== Math.round(r.lengde / 10) / 100 || (await fails()) !== r.sjekk.filter((s) => !s.ok).length) ok(`browser ${h} cm ${type}`, false, `${shownN} ${await num('#tpL')} ${r.lengde}`);
   }
-  await g.selectOption('#tpType', 'rett');
 }
-await g.fill('#tpHoyde', '2700'); await g.click('#tpForeslaa'); await g.click('#tpMinus');
-ok('minus: 14 steps fails the inntrinn rule', (await num('#tpAntall')) === 14 && (await g.$$('#tpChecks .tp-fail')).length === 1);
-await g.click('.tp-more summary'); await g.fill('#tpLengde', '3500'); await g.click('#tpForeslaa');
-ok('length 3 500: 15 steps, 250 mm', (await num('#tpAntall')) === 15 && (await num('#tpI')) === 250);
+await g.check('input[name="tpType"][value="rett"]', { force: true });
+await g.fill('#tpHoyde', '270'); await g.click('#tpMinus');
+ok('minus: 14 steps fails the inntrinn rule, verdict says so', (await num('#tpAntall')) === 14 && (await fails()) === 1 && /Oppfyller ikke/.test(await g.textContent('#tpVerdict')));
+await g.click('#tpForeslaa'); ok('back to the suggestion', (await num('#tpAntall')) === 15);
+await g.click('#tpAlt button[data-n="17"]'); ok('Velg in the table picks 17', (await num('#tpAntall')) === 17 && (await g.textContent('#tpMainLabel')) === 'Ditt valg');
+await g.click('#tpPlass'); await g.fill('#tpLengde', '350');
+ok('limited length 350 cm: 15 steps, inntrinn 250 mm', (await num('#tpAntall')) === 15 && /inntrinn 250 mm/.test((await g.textContent('#tpSub')).replace(/\s/g, ' ')));
+await g.fill('#tpLengde', '200'); ok('too short: no suggestion, verdict fails', /Ingen antall trinn/.test(await g.textContent('#tpHint')) && /Oppfyller ikke/.test(await g.textContent('#tpVerdict')));
 ok('repos field only for L/U', await g.isHidden('#tpReposGroup'));
 ok(`browser: ${n} cases = lib`, true);
 ok('no script errors', !errors.length, errors.join());
