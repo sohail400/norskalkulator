@@ -207,6 +207,12 @@ dialog.nk-sheet { padding: env(safe-area-inset-top) env(safe-area-inset-right) e
   .nk-footer { background: #fff !important; border-top-color: #d8d8dd !important; }
   .nk-bar > div, .nk-footer > * { padding-left: max(20px, env(safe-area-inset-left)) !important; padding-right: max(20px, env(safe-area-inset-right)) !important; }
   @media (max-width: 767px) { #page .entry-header { margin-bottom: 16px !important; } }
+  /* "Hva vil du regne ut?" on phones: one iOS grouped list instead of eight tall cards */
+  @media (max-width: 639px) {
+    .nk-tasks { gap: 0 !important; background: #fff; border-radius: 16px; overflow: hidden; }
+    .nk-tasks > li + li > a { border-top: 1px solid #e5e5ea !important; }
+    .nk-tasks a { border-radius: 0 !important; min-height: 56px !important; padding-top: 10px !important; padding-bottom: 10px !important; }
+  }
   .nk-footer > :last-child { padding-bottom: max(32px, env(safe-area-inset-bottom)) !important; }
   @media (max-width: 767px) { #page { padding-left: max(12px, env(safe-area-inset-left)) !important; padding-right: max(12px, env(safe-area-inset-right)) !important; } }
   @media (min-width: 768px) { #page { padding-left: max(20px, env(safe-area-inset-left)) !important; padding-right: max(20px, env(safe-area-inset-right)) !important; } }

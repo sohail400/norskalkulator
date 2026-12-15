@@ -1,5 +1,5 @@
 // Pillar page for a category whose content is in data/pages/kategori-<slug>.js (see data/pages/index.js):
-// H1 + intro, jump links, popular tools, all tools by group (cards, not headings), guide text with links,
+// H1 + intro, jump links, optional "what do you want to work out" tasks, popular tools, optional "Se også" links per group, all tools by group (cards, not headings), guide text with links,
 // FAQ, sources and related categories. Schema: CollectionPage + ItemList of every tool + FAQPage + BreadcrumbList.
 import { Fragment } from 'react';
 import Shell from './Shell';
@@ -76,6 +76,19 @@ export default function CategoryPillar({ page, archive }) {
           <nav aria-label="Grupper" className="tw:mt-5 tw:-mx-5 tw:px-5 tw:flex tw:gap-2 tw:overflow-x-auto tw:sm:mx-0 tw:sm:px-0 tw:sm:flex-wrap tw:sm:overflow-visible">
             {groups.map((g) => <a key={g.key} href={`#${id(g.h2)}`} className="tw:inline-flex tw:shrink-0 tw:whitespace-nowrap tw:items-center tw:min-h-[44px] tw:px-4 tw:rounded-full tw:border tw:border-line tw:bg-white tw:text-[15px] tw:font-semibold tw:text-ink-soft">{g.h2} <span className="tw:ml-1 tw:text-muted">({g.tools.length})</span></a>)}
           </nav>
+          {page.tasks ? (
+            <section aria-labelledby="oppgaver" className="tw:mt-10">
+              <h2 id="oppgaver" className={h2}>{page.tasksTitle}</h2>
+              <ul className="nk-tasks tw:mt-5 tw:grid tw:sm:grid-cols-2 tw:lg:grid-cols-4 tw:gap-3">
+                {page.tasks.map(([q, slug]) => (
+                  <li key={slug}><a href={toolPath(slug)} className="nk-card tw:flex tw:flex-col tw:justify-center tw:h-full tw:min-h-[64px] tw:rounded-2xl tw:border tw:border-line tw:bg-white tw:px-4 tw:py-3">
+                    <span className="tw:text-[16px] tw:font-semibold tw:leading-snug tw:text-ink">{q}</span>
+                    <span className="tw:mt-1 tw:text-[14px] tw:text-primary">{getTool(slug).title} ›</span>
+                  </a></li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
           <section aria-labelledby="populaere" className="tw:mt-10">
             <h2 id="populaere" className={h2}>{page.popularTitle}</h2>
             <div className={grid}>{page.popular.map((s) => <ToolCard key={s} tool={getTool(s)} text />)}</div>
@@ -85,6 +98,7 @@ export default function CategoryPillar({ page, archive }) {
               <h2 id={id(g.h2)} className={h2}>{g.h2}</h2>
               <p className="tw:mt-2 tw:text-[16px] tw:text-muted">{g.text}</p>
               <div className={grid}>{g.tools.map((t) => <ToolCard key={t.slug} tool={t} text />)}</div>
+              {g.also ? <p className="nk-also tw:mt-4 tw:text-[15px] tw:text-muted">Se også: {g.also.map((slug, i) => <Fragment key={slug}>{i ? ', ' : ''}<a href={toolPath(slug)} className="tw:inline-flex tw:items-center tw:min-h-[44px] tw:font-semibold tw:text-primary tw:underline tw:underline-offset-2">{getTool(slug).title}</a></Fragment>)}</p> : null}
             </section>
           ))}
         </div>
