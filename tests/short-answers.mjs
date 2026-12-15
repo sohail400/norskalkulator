@@ -17,7 +17,6 @@ const INPUTS = { // the inputs each sentence describes; pages missing here use t
   '/omregistreringsavgift-kalkulator/': async (p) => { await p.selectOption('#or-type', 'personbil'); await p.selectOption('#or-aar', '4-11'); await set(p, '#or-vekt-input', '1400'); },
   '/renters-rente-kalkulator/': async (p) => { await set(p, '#start-amount', '100000'); await set(p, '#monthly', '1000'); await set(p, '#years', '10'); await set(p, '#return', '5'); await p.click('#calculate-btn'); },
   '/prisindeks-kalkulator/': async (p) => { await set(p, '#pi_belop', '10000'); await p.selectOption('#pi_fra_aar', '2010'); await p.selectOption('#pi_til_aar', '2025'); await p.click('main .entry-content button:has-text("Beregn")'); },
-  '/kpi-kalkulator-inflasjonskalkulator-for-norge/': async (p) => { await set(p, '#inf-amount-input', '20000'); await set(p, '#inf-fromyear-input', '2010'); await set(p, '#inf-toyear-input', '2024'); await set(p, '#inf-rate-input', '2.5'); },
 };
 // a number is 1–3 digits followed by groups of 3 (Norwegian thousands separator: space, no-break space or narrow no-break space), or plain digits
 const nums = (s) => (String(s).match(/\b(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:,\d+)?\b/g) || []).map((n) => n.replace(/[ \u00a0\u202f]/g, '')).filter((n) => n.length > 1 || /,/.test(n));
