@@ -210,6 +210,33 @@ export function applySeo(html, p, entry) {
     page['@type'] = page.mainEntity.length ? ['WebPage', 'FAQPage'] : 'WebPage';
     if (!page.mainEntity.length) delete page.mainEntity;
   }
+  // a calculator whose text already has questions as headings, each followed by its answer, gets FAQ schema built from
+  // exactly that visible text (2026-12-15). Inside a "spørsmål"/FAQ section only that section is used.
+  if (TOOL.get(p) && !has(page, 'FAQPage')) {
+    const body = $('main .entry-content').first();
+    const heads = body.find('h2, h3, h4');
+    const faqHead = heads.filter((_, e) => /spørsmål|\bfaq\b/i.test($(e).text())).first();
+    let qs = heads.filter((_, e) => /\?\s*$/.test(clean($(e).text())));
+    if (faqHead.length) {
+      const level = +faqHead[0].tagName[1];
+      const inSection = [];
+      let n = faqHead.next();
+      while (n.length && !(/^h[1-6]$/.test(n[0].tagName) && +n[0].tagName[1] <= level)) { if (/^h[2-6]$/.test(n[0].tagName) && /\?\s*$/.test(clean(n.text()))) inSection.push(n[0]); n = n.next(); }
+      if (inSection.length >= 2) qs = $(inSection);
+    }
+    const seenQ = new Set();
+    const items = qs.map((_, h) => {
+      const parts = [];
+      let n = $(h).next();
+      // only the text right under the question, without gaps (a table or box ends the answer)
+      while (n.length && /^(p|ul|ol)$/.test(n[0].tagName) && parts.length < 3) { const t = /^(ul|ol)$/.test(n[0].tagName) ? n.children('li').map((_, li) => clean($(li).text())).get().join(' ') : clean(n.text()); if (t) parts.push(t); n = n.next(); }
+      const q = clean($(h).text()), a = parts.join(' ');
+      if (!q || !a || /:$/.test(a) || seenQ.has(q.toLowerCase())) return null;
+      seenQ.add(q.toLowerCase());
+      return vis.includes(squash(esc(q))) && vis.includes(squash(esc(a))) ? { '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } } : null;
+    }).get().filter(Boolean).slice(0, 10);
+    if (items.length >= 2) { page['@type'] = ['WebPage', 'FAQPage']; page.mainEntity = items; }
+  }
   // Article for blog posts
   if (/\bcategory-blog\b/.test($('article').first().attr('class') || '') && isPost && !docs.some((d) => listOf(d).some((n) => ['Article', 'BlogPosting', 'NewsArticle'].some((t) => has(n, t))))) {
     extra.push({ '@type': 'Article', '@id': `${url}#article`, headline: name, ...(desc ? { description: desc } : {}), image: og.url, datePublished: page.datePublished || iso('article:published_time') || modified, dateModified: modified, inLanguage: 'nb-NO', mainEntityOfPage: { '@id': page['@id'] }, author: { '@type': 'Person', name: 'Sohail Shaikh', url: `${ORIGIN}/author/shaikhsohail5900gmail-com/` }, publisher: { '@type': 'Organization', '@id': `${ORIGIN}/#person`, name: 'Norskalkulator', url: `${ORIGIN}/` } });
