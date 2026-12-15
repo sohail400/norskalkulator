@@ -37,6 +37,7 @@ body { margin: 0; background: #f2f2f7; color: #3b4660; font-family: var(--font-i
 .nk-ui :is(button, input) { font: inherit; color: inherit; margin: 0; background: none; border: 0; }
 .nk-ui button { cursor: pointer; }
 .nk-ui svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.nk-ui svg.nk-appicon { width: 34px; height: 34px; stroke: none; }
 .nk-ui [hidden] { display: none; }
 .nk-ui :is(a, button, summary, input):focus-visible { outline: 3px solid #002350; outline-offset: 2px; border-radius: 12px; }
 .nk-card { transition: border-color 0.15s; }
