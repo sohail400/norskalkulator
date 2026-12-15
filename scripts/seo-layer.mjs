@@ -9,6 +9,7 @@ import { tools } from '../data/tools.js';
 const ORIGIN = 'https://norskalkulator.com';
 const IMAGES = JSON.parse(fs.readFileSync('content/site/images.json', 'utf8'));
 const EXTRA = JSON.parse(fs.readFileSync('content/site/extra-text.json', 'utf8')); // path -> explanatory HTML for thin pages (owner's request 2026-12-14)
+const SHORT = JSON.parse(fs.readFileSync('content/site/short-answers.json', 'utf8')); // path -> one-sentence answer under the H1; every number is the calculator's own output for the inputs named (2026-12-15)
 const ALT = JSON.parse(fs.readFileSync('content/site/alt-text.json', 'utf8')); // path -> { image file name: alt text }, for images WordPress left without one
 const LABELS = JSON.parse(fs.readFileSync('content/site/labels.json', 'utf8')); // path -> { inputId: label }, where no label is nearby
 const FAQ = JSON.parse(fs.readFileSync('content/site/faq-fixes.json', 'utf8')); // path -> { question: answer as shown on the page }
@@ -120,6 +121,12 @@ export function applySeo(html, p, entry) {
   // ---- the author box links to LinkedIn over http: https (owner's request 2026-12-14)
   $('a[href^="http://www.linkedin.com/"], a[href^="http://linkedin.com/"]').each((_, e) => setAttr(e, 'href', e.attribs.href.replace(/^http:/, 'https:')));
 
+  // ---- short answer under the article header ("Kort svar")
+  if (SHORT[p]) {
+    const hd = $('main header.entry-header').first()[0];
+    if (!hd) throw new Error(`short-answers: no article header on ${p}`);
+    edits.push([loc(hd).endOffset, loc(hd).endOffset, `<p class="nk-short"><strong>Kort svar:</strong> ${esc(SHORT[p])}</p>`]);
+  }
   // ---- explanatory text for thin pages: before the author box of an article, under the tool cards of a category
   if (EXTRA[p]) {
     const box = $('main .saboxplugin-wrap').first()[0];

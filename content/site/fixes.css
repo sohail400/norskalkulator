@@ -39,3 +39,7 @@
 }
 #page .tk-item-grid > * { min-width: 0 }
 #page #emCompareTable, #page .dav_table, #page .rk-table { display: block; overflow-x: auto; max-width: 100% }
+
+/* "Kort svar" box under the article title (scripts/seo-layer.mjs, content/site/short-answers.json) */
+#page .nk-short{margin:0 0 24px;padding:14px 18px;border:1px solid #e5e9f0;border-left:4px solid #1e5eff;border-radius:12px;background:#f5f8ff;color:#14213d;font-size:17px;line-height:1.55}
+#page .nk-short strong{font-weight:700}
