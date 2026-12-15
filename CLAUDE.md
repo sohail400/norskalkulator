@@ -27,6 +27,7 @@ The owner asked for technical SEO fixes after launch. `content/` stays the verba
 - Amounts in the text are calculated, never typed. Change `updated` only when the content really changes (it is the sitemap date).
 - Tests: `node tests/tabelltrekk.mjs` (maths = Skatteetaten's official tables), `node tests/tabelltrekk-page.mjs --external` (built page, preview server on).
 - **New tax year:** update `RATES`, `tests/golden/trekktabell-<year>.json` and the year in the texts.
+- `/trappekalkulator/` was rewritten the same way (owner, 2026-12-15, after the November 2026 core update): content `data/pages/trappekalkulator.js`, maths `lib/trapp.js`, calculator `data/calculators/trapp.*`. Rules come from DiBK's guidance to TEK17 § 12-14/12-15 only. Tests: `node tests/trapp.mjs`, `node tests/trapp-page.mjs --external`.
 
 ## Category pillar pages (owner approved 2026-12-14)
 `/kategori/okonomi/` page 1 is a pillar page: content `data/pages/kategori-okonomi.js` (registered in `categoryPages`), template `components/CategoryPillar.jsx` (H1, intro, jump links, popular tools, all tools by `group` from data/tools.js, guide text, FAQ, sources, related categories; schema CollectionPage + ItemList + FAQPage + BreadcrumbList). Figures in the text come from the listed Norwegian sources (Arbeidstilsynet, Nav, SSB); refresh them when G (1 May) or KPI changes and update `updated`.

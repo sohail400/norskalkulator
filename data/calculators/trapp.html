@@ -1,0 +1,115 @@
+<div class="nk-calc tp-calc">
+  <div class="nk-calc-inputs">
+    <h2>Beregn trappen</h2>
+
+    <div class="input-group">
+      <label for="tpHoyde">Etasjehøyde, gulv til gulv (mm)</label>
+      <input type="number" id="tpHoyde" value="2700" min="300" max="6000" step="10" inputmode="numeric" aria-describedby="tpHoydeHelp">
+      <span class="tp-help" id="tpHoydeHelp">Mål fra ferdig gulv nede til ferdig gulv oppe.</span>
+    </div>
+
+    <div class="input-group">
+      <span class="tp-label" id="tpAntallLabel">Antall opptrinn</span>
+      <div class="tp-stepper" role="group" aria-labelledby="tpAntallLabel">
+        <button type="button" id="tpMinus" aria-label="Ett trinn færre">−</button>
+        <output id="tpAntall" aria-live="polite">15</output>
+        <button type="button" id="tpPluss" aria-label="Ett trinn flere">+</button>
+        <button type="button" id="tpForeslaa" class="tp-suggest">Foreslå</button>
+      </div>
+      <span class="tp-help" id="tpHint"></span>
+    </div>
+
+    <div class="input-group">
+      <label for="tpType">Trappetype</label>
+      <select id="tpType">
+        <option value="rett">Rett trapp</option>
+        <option value="l">L-trapp (90°) med repos</option>
+        <option value="u">U-trapp (180°) med repos</option>
+      </select>
+    </div>
+
+    <div class="tp-row">
+      <div class="input-group">
+        <label for="tpBredde">Trappebredde (mm)</label>
+        <input type="number" id="tpBredde" value="900" min="300" max="3000" step="10" inputmode="numeric">
+      </div>
+      <div class="input-group">
+        <label for="tpBruk">Hvor er trappen?</label>
+        <select id="tpBruk">
+          <option value="bolig">Inne i en bolig</option>
+          <option value="annen">Annen trapp</option>
+          <option value="felles">Fellestrapp, flere boliger</option>
+        </select>
+      </div>
+    </div>
+
+    <details class="tp-more">
+      <summary>Flere valg</summary>
+      <div class="input-group" id="tpLengdeGroup">
+        <label for="tpLengde">Plass til trappen, lengde (mm)</label>
+        <input type="number" id="tpLengde" min="0" step="10" inputmode="numeric" placeholder="Valgfritt" aria-describedby="tpLengdeHelp">
+        <span class="tp-help" id="tpLengdeHelp">Inntrinnet blir lengden delt på antall inntrinn. Trykk Foreslå for å finne antall trinn som passer.</span>
+      </div>
+      <div class="input-group">
+        <label for="tpInntrinn">Eget inntrinn (mm)</label>
+        <input type="number" id="tpInntrinn" min="0" step="1" inputmode="numeric" placeholder="Valgfritt" aria-describedby="tpInntrinnHelp">
+        <span class="tp-help" id="tpInntrinnHelp">Står feltet tomt, blir inntrinnet 620 − 2 × opptrinn.</span>
+      </div>
+      <div class="input-group" id="tpReposGroup" hidden>
+        <label for="tpForRepos">Opptrinn før repos</label>
+        <input type="number" id="tpForRepos" min="1" step="1" inputmode="numeric" placeholder="Jevn fordeling">
+      </div>
+      <div class="input-group">
+        <label for="tpModus">Øverste trinn</label>
+        <select id="tpModus">
+          <option value="standard">Gulvet oppe er siste trinn (vanlig)</option>
+          <option value="flush">Like mange inntrinn som opptrinn</option>
+        </select>
+      </div>
+    </details>
+
+    <p class="tp-error" id="tpError" role="alert" hidden></p>
+  </div>
+
+  <div class="nk-calc-result" id="tpResult">
+    <div class="nk-result-label">Trappen din</div>
+    <div class="nk-result-number" id="tpMain">15 opptrinn</div>
+    <p class="tp-sub" id="tpSub">Opptrinn 180 mm, inntrinn 260 mm</p>
+    <ul class="tp-checks" id="tpChecks" aria-label="Krav i TEK17"></ul>
+    <table>
+      <tbody>
+        <tr><th scope="row">Opptrinn (o)</th><td id="tpO">—</td></tr>
+        <tr><th scope="row">Inntrinn (i)</th><td id="tpI">—</td></tr>
+        <tr><th scope="row">Trappeformel (2o + i)</th><td id="tpSum">—</td></tr>
+        <tr><th scope="row">Antall inntrinn</th><td id="tpT">—</td></tr>
+        <tr class="nk-strong"><th scope="row" id="tpLengdeLabel">Trappelengde</th><td id="tpL">—</td></tr>
+        <tr><th scope="row">Stigningsvinkel</th><td id="tpVinkel">—</td></tr>
+        <tr><th scope="row">Vangelengde (ca.)</th><td id="tpVange">—</td></tr>
+        <tr class="tp-lu" hidden><th scope="row">Fordeling</th><td id="tpFordeling">—</td></tr>
+        <tr class="tp-lu" hidden><th scope="row">Repos</th><td id="tpRepos">—</td></tr>
+        <tr class="tp-lu" hidden><th scope="row">Fotavtrykk</th><td id="tpFot">—</td></tr>
+      </tbody>
+    </table>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier utregning</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Kravene er fra DiBKs veiledning til TEK17 § 12-14. Resultatet er veiledende. Kontroller målene på stedet før du bygger.</p>
+  </div>
+
+  <div class="tp-wide">
+    <h3>Tegning av trappen</h3>
+    <div id="tpSide"></div>
+    <div id="tpPlan" hidden></div>
+    <h3 id="tpAltTitle">Andre antall trinn</h3>
+    <div class="tp-alt">
+      <table>
+        <caption id="tpAltCaption">Samme høyde og innstillinger med flere eller færre trinn</caption>
+        <thead><tr><th scope="col">Opptrinn</th><th scope="col">Opptrinn (mm)</th><th scope="col">Inntrinn (mm)</th><th scope="col">2o + i</th><th scope="col">Lengde</th><th scope="col">Vinkel</th><th scope="col">TEK17</th></tr></thead>
+        <tbody id="tpAlt"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
