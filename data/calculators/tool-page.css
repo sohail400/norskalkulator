@@ -6,20 +6,20 @@
 .nk-calc .input-group { display: flex; flex-direction: column; gap: 6px; margin: 0 0 18px; }
 .nk-calc label { font-size: 15px; font-weight: 600; color: #14213d; }
 .nk-calc :is(input, select) { width: 100%; min-height: 52px; margin: 0; padding: 0 16px; border: 1px solid #7c869e; border-radius: 12px; background: #fff; color: #14213d; font-family: inherit; font-size: 17px; font-weight: 600; }
-.nk-calc :is(input, select):focus { outline: 3px solid rgb(30 94 255 / 0.25); border-color: #1e5eff; }
+.nk-calc :is(input, select):focus { outline: 3px solid rgb(0 35 80 / 0.25); border-color: #002350; }
 .nk-calc .nk-calc-result { background: #f4f7ff; align-self: start; }
 .nk-result-label { font-size: 15px; font-weight: 600; }
-.nk-result-number { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: #1e5eff; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.nk-result-number { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: #002350; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .nk-calc table { width: 100%; margin: 12px 0 18px; border-collapse: collapse; font-size: 15px; }
 .nk-calc :is(th, td) { padding: 10px 0; border: 0; border-top: 1px solid #d9e0ee; font-weight: 400; text-align: left; color: #3b4660; }
 .nk-calc td { text-align: right; white-space: nowrap; padding-left: 12px; font-weight: 600; color: #14213d; font-variant-numeric: tabular-nums; }
 .nk-calc .nk-strong :is(th, td) { font-weight: 800; color: #14213d; }
 .nk-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .nk-actions button { flex: 1 1 auto; min-height: 44px; margin: 0; padding: 0 18px; border: 1px solid #c9d3e8; border-radius: 999px; background: #fff; color: #14213d; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
-.nk-actions button:first-child { background: #1e5eff; border-color: #1e5eff; color: #fff; }
-.nk-actions button:first-child:hover { background: #174bd1; }
-.nk-actions button:not(:first-child):hover { border-color: #1e5eff; }
-.nk-actions button:focus-visible { outline: 3px solid #1e5eff; outline-offset: 2px; }
+.nk-actions button:first-child { background: #002350; border-color: #002350; color: #fff; }
+.nk-actions button:first-child:hover { background: #00163a; }
+.nk-actions button:not(:first-child):hover { border-color: #002350; }
+.nk-actions button:focus-visible { outline: 3px solid #002350; outline-offset: 2px; }
 .nk-status { min-height: 24px; margin: 8px 0 0; font-size: 14px; line-height: 24px; color: #14213d; }
 .info-footer { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #5b6580; }
 @media (min-width: 768px) {
@@ -38,7 +38,7 @@
 .nk-faq p, .nk-text p { margin: 0 0 14px; }
 .nk-text :is(ul, ol) { margin: 0 0 18px; padding-left: 24px; }
 .nk-text li { margin-bottom: 8px; }
-.nk-prose :is(.nk-text, .nk-sources) a { color: #1e5eff; text-decoration: underline; text-underline-offset: 3px; }
+.nk-prose :is(.nk-text, .nk-sources) a { color: #002350; text-decoration: underline; text-underline-offset: 3px; }
 .nk-sources a { display: inline-block; padding: 10px 0; }
 @media (max-width: 600px) { .nk-prose > figure.nk-table table { font-size: 13px; } .nk-prose > figure.nk-table :is(th, td) { padding: 8px 4px; } }
-.nk-short { margin: 0 0 24px; padding: 14px 18px; border: 1px solid #e5e9f0; border-left: 4px solid #1e5eff; border-radius: 12px; background: #f5f8ff; color: #14213d; font-size: 17px; line-height: 1.55; }
+.nk-short { margin: 0 0 24px; padding: 14px 18px; border: 1px solid #e5e9f0; border-left: 4px solid #002350; border-radius: 12px; background: #f5f8ff; color: #14213d; font-size: 17px; line-height: 1.55; }

@@ -1,5 +1,5 @@
 .nk-uke-h2b { margin-top: 8px !important; padding-top: 20px; border-top: 1px solid #e5e9f0; }
 .nk-uke-rad { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .nk-uke-svar { min-height: 24px; margin: -6px 0 18px; font-size: 16px; line-height: 1.5; color: #14213d; }
-.nk-uke-svar strong { color: #1e5eff; }
+.nk-uke-svar strong { color: #002350; }
 .nk-uke-periode { margin: 4px 0 0; font-size: 16px; color: #14213d; }

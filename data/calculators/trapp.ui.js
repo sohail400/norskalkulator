@@ -133,9 +133,9 @@ function drawSide(g) {
   svg += '<path d="' + d + '" fill="none" stroke="#14213d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
   if (flights[0] >= 2) {
     var ax = 0, ay = g.o, bx = (flights[0] - 1) * g.i, by = flights[0] * g.o;
-    svg += '<line x1="' + p1(px(ax)) + '" y1="' + p1(py(ay)) + '" x2="' + p1(px(bx)) + '" y2="' + p1(py(by)) + '" stroke="#1e5eff" stroke-width="1.5" stroke-dasharray="6 5"/>';
+    svg += '<line x1="' + p1(px(ax)) + '" y1="' + p1(py(ay)) + '" x2="' + p1(px(bx)) + '" y2="' + p1(py(by)) + '" stroke="#002350" stroke-width="1.5" stroke-dasharray="6 5"/>';
     var mx = (px(ax) + px(bx)) / 2, my = (py(ay) + py(by)) / 2, th = Math.atan2(py(ay) - py(by), px(bx) - px(ax));
-    svg += '<text x="' + p1(mx - 18 * Math.sin(th)) + '" y="' + p1(my - 18 * Math.cos(th)) + '" text-anchor="end" font-size="17" font-weight="700" fill="#1e5eff" font-family="' + FONT + '">' + grad(g.vinkel) + '</text>';
+    svg += '<text x="' + p1(mx - 18 * Math.sin(th)) + '" y="' + p1(my - 18 * Math.cos(th)) + '" text-anchor="end" font-size="17" font-weight="700" fill="#002350" font-family="' + FONT + '">' + grad(g.vinkel) + '</text>';
   }
   if (lu) svg += '<text x="' + p1((px(g.L1) + px(g.L1 + g.bredde)) / 2) + '" y="' + p1(py(g.n1 * g.o) - 8) + '" text-anchor="middle" font-size="16" font-weight="700" fill="#14213d" font-family="' + FONT + '">Repos</text>';
   var xd = offX - 14;
@@ -170,7 +170,7 @@ function drawPlan(g) {
     out += rect(g.L1, 0, g.L1 + b, 2 * b, '#d6e2ff');
   }
   out += '<text x="' + p1(px(g.L1 + b / 2)) + '" y="' + p1(py(g.type === 'l' ? b / 2 : b) + 5) + '" text-anchor="middle" font-size="15" font-weight="700" fill="#14213d" font-family="' + FONT + '">Repos</text>';
-  out += '<text x="' + p1(px(0)) + '" y="' + p1(base + 18) + '" font-size="15" font-weight="700" fill="#1e5eff" font-family="' + FONT + '">Start</text>';
+  out += '<text x="' + p1(px(0)) + '" y="' + p1(base + 18) + '" font-size="15" font-weight="700" fill="#002350" font-family="' + FONT + '">Start</text>';
   out += '<text x="' + (W / 2) + '" y="' + p1(base + 36) + '" text-anchor="middle" font-size="15" font-weight="700" fill="#14213d" font-family="' + FONT + '">Sett ovenfra: ' + met(X) + ' × ' + met(Y) + '</text>';
   $p('tpPlan').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + p1(base + PB) + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + TYPER[g.type] + ' sett ovenfra, fotavtrykk ' + met(X) + ' × ' + met(Y) + '">' + out + '</svg>';
 }

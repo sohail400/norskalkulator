@@ -4,16 +4,16 @@
 .tt-head h2 { margin: 0 !important; }
 .tt-years { display: inline-flex; padding: 4px; border-radius: 999px; background: #eef3ff; }
 .tt-years button { min-height: 44px; min-width: 64px; margin: 0; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: #3b4660; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
-.tt-years button[aria-checked="true"] { background: #fff; color: #1e5eff; box-shadow: 0 1px 3px rgb(20 33 61 / 0.15); }
-.tt-years button:focus-visible { outline: 3px solid #1e5eff; outline-offset: 2px; }
-.nk-calc input.tt-range { min-height: 44px; padding: 0; border: 0; background: transparent; accent-color: #1e5eff; cursor: pointer; }
+.tt-years button[aria-checked="true"] { background: #fff; color: #002350; box-shadow: 0 1px 3px rgb(20 33 61 / 0.15); }
+.tt-years button:focus-visible { outline: 3px solid #002350; outline-offset: 2px; }
+.nk-calc input.tt-range { min-height: 44px; padding: 0; border: 0; background: transparent; accent-color: #002350; cursor: pointer; }
 .tt-range-scale { display: flex; justify-content: space-between; margin-top: -6px; font-size: 13px; color: #5b6475; }
 .tt-help { font-size: 13px; color: #5b6475; }
 .nk-calc #tableSearch { font-weight: 500; }
 .tt-note { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: #f4f7ff; font-size: 14px; line-height: 1.5; color: #14213d; }
 .tt-check { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 12px 14px; border: 1px solid #c9d3e8; border-radius: 12px; color: #14213d; text-decoration: none; font-size: 14px; }
-.tt-check strong { color: #1e5eff; font-size: 15px; }
-.tt-check:hover { border-color: #1e5eff; }
+.tt-check strong { color: #002350; font-size: 15px; }
+.tt-check:hover { border-color: #002350; }
 .tt-sub { margin: 2px 0 12px; font-size: 14px; color: #3b4660; }
 .tt-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px 0 0; border-top: 1px solid #d9e0ee; }
 .tt-stats span { display: block; font-size: 13px; color: #5b6475; }
