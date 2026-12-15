@@ -13,7 +13,7 @@
 .tp-range::-moz-range-thumb { width: 22px; height: 22px; border: 3px solid #002350; border-radius: 50%; background: #fff; }
 .tp-range:focus-visible { outline: 3px solid rgb(0 35 80 / 0.35); outline-offset: 2px; border-radius: 8px; }
 .tp-scale { display: flex; justify-content: space-between; margin-top: -6px; font-size: 13px; color: #5b6580; }
-.tp-box { margin: 0 0 18px; border: 1px solid #e5e9f0; border-radius: 14px; background: #fafbfe; }
+.tp-box { margin: 0 0 18px; border: 1px solid #e5e5ea; border-radius: 14px; background: #fafbfe; }
 .tp-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 64px; margin: 0; padding: 14px 16px; border: 0; border-radius: 14px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .tp-switch-text { display: flex; flex-direction: column; gap: 2px; }
 .tp-switch-text strong { font-size: 16px; color: #14213d; }
@@ -25,12 +25,12 @@
 .tp-switch:focus-visible { outline: 3px solid #002350; outline-offset: 2px; }
 .tp-box .tp-in { margin: 0; padding: 0 16px 16px; }
 .tp-stepper { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.tp-stepper button { min-width: 52px; min-height: 52px; margin: 0; padding: 0 14px; border: 1px solid #c9d3e8; border-radius: 999px; background: #fff; color: #14213d; font: inherit; font-size: 22px; font-weight: 700; cursor: pointer; }
+.tp-stepper button { min-width: 52px; min-height: 52px; margin: 0; padding: 0 14px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; color: #14213d; font: inherit; font-size: 22px; font-weight: 700; cursor: pointer; }
 .tp-stepper button.tp-suggest { min-height: 44px; margin-left: auto; font-size: 15px; border-color: #002350; color: #002350; }
 .tp-stepper button:hover { border-color: #002350; }
 .tp-stepper output { min-width: 48px; text-align: center; font-size: 26px; font-weight: 800; color: #14213d; font-variant-numeric: tabular-nums; }
 .tp-calc button:focus-visible, .tp-more summary:focus-visible { outline: 3px solid #002350; outline-offset: 2px; }
-.tp-more { margin: 0 0 4px; border-top: 1px solid #e5e9f0; padding-top: 4px; }
+.tp-more { margin: 0 0 4px; border-top: 1px solid #e5e5ea; padding-top: 4px; }
 .tp-more * { box-sizing: border-box !important; } /* the details content box does not inherit border-box */
 .tp-more summary { min-height: 48px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: #002350; cursor: pointer; }
 .tp-more[open] summary { margin-bottom: 8px; }
@@ -80,10 +80,10 @@
 .tp-alt :is(th:first-child, td:nth-child(6)) { text-align: left; }
 .tp-alt th:first-child { padding-left: 0; font-weight: 700; color: #14213d; }
 .tp-alt thead th { font-size: 14px; font-weight: 700; color: #14213d; }
-.tp-alt .tp-current :is(th, td) { background: #f4f7ff; font-weight: 800; color: #14213d; }
+.tp-alt .tp-current :is(th, td) { background: #f2f2f7; font-weight: 800; color: #14213d; }
 .tp-alt td.tp-good { color: #05603a; font-weight: 700; }
 .tp-alt td.tp-bad { color: #5b6580; }
-.tp-alt button, .tp-chosen { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; min-height: 44px; margin: 0; padding: 0 14px; border: 1px solid #c9d3e8; border-radius: 999px; background: #fff; color: #14213d; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.tp-alt button, .tp-chosen { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; min-height: 44px; margin: 0; padding: 0 14px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; color: #14213d; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 .tp-alt button:hover { border-color: #002350; color: #002350; }
 .tp-chosen { border-color: transparent; background: transparent; color: #5b6580; cursor: default; }
 @media (min-width: 768px) {
@@ -103,6 +103,6 @@
   .tp-alt tbody td[data-l] { order: 3; font-size: 14px; }
   .tp-alt tbody td[data-l]::before { content: attr(data-l) " "; font-weight: 400; color: #5b6580; }
   .tp-alt tbody td.tp-status { order: 4; flex-basis: 100%; font-size: 14px; }
-  .tp-alt tbody tr.tp-current { background: #f4f7ff; border-radius: 10px; }
+  .tp-alt tbody tr.tp-current { background: #f2f2f7; border-radius: 10px; }
   .tp-m { display: inline; }
 }

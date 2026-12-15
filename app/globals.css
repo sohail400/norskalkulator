@@ -103,8 +103,8 @@ dialog.nk-sheet { width: 100%; height: 100%; max-width: none; max-height: none; 
 #page *, #page *::before, #page *::after { box-sizing: inherit; }
 :where(.entry-content) :is(h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dd, dt, figure, blockquote, fieldset, legend, pre, hr) { margin: 0; padding: 0; border: 0; }
 :where(.entry-content) :is(button, input, select, textarea) { font-family: inherit; font-size: 17px; line-height: 1.5; margin: 0; color: #14213d; max-width: 100%; }
-:where(.entry-content) button, :where(.entry-content) input:where([type="button"], [type="reset"], [type="submit"]) { background: #002350; color: #fff; border: 1px solid transparent; border-radius: 22px; padding: 10px 20px; font-weight: 600; cursor: pointer; }
-:where(.entry-content) input:where(:not([type]), [type="number"], [type="text"], [type="tel"], [type="email"], [type="url"], [type="search"], [type="date"], [type="time"], [type="month"]), :where(.entry-content) :is(select, textarea) { border: 1px solid #7c869e; border-radius: 12px; padding: 10px 15px; background-color: #fff; }
+:where(.entry-content) button, :where(.entry-content) input:where([type="button"], [type="reset"], [type="submit"]) { background: #002350; color: #fff; border: 1px solid transparent; border-radius: 12px; padding: 10px 20px; font-weight: 600; cursor: pointer; }
+:where(.entry-content) input:where(:not([type]), [type="number"], [type="text"], [type="tel"], [type="email"], [type="url"], [type="search"], [type="date"], [type="time"], [type="month"]), :where(.entry-content) :is(select, textarea) { border: 1px solid #8e8e93; border-radius: 12px; padding: 10px 15px; background-color: #fff; }
 :where(.entry-content) textarea { width: 100%; }
 :where(.entry-content) :is(button, input, select, textarea, a, summary):focus-visible { outline: 3px solid #002350; outline-offset: 2px; }
 :where(.entry-content) input:where([type="range"], [type="checkbox"], [type="radio"]) { accent-color: #002350; }

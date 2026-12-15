@@ -10,7 +10,7 @@
 .tt-range-scale { display: flex; justify-content: space-between; margin-top: -6px; font-size: 13px; color: #5b6475; }
 .tt-help { font-size: 13px; color: #5b6475; }
 .nk-calc #tableSearch { font-weight: 500; }
-.tt-note { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: #f4f7ff; font-size: 14px; line-height: 1.5; color: #14213d; }
+.tt-note { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: #f2f2f7; font-size: 14px; line-height: 1.5; color: #14213d; }
 .tt-check { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 12px 14px; border: 1px solid #c9d3e8; border-radius: 12px; color: #14213d; text-decoration: none; font-size: 14px; }
 .tt-check strong { color: #002350; font-size: 15px; }
 .tt-check:hover { border-color: #002350; }

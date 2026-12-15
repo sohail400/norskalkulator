@@ -41,6 +41,8 @@
 #page #emCompareTable, #page .dav_table, #page .rk-table { display: block; overflow-x: auto; max-width: 100% }
 
 /* "Kort svar" box under the article title (scripts/seo-layer.mjs, content/site/short-answers.json) */
-#page .nk-short{margin:0 0 24px;padding:14px 18px;border:1px solid #e5e9f0;border-left:4px solid #002350;border-radius:12px;background:#f5f8ff;color:#14213d;font-size:17px;line-height:1.55}
+#page .nk-short{margin:0 0 24px;padding:14px 18px;border:1px solid #e5e5ea;border-left:4px solid #002350;border-radius:12px;background:#f2f2f7;color:#14213d;font-size:17px;line-height:1.55}
 #page .nk-short strong{font-weight:700}
 #page .nk-faq{margin:40px 0 8px}
+/* iOS grey panel: the red of these two figures needs 4.5:1 on #f2f2f7 */
+#page #ibk-factor-age, #page #ibk-factor-km { color: #c81e1e !important }
