@@ -1,0 +1,394 @@
+{
+  "/afp-kalkulator/": { "qa": [
+    ["Hvordan regnes AFP i privat sektor ut?", "Kalkulatoren tar 0,314 % av summen av pensjonsgivende inntekt fra du fyller 13 til og med året du fyller 61, med høyst 7,1 G per år. Beløpet deles deretter på forholdstallet for årskullet ditt og alderen du tar ut AFP."],
+    ["Blir AFP redusert hvis jeg fortsetter å jobbe?", "Nei. AFP i privat sektor er livsvarig og avkortes ikke mot arbeidsinntekt."],
+    ["Hva er kravet til inntekt for å få AFP?", "Du må ha minst 1 G i pensjonsgivende inntekt ved uttak, og det samme for året før."],
+    ["Er resultatet et vedtak?", "Nei. Resultatet er et anslag. Om du har rett til AFP og hvor mye du får, avgjøres av Fellesordningen for AFP og NAV."]
+  ]},
+  "/alderskalkulator/": { "qa": [
+    ["Hvordan regner jeg ut nøyaktig alder?", "Skriv inn fødselsdatoen din. Kalkulatoren teller hele år, måneder og dager fram til i dag, eller fram til en annen dato du velger."],
+    ["Kan jeg se hvor gammel jeg var på en bestemt dato?", "Ja. Endre feltet «Til dato» til datoen du lurer på, så viser kalkulatoren alderen din den dagen."],
+    ["Hvordan regnes skuddår med?", "Kalkulatoren bruker kalenderen direkte, så skuddår og månedenes ulike lengder blir regnet riktig."]
+  ]},
+  "/alkohol-amming-kalkulator/": { "qa": [
+    ["Hvor lenge må jeg vente med å amme etter alkohol?", "Det avhenger av hvor mye du har drukket, vekten din og hvor raskt kroppen bryter ned alkoholen. Kalkulatoren regner ut når alkoholnivået i blodet, og dermed i melken, er tilbake på null."],
+    ["Hjelper det å pumpe ut melken?", "Nei. Alkoholnivået i melken følger nivået i blodet. Det synker bare når kroppen bryter ned alkoholen, ikke når du pumper."],
+    ["Hvilken formel bruker kalkulatoren?", "Den bruker Widmark-modellen med Watsons formel for kroppsvann, og regner med en nedbrytning på 0,15 g/L per time. Det er samme modell som ligger bak Ho et al. (2001) og Motherisk."],
+    ["Hvorfor spør kalkulatoren om barnets alder?", "Nyfødte under 6 uker og barn født for tidlig bryter ned alkohol langsommere enn eldre barn, så det kan være lurt å være ekstra forsiktig."]
+  ]},
+  "/ansiennitet-kalkulator/": { "qa": [
+    ["Hvordan regnes ansiennitet ut?", "Kalkulatoren teller dagene i hver periode, ganger med andelen som teller (100 %, 50 % eller 0 %), legger sammen og deler på 30,4375 for å få måneder. Svaret vises i år og måneder."],
+    ["Påvirker stillingsprosenten ansienniteten?", "I kommune, helseforetak og stat teller perioden likt uansett stillingsprosent. I butikk og handel må du ha minst 15 timer i uka for at perioden skal telle."],
+    ["Hvor finner jeg de nøyaktige reglene?", "Reglene står i tariffavtalen for din sektor, ikke i arbeidsmiljøloven. Kalkulatoren bruker forenklede regler, så sjekk alltid med arbeidsgiveren din."]
+  ]},
+  "/arbetstidskalkylator/": { "title": "Vanliga frågor", "qa": [
+    ["Hur räknar kalkylatorn ett nattpass?", "Om sluttiden är tidigare än starttiden räknas passet över midnatt till nästa dag. Ett pass från 22:00 till 06:00 blir alltså 8 timmar."],
+    ["Dras pausen av från arbetstiden?", "Ja. Pausen du anger i minuter dras av från passets längd innan totalen visas."],
+    ["Kan jag se vad veckan ger i lön?", "Ja. Fyll i ditt timpris, så räknar kalkylatorn ut veckoinkomsten utifrån den totala arbetstiden."]
+  ]},
+  "/barnebidrag-kalkulator/": { "qa": [
+    ["Hva avgjør hvor mye barnebidrag som skal betales?", "Barnets alder, begge foreldrenes inntekt og hvor mange netter barnet er hos den som betaler. Kalkulatoren bruker disse opplysningene til å anslå et månedlig bidrag."],
+    ["Hvordan påvirker samvær bidraget?", "Jo flere netter barnet er hos den bidragspliktige, jo større samværsfradrag. Kalkulatoren bruker fradrag på 0 %, 15 %, 25 % eller 38 % etter antall netter per måned."],
+    ["Er resultatet det samme som NAV kommer fram til?", "Det er et anslag. NAV fastsetter bidraget etter sine egne satser og opplysninger, så det endelige beløpet kan avvike."]
+  ]},
+  "/barnetillegg-uforetrygd-kalkulator/": { "qa": [
+    ["Hva er barnetillegg i uføretrygden?", "Et tillegg du kan få til uføretrygden når du forsørger barn under 18 år. Det kommer i tillegg til den ordinære uføretrygden."],
+    ["Påvirker uføregraden barnetillegget?", "Nei. Barnetillegget påvirkes av trygdetiden din, ikke av uføregraden. Full trygdetid er 40 år."],
+    ["Kan barnetillegget bli redusert?", "Ja. Tillegget er behovsprøvd og kan bli redusert hvis husholdningens samlede inntekt er over fribeløpet. Kalkulatoren viser det uavkortede tillegget."]
+  ]},
+  "/bh-kalkulator/": { "qa": [
+    ["Hvordan måler jeg meg for BH?", "Mål undermålet stramt rett under brystene, og bystemålet løst over den fyldigste delen av brystene. Hold målebåndet vannrett."],
+    ["Hvordan finner kalkulatoren cupstørrelsen?", "Undermålet gir båndstørrelsen. Forskjellen mellom bystemålet og undermålet gir cupen: jo større forskjell, jo større cup."],
+    ["Viser kalkulatoren andre størrelsessystemer?", "Ja. I tillegg til norsk/europeisk størrelse ser du størrelsen i US/CA, UK og AU/NZ."],
+    ["Passer størrelsen i alle merker?", "Ikke alltid. Størrelsene varierer mellom merker og modeller, så prøv gjerne BH-en før du kjøper."]
+  ]},
+  "/bilforsikring-kalkulator-uten-fodselsnummer/": { "qa": [
+    ["Kan jeg få pris på bilforsikring uten fødselsnummer?", "Ja, et prisestimat. Kalkulatoren bruker bilens verdi, biltype, dekning, bonus, alder, bosted og kjørelengde. Et bindende tilbud fra et forsikringsselskap krever at du identifiserer deg."],
+    ["Hva koster bilforsikring i snitt?", "Omtrent 10 000 til 15 000 kroner i året, men prisen kan være under 3 000 kr for enkel dekning på en eldre bil og over 20 000 kr for en ny bil med full dekning og ung sjåfør."],
+    ["Hva påvirker prisen mest?", "Sjåførens alder, bonus, bilens modell og verdi, dekningen du velger, kjørelengde, bosted og egenandel."]
+  ]},
+  "/bmi-kalkulator-barn/": { "qa": [
+    ["Hvordan regnes BMI for barn ut?", "På samme måte som for voksne: vekt i kilo delt på høyden i meter i andre potens. Tallet tolkes deretter etter barnets alder og kjønn."],
+    ["Hva er iso-BMI?", "Iso-BMI oversetter barnets BMI til den voksenverdien som ligger på samme persentil. Da kan grensene 18,5, 25 og 30 brukes for barn også."],
+    ["Hvorfor betyr kjønn og alder noe?", "Grensene for overvekt og fedme er lavere for små barn og øker med alderen til de når voksengrensene ved 18 år. Jenter og gutter har litt ulike grenser."],
+    ["Hvor følger jeg barnets vekst over tid?", "På helsestasjonen eller hos fastlegen, der målingene plottes på de offisielle vekstkurvene."]
+  ]},
+  "/bokstavregning-oppgaver/": { "qa": [
+    ["Hva er bokstavregning?", "Regning der bokstaver står for tall. Du forenkler uttrykk ved å samle like ledd, for eksempel 2a + 3a = 5a."],
+    ["Hvordan løser jeg opp en parentes?", "Står det pluss foran parentesen, beholder leddene fortegnet. Står det minus foran, skifter alle leddene fortegn. Står det et tall foran, ganger du det med hvert ledd i parentesen."],
+    ["Hvilke vanskelighetsgrader finnes?", "Liten (legge sammen x og y), middels (parenteser med pluss og minus) og vanskelig (multiplikasjon og parenteser). Du kan også skrive inn ditt eget uttrykk og få det forenklet."]
+  ]},
+  "/boligpriskalkulator/": { "qa": [
+    ["Hvor kommer tallene fra?", "Fra Statistisk sentralbyrå, tabell 07221: prisindeks for brukte boliger etter boligtype og region."],
+    ["Hvordan regner kalkulatoren ut prisveksten?", "Den ganger boligverdien med forholdet mellom prisindeksen i «til»-året og «fra»-året for regionen og boligtypen du har valgt."],
+    ["Viser resultatet hva min bolig er verdt?", "Nei. Det viser hvordan prisene på brukte boliger i snitt har utviklet seg. Din bolig kan ha utviklet seg annerledes."]
+  ]},
+  "/bsu-kalkulator/": { "qa": [
+    ["Hvor mye kan jeg spare i BSU?", "Opptil 27 500 kr i året og 300 000 kr totalt. Du kan spare til og med året du fyller 33."],
+    ["Hvor mye får jeg i skattefradrag?", "10 % av det du sparer i året, altså opptil 2 750 kr."],
+    ["Kan jeg få BSU-fradrag hvis jeg eier bolig?", "Nei. Eier du hel eller delvis bolig ved utgangen av året, får du ikke skattefradraget. Kryss av for det i kalkulatoren, så regner den riktig."]
+  ]},
+  "/diett-kalkulator/": { "qa": [
+    ["Hva er diettsatsen med overnatting i Norge?", "Kalkulatoren bruker statens sats på 1 012 kr per døgn. På hotell uten frokost er 693 kr av dette skattefritt, og resten er skattepliktig."],
+    ["Hvor mye trekkes for måltider?", "Får du måltider dekket, trekkes 20 % for frokost, 30 % for lunsj og 50 % for middag."],
+    ["Hva får jeg for en dagsreise?", "Kalkulatoren bruker 397 kr for reiser på 6 til 12 timer og 736 kr for reiser over 12 timer. Av dette er henholdsvis 200 kr og 400 kr skattefritt."]
+  ]},
+  "/energimerking-kalkulator/": { "qa": [
+    ["Hvordan regner kalkulatoren ut oppvarmingskostnaden?", "Kostnad per år = antall kvadratmeter × energiforbruk per kvadratmeter for energimerket × strømprisen."],
+    ["Hvilket energiforbruk bruker kalkulatoren for hvert merke?", "Fra 75 kWh/m² for merke A til 255 kWh/m² i året for merke G, med 30 kWh/m² mellom hvert merke."],
+    ["Hvor mye sparer jeg på et bedre energimerke?", "Kalkulatoren viser hva boligen ville kostet å varme opp med merke A, og hvor mye mer det koster med merket du har valgt."]
+  ]},
+  "/faktorisering-algebra/": { "qa": [
+    ["Hva betyr det å faktorisere?", "Å skrive et uttrykk som et produkt av faktorer, for eksempel 6x + 12 = 6(x + 2)."],
+    ["Hvordan faktoriserer jeg et andregradsuttrykk?", "Finn nullpunktene x₁ og x₂ til ax² + bx + c. Da er uttrykket lik a(x − x₁)(x − x₂). Kalkulatoren gjør dette for deg."],
+    ["Hva er de tre kvadratsetningene?", "(a + b)² = a² + 2ab + b², (a − b)² = a² − 2ab + b² og (a + b)(a − b) = a² − b²."]
+  ]},
+  "/firmabil-kalkulator-skatteetaten/": { "qa": [
+    ["Hvordan beregnes fordel av firmabil?", "Kalkulatoren tar 30 % av listeprisen opp til 370 300 kr og 20 % av det som er over. Fordelen beskattes med marginalskatten din."],
+    ["Blir fordelen lavere for eldre biler?", "Ja. Er bilen eldre enn 3 år, regnes det av 75 % av listeprisen. Det samme gjelder hvis du kjører over 40 000 km i året i jobb, og begge deler gir 56,25 %."],
+    ["Hva er bunnfradraget for varebil klasse 2?", "Kalkulatoren trekker fra 50 % av prisen, men høyst 150 000 kr, før fordelen regnes ut."]
+  ]},
+  "/formuesverdi-kalkulator/": { "qa": [
+    ["Hva er formuesverdien av en primærbolig?", "25 % av boligens verdi opp til 14 millioner kr, og 70 % av det som er over."],
+    ["Hva er formuesverdien av en sekundærbolig?", "100 % av boligverdien."],
+    ["Hvordan regnes formuesverdien av en hytte?", "Kalkulatoren bruker 30 % av verdien du legger inn."]
+  ]},
+  "/fortynningskalkulator/": { "qa": [
+    ["Hvilken formel bruker fortynningskalkulatoren?", "C₁ × V₁ = C₂ × V₂. Konsentrasjonen før ganger volumet før er lik konsentrasjonen etter ganger volumet etter."],
+    ["Hvordan regner jeg med blandingsforhold?", "Et blandingsforhold på 1:4 betyr én del konsentrat og fire deler vann. Velg «Blandingsforhold» i kalkulatoren, så får du mengdene."],
+    ["Blir volumet alltid summen av væskene?", "Kalkulatoren regner slik. Ved noen blandinger, for eksempel sprit og vann, blir sluttvolumet litt mindre."]
+  ]},
+  "/fot-til-cm/": { "qa": [
+    ["Hvor mange cm er én fot?", "Én fot er nøyaktig 30,48 cm."],
+    ["Hvordan regner jeg fot og tommer til cm?", "Gang fot med 30,48 og tommer med 2,54, og legg sammen. 6 fot er for eksempel 182,88 cm."],
+    ["Hvordan regner jeg cm til fot?", "Del antall centimeter på 30,48. 180 cm er omtrent 5,91 fot."]
+  ]},
+  "/fritt-testosteron-kalkulator/": { "qa": [
+    ["Hva er fritt testosteron?", "Den delen av testosteronet i blodet som ikke er bundet til proteiner. Biotilgjengelig testosteron er fritt testosteron pluss det som er bundet til albumin."],
+    ["Hvilken formel bruker kalkulatoren?", "Vermeulen-formelen (1999), som regner ut fritt testosteron fra total testosteron, SHBG og albumin."],
+    ["Hvilke enheter kan jeg bruke?", "Total testosteron kan legges inn i ng/dL, ng/mL, nmol/dL, nmol/mL eller nmol/L, og albumin i g/dL eller g/L."]
+  ]},
+  "/folt-temperatur-kalkulator/": { "qa": [
+    ["Hva er følt temperatur?", "Hvor kaldt det kjennes på bar hud når vinden fører varme bort fra kroppen. Det kalles også vindavkjøling."],
+    ["Hvordan regnes følt temperatur ut?", "Kalkulatoren bruker den samme vindavkjølingsformelen som ligger til grunn for værmeldingene på Yr og hos Meteorologisk institutt."],
+    ["Hvilke enheter kan jeg bruke for vind?", "m/s, km/t, mph og knop."]
+  ]},
+  "/gevinstskatt-kalkulator/": { "qa": [
+    ["Hvor mye skatt betaler jeg på gevinst ved boligsalg?", "22 % av gevinsten. Salget er skattefritt hvis du har eid boligen i mer enn ett år og bodd der minst 12 av de siste 24 månedene."],
+    ["Hvor mye skatt er det på aksjegevinst?", "37,84 %. Gevinsten ganges med 1,72 og skattlegges med 22 %. Skjermingsfradraget trekkes fra først."],
+    ["Hvordan beskattes gevinst på krypto?", "Med 22 % av gevinsten, regnet i kroner på datoen du solgte, byttet eller betalte med kryptovalutaen."],
+    ["Hvilke kostnader kan trekkes fra?", "Kjøps- og salgskostnader og påkostninger som øker verdien. Vanlig vedlikehold gir ikke fradrag."]
+  ]},
+  "/gjennomsnittlig-kalkulator/": { "qa": [
+    ["Hvordan regner jeg ut gjennomsnittet?", "Legg sammen alle tallene og del på hvor mange tall det er. 2, 4 og 5 gir 11 ÷ 3 = 3,67."],
+    ["Hva er et vektet gjennomsnitt?", "Et snitt der noen tall teller mer enn andre. Hvert tall ganges med vekten sin, og summen deles på summen av vektene."],
+    ["Når er medianen bedre enn gjennomsnittet?", "Når det finnes ekstreme tall. 2, 4, 5 og 100 gir snitt 27,75, men median 4,5."]
+  ]},
+  "/gjaerkalkulator/": { "qa": [
+    ["Hvor mye tørrgjær tilsvarer en pakke fersk gjær?", "25 g fersk gjær tilsvarer 7 g tørrgjær (instant). 50 g fersk gjær tilsvarer 14 g tørrgjær."],
+    ["Hvor mye fersk gjær tilsvarer en pose tørrgjær?", "12 g tørrgjær tilsvarer omtrent 43 g fersk gjær."],
+    ["Må tørrgjær løses opp først?", "Nei. Tørrgjær (instant) kan blandes rett i melet, mens fersk gjær ofte røres ut i væsken først."]
+  ]},
+  "/grader-til-radianer-kalkulator/": { "qa": [
+    ["Hvordan regner jeg grader til radianer?", "Gang antall grader med π og del på 180. 90° er π/2, omtrent 1,5708 radianer."],
+    ["Hvordan regner jeg radianer til grader?", "Gang med 180 og del på π. 1 radian er omtrent 57,30°."],
+    ["Kan jeg skrive inn π-uttrykk?", "Ja, for eksempel π/3, 2π/3 eller 0,25π."]
+  ]},
+  "/gram-til-ml/": { "qa": [
+    ["Hvor mange ml er 100 gram hvetemel?", "Omtrent 167 ml, fordi 1 dl hvetemel veier rundt 60 gram."],
+    ["Hvor mange ml er 100 gram sukker?", "Omtrent 111 ml, fordi 1 dl sukker veier rundt 90 gram."],
+    ["Hvordan regner jeg gram til ml?", "ml = gram × 100 ÷ antall gram per dl av matvaren. For vann er 100 gram 100 ml."]
+  ]},
+  "/husleiekalkulator/": { "qa": [
+    ["Hvor mye kan husleien økes?", "Med indeksregulering kan leien økes med høyst endringen i konsumprisindeksen siden forrige justering."],
+    ["Hvor ofte kan husleien justeres etter KPI?", "Tidligst ett år etter forrige justering. Utleier må varsle skriftlig minst én måned før."],
+    ["Hvilke KPI-tall bruker kalkulatoren?", "Konsumprisindeksen fra SSB, fra måneden leien sist ble justert til måneden du velger."]
+  ]},
+  "/hvilken-dag-i-aret-er-det-i-dag/": { "qa": [
+    ["Hvordan regnes dagnummeret ut?", "Antall dager siden 1. januar pluss én. 1. januar er dag 1."],
+    ["Hvilket ukenummer bruker siden?", "ISO 8601, som brukes i Norge. Uken starter på mandag, og uke 1 er uken med årets første torsdag."],
+    ["Kan jeg sjekke en annen dato?", "Ja. Velg en dato under «Sjekk en annen dato», så ser du dagnummer og ukenummer for den."]
+  ]},
+  "/hvor-mange-sekunder-er-en-dag/": { "qa": [
+    ["Hvor mange sekunder er det i en uke?", "604 800 sekunder (7 × 86 400)."],
+    ["Hvor mange sekunder er det i et år?", "31 536 000 i et vanlig år og 31 622 400 i et skuddår."],
+    ["Har alle døgn 86 400 sekunder?", "Nei. Døgnet da klokken stilles frem i mars har 82 800 sekunder, og døgnet da den stilles tilbake i oktober har 90 000."]
+  ]},
+  "/hvor-mange-uker-er-det-til-jul/": { "qa": [
+    ["Hvilken dag teller siden ned til?", "Julaften, 24. desember klokken 00:00."],
+    ["Hva skjer når julen er over?", "Fra 26. desember teller siden ned til neste års julaften."],
+    ["Oppdateres nedtellingen av seg selv?", "Ja. Antall uker og dager regnes ut fra klokken på enheten din hver gang du åpner siden."]
+  ]},
+  "/hvor-mye-vann-om-dagen-kalkulator/": { "qa": [
+    ["Hvor mye vann bør jeg drikke om dagen?", "Kalkulatoren tar utgangspunkt i 33 ml væske per kilo kroppsvekt og justerer for aktivitet og klima. En person på 70 kg får da rundt 2,3 liter før justering."],
+    ["Teller kaffe og te med?", "Ja. Krysser du av for te, kaffe, frukt, grønnsaker eller andre væskekilder, trekker kalkulatoren fra et anslått bidrag fra dem."],
+    ["Trenger jeg mer vann når jeg trener?", "Ja. Høyere aktivitetsnivå og varmt klima gir et høyere anbefalt væskeinntak i kalkulatoren."]
+  ]},
+  "/hoyrentekonto-kalkulator/": { "qa": [
+    ["Hvordan regner kalkulatoren ut avkastningen?", "Den legger rentene til saldoen hvert år, slik at du også får renter av rentene, og tar med månedlige innskudd."],
+    ["Skattes renteinntekt?", "Ja. Renter på bankinnskudd er alminnelig inntekt og skattlegges. Kalkulatoren trekker fra skatt med satsen du velger."],
+    ["Er beløpene justert for inflasjon?", "Nei. Kalkulatoren viser nominelle kroner."]
+  ]},
+  "/innbyttepris-bil-kalkulator/": { "qa": [
+    ["Hva påvirker innbytteprisen?", "Merke, modell, årsmodell, kilometerstand, drivstoff, tilstand, servicehistorikk og eventuelle skader."],
+    ["Hvorfor får jeg mindre ved innbytte enn ved privat salg?", "Forhandleren må klargjøre, gi garanti og tjene penger på bilen. Privat salg kan gi mer, men krever tid og arbeid."],
+    ["Hvordan kan jeg få bedre innbyttepris?", "Vask bilen, ha komplett servicehistorikk, fiks små kosmetiske skader og ta med alt tilbehør og alle dokumenter."]
+  ]},
+  "/innpress-felg-kalkulator/": { "qa": [
+    ["Hva er innpress (ET) på en felg?", "Avstanden i mm fra felgens senterlinje til monteringsflaten mot navet."],
+    ["Hva skjer når ET-tallet endres?", "Høyere ET trekker hjulet innover mot fjæringen. Lavere ET skyver hjulet utover mot skjermkanten."],
+    ["Hvordan påvirker bredere felg plasseringen?", "Halvparten av økningen i bredde går utover og halvparten innover, når ET er den samme. 1 tomme er 25,4 mm."],
+    ["Kan jeg stole på at felgen passer?", "Kalkulatoren viser bare geometrien. Sjekk alltid bilprodusentens spesifikasjoner og kontroller klaringen før du monterer."]
+  ]},
+  "/internrente-kalkulator/": { "qa": [
+    ["Hva er internrente?", "Renten som gjør at nåverdien av alle inn- og utbetalinger i en investering blir null."],
+    ["Hva trenger kalkulatoren for å regne ut internrenten?", "Minst én negativ og én positiv kontantstrøm, for eksempel en investering og inntektene den gir."],
+    ["Kan jeg bruke måneder i stedet for år?", "Ja. Velger du måned eller kvartal, ser du internrenten per periode og effektiv internrente per år."]
+  ]},
+  "/ja-og-nei-generator/": { "qa": [
+    ["Er svaret helt tilfeldig?", "Ja. Med to alternativer er sjansen 50 % for ja og 50 % for nei, og tidligere svar påvirker ikke neste."],
+    ["Kan jeg få «kanskje» som svar?", "Ja. Velg metoden «Ja, nei eller kanskje», så er sjansen omtrent 33 % for hvert svar."],
+    ["Hva er forskjellen på knapp og hjul?", "Ingen, bortsett fra visningen. Hjulet snurrer og stopper på et tilfeldig felt."]
+  ]},
+  "/jeg-regner-selv/": { "qa": [
+    ["Hvilke oppgaver finnes?", "Fire hefter: addisjon og subtraksjon 0–10, addisjon og subtraksjon 0–100, tieroverganger 0–100, og addisjon og subtraksjon 0–1000."],
+    ["Hva skjer hvis jeg svarer feil?", "Du får en enkel forklaring på hvordan du regner ut riktig svar."],
+    ["Kan jeg øve på nye oppgaver?", "Ja. Trykk «Nytt sett» for å få nye oppgaver i samme hefte."]
+  ]},
+  "/kalorikalkulator/": { "qa": [
+    ["Hvordan regner kalkulatoren ut kaloribehovet?", "Den bruker Mifflin-St Jeor-formelen for hvilestoffskiftet og ganger med aktivitetsnivået ditt."],
+    ["Hva er Mifflin-St Jeor-formelen?", "10 × vekt (kg) + 6,25 × høyde (cm) − 5 × alder, pluss 5 for menn og minus 161 for kvinner."],
+    ["Hvordan fordeles kaloriene?", "Standardfordelingen er 30 % protein, 40 % karbohydrater og 30 % fett. Juster etter egne mål."]
+  ]},
+  "/kjoepe-ut-ektefelle-av-bolig-kalkulator/": { "qa": [
+    ["Hvordan regnes utkjøpssummen ut?", "Ektefellens skjevdelingskrav pluss ektefellens andel av det som er igjen når gjeld og begge skjevdelingskrav er trukket fra boligens verdi."],
+    ["Hvor stort lån trenger jeg?", "Nytt lån = felles lån + utkjøpssum − egenkapitalen du bruker."],
+    ["Hvor mye kan banken låne meg?", "Utlånsforskriften har en grense på 90 % av boligens verdi for nedbetalingslån. Banken ser også på inntekt og annen gjeld."]
+  ]},
+  "/km-t-kalkulator/": { "qa": [
+    ["Hvordan regner jeg km/t til m/s?", "Del på 3,6. 90 km/t er 25 m/s."],
+    ["Hvordan regner jeg km/t til knop?", "Del på 1,852. 100 km/t er omtrent 54 knop."],
+    ["Hvordan regner jeg km/t til mph?", "Del på 1,609344. 100 km/t er omtrent 62,14 mph."]
+  ]},
+  "/knop-til-km-t/": { "qa": [
+    ["Hvor mange km/t er én knop?", "Én knop er nøyaktig 1,852 km/t, altså én nautisk mil i timen."],
+    ["Hvor mye er 20 knop i km/t?", "20 × 1,852 = 37,04 km/t."],
+    ["Hvordan regner jeg km/t til knop?", "Del antall km/t på 1,852."]
+  ]},
+  "/kost-og-losji-kalkulator/": { "qa": [
+    ["Hvilke satser for kost bruker kalkulatoren?", "693 kr per døgn på hotell uten frokost, 554 kr med frokost, 400 kr uten kokemulighet og 107 kr i bolig med kokemulighet ved yrkes- eller tjenestereise."],
+    ["Får pendlere fradrag for kost i bolig med kokemulighet?", "Nei. Pendlere med kokemulighet får ikke fradrag for kost, bare for losji."],
+    ["Hvor mye sparer jeg i skatt?", "Fradraget ganges med skattesatsen. 126 000 kr i fradrag med 22 % gir 27 720 kr i lavere skatt."]
+  ]},
+  "/kpi-kalkulator/": { "qa": [
+    ["Hvordan regner jeg ut kostnad per henvendelse?", "Del de totale kostnadene for kundesenteret på antall henvendelser i samme periode."],
+    ["Hvilke kostnader skal tas med?", "Lønn og sosiale kostnader, ledelse, systemer og lisenser, telefoni, lokaler og eventuell innleid hjelp."],
+    ["Hva er et godt tall?", "Følg tallet over tid hos dere selv, og se det sammen med kvalitet som løsningsgrad ved første kontakt og kundetilfredshet."]
+  ]},
+  "/ladetid-elbil-kalkulator/": { "qa": [
+    ["Hvordan regnes ladetiden ut?", "Kalkulatoren finner hvor mange kWh batteriet mangler mellom start- og sluttprosent, og deler på ladeeffekten."],
+    ["Hvorfor betyr bilens OBC noe?", "Bilen kan aldri lade raskere enn den innebygde laderen (OBC) tillater, selv om ladeboksen gir mer. Kalkulatoren bruker den laveste av de to."],
+    ["Hva er forskjellen på 1-fase og 3-fase?", "Med 3-fase kan bilen hente strøm fra tre faser samtidig. Ved samme strømstyrke gir 400 V 3-fase omtrent tre ganger så høy effekt som 230 V 1-fase."]
+  ]},
+  "/leasing-kalkulator/": { "qa": [
+    ["Hva tar leasingkalkulatoren med?", "Førstegangsbetaling, månedsleie, renter, etableringsgebyr, termingebyr og forventet overkjøring."],
+    ["Hva er restverdi?", "Bilens anslåtte verdi ved slutten av leasingperioden. Jo høyere restverdi, jo lavere månedsleie."],
+    ["Er leasing billigere enn å kjøpe med lån?", "Det kommer an på tilbudet. Kalkulatoren sammenligner leasingen med et lånefinansiert kjøp av samme bil."]
+  ]},
+  "/leiepris-kalkulator/": { "qa": [
+    ["Hvordan finner jeg riktig leiepris?", "Legg inn boligens areal og pris per kvadratmeter fra lignende boliger i nærheten. Kalkulatoren gir et prisspenn ut fra disse tallene."],
+    ["Hvorfor har kalkulatoren ingen ferdige områdepriser?", "Leieprisene varierer mye innenfor samme by. Tall fra boliger som faktisk ligner din, gir et mer realistisk anslag."],
+    ["Hva er justeringen mot sammenligningsboligene?", "Et påslag eller fradrag hvis boligen din er bedre eller dårligere enn boligene du sammenligner med."]
+  ]},
+  "/ligninger-med-to-ukjente/": { "qa": [
+    ["Hvordan løser jeg to ligninger med to ukjente?", "Med innsettingsmetoden løser du én ligning for én ukjent og setter den inn i den andre. Med addisjonsmetoden legger du sammen ligningene slik at én ukjent forsvinner."],
+    ["Har alle ligningssett én løsning?", "Nei. Er linjene parallelle, finnes ingen løsning. Er det samme linje, finnes uendelig mange løsninger."],
+    ["Kan jeg se utregningen?", "Ja. Velg løsningsmetode, så viser kalkulatoren forklaringen steg for steg."]
+  ]},
+  "/loennsutvikling-kalkulator/": { "qa": [
+    ["Hva er forskjellen på nominell og reell lønnsvekst?", "Nominell vekst er økningen i kroner. Reell vekst er økningen etter at prisstigningen er trukket fra, altså om du faktisk kan kjøpe mer."],
+    ["Hvordan regnes gjennomsnittlig årlig lønnsvekst ut?", "(nåværende lønn ÷ startlønn) opphøyd i 1 ÷ antall år, minus 1."],
+    ["Hva bør jeg sammenligne lønnsveksten med?", "Med snittveksten i bransjen din og med inflasjonen i samme periode."]
+  ]},
+  "/lonnsutvikling-kalkulator/": { "qa": [
+    ["Hva viser lønnsutvikling-kalkulatoren?", "Hvor mye lønnen din har økt totalt og per år, og hvordan det står seg mot prisveksten og snittlønnsveksten."],
+    ["Hva er reallønnsvekst?", "Lønnsveksten etter at prisstigningen er trukket fra. Er lønnsveksten lavere enn inflasjonen, har kjøpekraften din falt."],
+    ["Hvilken inflasjon bør jeg bruke?", "Gjennomsnittlig endring i konsumprisindeksen fra SSB for de årene du ser på."]
+  ]},
+  "/lanekalkulator-2026/": { "qa": [
+    ["Hvordan regnes den månedlige lånekostnaden ut?", "Kalkulatoren bruker annuitetslån: like store terminbeløp hver måned, med termingebyret lagt til."],
+    ["Hva er forskjellen på nominell og effektiv rente?", "Nominell rente er renten på lånet. Effektiv rente tar også med gebyrer og hvor ofte rentene beregnes, og viser hva lånet faktisk koster per år."],
+    ["Kan jeg sammenligne flere lånetilbud?", "Ja. Legg inn beløp, rente, gebyrer og nedbetalingstid fra hvert tilbud, så ser du totalkostnaden på like vilkår."]
+  ]},
+  "/malingskalkulator/": { "qa": [
+    ["Hvor mange liter maling trenger jeg?", "Liter = areal som skal males × antall strøk ÷ dekkeevne i m² per liter. Dører og vinduer trekkes fra arealet."],
+    ["Hva er dekkeevne?", "Hvor mange kvadratmeter én liter maling dekker i ett strøk. Kalkulatoren bruker fra omtrent 8 m²/L for budsjettmaling og mer for bedre kvalitet."],
+    ["Hvor mange strøk bør jeg male?", "Vanligvis to strøk. Ved stor fargeendring eller ny overflate kan det trengs grunning eller et ekstra strøk."]
+  ]},
+  "/matteregner/": { "qa": [
+    ["Hvilken regnerekkefølge bruker matteregneren?", "Parenteser først, så potenser og røtter, deretter ganging og deling, og til slutt pluss og minus, fra venstre mot høyre."],
+    ["Kan jeg skrive 2(3+4) uten gangetegn?", "Ja. Står et tall rett foran en parentes eller et rottegn, ganges det med uttrykket."],
+    ["Kan jeg se utregningen?", "Ja. Trykk «Vis utregning» for å se regnestykket steg for steg."]
+  ]},
+  "/mensen-kalkulator/": { "qa": [
+    ["Hvordan regner kalkulatoren ut neste mens?", "Første dag i siste mens pluss sykluslengden. Gjennomsnittlig syklus er 28 dager, men den varierer fra person til person."],
+    ["Når har jeg eggløsning?", "Vanligvis 14 dager før neste mens. Det fruktbare vinduet er fra 5 dager før til 1 dag etter eggløsning."],
+    ["Hva hvis mensen min er uregelmessig?", "Legg inn de siste syklusene dine. Kalkulatoren bruker da den korteste og lengste som grenser for tidligste og seneste dato."],
+    ["Lagres det jeg skriver inn?", "Nei. Ingenting du skriver inn blir lagret."]
+  ]},
+  "/midje-hofte-ratio-kalkulator/": { "qa": [
+    ["Hva er en normal midje-hofte-ratio?", "For kvinner under 0,80 og for menn under 0,90 regnes som lav risiko."],
+    ["Hvordan regnes midje-hofte-ratio ut?", "Midjemålet delt på hoftemålet. Midje 76 cm og hofte 100 cm gir 0,76."],
+    ["Hvor måler jeg midjen?", "Midt mellom nederste ribbein og hoftekammen, etter en vanlig utpust."]
+  ]},
+  "/ordteller/": { "qa": [
+    ["Hva teller ordtelleren?", "Antall ord, bokstaver og tegn, i tillegg til lengste og korteste ord og hvilke ord og bokstaver som går igjen mest."],
+    ["Blir teksten min lagret eller sendt?", "Nei. Telleren regner i nettleseren mens du skriver."],
+    ["Hvordan tømmer jeg feltet?", "Trykk «Tøm tekst»."]
+  ]},
+  "/pace-kalkulator-loping/": { "qa": [
+    ["Hva er pace?", "Tiden du bruker per kilometer, for eksempel 5:30 min/km. Pace = tid ÷ distanse."],
+    ["Hvordan regner jeg ut sluttid fra pace?", "Gang pace med distansen. 5:00 min/km på 10 km gir 50 minutter."],
+    ["Kan jeg bruke miles?", "Ja. Kalkulatoren viser pace både i min/km og min/mi."]
+  ]},
+  "/pizza-kalkulator/": { "qa": [
+    ["Hvor mange pizzaer trenger vi?", "Kalkulatoren regner voksne med 2, 3 eller 4 stykker av en stor 40 cm pizza med 8 biter, etter hvor sultne dere er."],
+    ["Hvorfor regner kalkulatoren med areal?", "En liten pizza gir mye mindre mat enn en stor, fordi arealet øker med kvadratet av diameteren."],
+    ["Kan jeg velge kjede og størrelse?", "Ja. Velg kjede, størrelse og bunn, så bruker kalkulatoren de målene."]
+  ]},
+  "/pytagoras-kalkulator/": { "qa": [
+    ["Hva er Pytagoras' setning?", "I en rettvinklet trekant er a² + b² = c², der c er hypotenusen og a og b er katetene."],
+    ["Hvordan finner jeg hypotenusen?", "c = √(a² + b²). Katetene 3 og 4 gir hypotenus 5."],
+    ["Hvordan finner jeg en katet?", "a = √(c² − b²). Hypotenusen må være lengre enn kateten."]
+  ]},
+  "/rabattkalkulator/": { "qa": [
+    ["Hvordan regner jeg ut pris etter rabatt?", "Sluttpris = originalpris × (1 − rabatt i prosent ÷ 100). 1 000 kr med 25 % rabatt gir 750 kr."],
+    ["Kan jeg legge sammen to rabatter?", "Nei. Rabatter etter hverandre ganges. 20 % og deretter 10 % gir 28 % samlet, ikke 30 %."],
+    ["Hvordan finner jeg originalprisen?", "Del sluttprisen på (1 − rabatt i prosent ÷ 100). Kalkulatoren gjør dette under «Opprinnelig pris»."]
+  ]},
+  "/rammelans-kalkulator/": { "qa": [
+    ["Hvor stort rammelån kan jeg få?", "Rammelån kan ikke være mer enn 60 % av boligens verdi, og samlet gjeld kan ikke være over 5 ganger inntekten. Kalkulatoren sjekker begge grensene."],
+    ["Regnes fellesgjeld med?", "Ja. Fellesgjeld i borettslag eller sameie regnes med i gjelden mot boligverdien."],
+    ["Betaler jeg renter av hele rammen?", "Nei. Du betaler renter av det du har brukt. Kalkulatoren viser kostnaden både ved brukt saldo og full ramme."]
+  ]},
+  "/roeykeslutt-kalkulator/": { "qa": [
+    ["Hvor mye sparer jeg på å slutte å røyke?", "Kalkulatoren ganger det du bruker per dag eller uke med prisen og viser besparelsen per måned, per år og over 10 år."],
+    ["Fungerer kalkulatoren for snus?", "Ja. Velg snus og legg inn antall bokser per uke og pris per boks."],
+    ["Hvor kan jeg få hjelp til å slutte?", "Snakk med fastlegen eller bruk Slutta-appen fra Helsedirektoratet."]
+  ]},
+  "/sek-til-nok-kalkulator/": { "qa": [
+    ["Hvordan regner jeg svenske kroner til norske?", "Gang beløpet i SEK med kursen for SEK mot NOK. Kalkulatoren regner begge veier."],
+    ["Er kursen i kalkulatoren dagens kurs?", "Nei, den er et startpunkt. Sjekk Norges Banks valutakurser og skriv inn dagens kurs for et nøyaktig svar."],
+    ["Kan jeg regne med vekslingsgebyr?", "Ja. Legg inn gebyret, så ser du beløpet både med og uten gebyr."]
+  ]},
+  "/skalakalkulator/": { "qa": [
+    ["Hva betyr målestokk 1:50?", "1 cm på tegningen er 50 cm i virkeligheten."],
+    ["Hvordan regner jeg fra tegning til virkelighet?", "Faktisk lengde = lengde på tegning × b ÷ a, der målestokken er a:b."],
+    ["Hvordan finner jeg målestokken?", "Del den faktiske lengden på lengden på tegningen, målt i samme enhet."]
+  ]},
+  "/skilsmisse-kalkulator/": { "qa": [
+    ["Hvordan deles verdiene ved skilsmisse?", "Som hovedregel er ektefellenes verdier felleseie, og felleseiet deles likt."],
+    ["Hva er skjevdeling?", "At verdier du eide før ekteskapet, eller fikk i arv eller gave fra andre enn ektefellen, holdes utenfor delingen."],
+    ["Er resultatet juridisk bindende?", "Nei. Kalkulatoren gir et veiledende anslag. Kontakt advokat før du inngår en avtale."]
+  ]},
+  "/solcelle-kalkulator/": { "qa": [
+    ["Lønner det seg med solceller?", "Det avhenger av pris, produksjon, strømpris og hvor mye av strømmen du bruker selv. Kalkulatoren viser tilbakebetalingstid, nåverdi og internrente."],
+    ["Hva er egenforbruksandel?", "Hvor mye av strømmen fra panelene du bruker selv. Egenbrukt strøm er vanligvis mer verdt enn strøm du selger."],
+    ["Tar kalkulatoren med Enova-støtte?", "Ja, hvis du velger det. Du kan også se resultatet uten støtte."]
+  ]},
+  "/sosiale-kostnader-kalkulator/": { "qa": [
+    ["Hva er sosiale kostnader?", "Kostnader arbeidsgiveren har i tillegg til lønnen: arbeidsgiveravgift, feriepenger, pensjon (OTP), forsikring og andre personalkostnader."],
+    ["Hvor stor er arbeidsgiveravgiften?", "14,1 % i sone I. I andre soner er den lavere, for eksempel 10,6 % i sone II og 6,4 % i sone III."],
+    ["Hva er minstekravet til pensjon?", "Minst 2 % av lønnen opp til 12 G."]
+  ]},
+  "/svangerskap-kalkulator/": { "qa": [
+    ["Hvordan regnes termindatoen ut?", "Med Naegeles regel: 280 dager etter første dag i siste menstruasjon, justert hvis syklusen din er lengre eller kortere enn 28 dager."],
+    ["Kan jeg bruke ultralyddato?", "Ja. Legg inn datoen og hvor mange uker og dager du var på ultralyden, så regner kalkulatoren derfra."],
+    ["Hvor mye bør jeg gå opp i vekt?", "Det avhenger av BMI før svangerskapet. Kalkulatoren viser om vektøkningen er innenfor anbefalt område."]
+  ]},
+  "/sylindervolumkalkulator/": { "qa": [
+    ["Hvordan regner jeg ut volumet av en sylinder?", "V = π × r² × h, der r er radius og h er høyde."],
+    ["Hva om jeg bare har diameteren?", "Radius er halve diameteren. Kalkulatoren tar imot begge."],
+    ["Hvor mange liter er 1 m³?", "1 000 liter. 1 dm³ er 1 liter."]
+  ]},
+  "/soelvpris-kalkulator/": { "qa": [
+    ["Hvordan regner jeg ut verdien av sølv?", "Vekt i gram × finhet i promille ÷ 1 000 × sølvprisen per gram."],
+    ["Hva betyr 830 og 925 på sølv?", "830 ‰ er tradisjonelt norsk sølv. 925 ‰ er sterlingsølv, med 92,5 % rent sølv."],
+    ["Hvor mange gram er en troy unse?", "31,1035 gram."]
+  ]},
+  "/sovn-kalkulator/": { "qa": [
+    ["Hvordan regner søvnkalkulatoren?", "Med søvnsykluser på ca. 90 minutter, pluss tiden du bruker på å sovne."],
+    ["Hvor mye søvn trenger voksne?", "7–9 timer for voksne mellom 18 og 64 år, og 7–8 timer fra 65 år."],
+    ["Hvorfor bør jeg våkne etter en hel syklus?", "Da er det lettere å våkne, fordi du er i lett søvn."]
+  ]},
+  "/taco-kalkulator/": { "qa": [
+    ["Hvor mye kjøttdeig trenger jeg per person?", "100 g kjøttdeig, 50 g revet ost og 3 tortillalefser per person."],
+    ["Hvor mye trenger jeg til 6 personer?", "600 g kjøttdeig, 18 tortillalefser og 300 g revet ost."],
+    ["Hvordan regnes krydder og saus?", "Én pakke per fire personer, rundet opp til hele pakker."]
+  ]},
+  "/teoriproeven-kalkulator/": { "qa": [
+    ["Hvor mange feil kan jeg ha på teoriprøven for bil?", "For klasse B er det 45 spørsmål, og du må ha 38 riktige. Du kan altså ha 7 feil."],
+    ["Hvor lang tid har jeg på teoriprøven?", "90 minutter for klasse B."],
+    ["Når kan jeg ta teoriprøven?", "Tidligst 6 måneder før du fyller alderskravet for klassen."]
+  ]},
+  "/timraknare/": { "title": "Vanliga frågor", "qa": [
+    ["Hur räknar jag ut tiden mellan två klockslag?", "Fyll i startdatum, starttid, slutdatum och sluttid, så visar timräknaren tiden mellan dem."],
+    ["Kan jag räkna över midnatt?", "Ja. Välj nästa dag som slutdatum, så räknas tiden över midnatt."],
+    ["Kan jag använda aktuell tid?", "Ja. Tryck på «Aktuell tid» för att fylla i klockslaget just nu."]
+  ]},
+  "/vind-temperatur-kalkulator/": { "qa": [
+    ["Hvilken formel bruker kalkulatoren?", "Vindavkjølingsformelen fra 2001 (JAG/TI), som brukes av værtjenester i mange land."],
+    ["Hvor kaldt føles −5 °C med 10 m/s vind?", "Som −14 °C."],
+    ["Gjelder formelen ved varmere vær?", "Den er laget for temperaturer rundt og under null. Ved høyere temperaturer gir den bare en grov pekepinn."]
+  ]},
+  "/zakat-kalkulator/": { "qa": [
+    ["Hvor mye er zakat?", "2,5 % av nettoformuen når den er minst nisab og har vært det i ett månegår."],
+    ["Hva er nisab?", "Minstegrensen for zakat. Den regnes ut fra prisen på gull eller sølv."],
+    ["Hvilken gjeld kan trekkes fra?", "Bare gjeld som forfaller nå eller de neste 12 månedene. Renter trekkes ikke fra."]
+  ]},
+  "/oeke-masker-jevnt-fordelt-kalkulator/": { "qa": [
+    ["Hvordan øker jeg masker jevnt fordelt?", "Del maskene du har på antall økninger. Kalkulatoren viser hvor mange masker du strikker mellom hver økning."],
+    ["Hva hvis det ikke går opp?", "Da fordeler kalkulatoren resten jevnt, slik at noen mellomrom får én maske mer."],
+    ["Kan jeg felle i stedet for å øke?", "Ja. Du kan felle høyst halvparten av maskene du har på pinnen."]
+  ]}
+}

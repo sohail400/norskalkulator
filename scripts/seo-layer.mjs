@@ -9,6 +9,7 @@ import { tools } from '../data/tools.js';
 const ORIGIN = 'https://norskalkulator.com';
 const IMAGES = JSON.parse(fs.readFileSync('content/site/images.json', 'utf8'));
 const EXTRA = JSON.parse(fs.readFileSync('content/site/extra-text.json', 'utf8')); // path -> explanatory HTML for thin pages (owner's request 2026-12-14)
+const NEWFAQ = JSON.parse(fs.readFileSync('content/site/new-faqs.json', 'utf8')); // path -> { title?, qa: [[question, answer]] }: written FAQ for calculators that had none (owner's request 2026-12-15)
 const SHORT = JSON.parse(fs.readFileSync('content/site/short-answers.json', 'utf8')); // path -> one-sentence answer under the H1; every number is the calculator's own output for the inputs named (2026-12-15)
 const ALT = JSON.parse(fs.readFileSync('content/site/alt-text.json', 'utf8')); // path -> { image file name: alt text }, for images WordPress left without one
 const LABELS = JSON.parse(fs.readFileSync('content/site/labels.json', 'utf8')); // path -> { inputId: label }, where no label is nearby
@@ -137,6 +138,15 @@ export function applySeo(html, p, entry) {
     else if (body) edits.push([loc(body).endTag.startOffset, loc(body).endTag.startOffset, EXTRA[p]]);
     else throw new Error(`extra-text: no place for ${p}`);
   }
+  // ---- written FAQ for calculators that had none: before the author box, as visible text, and the same words in FAQ schema
+  if (NEWFAQ[p]) {
+    const box = $('main .saboxplugin-wrap').first()[0];
+    const body = $('main .entry-content').first()[0];
+    const at = box ? loc(box).startOffset : body ? loc(body).endTag.startOffset : null;
+    if (at == null) throw new Error(`new-faqs: no place for ${p}`);
+    const { title = 'Vanlige spørsmål', qa } = NEWFAQ[p];
+    edits.push([at, at, `<section class="nk-faq"><h2>${esc(title)}</h2>${qa.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</section>`]);
+  }
 
   // ---- inputs without a label get the visible text next to them as aria-label
   const labelled = (e) => { const a = e.attribs; return a['aria-label']?.trim() || a['aria-labelledby'] || a.title?.trim() || $(e).closest('label').text().trim() || (a.id && $('label').filter((_, l) => l.attribs.for === a.id).length); }; // an empty <label for> is filled in by the calculator itself
@@ -212,6 +222,21 @@ export function applySeo(html, p, entry) {
   }
   // a calculator whose text already has questions as headings, each followed by its answer, gets FAQ schema built from
   // exactly that visible text (2026-12-15). Inside a "spørsmål"/FAQ section only that section is used.
+  if (NEWFAQ[p]) {
+    if (has(page, 'FAQPage')) throw new Error(`new-faqs: ${p} already has FAQ schema`);
+    page['@type'] = ['WebPage', 'FAQPage'];
+    page.mainEntity = NEWFAQ[p].qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }));
+  }
+  // FAQ blocks written as .faq-item: a bold question ending in "?" and the paragraphs under it
+  if (TOOL.get(p) && !has(page, 'FAQPage')) {
+    const items = $('main .entry-content .faq-item').map((_, it) => {
+      const qEl = $(it).children().first();
+      const q = clean(qEl.text());
+      const a = qEl.nextAll('p').map((_, x) => clean($(x).text())).get().filter(Boolean).join(' ');
+      return /\?$/.test(q) && a && vis.includes(squash(esc(q))) && vis.includes(squash(esc(a))) ? { '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } } : null;
+    }).get().filter(Boolean).slice(0, 10);
+    if (items.length >= 2) { page['@type'] = ['WebPage', 'FAQPage']; page.mainEntity = items; }
+  }
   if (TOOL.get(p) && !has(page, 'FAQPage')) {
     const body = $('main .entry-content').first();
     const heads = body.find('h2, h3, h4');
