@@ -53,7 +53,7 @@ for (const [site, base] of Object.entries(SITES)) {
     await page.goto(base + p, { waitUntil: 'load', timeout: 60000 });
     await page.waitForTimeout(4000);
     // scroll through the page like a reader (Site Kit read_article / scroll events)
-    for (let y = 0; y < 12; y++) { await page.mouse.wheel(0, 900); await page.waitForTimeout(700); }
+    for (let y = 0; y < 20; y++) { await page.mouse.wheel(0, 900); await page.waitForTimeout(700); }
     await page.waitForTimeout(3000);
     const state = await page.evaluate(() => ({
       gtag: typeof window.gtag,

@@ -84,7 +84,7 @@ const page = {
         },
         {
           h3: 'Spesialtabeller',
-          html: '<p>Noen grupper har egne tabeller. 7150, 7160 og 7170 er spesialtabeller uten fradrag og med ulik trygdeavgift. 7300–7700 gjelder for den som er skattepliktig etter petroleumsskatteloven, og 6300–6700 det samme med opphold i Finnmark. 0100 og 0101 er sjøtabeller for sjøfolk bosatt i utlandet. Kalkulatoren har tabellene 7150, 7160, 7170, 0100 og 0101.</p>',
+          html: '<p>Noen grupper har egne tabeller. 7150, 7160 og 7170 er spesialtabeller uten fradrag og med ulik trygdeavgift. 7300–7700 gjelder for den som er skattepliktig etter petroleumsskatteloven, og 6300–6700 det samme med opphold i Finnmark. 0100 og 0101 er sjøtabeller for sjøfolk bosatt i utlandet. Kalkulatoren har alle disse tabellene.</p>',
         },
         {
           h3: 'Gamle 7100-tabeller',
@@ -179,7 +179,7 @@ const page = {
     { q: 'Hva er forskjellen på tabell 8100 og 9100?', a: `Tabell 8100 gir ${kr(100000)} i fradrag, mens tabell 9100 gir ${kr(100000)} i tillegg til inntekten. Ved ${kr(40000)} i månedslønn er trekket ${kr(beregn(8100, 40000).trekk)} med tabell 8100 og ${kr(beregn(9100, 40000).trekk)} med tabell 9100.` },
     { q: 'Kan jeg velge prosenttrekk i stedet for tabelltrekk?', a: 'Ja, det kan du velge når du endrer skattekortet hos Skatteetaten. Får du forslag om tabelltrekk, kan du krysse av for at du ønsker prosenttrekk.' },
     { q: 'Hvorfor fikk jeg prosentkort da jeg endret skattekortet?', a: 'Et tabellkort blir alltid gjort om til prosentkort hvis du endrer det etter utgangen av mai. Endrer du det før, får du et nytt tabellkort.' },
-    { q: 'Er kalkulatoren lik Skatteetatens tabeller?', a: 'Ja. Beregningen er kontrollert mot Skatteetatens offisielle trekktabeller for 2026. Lønnsslippen kan likevel vise et annet trekk hvis arbeidsgiveren bruker et annet trekkgrunnlag, en annen trekkperiode enn måned, eller prosenten på skattekortet.' },
+    { q: 'Er kalkulatoren lik Skatteetatens tabeller?', a: 'Ja. Beregningen er kontrollert mot Skatteetatens offisielle trekktabeller for 2026 og mot Skatteetatens trekkrutine for 2026 og 2027, for alle trekkperioder. Lønnsslippen kan likevel vise et annet trekk hvis arbeidsgiveren bruker et annet trekkgrunnlag eller prosenten på skattekortet.' },
     { q: 'Hva betyr «fradrag hensyntatt i tabellen»?', a: `Det er fradraget som allerede er regnet inn i tabellen, i tillegg til minstefradrag og personfradrag. Tabell 8100 har ${kr(100000)} i fradrag hensyntatt, og tabell 8000 har 0 kr.` },
     { q: 'Hvilket tabelltrekk skal jeg ha?', a: 'Det bestemmer Skatteetaten ut fra opplysningene i skattekortet ditt. Har du flere fradrag, får du en høyere tabell i 8000-serien. Stemmer ikke inntekt eller fradrag, endrer du skattekortet hos Skatteetaten og får et nytt tabellnummer eller prosentkort.' },
     { q: `Hvor mye trekkes i desember ${RATES.year}?`, a: `I desember trekkes det halv skatt med tabelltrekk. Med ${kr(50000)} i lønn og tabell 8000 blir trekket ${kr(des.trekk / 2)} i stedet for ${kr(des.trekk)}.` },

@@ -42,7 +42,7 @@ let cells = 0, off = 0;
 for (const [t, fradrag, ...v] of rows) { if (fradrag !== (t - 8000) * 1000) bad++; v.forEach((x, i) => { const l = [40000, 50000, 60000][i]; cells++; if (x !== beregn(t, l).trekk) ok(`table ${t}/${l}`, false, x); if (official[t]) { off++; if (x !== trekk(t, l)) ok(`table ${t}/${l} official`, false, x); } }); }
 ok(`table: ${cells} amounts, ${off} also in the stored official tables`, cells === rows.length * 3 && rows.length === 41);
 // fixed facts (not calculated): value → where it comes from
-const FACTS = ['2026', '2025', '2020', '2024', '7100', '7110', '7150', '7160', '7170', '7300', '7700', '6300', '6700', '0100', '0101', '9010', '9400', '9100', '8000', '8050', '8100', '8400', '10,5', '12', '12,12', '46', '50', '100', '1', '2'];
+const FACTS = ['2026', '2027', '2025', '2020', '2024', '7100', '7110', '7150', '7160', '7170', '7300', '7700', '6300', '6700', '0100', '0101', '9010', '9400', '9100', '8000', '8050', '8100', '8400', '10,5', '12', '12,12', '46', '50', '100', '1', '2'];
 const e1 = beregn(8000, 40000), e2 = beregn(8100, 55000), e3 = beregn(8000, 55000), n9 = beregn(9100, 40000), n8 = beregn(8100, 40000);
 const d1 = beregn(8000, 50000);
 const calc = [e1, e2, e3, n9, n8, d1].flatMap((x) => Object.values(x)).map(Math.abs).concat([40050, 10000, 50000, 100000, 114540, 95700, 84216, e1.trekk - beregn(8010, 40000).trekk, d1.trekk / 2, 50000 - d1.trekk / 2, ...RATES.trinn.flat()]);
@@ -97,10 +97,23 @@ const pos = await g.evaluate(() => ({ w: document.documentElement.scrollWidth, t
 ok('no sideways scroll at 375 px', pos.w <= 375, pos.w);
 ok(`calculator above the fold on mobile (starts ${pos.top}, first field ends ${pos.field} of 812)`, pos.field <= 812);
 let n = 0;
-for (const [cat, tables] of Object.entries({ standard: [8000, 8010, 8050, 8060, 8080, 8100, 8210, 8400], tillegg: [9010, 9100, 9400], spesial: [7150, 7160, 7170], sjømann: [100, 101] })) {
-  await g.selectOption('#categorySelect', cat);
-  for (const t of tables) { await g.selectOption('#tableNumberSelect', String(t)); for (const l of [20000, 40000, 55000, 90000]) { await g.fill('#monthlySalary', String(l)); const shown = Number((await g.textContent('#monthlyTax')).replace(/\D/g, '')); const key = String(t).padStart(4, '0'); n++; if (shown !== trekk(key, l)) ok(`browser ${key}/${l}`, false, `${shown} ≠ ${trekk(key, l)}`); } }
+for (const t of [8000, 8010, 8050, 8060, 8080, 8100, 8210, 8400, 9010, 9100, 9400, 7150, 7160, 7170, 100, 101]) {
+  await g.selectOption('#tableNumberSelect', String(t));
+  for (const l of [20000, 40000, 55000, 90000]) { await g.fill('#monthlySalary', String(l)); const shown = Number((await g.textContent('#monthlyTax')).replace(/\D/g, '')); const key = String(t).padStart(4, '0'); n++; if (shown !== trekk(key, l)) ok(`browser ${key}/${l}`, false, `${shown} ≠ ${trekk(key, l)}`); }
 }
+// 2027 and other pay periods: what the browser shows = Skatteetaten's own routine (tests/golden/trekkrutine-2026-2027.json)
+const rut = JSON.parse(fs.readFileSync('tests/golden/trekkrutine-2026-2027.json', 'utf8')).years;
+for (const aar of [2027, 2026]) {
+  await g.click(`.tt-years [data-year="${aar}"]`);
+  for (const [t, periode] of [['8000', '1_MAANED'], ['8100', '14_DAGER'], ['9050', '1_UKE'], ['7300', '1_MAANED'], ['6700', '1_UKE'], ['0101', '4_DAGER'], ['8000', '1_DAG']]) {
+    await g.selectOption('#periodSelect', periode); await g.selectOption('#tableNumberSelect', String(Number(t)));
+    const [step, ...v] = rut[aar][t][periode];
+    for (const i of [1, 3, 6]) { if (!v[i]) continue; await g.fill('#monthlySalary', String(i * step)); const shown = Number((await g.textContent('#monthlyTax')).replace(/\D/g, '')); n++; if (shown !== v[i]) ok(`browser ${aar} ${t} ${periode} ${i * step}`, false, `${shown} ≠ ${v[i]}`); }
+  }
+}
+await g.selectOption('#periodSelect', '1_MAANED');
+await g.fill('#tableSearch', '8070'); ok('table search finds 8070', (await g.inputValue('#tableNumberSelect')) === '8070');
+await g.fill('#tableSearch', '');
 ok(`browser: ${n} results = Skatteetaten`, true);
 ok('no script errors', !errors.length, errors.join());
 await g.goto(`http://localhost:3000/${page.slug}/`); await g.screenshot({ path: process.env.TEMP + '/nk-tt-fold.png' }); await g.screenshot({ path: process.env.TEMP + '/nk-tt-full.png', fullPage: true });

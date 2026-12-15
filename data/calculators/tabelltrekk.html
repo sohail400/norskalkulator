@@ -1,50 +1,68 @@
 <div class="tax-calculator nk-calc">
   <div class="nk-calc-inputs">
-    <h2>Beregn tabelltrekk 2026</h2>
-
-    <div class="input-group">
-      <label for="monthlySalary">Månedslønn (brutto, kr)</label>
-      <input type="number" id="monthlySalary" value="45000" step="1000" min="0" inputmode="numeric">
+    <div class="tt-head">
+      <h2>Tabelltrekk</h2>
+      <div class="tt-years" role="radiogroup" aria-label="Inntektsår">
+        <button type="button" role="radio" aria-checked="true" data-year="2026">2026</button>
+        <button type="button" role="radio" aria-checked="false" data-year="2027">2027</button>
+      </div>
     </div>
 
     <div class="input-group">
-      <label for="categorySelect">Tabellkategori</label>
-      <select id="categorySelect">
-        <option value="standard">Standardtabeller 2026 (8000–8400)</option>
-        <option value="tillegg">Tilleggstabeller 2026 (9010–9400)</option>
-        <option value="spesial">Spesialtabeller (trygdeavgift)</option>
-        <option value="sjømann">Sjømannstabeller (0100, 0101)</option>
-        <option value="utgått">Utgåtte tabeller (7100–7119)</option>
-      </select>
+      <label for="monthlySalary" id="salaryLabel">Bruttolønn for 1 måned (kr)</label>
+      <input type="number" id="monthlySalary" value="45000" step="100" min="0" inputmode="numeric">
+      <input type="range" id="salaryRange" min="0" max="200000" step="500" value="45000" aria-label="Bruttolønn, skyveknapp" class="tt-range">
+      <div class="tt-range-scale" aria-hidden="true"><span>0 kr</span><span id="rangeMax">200 000 kr</span></div>
     </div>
 
     <div class="input-group">
-      <label for="tableNumberSelect">Tabellnummer</label>
-      <select id="tableNumberSelect"></select>
+      <label for="periodSelect">Trekkperiode</label>
+      <select id="periodSelect"></select>
+    </div>
+
+    <div class="input-group">
+      <label for="tableSearch">Tabellnummer fra skattekortet</label>
+      <input type="search" id="tableSearch" placeholder="Søk, f.eks. 8070 eller petroleum" autocomplete="off" aria-describedby="tableSearchHelp">
+      <select id="tableNumberSelect" aria-label="Velg tabellnummer"></select>
+      <span id="tableSearchHelp" class="tt-help">Skriv tabellnummeret eller velg i listen (<span id="tableCount">116</span> tabeller).</span>
       <div id="tableDescription" class="table-badge"></div>
     </div>
 
     <div id="warningMessage" class="warning-message" style="display: none;"></div>
+
+    <p class="tt-note" id="yearNote">Skattetabeller 2026. Tabellnummeret står på skattekortet ditt hos Skatteetaten.</p>
+    <a class="tt-check" href="https://trekktabell.formueinntekt.skatt.skatteetaten.no/" target="_blank" rel="noopener">
+      <strong>Kontroller resultatet hos Skatteetaten</strong>
+      <span>Skatteetatens egen trekktabell-kalkulator</span>
+    </a>
   </div>
 
   <div class="nk-calc-result" id="resultPanel">
-    <div class="nk-result-label">Skattetrekk per måned</div>
-    <div class="nk-result-number" id="monthlyTax">— kr</div>
+    <div class="nk-result-label">Netto utbetalt</div>
+    <div class="nk-result-number" id="netMain">— kr</div>
+    <p class="tt-sub" id="netSub">Etter tabelltrekk for 1 måned</p>
+    <div class="tt-stats">
+      <div><span>Skattetrekk</span><strong id="monthlyTax">— kr</strong></div>
+      <div><span>Trekkprosent</span><strong id="trekkProsent">—</strong></div>
+      <div><span>Periode</span><strong id="periodShown">1 måned</strong></div>
+    </div>
     <table>
       <tbody>
-        <tr><th scope="row">Brutto per måned</th><td id="bruttoMnd">— kr</td></tr>
-        <tr class="nk-strong"><th scope="row">Netto utbetalt per måned</th><td id="netMonthly">— kr</td></tr>
-        <tr><th scope="row">Effektiv skatt</th><td id="effectiveRateBadge">—</td></tr>
-        <tr><th scope="row">Årlig brutto</th><td id="annualGross">— kr</td></tr>
-        <tr><th scope="row">Årlig netto</th><td id="annualNet">— kr</td></tr>
+        <tr><th scope="row" id="bruttoLabel">Bruttolønn</th><td id="bruttoMnd">— kr</td></tr>
+        <tr><th scope="row" id="taxLabel">Skattetrekk</th><td id="taxRow">— kr</td></tr>
+        <tr class="nk-strong"><th scope="row">Netto utbetalt</th><td id="netMonthly">— kr</td></tr>
+        <tr id="decRow"><th scope="row">Trekk i desember (halvt)</th><td id="decTax">— kr</td></tr>
+        <tr class="tt-year-row"><th scope="row">Effektiv skatt (hele året)</th><td id="effectiveRateBadge">—</td></tr>
+        <tr class="tt-year-row"><th scope="row">Årlig brutto</th><td id="annualGross">— kr</td></tr>
+        <tr class="tt-year-row"><th scope="row">Årlig netto</th><td id="annualNet">— kr</td></tr>
       </tbody>
     </table>
     <div class="nk-actions">
       <button type="button" id="nkPdf">Last ned PDF</button>
       <button type="button" id="nkShare">Del</button>
-      <button type="button" id="nkCopy">Kopier</button>
+      <button type="button" id="nkCopy">Kopier utregning</button>
     </div>
     <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
-    <p class="info-footer">Regner som Skatteetatens trekktabeller for 2026. Trekket er et forskudd. Endelig skatt får du i skatteoppgjøret.</p>
+    <p class="info-footer" id="footNote">Regner med Skatteetatens trekkrutine for 2026. Trekket er et forskudd. Endelig skatt får du i skatteoppgjøret.</p>
   </div>
 </div>

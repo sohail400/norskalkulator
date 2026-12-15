@@ -1,146 +1,130 @@
-// DOM elements
-const salaryInput = document.getElementById('monthlySalary');
-const categorySelect = document.getElementById('categorySelect');
-const tableSelect = document.getElementById('tableNumberSelect');
-const tableDescDiv = document.getElementById('tableDescription');
-const warningDiv = document.getElementById('warningMessage');
-const monthlyTaxSpan = document.getElementById('monthlyTax');
-const netMonthlySpan = document.getElementById('netMonthly');
-const annualGrossSpan = document.getElementById('annualGross');
-const annualNetSpan = document.getElementById('annualNet');
-const bruttoMndSpan = document.getElementById('bruttoMnd');
-const effectiveBadge = document.getElementById('effectiveRateBadge');
+// /tabelltrekk-kalkulator/: withholding for 2026 or 2027, any table and pay period. Maths: lib/tabelltrekk.js (beregn, TABELLER, PERIODER).
+const $t = (id) => document.getElementById(id);
+const salaryInput = $t('monthlySalary');
+const range = $t('salaryRange');
+const periodSelect = $t('periodSelect');
+const search = $t('tableSearch');
+const tableSelect = $t('tableNumberSelect');
+const kr = (n) => `${Math.round(n).toLocaleString('nb-NO')} kr`;
+const pct = (n) => `${n.toFixed(1).replace('.', ',')} %`;
+const nr4 = (n) => String(n).padStart(4, '0');
+let aar = 2026;
 
-let currentCategory = "standard";
+PERIODER.forEach(([k, label]) => periodSelect.add(new Option(label, k)));
+$t('tableCount').textContent = String(TABELLER.length);
 
-function populateTableSelect(category) {
+// the table list, grouped; the search box narrows it down
+function fillTables(q) {
+  const keep = tableSelect.value || '8000';
+  const s = (q || '').trim().toLowerCase();
+  const hits = TABELLER.filter(([n, g, d]) => !s || nr4(n).includes(s) || g.toLowerCase().includes(s) || d.toLowerCase().includes(s));
   tableSelect.innerHTML = '';
-  let options = [];
-  if (category === 'standard') {
-    for (let t = 8000; t <= 8400; t += 10) {
-      let deductionVal = (t - 8000) * 1000;
-      options.push({value: t, label: `${t} – Standard (${deductionVal.toLocaleString('no-NO')} kr fradrag/år)`});
-    }
-  } else if (category === 'tillegg') {
-    for (let t = 9010; t <= 9400; t += 10) {
-      let addIncome = (t - 9000) * 1000;
-      options.push({value: t, label: `${t} – Tillegg (+${addIncome.toLocaleString('no-NO')} kr/år)`});
-    }
-  } else if (category === 'spesial') {
-    options = [
-      {value: 7150, label: "7150 – Trygdeavgift mellomsats (12 mnd)"},
-      {value: 7160, label: "7160 – Ingen trygdeavgift (12 mnd)"},
-      {value: 7170, label: "7170 – Ingen trygdeavgift (10,5 mnd)"}
-    ];
-  } else if (category === 'sjømann') {
-    options = [
-      {value: 100, label: "0100 – Sjømann, uten trygdeavgift"},
-      {value: 101, label: "0101 – Sjømann, med trygdeavgift"}
-    ];
-  } else if (category === 'utgått') {
-    for (let t = 7100; t <= 7119; t++) {
-      options.push({value: t, label: `${t} – Utgått tabell (erstattes av 8000-serien)`});
-    }
+  let group = null, el = null;
+  for (const [n, g, d] of hits) {
+    if (g !== group) { group = g; el = document.createElement('optgroup'); el.label = g; tableSelect.appendChild(el); }
+    el.appendChild(new Option(`${nr4(n)} – ${d}`, String(n)));
   }
-  options.forEach(opt => {
-    const optionEl = document.createElement('option');
-    optionEl.value = opt.value;
-    optionEl.textContent = opt.label;
-    tableSelect.appendChild(optionEl);
-  });
-  // default selected
-  if (category === 'standard') tableSelect.value = '8000';
-  else if (category === 'tillegg') tableSelect.value = '9010';
-  else if (category === 'spesial') tableSelect.value = '7150';
-  else if (category === 'sjømann') tableSelect.value = '100';
-  else if (category === 'utgått') tableSelect.value = '7100';
-  updateDescriptionAndParams(category, parseInt(tableSelect.value));
+  if (!hits.length) { tableSelect.appendChild(new Option('Ingen tabell passer søket', '')); tableSelect.value = ''; return; }
+  tableSelect.value = hits.some(([n]) => String(n) === keep) && !s ? keep : String(hits[0][0]);
 }
 
-function updateDescriptionAndParams(category, tableNum) {
-  warningDiv.style.display = 'none';
-  warningDiv.innerHTML = '';
-  let customDesc = '';
-  if (category === 'standard') {
-    let ded = (tableNum - 8000) * 1000;
-    customDesc = `Fradrag i tabellen: ${ded.toLocaleString('no-NO')} kr per år`;
-  } 
-  else if (category === 'tillegg') {
-    let add = (tableNum - 9000) * 1000;
-    customDesc = `Tillegg i tabellen: ${add.toLocaleString('no-NO')} kr per år`;
-  }
-  else if (category === 'spesial') {
-    if (tableNum === 7150) customDesc = `Trygdeavgift mellomsats (7,6 %) - 12 mnd`;
-    else if (tableNum === 7160) customDesc = `Ingen trygdeavgift (12 mnd)`;
-    else if (tableNum === 7170) customDesc = `Ingen trygdeavgift, 10,5 mnd`;
-  }
-  else if (category === 'sjømann') {
-    customDesc = (tableNum === 100)
-      ? `Sjømann: sjømannsfradrag 30 % (maks 86 300 kr), uten trygdeavgift`
-      : `Sjømann: sjømannsfradrag 30 % (maks 86 300 kr), med trygdeavgift (7,6 %)`;
-  }
-  else if (category === 'utgått') {
-    customDesc = `Utgått tabell: beregnet som tabell 8000 (0 kr fradrag)`;
-    warningDiv.style.display = 'block';
-    warningDiv.innerHTML = `Tabell ${tableNum} er utgått. Bruk en gyldig tabell for nøyaktig trekk.`;
-  }
-  tableDescDiv.textContent = customDesc;
-  calculateTax();
+function describe(n) {
+  const t = tabell(n);
+  const warn = $t('warningMessage');
+  warn.style.display = 'none';
+  let d;
+  if (t.utgatt) {
+    d = 'Utgått tabell: beregnet som tabell 8000 (0 kr fradrag)';
+    warn.style.display = 'block';
+    warn.textContent = `Tabell ${n} ble brukt fra 2020 til 2024. Bruk tabellnummeret på skattekortet for ${aar} for nøyaktig trekk.`;
+  } else if (t.type === 'vanlig') d = t.fradrag >= 0 ? `Fradrag i tabellen: ${kr(t.fradrag)} per år` : `Tillegg i tabellen: ${kr(-t.fradrag)} per år`;
+  else d = `${TABELLER.find(([x]) => x === n)[1]}: ${TABELLER.find(([x]) => x === n)[2]}`;
+  $t('tableDescription').textContent = d;
 }
 
-function calculateTax() {
-  let monthlyBrutto = parseFloat(salaryInput.value);
-  if (isNaN(monthlyBrutto) || monthlyBrutto < 0) monthlyBrutto = 0;
+function calculate() {
+  const n = parseInt(tableSelect.value, 10);
+  if (Number.isNaN(n)) return;
+  const [pk, plabel, , max, perAar] = PERIODER.find((x) => x[0] === periodSelect.value);
+  let brutto = parseFloat(salaryInput.value);
+  if (Number.isNaN(brutto) || brutto < 0) brutto = 0;
+  const r = beregn(n, brutto, { aar, periode: pk }); // lib/tabelltrekk.js
+  const t = tabell(n);
 
-  const res = beregn(parseInt(tableSelect.value), monthlyBrutto); // lib/tabelltrekk.js
-  let annualGross = monthlyBrutto * 12;
-  let monthlyTax = res.trekk;
-  let netMonthly = Math.max(0, monthlyBrutto - monthlyTax);
-  let annualTaxWithheld = monthlyTax * res.maneder;
-  let annualNet = Math.max(0, annualGross - annualTaxWithheld);
-  let effectiveRate = (annualGross > 0) ? (annualTaxWithheld / annualGross) * 100 : 0;
+  $t('netMain').textContent = kr(r.netto);
+  $t('netSub').textContent = `Etter tabelltrekk for ${plabel}, ${aar}`;
+  $t('monthlyTax').textContent = kr(r.trekk);
+  $t('trekkProsent').textContent = brutto > 0 ? pct((r.trekk / brutto) * 100) : '0,0 %';
+  $t('periodShown').textContent = plabel;
+  $t('bruttoLabel').textContent = `Bruttolønn (${plabel})`;
+  $t('taxLabel').textContent = `Skattetrekk (${brutto > 0 ? pct((r.trekk / brutto) * 100) : '0,0 %'})`;
+  $t('bruttoMnd').textContent = kr(brutto);
+  $t('taxRow').textContent = `−${kr(r.trekk)}`;
+  $t('netMonthly').textContent = kr(r.netto);
+  $t('salaryLabel').textContent = `Bruttolønn for ${plabel} (kr)`;
 
+  // half tax in December: monthly pay with a table that has 10.5 withholding months
+  const halv = pk === '1_MAANED' && !t.tolv;
+  $t('decRow').hidden = !halv;
+  if (halv) $t('decTax').textContent = kr(Math.round(r.trekk / 2));
 
-  monthlyTaxSpan.innerHTML = Math.round(monthlyTax).toLocaleString('no-NO') + ' kr';
-  netMonthlySpan.innerHTML = Math.round(netMonthly).toLocaleString('no-NO') + ' kr';
-  annualGrossSpan.innerHTML = Math.round(annualGross).toLocaleString('no-NO') + ' kr';
-  annualNetSpan.innerHTML = Math.round(annualNet).toLocaleString('no-NO') + ' kr';
-  bruttoMndSpan.innerHTML = Math.round(monthlyBrutto).toLocaleString('no-NO') + ' kr';
-  effectiveBadge.innerHTML = `${effectiveRate.toFixed(1).replace(".", ",")} %`;
+  // yearly figures only where a year has a fixed number of these periods
+  document.querySelectorAll('.tt-year-row').forEach((row) => { row.hidden = !perAar; });
+  if (perAar) {
+    const arsBrutto = brutto * perAar;
+    const arsTrekk = r.trekk * r.maneder;
+    $t('annualGross').textContent = kr(arsBrutto);
+    $t('annualNet').textContent = kr(Math.max(0, arsBrutto - arsTrekk));
+    $t('effectiveRateBadge').textContent = arsBrutto > 0 ? pct((arsTrekk / arsBrutto) * 100) : '0,0 %';
+  }
+
+  range.max = String(max);
+  range.step = String(max / 400);
+  range.value = String(Math.min(brutto, max));
+  $t('rangeMax').textContent = kr(max);
 }
 
-function bindEvents() {
-  salaryInput.addEventListener('input', () => calculateTax());
-  categorySelect.addEventListener('change', () => {
-    currentCategory = categorySelect.value;
-    populateTableSelect(currentCategory);
-    calculateTax();
-  });
-  tableSelect.addEventListener('change', () => {
-    const cat = categorySelect.value;
-    const tbl = parseInt(tableSelect.value);
-    updateDescriptionAndParams(cat, tbl);
-    calculateTax();
-  });
+function setYear(y) {
+  aar = y;
+  document.querySelectorAll('.tt-years button').forEach((b) => b.setAttribute('aria-checked', String(Number(b.dataset.year) === y)));
+  $t('yearNote').textContent = y === 2026
+    ? 'Skattetabeller 2026. Tabellnummeret står på skattekortet ditt hos Skatteetaten.'
+    : 'Skattetabeller 2027, regnet med Skatteetatens trekkrutine for 2027 (satser etter budsjettavtalen). Bruk tabellnummeret på skattekortet for 2027.';
+  $t('footNote').textContent = `Regner med Skatteetatens trekkrutine for ${y}. Trekket er et forskudd. Endelig skatt får du i skatteoppgjøret.`;
+  describe(parseInt(tableSelect.value, 10));
+  calculate();
 }
 
-// initialise
-populateTableSelect('standard');
-bindEvents();
-calculateTax();
+document.querySelectorAll('.tt-years button').forEach((b) => b.addEventListener('click', () => setYear(Number(b.dataset.year))));
+document.querySelector('.tt-years').addEventListener('keydown', (e) => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  const y = aar === 2026 ? 2027 : 2026; setYear(y);
+  document.querySelector(`.tt-years [data-year="${y}"]`).focus();
+});
+salaryInput.addEventListener('input', calculate);
+range.addEventListener('input', () => { salaryInput.value = range.value; calculate(); });
+periodSelect.addEventListener('change', calculate);
+search.addEventListener('input', () => { fillTables(search.value); if (tableSelect.value) { describe(parseInt(tableSelect.value, 10)); calculate(); } });
+tableSelect.addEventListener('change', () => { describe(parseInt(tableSelect.value, 10)); calculate(); });
 
-// result as text, for the copy, share and PDF buttons (components shared by all pages with a data file: lib/result-actions.js)
+fillTables('');
+tableSelect.value = '8000';
+setYear(2026);
+
+// result as text, for the copy, share and PDF buttons (lib/result-actions.js)
 resultActions({
-  title: 'Tabelltrekk 2026',
+  title: 'Tabelltrekk',
   rows: () => [
-    ['Tabell', tableSelect.selectedOptions[0].textContent],
-    ['Skattetrekk per måned', monthlyTaxSpan.textContent],
-    ['Brutto per måned', bruttoMndSpan.textContent],
-    ['Netto utbetalt per måned', netMonthlySpan.textContent],
-    ['Effektiv skatt', effectiveBadge.textContent],
-    ['Årlig brutto', annualGrossSpan.textContent],
-    ['Årlig netto', annualNetSpan.textContent],
+    ['Inntektsår', String(aar)],
+    ['Tabell', tableSelect.selectedOptions[0] ? tableSelect.selectedOptions[0].textContent : ''],
+    ['Trekkperiode', $t('periodShown').textContent],
+    ['Bruttolønn', $t('bruttoMnd').textContent],
+    ['Skattetrekk', $t('monthlyTax').textContent],
+    ['Trekkprosent', $t('trekkProsent').textContent],
+    ['Netto utbetalt', $t('netMonthly').textContent],
+    ...(!$t('decRow').hidden ? [['Trekk i desember (halvt)', $t('decTax').textContent]] : []),
+    ...(!document.querySelector('.tt-year-row').hidden ? [['Effektiv skatt (hele året)', $t('effectiveRateBadge').textContent], ['Årlig brutto', $t('annualGross').textContent], ['Årlig netto', $t('annualNet').textContent]] : []),
   ],
-  note: 'Regner som Skatteetatens trekktabeller for 2026. Trekket er et forskudd.',
-  file: 'tabelltrekk-2026.pdf',
+  note: 'Regnet med Skatteetatens trekkrutine. Trekket er et forskudd.',
+  file: 'tabelltrekk.pdf',
 });
