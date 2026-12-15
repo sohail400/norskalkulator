@@ -5,23 +5,8 @@ import MegaMenu from './MegaMenu';
 import { categories, otherCategories, getCategory, categoryPath } from '@/lib/tools';
 import { headerLinks } from '@/data/site';
 
-// App icon in iOS style (owner 2026-12-15): "NK", calculator keys and the Norwegian flag. Inline SVG with a fixed size:
-// nothing to download and nothing moves.
-const AppIcon = () => (
-  <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false" className="nk-appicon tw:shrink-0 tw:mr-2">
-    <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.5" fill="#fff" stroke="#d1d1d6" strokeWidth="1.5" />
-    <text x="8" y="30" fill="#002350" fontFamily="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif" fontSize="25" fontWeight="800" letterSpacing="-1">NK</text>
-    <rect x="43" y="14" width="13" height="10" rx="1.5" fill="#ba0c2f" />
-    <path d="M47.5 14v10M43 19h13" stroke="#fff" strokeWidth="3" />
-    <path d="M47.5 14v10M43 19h13" stroke="#00205b" strokeWidth="1.5" />
-    <g fill="#002350">
-      <rect x="8" y="36" width="10.5" height="9" rx="2.5" /><rect x="20.5" y="36" width="10.5" height="9" rx="2.5" /><rect x="33" y="36" width="10.5" height="9" rx="2.5" /><rect x="45.5" y="36" width="10.5" height="9" rx="2.5" />
-      <rect x="8" y="47.5" width="10.5" height="9" rx="2.5" /><rect x="20.5" y="47.5" width="10.5" height="9" rx="2.5" /><rect x="33" y="47.5" width="10.5" height="9" rx="2.5" /><rect x="45.5" y="47.5" width="10.5" height="9" rx="2.5" />
-    </g>
-  </svg>
-);
 export const Logo = ({ className = '' }) => (
-  <a href="/" aria-label="norskalkulator, til forsiden" className={`tw:inline-flex tw:items-center tw:min-h-[44px] tw:font-extrabold tw:tracking-tight tw:text-ink tw:text-[21px] ${className}`}><AppIcon />nors<span className="tw:text-[#1e5eff]">kalkulator</span></a>
+  <a href="/" aria-label="norskalkulator, til forsiden" className={`tw:inline-flex tw:items-center tw:min-h-[44px] tw:font-extrabold tw:tracking-tight tw:text-ink tw:text-[21px] ${className}`}>nors<span className="tw:text-[#1e5eff]">kalkulator</span></a>
 );
 const round = 'tw:inline-flex tw:items-center tw:justify-center tw:w-[44px] tw:h-[44px] tw:p-0 tw:rounded-full tw:bg-transparent tw:text-ink tw:hover:bg-primary-soft';
 const SheetTop = ({ label }) => (
