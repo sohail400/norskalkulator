@@ -14,11 +14,11 @@
   --color-ink: #14213d;
   --color-ink-soft: #3b4660;
   --color-muted: #5b6580;
-  --color-line: #e5e9f0;
-  --color-hero: #f4f7ff;
+  --color-line: #e5e5ea;
+  --color-hero: #f2f2f7;
   --color-dark-card: #14213d;
   --color-on-dark: #c3cce0;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter);
   --shadow-search: 0 8px 28px rgb(0 35 80 / 0.12);
   --breakpoint-sm: 640px;
   --breakpoint-md: 768px;
@@ -26,7 +26,7 @@
 }
 
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
-body { margin: 0; background: #fff; color: #3b4660; font-family: var(--font-inter), system-ui, sans-serif; font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: #f2f2f7; color: #3b4660; font-family: var(--font-inter); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 
 /* base for our own components only */
 .nk-ui, .nk-ui *, .nk-ui *::before, .nk-ui *::after { box-sizing: border-box; }
@@ -182,11 +182,31 @@ dialog.nk-sheet { width: 100%; height: 100%; max-width: none; max-height: none; 
 /* (in the first layer: there "!important" beats the Tailwind classes) */
 @layer theme { .nk-bar:has(> :not(:first-child, #nk-mega)), :is(.nk-bar, .nk-toc, .nk-calc-result):has(.google-auto-placed, .adsbygoogle) { position: relative !important; top: auto !important; max-height: none !important; } }
 .nk-toc { scrollbar-width: thin; scrollbar-color: #c9d1de transparent; }
-/* stand-in letters until Inter has loaded: Arial (or Roboto on Android), each weight scaled to the width of Inter, measured
-   on our own titles. So lines break in the same place and nothing moves when Inter arrives. */
-@font-face { font-family: inter-a; font-weight: 400 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 106.43%; ascent-override: 91.02%; descent-override: 22.66%; line-gap-override: 0%; }
-@font-face { font-family: inter-a; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 100.85%; ascent-override: 96.06%; descent-override: 23.92%; line-gap-override: 0%; }
-@font-face { font-family: inter-a; font-weight: 700 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 103.41%; ascent-override: 93.68%; descent-override: 23.33%; line-gap-override: 0%; }
-@font-face { font-family: inter-r; font-weight: 400 500; src: local("Roboto"), local("Roboto-Regular"); size-adjust: 106.65%; ascent-override: 90.83%; descent-override: 22.62%; line-gap-override: 0%; }
-@font-face { font-family: inter-r; font-weight: 600; src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"); size-adjust: 106.92%; ascent-override: 90.61%; descent-override: 22.56%; line-gap-override: 0%; }
-@font-face { font-family: inter-r; font-weight: 700 900; src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"); size-adjust: 109.63%; ascent-override: 88.37%; descent-override: 22.00%; line-gap-override: 0%; }
+/* System font (iOS look, owner 2026-12-15): San Francisco on Apple devices, Segoe UI on Windows, Roboto on Android.
+   Nothing is downloaded, so nothing moves when a font arrives. --font-inter keeps its name: lib/skin.js gives it to the calculators. */
+:root { --font-inter: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+
+/* ---- iOS look (owner 2026-12-15): grey page, white inset-grouped cards, thin dividers. CSS only, no blur, no shadows. */
+#page article .inside-article { background: #fff; border-radius: 16px; padding: 16px; }
+@media (min-width: 768px) { #page article .inside-article { padding: 36px 40px; } }
+#page .nk-calc > div { border-color: #e5e5ea; }
+#page .nk-calc .nk-calc-result { background: #f2f2f7; border-color: #f2f2f7; }
+#page .saboxplugin-wrap, #page .rk-card { border-color: #e5e5ea; }
+.nk-prose > :is(h2, h3, h4), .nk-calc h2 { letter-spacing: -0.015em; }
+/* iPhone notch and rounded corners (viewport-fit=cover); phones: 12 px around the cards, like iOS inset-grouped lists */
+dialog.nk-sheet { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+/* overrides of Tailwind classes: only "!important" in the first layer beats the utilities' own "!important" */
+@layer theme {
+  .nk-bar { border-bottom-color: #d8d8dd !important; }
+  .nk-card { border-color: transparent !important; }
+  .nk-card:hover { border-color: #002350 !important; }
+  #main details.tw\:rounded-2xl { background: #fff; border-color: transparent !important; }
+  #main details.tw\:rounded-2xl > summary + * { border-top: 1px solid #e5e5ea; padding-top: 12px !important; }
+  #main [aria-labelledby="nk-h-trust"] > div { background: #fff !important; }
+  .nk-footer { background: #fff !important; border-top-color: #d8d8dd !important; }
+  .nk-bar > div, .nk-footer > * { padding-left: max(20px, env(safe-area-inset-left)) !important; padding-right: max(20px, env(safe-area-inset-right)) !important; }
+  @media (max-width: 767px) { #page .entry-header { margin-bottom: 16px !important; } }
+  .nk-footer > :last-child { padding-bottom: max(32px, env(safe-area-inset-bottom)) !important; }
+  @media (max-width: 767px) { #page { padding-left: max(12px, env(safe-area-inset-left)) !important; padding-right: max(12px, env(safe-area-inset-right)) !important; } }
+  @media (min-width: 768px) { #page { padding-left: max(20px, env(safe-area-inset-left)) !important; padding-right: max(20px, env(safe-area-inset-right)) !important; } }
+}

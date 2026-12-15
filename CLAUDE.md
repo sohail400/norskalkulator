@@ -48,8 +48,8 @@ Replaces the WordPress theme on every page. **No page addresses were added or ch
 - Not used on pages any more: `public/css/`, `content/site/css.json`, `content/site/layout.json`.
 
 ## Speed (audit/REPORT.md §22)
-- Never preload the font: it competes with the HTML and delayed the first text on phones from 0.8 to 3.0 s.
-- Stand-in fonts `inter-a`/`inter-r` (end of `app/globals.css`) have the width of Inter per weight, so nothing moves when it arrives. Another font = measure them again.
+- No web font since 2026-12-15 (iOS look, owner): the system font stack is in `--font-inter` (`app/globals.css`, the name is kept because `lib/skin.js` uses it). Do not add a web font back; if ever, never preload it (it delayed the first text on phones from 0.8 to 3.0 s).
+- iOS look (owner 2026-12-15): grey page #f2f2f7, the article is a white 16 px card, cards without borders, `viewport-fit=cover` with safe-area padding. No blur, no dark mode, no bottom bar (owner). Overrides of Tailwind classes go in `@layer theme` with !important (end of globals.css).
 - The photo at the top of an article has `fetchpriority="high"` and is never lazy; its `sizes` follows the column width (`scripts/seo-layer.mjs`).
 - Judge speed with PageSpeed Insights, not a local Lighthouse: on the owner's computer the blocking time is many times too high.
 
