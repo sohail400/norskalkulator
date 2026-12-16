@@ -35,5 +35,71 @@
    "BEREGNET BARNETILSYNSBIDRAG / BAREBIDRAG",
    "BEREGNET BARNEBIDRAG"
   ]
+ ],
+ "/matteregner/": [
+  [
+   "<h2 class=\"mr-h2\">Matteregner</h2>",
+   "<p class=\"mr-h2\" style=\"font-weight:700;line-height:1.25\">Matteregner</p>"
+  ],
+  [
+   "<h3 class=\"rk-card-title\">Kvadratrot Kalkulator</h3>",
+   "<span class=\"rk-card-title\" style=\"display:block\">Kvadratrot Kalkulator</span>"
+  ],
+  [
+   "<h3 class=\"rk-card-title\">Brok Kalkulator</h3>",
+   "<span class=\"rk-card-title\" style=\"display:block\">Brøk Kalkulator</span>"
+  ],
+  [
+   "<h3 class=\"rk-card-title\">Prosentkalkulator</h3>",
+   "<span class=\"rk-card-title\" style=\"display:block\">Prosentkalkulator</span>"
+  ],
+  [
+   "<h3 class=\"rk-card-title\">Prosent til Brok Kalkulator</h3>",
+   "<span class=\"rk-card-title\" style=\"display:block\">Prosent til Brøk Kalkulator</span>"
+  ],
+  [
+   "<h3 class=\"rk-card-title\">Areal Kalkulator</h3>",
+   "<span class=\"rk-card-title\" style=\"display:block\">Areal Kalkulator</span>"
+  ],
+  [
+   "<h3 class=\"rk-card-title\">Volum Kalkulator</h3>",
+   "<span class=\"rk-card-title\" style=\"display:block\">Volum Kalkulator</span>"
+  ],
+  [
+   "<h3 class=\"rk-card-title\">Dato Kalkulator</h3>",
+   "<span class=\"rk-card-title\" style=\"display:block\">Dato Kalkulator</span>"
+  ],
+  [
+   "<h3 class=\"rk-card-title\">Snitt Kalkulator Ungdomsskolen</h3>",
+   "<span class=\"rk-card-title\" style=\"display:block\">Snitt Kalkulator Ungdomsskolen</span>"
+  ],
+  [
+   "<h3 class=\"rk-card-title\">Romertall Kalkulator</h3>",
+   "<span class=\"rk-card-title\" style=\"display:block\">Romertall Kalkulator</span>"
+  ],
+  [
+   "<h3 class=\"rk-card-title\">Kilometer Kalkulator</h3>",
+   "<span class=\"rk-card-title\" style=\"display:block\">Kilometer Kalkulator</span>"
+  ],
+  [
+   "<p class=\"rk-card-desc\">Legg sammen, trekk fra, gang og del broker.</p>",
+   "<p class=\"rk-card-desc\">Legg sammen, trekk fra, gang og del brøker.</p>"
+  ],
+  [
+   "<p class=\"rk-card-desc\">Konverter mellom prosent og brok pa et oyeblikk.</p>",
+   "<p class=\"rk-card-desc\">Konverter mellom prosent og brøk på et øyeblikk.</p>"
+  ],
+  [
+   "<p class=\"rk-card-desc\">Finn karaktersnittet ditt fra ungdomsskolen pa sekunder.</p>",
+   "<p class=\"rk-card-desc\">Finn karaktersnittet ditt fra ungdomsskolen på sekunder.</p>"
+  ],
+  [
+   "<h2 class=\"rk-title\">Populaere kalkulatorer</h2>",
+   "<h2 class=\"rk-title\">Flere matteverktøy</h2>"
+  ],
+  [
+   "<p class=\"rk-subtitle\">Verktoyene flest nordmenn bruker akkurat na &ndash; rask, presis og alltid gratis.</p>",
+   "<p class=\"rk-subtitle\">Verktøy for det matteregneren ikke regner ut: ligninger, trigonometri, trekanter og gangetabellen.</p>"
+  ]
  ]
 }

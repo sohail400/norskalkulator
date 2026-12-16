@@ -1,0 +1,44 @@
+{
+ "_note": "Per-page additions by the SEO layer (scripts/seo-layer.mjs), owner-approved. before/replace: [CSS selector inside main, HTML]; remove: selectors inside main; software: fields added to the SoftwareApplication node; modified: new date of a real content change (visible date + schema).",
+ "/matteregner/": {
+  "modified": "2026-12-16T12:00:00+01:00",
+  "before": [
+   [
+    ".rk-wrap",
+    "<h2 id=\"avsnitt-regnerekkefolge-med-eksempler\" class=\"wp-block-heading\">Regnerekkefølge med eksempler</h2>\n<p>Tabellen viser hva matteregneren svarer på noen vanlige regnestykker, og hvorfor. Skriv inn det som står i første kolonne for å se de samme stegene med Vis utregning.</p>\n<figure class=\"wp-block-table nk-mr-table\"><table><thead><tr><th scope=\"col\">Du skriver</th><th scope=\"col\">Svar</th><th scope=\"col\">Hvorfor</th></tr></thead><tbody><tr><td><code>2+3×4</code></td><td><strong>14</strong></td><td>Ganging før pluss: 3 × 4 = 12, og 2 + 12 = 14.</td></tr><tr><td><code>(2+3)*4</code></td><td><strong>20</strong></td><td>Parentesen først: 2 + 3 = 5, og 5 × 4 = 20.</td></tr><tr><td><code>2(3+4)</code></td><td><strong>14</strong></td><td>Et tall rett foran en parentes ganges med den: 2 × 7.</td></tr><tr><td><code>3√9</code></td><td><strong>9</strong></td><td>3 × √9 = 3 × 3.</td></tr><tr><td><code>2^3^2</code></td><td><strong>512</strong></td><td>Potenser regnes fra høyre: 3^2 = 9, og 2^9 = 512.</td></tr><tr><td><code>-2^2</code></td><td><strong>−4</strong></td><td>Potensen regnes før minustegnet: −(2^2).</td></tr><tr><td><code>(-2)^2</code></td><td><strong>4</strong></td><td>Parentesen gjør −2 til grunntallet: (−2) × (−2).</td></tr><tr><td><code>10÷4</code></td><td><strong>2,5</strong></td><td>Svaret vises med desimalkomma.</td></tr></tbody></table></figure>\n<h2 id=\"avsnitt-prosent-pi-og-desimaltall\" class=\"wp-block-heading\">Prosent, π og desimaltall</h2>\n<p><strong>Prosent:</strong> Prosenttegnet gjør tallet om til hundredeler. 50 % gir 0,5, og 200 × 10 % gir 20. <a href=\"https://snl.no/prosent\" target=\"_blank\" rel=\"noreferrer noopener nofollow\">Store norske leksikon</a> forklarer prosent som hundredeler av en helhet. Skal du finne prosentvis endring eller hvor mange prosent ett tall er av et annet, er <a href=\"/prosentkalkulator-enkel-prosentregning-pa-nett/\">prosentkalkulatoren</a> enklere.</p>\n<p><strong>Potenser:</strong> Skriv ^ mellom grunntall og eksponent. 2^3 betyr 2 × 2 × 2, altså 8. Se <a href=\"https://snl.no/potens\" target=\"_blank\" rel=\"noreferrer noopener nofollow\">potens i Store norske leksikon</a> for regnereglene.</p>\n<p><strong>π:</strong> Tasten π setter inn pi med mange desimaler. 2 × π gir 6,2831853072.</p>\n<p><strong>Desimaltall:</strong> Du kan bruke både komma og punktum som desimaltegn: 2,5 + 1 og 2.5 + 1 gir begge 3,5. Mellomrom og punktum som tusenskilletegn tolkes automatisk, så 1 000 + 1 gir 1 001 og 1.000,5 + 1 gir 1 001,5.</p>\n<h2 id=\"avsnitt-dette-regner-ikke-matteregneren\" class=\"wp-block-heading\">Dette regner ikke matteregneren</h2>\n<p>Matteregneren regner ut ett tallsvar for et regnestykke med tall. Den løser ikke ligninger med ukjente, og den kjenner ikke sinus, cosinus eller tangens: skriver du for eksempel sin, får du beskjed om ukjent tegn. Til dette har vi egne verktøy:</p>\n<ul><li><a href=\"/ligninger-med-to-ukjente/\">Ligninger med to ukjente</a>: løs ligningssett steg for steg.</li><li><a href=\"/bokstavregning-oppgaver/\">Bokstavregning</a>: oppgaver og hjelp med uttrykk som inneholder bokstaver.</li><li><a href=\"/trigonometri-kalkulator/\">Trigonometri kalkulator</a>: sinus, cosinus, tangens og vinkler.</li><li><a href=\"/pytagoras-kalkulator/\">Pytagoras kalkulator</a>: den tredje siden i en rettvinklet trekant.</li><li><a href=\"/brok-kalkulator/\">Brøkkalkulator</a>: regn ut og forkort brøker og få svaret som brøk.</li><li><a href=\"/kvadratrot-kalkulator/\">Kvadratrot kalkulator</a>: kvadratroten av ett tall.</li></ul>\n<p>Alle verktøyene finner du under <a href=\"/kategori/matematikk/\">Matematikk</a>.</p>\n"
+   ]
+  ],
+  "replace": [
+   [
+    "a.rk-card[href=\"https://norskalkulator.com/h-bjelke-kalkulator/\"]",
+    "<a class=\"rk-card\" href=\"https://norskalkulator.com/ligninger-med-to-ukjente/\">\n      <span class=\"rk-card-cat\">Matematikk</span>\n      <span class=\"rk-card-title\" style=\"display:block\">Ligninger med to ukjente</span>\n      <p class=\"rk-card-desc\">Løs ligningssett med to ukjente steg for steg.</p>\n    </a>"
+   ],
+   [
+    "a.rk-card[href=\"https://norskalkulator.com/downlights-kalkulator/\"]",
+    "<a class=\"rk-card\" href=\"https://norskalkulator.com/trigonometri-kalkulator/\">\n      <span class=\"rk-card-cat\">Matematikk</span>\n      <span class=\"rk-card-title\" style=\"display:block\">Trigonometri Kalkulator</span>\n      <p class=\"rk-card-desc\">Regn ut sinus, cosinus, tangens og vinkler.</p>\n    </a>"
+   ],
+   [
+    "a.rk-card[href=\"https://norskalkulator.com/tommer-kubikk-kalkulator/\"]",
+    "<a class=\"rk-card\" href=\"https://norskalkulator.com/pytagoras-kalkulator/\">\n      <span class=\"rk-card-cat\">Matematikk</span>\n      <span class=\"rk-card-title\" style=\"display:block\">Pytagoras Kalkulator</span>\n      <p class=\"rk-card-desc\">Regn ut den tredje siden i en rettvinklet trekant.</p>\n    </a>"
+   ],
+   [
+    "a.rk-card[href=\"https://norskalkulator.com/drivstoffkalkulator/\"]",
+    "<a class=\"rk-card\" href=\"https://norskalkulator.com/gangetabell/\">\n      <span class=\"rk-card-cat\">Matematikk</span>\n      <span class=\"rk-card-title\" style=\"display:block\">Gangetabell</span>\n      <p class=\"rk-card-desc\">Gangetabellen 1–20 med øving og utskrift.</p>\n    </a>"
+   ]
+  ],
+  "remove": [
+   "nav#nav-below"
+  ],
+  "software": {
+   "operatingSystem": "Any",
+   "permissions": "none",
+   "offers": {
+    "availability": "https://schema.org/InStock"
+   },
+   "potentialAction": {
+    "@type": "UseAction",
+    "target": "https://norskalkulator.com/matteregner/#mr-widget"
+   }
+  }
+ }
+}

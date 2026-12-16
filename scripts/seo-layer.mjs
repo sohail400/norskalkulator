@@ -15,6 +15,7 @@ const SHORT = JSON.parse(fs.readFileSync('content/site/short-answers.json', 'utf
 const ALT = JSON.parse(fs.readFileSync('content/site/alt-text.json', 'utf8')); // path -> { image file name: alt text }, for images WordPress left without one
 const LABELS = JSON.parse(fs.readFileSync('content/site/labels.json', 'utf8')); // path -> { inputId: label }, where no label is nearby
 const FAQ = JSON.parse(fs.readFileSync('content/site/faq-fixes.json', 'utf8')); // path -> { question: answer as shown on the page }
+const TWEAK = JSON.parse(fs.readFileSync('content/site/page-tweaks.json', 'utf8')); // path -> { before, replace, remove, software, modified }: owner-approved page additions (2026-12-16)
 const OG = { url: `${ORIGIN}/og/norskalkulator.png`, w: 1200, h: 630 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const clean = (s) => String(s ?? '').replace(/[\s\u00a0]+/g, ' ').trim();
@@ -93,6 +94,22 @@ export function applySeo(html, p, entry) {
 
   // ---- "last updated" date, shown by components/layouts/ToolLayout.jsx
   const time = $('article.post .entry-header time.entry-date').first();
+  const tw = TWEAK[p];
+  let newDate = null;
+  if (tw) {
+    const one = (sel, what) => { const e = $('main').find(sel).first()[0]; if (!e) throw new Error(`page-tweaks: ${what} ${sel} not found on ${p}`); return e; };
+    for (const [sel, h] of tw.before || []) { const e = one(sel, 'before'); edits.push([loc(e).startOffset, loc(e).startOffset, h]); }
+    for (const [sel, h] of tw.replace || []) cut(one(sel, 'replace'), h);
+    for (const sel of tw.remove || []) cut(one(sel, 'remove'));
+    if (tw.modified) { // a real content change: the visible date and the schema dates follow it
+      if (!time.length) throw new Error(`page-tweaks: no date on ${p}`);
+      newDate = tw.modified;
+      const [y, m, d] = newDate.slice(0, 10).split('-');
+      const t = time[0], old = html.slice(loc(t).startOffset, loc(t).endOffset);
+      cut(t, old.replace(/dateTime="[^"]*"/i, `dateTime="${newDate}"`).replace(/>[^<]*<\/time>$/, `>${d}.${m}.${y}</time>`));
+      for (const k of ['og:updated_time', 'article:modified_time']) { const e = $(`meta[property="${k}"]`)[0]; if (e) setAttr(e, 'content', newDate); }
+    }
+  }
 
   // ---- links to a comment form that does not exist on this site; self-made star rating
   $('.comments-link').each((_, e) => cut(e));
@@ -191,7 +208,7 @@ export function applySeo(html, p, entry) {
     return { d, nodes };
   });
   const iso = (a) => $(`meta[property="${a}"]`).attr('content');
-  const modified = time.attr('datetime') || iso('article:modified_time') || iso('og:updated_time');
+  const modified = newDate || time.attr('datetime') || iso('article:modified_time') || iso('og:updated_time');
   const site = { '@type': 'WebSite', '@id': `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: 'Norskalkulator' };
   const extra = [];
   if (!page) {
@@ -277,6 +294,18 @@ export function applySeo(html, p, entry) {
   const tool = TOOL.get(p);
   if (tool && !docsOut.some(({ nodes }) => nodes.some((n) => has(n, 'SoftwareApplication') || has(n, 'WebApplication')))) {
     extra.push({ '@type': 'SoftwareApplication', '@id': `${url}#software`, name, ...(desc ? { description: desc } : {}), url, applicationCategory: APP_CAT[tool.category] || 'UtilitiesApplication', applicationSubCategory: 'Calculator', operatingSystem: 'Web', inLanguage: 'nb-NO', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'NOK' }, ...(page['@id'] ? { mainEntityOfPage: { '@id': page['@id'] } } : {}), publisher: { '@type': 'Organization', '@id': `${ORIGIN}/#person`, name: 'Norskalkulator', url: `${ORIGIN}/` } });
+  }
+  if (tw?.software || newDate) {
+    for (const n of [...docsOut.flatMap(({ nodes }) => nodes), ...extra]) {
+      if (newDate && PAGE.some((t) => has(n, t))) n.dateModified = newDate;
+      if (!has(n, 'SoftwareApplication') && !has(n, 'WebApplication')) continue;
+      const { offers, ...rest } = tw.software || {};
+      Object.assign(n, rest);
+      if (offers) n.offers = { ...(n.offers || { '@type': 'Offer', price: '0', priceCurrency: 'NOK' }), ...offers };
+      n.datePublished ||= page.datePublished || iso('article:published_time');
+      if (!n.datePublished) delete n.datePublished;
+      if (modified) n.dateModified = modified;
+    }
   }
   docsOut.forEach(({ d, nodes }, i) => {
     const el = scripts[i];

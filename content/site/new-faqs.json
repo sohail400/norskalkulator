@@ -268,7 +268,10 @@
   "/matteregner/": { "qa": [
     ["Hvilken regnerekkefølge bruker matteregneren?", "Parenteser først, så potenser og røtter, deretter ganging og deling, og til slutt pluss og minus, fra venstre mot høyre."],
     ["Kan jeg skrive 2(3+4) uten gangetegn?", "Ja. Står et tall rett foran en parentes eller et rottegn, ganges det med uttrykket."],
-    ["Kan jeg se utregningen?", "Ja. Trykk «Vis utregning» for å se regnestykket steg for steg."]
+    ["Kan jeg se utregningen?", "Ja. Trykk «Vis utregning» for å se regnestykket steg for steg."],
+    ["Kan jeg bruke både komma og punktum som desimaltegn?", "Ja. Både 2,5 + 1 og 2.5 + 1 gir 3,5. Svaret vises alltid med desimalkomma, og tusenskilletegn tolkes automatisk, så 1 000 + 1 gir 1 001."],
+    ["Hvorfor får jeg en feilmelding?", "Matteregneren stopper ved deling på null, ved kvadratrot av et negativt tall og ved tegn den ikke kjenner igjen. Ved et ukjent tegn sier meldingen hvilken posisjon i regnestykket tegnet står på."],
+    ["Hvordan regner jeg med prosent?", "Skriv prosenttegnet etter tallet. 200 × 10 % gir 20, fordi 10 % er det samme som 0,1. 50 % alene gir 0,5."]
   ]},
   "/mensen-kalkulator/": { "qa": [
     ["Hvordan regner kalkulatoren ut neste mens?", "Første dag i siste mens pluss sykluslengden. Gjennomsnittlig syklus er 28 dager, men den varierer fra person til person."],

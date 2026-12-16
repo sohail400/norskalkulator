@@ -46,3 +46,8 @@
 #page .nk-faq{margin:40px 0 8px}
 /* iOS grey panel: the red of these two figures needs 4.5:1 on #f2f2f7 */
 #page #ibk-factor-age, #page #ibk-factor-km { color: #c81e1e !important }
+/* /matteregner/ examples table (page-tweaks.json): the first two columns as narrow as their content */
+#page .nk-mr-table table { table-layout: fixed; width: 100% }
+#page .nk-mr-table th:nth-child(1) { width: 6.5em }
+#page .nk-mr-table th:nth-child(2) { width: 4em }
+#page .nk-mr-table td:nth-child(-n+2) { white-space: nowrap }
