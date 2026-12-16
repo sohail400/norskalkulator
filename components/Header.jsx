@@ -5,17 +5,17 @@ import MegaMenu from './MegaMenu';
 import { categories, otherCategories, getCategory, categoryPath } from '@/lib/tools';
 import { headerLinks } from '@/data/site';
 
-// App icon in iOS style (owner 2026-12-15): light grey tile with a grey calculator. Inline SVG with a fixed size,
+// App icon (owner 2026-12-15; black/off-white theme 2026-12-16): warm grey tile with a grey calculator. Inline SVG with a fixed size,
 // so nothing is downloaded and nothing moves.
 const AppIcon = () => (
   <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false" className="nk-appicon tw:shrink-0 tw:mr-2">
-    <rect width="64" height="64" rx="15" fill="#f2f2f7" />
+    <rect width="64" height="64" rx="15" fill="#ecebe6" />
     <g fill="none" stroke="#636366" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><rect x="19" y="13" width="26" height="38" rx="5" /><path d="M25 21h14" /></g>
     <g fill="#636366"><circle cx="26" cy="31" r="2.3" /><circle cx="32" cy="31" r="2.3" /><circle cx="38" cy="31" r="2.3" /><circle cx="26" cy="38" r="2.3" /><circle cx="32" cy="38" r="2.3" /><circle cx="38" cy="38" r="2.3" /><circle cx="26" cy="45" r="2.3" /><circle cx="32" cy="45" r="2.3" /><circle cx="38" cy="45" r="2.3" /></g>
   </svg>
 );
 export const Logo = ({ className = '' }) => (
-  <a href="/" aria-label="norskalkulator, til forsiden" className={`tw:inline-flex tw:items-center tw:min-h-[44px] tw:font-extrabold tw:tracking-tight tw:text-ink tw:text-[21px] ${className}`}><AppIcon />nors<span className="tw:text-[#1e5eff]">kalkulator</span></a>
+  <a href="/" aria-label="norskalkulator, til forsiden" className={`tw:inline-flex tw:items-center tw:min-h-[44px] tw:font-extrabold tw:tracking-tight tw:text-ink tw:text-[21px] ${className}`}><AppIcon />norskalkulator</a>
 );
 const round = 'tw:inline-flex tw:items-center tw:justify-center tw:w-[44px] tw:h-[44px] tw:p-0 tw:rounded-full tw:bg-transparent tw:text-ink tw:hover:bg-primary-soft';
 const SheetTop = ({ label }) => (
@@ -53,6 +53,7 @@ export default function Header({ current }) {
           {[...categories, ...otherCategories].map((c) => <a key={c.slug} href={categoryPath(c.slug)} className={sheetLink}><Icon name={c.icon} className="tw:text-primary" />{c.name}</a>)}
           <a href="/#alle-kalkulatorer" className={sheetLink}><Icon name="arrow" className="tw:text-primary" />Alle kalkulatorer A–Å</a>
           <a href="/om-oss/" className={sheetLink}>Om oss</a>
+          <a href="/metodikk/" className={sheetLink}>Metodikk</a>
           <a href="/kontakt-oss/" className={sheetLink}>Kontakt</a>
         </nav>
       </dialog>

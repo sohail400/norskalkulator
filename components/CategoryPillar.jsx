@@ -56,7 +56,7 @@ function buildHead(page, archive, groups) {
 }
 
 // text blocks, FAQ and sources: the same look as on the data-file tool pages (data/calculators/tool-page.css)
-const CSS = '.nk-faq{border-top:1px solid #e5e9f0;padding:18px 0}.nk-faq h3{margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-0.02em;line-height:1.35;color:#14213d}.nk-faq p,.nk-text p{margin:0 0 14px}.nk-prose :is(.nk-text,.nk-sources) a{color:#002350;text-decoration:underline;text-underline-offset:3px}.nk-sources{list-style:disc;padding-left:24px}.nk-sources a{display:inline-block;padding:10px 0}.nk-text table{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:16px}.nk-text caption{text-align:left;font-size:15px;color:#5b6580;padding-bottom:8px}.nk-text :is(th,td){border-bottom:1px solid #e5e9f0;padding:10px 8px;text-align:left}.nk-text thead th{color:#14213d}';
+const CSS = '.nk-faq{border-top:1px solid #e6e4dd;padding:18px 0}.nk-faq h3{margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-0.02em;line-height:1.35;color:#141414}.nk-faq p,.nk-text p{margin:0 0 14px}.nk-prose :is(.nk-text,.nk-sources) a{color:#141414;text-decoration:underline;text-underline-offset:3px}.nk-sources{list-style:disc;padding-left:24px}.nk-sources a{display:inline-block;padding:10px 0}.nk-text table{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:16px}.nk-text caption{text-align:left;font-size:15px;color:#6b6a65;padding-bottom:8px}.nk-text :is(th,td){border-bottom:1px solid #e6e4dd;padding:10px 8px;text-align:left}.nk-text thead th{color:#141414}';
 const grid = 'nk-tools tw:mt-5 tw:grid tw:sm:grid-cols-2 tw:lg:grid-cols-3 tw:gap-4';
 const h2 = 'tw:text-[24px] tw:md:text-[28px] tw:leading-tight tw:font-extrabold tw:tracking-tight tw:text-ink';
 

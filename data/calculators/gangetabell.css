@@ -1,12 +1,12 @@
-.nk-gt-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 16px; font-size: 18px; font-variant-numeric: tabular-nums; color: #14213d; }
-.nk-gt-liste li { padding: 6px 0; border-bottom: 1px solid #e5e9f0; }
-.nk-gt-liste strong { color: #002350; }
+.nk-gt-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 16px; font-size: 18px; font-variant-numeric: tabular-nums; color: #141414; }
+.nk-gt-liste li { padding: 6px 0; border-bottom: 1px solid #e6e4dd; }
+.nk-gt-liste strong { color: #141414; }
 .nk-gt-svar { display: flex; gap: 8px; margin: 10px 0 0; }
 .nk-gt-svar input { flex: 1 1 auto; min-width: 0; }
-.nk-gt-svar button { flex: 0 0 auto; min-height: 52px; padding: 0 22px; border: 0; border-radius: 12px; background: #002350; color: #fff; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
-.nk-gt-svar button:hover { background: #00163a; }
-.nk-gt-svar button:focus-visible { outline: 3px solid #002350; outline-offset: 2px; }
-.nk-gt-tilbake { min-height: 26px; margin: 10px 0 0; font-size: 16px; font-weight: 600; color: #14213d; }
+.nk-gt-svar button { flex: 0 0 auto; min-height: 52px; padding: 0 22px; border: 0; border-radius: 12px; background: #141414; color: #fff; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+.nk-gt-svar button:hover { background: #000000; }
+.nk-gt-svar button:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }
+.nk-gt-tilbake { min-height: 26px; margin: 10px 0 0; font-size: 16px; font-weight: 600; color: #141414; }
 .nk-gt-tilbake.ok { color: #116329; }
 .nk-gt-tilbake.feil { color: #a4161a; }
 .nk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

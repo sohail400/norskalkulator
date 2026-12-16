@@ -51,7 +51,9 @@ Replaces the WordPress theme on every page. **No page addresses were added or ch
 
 ## Speed (audit/REPORT.md §22)
 - No web font since 2026-12-15 (iOS look, owner): the system font stack is in `--font-inter` (`app/globals.css`, the name is kept because `lib/skin.js` uses it). Do not add a web font back; if ever, never preload it (it delayed the first text on phones from 0.8 to 3.0 s).
-- iOS look (owner 2026-12-15): grey page #f2f2f7, the article is a white 16 px card, cards without borders, `viewport-fit=cover` with safe-area padding. No blur, no dark mode, no bottom bar (owner). Overrides of Tailwind classes go in `@layer theme` with !important (end of globals.css).
+- Black and off-white "Mac app" theme (owner 2026-12-16, replaces the blue/navy): page #f5f4f0, ink and buttons #141414, soft fills #ecebe6, lines #e6e4dd, muted text #6b6a65; logo text all black. No blue anywhere (also in lib/skin.js, data/calculators/*.css, fixes.css). Homepage: "Nytt" badge → /metodikk/, big H1, search, black/grey buttons, facts, and a Mac window (traffic-light bar, category sidebar on desktop) holding Populære kalkulatorer.
+- `/metodikk/` (owner-approved new URL, 2026-12-16): `data/pages/metodikk.js` with `info: true` (no calculator, no category: AboutPage schema, no Kilde pill); linked from the footer, mobile menu and homepage.
+- iOS look (owner 2026-12-15): page is the off-white above, the article is a white 16 px card, cards without borders, `viewport-fit=cover` with safe-area padding. No blur, no dark mode, no bottom bar (owner). Overrides of Tailwind classes go in `@layer theme` with !important (end of globals.css).
 - The photo at the top of an article has `fetchpriority="high"` and is never lazy; its `sizes` follows the column width (`scripts/seo-layer.mjs`).
 - Judge speed with PageSpeed Insights, not a local Lighthouse: on the owner's computer the blocking time is many times too high.
 

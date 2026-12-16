@@ -28,21 +28,21 @@ function buildHead(page, entry) {
     ...site, author,
     {
       '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`,
-      itemListElement: [['Hjem', `${ORIGIN}/`], [page.category.name, page.category.url], [page.breadcrumb, url]].map(([name, id], i) => ({ '@type': 'ListItem', position: i + 1, item: { '@id': id, name } })),
+      itemListElement: [['Hjem', `${ORIGIN}/`], ...(page.category ? [[page.category.name, page.category.url]] : []), [page.breadcrumb, url]].map(([name, id], i) => ({ '@type': 'ListItem', position: i + 1, item: { '@id': id, name } })),
     },
     {
-      '@type': ['WebPage', 'FAQPage'], '@id': `${url}#webpage`, url, name: page.h1, description: page.description,
+      '@type': [page.info ? 'AboutPage' : 'WebPage', 'FAQPage'], '@id': `${url}#webpage`, url, name: page.h1, description: page.description,
       datePublished: page.published, dateModified: page.updated, inLanguage: 'nb-NO',
       isPartOf: { '@id': `${ORIGIN}/#website` }, breadcrumb: { '@id': `${url}#breadcrumb` }, author: { '@id': author['@id'] },
-      about: { '@id': `${url}#calculator` },
+      ...(page.calculator ? { about: { '@id': `${url}#calculator` } } : { about: { '@id': `${ORIGIN}/#website` } }),
       mainEntity: page.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
-    {
+    page.calculator && {
       '@type': 'WebApplication', '@id': `${url}#calculator`, name: page.calculator.name, description: page.calculator.description, url,
       applicationCategory: page.calculator.category || 'FinanceApplication', operatingSystem: 'All', browserRequirements: 'Requires JavaScript', inLanguage: 'nb-NO', isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'NOK' }, author: { '@id': author['@id'] }, publisher: { '@id': `${ORIGIN}/#person` },
     },
-  ];
+  ].filter(Boolean);
   return { ...entry.head, title: page.title, description: page.description, canonical: url, meta, jsonld: [{ json: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c') }] };
 }
 
@@ -75,26 +75,26 @@ function Section({ s }) {
 export default function ToolPage({ page, entry }) {
   const $ = cheerio.load(entry.articleHtml, null, false);
   $('.tags-links').remove(); // these tag links only redirect to the homepage
-  const { file } = page.calculator;
-  const slug = new URL(page.category.url).pathname.split('/')[2];
+  const file = page.calculator?.file; // info pages (page.info) have no calculator and no category
+  const slug = page.category ? new URL(page.category.url).pathname.split('/')[2] : undefined;
   const headings = [...page.sections.map((s) => s.h2), page.faqTitle, 'Kilder'];
   return (
     <ToolLayout
       head={buildHead(page, entry)}
       category={slug}
-      crumbs={[['Hjem', '/'], [page.category.name, new URL(page.category.url).pathname], [page.breadcrumb]]}
+      crumbs={[['Hjem', '/'], ...(page.category ? [[page.category.name, new URL(page.category.url).pathname]] : []), [page.breadcrumb]]}
       article={{ id: `post-${entry.wpId}`, className: $('article').attr('class'), itemType: 'https://schema.org/CreativeWork', itemScope: true }}
       header={<>
-        <PageHeader h1={page.h1} intro={page.shortAnswer ? null : page.intro} updated={page.updated} byline={$('.byline').html()} source={{ name: page.sources[0].name.split(':')[0], url: page.sources[0].url }} />
+        <PageHeader h1={page.h1} intro={page.shortAnswer ? null : page.intro} updated={page.updated} byline={$('.byline').html()} source={page.info ? null : { name: page.sources[0].name.split(':')[0], url: page.sources[0].url }} />
         {page.shortAnswer ? <p className="nk-short"><strong>Kort svar:</strong> {page.shortAnswer}</p> : null}
       </>}
-      calculator={<>
+      calculator={file ? <>
         <style dangerouslySetInnerHTML={{ __html: read('data/calculators/tool-page.css') + read(`data/calculators/${file}.css`) }} />
         <Html className="nk-tool" html={read(`data/calculators/${file}.html`)} />
         <script dangerouslySetInnerHTML={{ __html: calculatorScript(page.calculator) }} />
-      </>}
+      </> : <style dangerouslySetInnerHTML={{ __html: read('data/calculators/tool-page.css') }} />}
       toc={headings.map((h) => ({ id: anchor(h), text: h }))}
-      related={page.related.map((r) => ({ ...getTool(new URL(r.url).pathname.split('/')[1]), title: r.name, description: r.text }))}
+      related={page.related.length ? page.related.map((r) => ({ ...getTool(new URL(r.url).pathname.split('/')[1]), title: r.name, description: r.text })) : undefined}
     >
       <div className="entry-content nk-prose" itemProp="text">
         {page.sections.map((s) => <Section key={s.h2} s={s} />)}

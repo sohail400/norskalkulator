@@ -6,8 +6,9 @@ import trappekalkulator from './trappekalkulator.js'; // rewritten at the owner'
 import hvilkenUke from './hvilken-uke-er-det.js';
 import gangetabell from './gangetabell.js';
 import helligdager from './helligdager.js';
+import metodikk from './metodikk.js'; // info page without a calculator (owner 2026-12-16)
 
-export const newPages = { [hvilkenUke.slug]: hvilkenUke, [gangetabell.slug]: gangetabell, [helligdager.slug]: helligdager };
+export const newPages = { [hvilkenUke.slug]: hvilkenUke, [gangetabell.slug]: gangetabell, [helligdager.slug]: helligdager, [metodikk.slug]: metodikk };
 
 export const dataPages = { [tabelltrekk.slug]: tabelltrekk, [trappekalkulator.slug]: trappekalkulator, ...newPages };
 

@@ -8,25 +8,25 @@
 @source "../app";
 
 @theme {
-  --color-primary: #002350;
-  --color-primary-dark: #00163a;
-  --color-primary-soft: #eef3ff;
-  --color-ink: #14213d;
-  --color-ink-soft: #3b4660;
-  --color-muted: #5b6580;
-  --color-line: #e5e5ea;
-  --color-hero: #f2f2f7;
-  --color-dark-card: #14213d;
-  --color-on-dark: #c3cce0;
+  --color-primary: #141414;
+  --color-primary-dark: #000000;
+  --color-primary-soft: #ecebe6;
+  --color-ink: #141414;
+  --color-ink-soft: #3d3d3a;
+  --color-muted: #6b6a65;
+  --color-line: #e6e4dd;
+  --color-hero: #f5f4f0;
+  --color-dark-card: #141414;
+  --color-on-dark: #c9c8c2;
   --font-sans: var(--font-inter);
-  --shadow-search: 0 8px 28px rgb(0 35 80 / 0.12);
+  --shadow-search: 0 8px 28px rgb(20 20 20 / 0.12);
   --breakpoint-sm: 640px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
 }
 
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
-body { margin: 0; background: #f2f2f7; color: #3b4660; font-family: var(--font-inter); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: #f5f4f0; color: #3d3d3a; font-family: var(--font-inter); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 
 /* base for our own components only */
 .nk-ui, .nk-ui *, .nk-ui *::before, .nk-ui *::after { box-sizing: border-box; }
@@ -39,35 +39,35 @@ body { margin: 0; background: #f2f2f7; color: #3b4660; font-family: var(--font-i
 .nk-ui svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 .nk-ui svg.nk-appicon { width: 34px; height: 34px; stroke: none; }
 .nk-ui [hidden] { display: none; }
-.nk-ui :is(a, button, summary, input):focus-visible { outline: 3px solid #002350; outline-offset: 2px; border-radius: 12px; }
+.nk-ui :is(a, button, summary, input):focus-visible { outline: 3px solid #141414; outline-offset: 2px; border-radius: 12px; }
 .nk-card { transition: border-color 0.15s; }
-.nk-card:hover { border-color: #002350 !important; }
-.nk-skip { position: absolute; left: 16px; top: -100px; z-index: 100; background: #14213d; color: #fff !important; padding: 12px 20px; border-radius: 999px; }
+.nk-card:hover { border-color: #141414 !important; }
+.nk-skip { position: absolute; left: 16px; top: -100px; z-index: 100; background: #141414; color: #fff !important; padding: 12px 20px; border-radius: 999px; }
 .nk-skip:focus { top: 12px; }
 
 /* search */
 .nk-ui form[data-search] { position: relative; }
 .nk-ui form[data-search] input { outline: none; min-width: 0; -webkit-appearance: none; appearance: none; }
 .nk-ui form[data-search] input::-webkit-search-cancel-button { display: none; }
-.nk-ui form[data-search] input::placeholder { color: #5b6580; opacity: 1; }
-.nk-field { border: 1px solid #e5e9f0; }
-.nk-field:focus-within { border-color: #002350; box-shadow: 0 0 0 1px #002350; }
-.nk-field-big { border: 2px solid #002350; }
-.nk-field-big:focus-within { box-shadow: 0 0 0 3px rgb(0 35 80 / 0.2), 0 8px 28px rgb(0 35 80 / 0.12); }
-.nk-list { position: absolute; z-index: 60; top: calc(100% + 10px); left: 0; right: 0; background: #fff; border: 1px solid #e5e9f0; border-radius: 16px; padding: 8px; text-align: left; box-shadow: 0 8px 28px rgb(20 33 61 / 0.08); }
+.nk-ui form[data-search] input::placeholder { color: #6b6a65; opacity: 1; }
+.nk-field { border: 1px solid #e6e4dd; }
+.nk-field:focus-within { border-color: #141414; box-shadow: 0 0 0 1px #141414; }
+.nk-field-big { border: 2px solid #141414; }
+.nk-field-big:focus-within { box-shadow: 0 0 0 3px rgb(20 20 20 / 0.2), 0 8px 28px rgb(20 20 20 / 0.12); }
+.nk-list { position: absolute; z-index: 60; top: calc(100% + 10px); left: 0; right: 0; background: #fff; border: 1px solid #e6e4dd; border-radius: 16px; padding: 8px; text-align: left; box-shadow: 0 8px 28px rgb(20 33 61 / 0.08); }
 .nk-list-wide { left: auto; width: 440px; }
-.nk-ui .nk-option { display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 8px 14px; border-radius: 12px; color: #14213d; font-size: 16px; line-height: 1.35; }
-.nk-option svg { width: 20px; height: 20px; color: #5b6580; }
+.nk-ui .nk-option { display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 8px 14px; border-radius: 12px; color: #141414; font-size: 16px; line-height: 1.35; }
+.nk-option svg { width: 20px; height: 20px; color: #6b6a65; }
 .nk-option span { flex: 1; min-width: 0; }
 .nk-option b { font-weight: 800; }
-.nk-option small { font-size: 14px; color: #5b6580; white-space: nowrap; }
-.nk-option[aria-selected="true"] { background: #eef3ff; }
-.nk-option[aria-selected="true"] svg { color: #002350; }
+.nk-option small { font-size: 14px; color: #6b6a65; white-space: nowrap; }
+.nk-option[aria-selected="true"] { background: #ecebe6; }
+.nk-option[aria-selected="true"] svg { color: #141414; }
 .nk-ui .nk-none { padding: 12px 14px; font-size: 16px; }
-.nk-ui .nk-none a { color: #002350; text-decoration: underline; }
+.nk-ui .nk-none a { color: #141414; text-decoration: underline; }
 
 /* phone menu and search */
-dialog.nk-sheet { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: #14213d; overflow-y: auto; }
+dialog.nk-sheet { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: #141414; overflow-y: auto; }
 
 /* A–Å list and FAQ */
 .nk-ui summary { cursor: pointer; list-style: none; }
@@ -79,8 +79,8 @@ dialog.nk-sheet { width: 100%; height: 100%; max-width: none; max-height: none; 
 @media (min-width: 1024px) { .nk-az { columns: 3; } }
 
 /* ---- text of articles and categories (WordPress HTML and data files). Only direct children: calculators keep their own look. */
-.nk-prose { color: #3b4660; font-size: 17px; line-height: 1.7; overflow-wrap: break-word; }
-.nk-prose > :is(h2, h3, h4) { color: #14213d; font-family: inherit; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; text-align: left; }
+.nk-prose { color: #3d3d3a; font-size: 17px; line-height: 1.7; overflow-wrap: break-word; }
+.nk-prose > :is(h2, h3, h4) { color: #141414; font-family: inherit; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; text-align: left; }
 .nk-prose > h2 { font-size: 28px; margin: 48px 0 16px; }
 .nk-prose > h3 { font-size: 21px; margin: 32px 0 12px; }
 .nk-prose > h4 { font-size: 18px; margin: 24px 0 8px; }
@@ -90,11 +90,11 @@ dialog.nk-sheet { width: 100%; height: 100%; max-width: none; max-height: none; 
 .nk-prose > ul { list-style: disc; }
 .nk-prose > ol { list-style: decimal; }
 .nk-prose > :is(ul, ol) > li { margin-bottom: 8px; padding-left: 4px; }
-.nk-prose > :is(p, ul, ol) a:not([class]) { color: #002350; text-decoration: underline; text-underline-offset: 3px; }
-.nk-prose > :is(p, ul, ol) a:not([class]):hover { color: #00163a; }
+.nk-prose > :is(p, ul, ol) a:not([class]) { color: #141414; text-decoration: underline; text-underline-offset: 3px; }
+.nk-prose > :is(p, ul, ol) a:not([class]):hover { color: #000000; }
 .nk-prose > table, .nk-prose > figure.wp-block-table table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 0 0 24px; }
-.nk-prose > table :is(th, td), .nk-prose > figure.wp-block-table :is(th, td) { border: 0; border-bottom: 1px solid #e5e9f0; padding: 12px; text-align: left; vertical-align: top; }
-.nk-prose > table th, .nk-prose > figure.wp-block-table th { color: #14213d; }
+.nk-prose > table :is(th, td), .nk-prose > figure.wp-block-table :is(th, td) { border: 0; border-bottom: 1px solid #e6e4dd; padding: 12px; text-align: left; vertical-align: top; }
+.nk-prose > table th, .nk-prose > figure.wp-block-table th { color: #141414; }
 .nk-prose > figure.wp-block-table { margin: 0 0 24px; overflow-x: auto; }
 @media (max-width: 767px) { .nk-prose > h2 { font-size: 24px; margin-top: 36px; } .nk-prose > h3 { font-size: 19px; } .nk-prose > table { display: block; overflow-x: auto; } }
 
@@ -103,25 +103,25 @@ dialog.nk-sheet { width: 100%; height: 100%; max-width: none; max-height: none; 
 #page { box-sizing: border-box; }
 #page *, #page *::before, #page *::after { box-sizing: inherit; }
 :where(.entry-content) :is(h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dd, dt, figure, blockquote, fieldset, legend, pre, hr) { margin: 0; padding: 0; border: 0; }
-:where(.entry-content) :is(button, input, select, textarea) { font-family: inherit; font-size: 17px; line-height: 1.5; margin: 0; color: #14213d; max-width: 100%; }
-:where(.entry-content) button, :where(.entry-content) input:where([type="button"], [type="reset"], [type="submit"]) { background: #002350; color: #fff; border: 1px solid transparent; border-radius: 12px; padding: 10px 20px; font-weight: 600; cursor: pointer; }
+:where(.entry-content) :is(button, input, select, textarea) { font-family: inherit; font-size: 17px; line-height: 1.5; margin: 0; color: #141414; max-width: 100%; }
+:where(.entry-content) button, :where(.entry-content) input:where([type="button"], [type="reset"], [type="submit"]) { background: #141414; color: #fff; border: 1px solid transparent; border-radius: 12px; padding: 10px 20px; font-weight: 600; cursor: pointer; }
 :where(.entry-content) input:where(:not([type]), [type="number"], [type="text"], [type="tel"], [type="email"], [type="url"], [type="search"], [type="date"], [type="time"], [type="month"]), :where(.entry-content) :is(select, textarea) { border: 1px solid #8e8e93; border-radius: 12px; padding: 10px 15px; background-color: #fff; }
 :where(.entry-content) textarea { width: 100%; }
-:where(.entry-content) :is(button, input, select, textarea, a, summary):focus-visible { outline: 3px solid #002350; outline-offset: 2px; }
-:where(.entry-content) input:where([type="range"], [type="checkbox"], [type="radio"]) { accent-color: #002350; }
+:where(.entry-content) :is(button, input, select, textarea, a, summary):focus-visible { outline: 3px solid #141414; outline-offset: 2px; }
+:where(.entry-content) input:where([type="range"], [type="checkbox"], [type="radio"]) { accent-color: #141414; }
 :where(.entry-content) p { margin-bottom: 1.5em; }
 :where(.entry-content) h2 { font-size: 28px; margin-bottom: 20px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
 :where(.entry-content) h3 { font-size: 21px; margin-bottom: 16px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; }
 :where(.entry-content) :is(h4, h5, h6) { font-size: 18px; margin-bottom: 16px; line-height: 1.3; font-weight: 700; }
-:where(.nk-prose, .nk-text) > :is(h2, h3, h4, h5, h6) { color: #14213d; }
+:where(.nk-prose, .nk-text) > :is(h2, h3, h4, h5, h6) { color: #141414; }
 :where(.entry-content) :is(ul, ol) { margin: 0 0 1.5em 1.5em; }
 :where(.entry-content) li > :is(ul, ol) { margin-bottom: 0; }
 :where(.entry-content) table { border-collapse: separate; border-spacing: 0; margin: 0 0 1.5em; width: 100%; }
-:where(.entry-content) :is(td, th) { padding: 8px; border-bottom: 1px solid #e5e9f0; text-align: left; }
-:where(.entry-content) blockquote { border-left: 4px solid #002350; padding: 4px 20px; margin: 0 0 1.5em; }
-:where(.entry-content) hr { height: 1px; background: #e5e9f0; margin: 40px 0; }
+:where(.entry-content) :is(td, th) { padding: 8px; border-bottom: 1px solid #e6e4dd; text-align: left; }
+:where(.entry-content) blockquote { border-left: 4px solid #141414; padding: 4px 20px; margin: 0 0 1.5em; }
+:where(.entry-content) hr { height: 1px; background: #e6e4dd; margin: 40px 0; }
 :where(.entry-content) img { height: auto; max-width: 100%; }
-:where(.entry-content) a { color: #002350; text-decoration: none; }
+:where(.entry-content) a { color: #141414; text-decoration: none; }
 :where(.entry-content) small { font-size: 75%; }
 :where(.entry-content) legend { margin-bottom: 1em; }
 :where(.nk-prose > :is(div, section, form):not(.nk-text)) { line-height: 1.5; }
@@ -132,44 +132,44 @@ dialog.nk-sheet { width: 100%; height: 100%; max-width: none; max-height: none; 
 .screen-reader-text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* questions and answers (Rank Math FAQ block) */
-.nk-prose .rank-math-list-item { border-top: 1px solid #e5e9f0; padding: 18px 0; }
+.nk-prose .rank-math-list-item { border-top: 1px solid #e6e4dd; padding: 18px 0; }
 .nk-prose .rank-math-question { margin: 0 0 8px; font-size: 19px; line-height: 1.35; }
 .nk-prose .rank-math-answer p { margin: 0 0 12px; }
 .nk-prose .rank-math-answer p:last-child { margin: 0; }
 
 /* related tools inside an article: the same cards as elsewhere */
 #page .rk-wrap { max-width: none; margin: 40px 0 0; padding: 0; background: none; text-align: left; }
-#page .rk-title, #page .rk-heading { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; color: #14213d; text-align: left; }
-#page .rk-subtitle { margin: 0 0 16px; max-width: none; font-size: 15px; color: #5b6580; text-align: left; }
+#page .rk-title, #page .rk-heading { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; color: #141414; text-align: left; }
+#page .rk-subtitle { margin: 0 0 16px; max-width: none; font-size: 15px; color: #6b6a65; text-align: left; }
 #page .rk-grid { gap: 12px; margin-top: 16px; }
-#page .rk-card { border: 1px solid #e5e9f0; border-radius: 16px; box-shadow: none; padding: 16px 18px; background: #fff; }
-#page .rk-card:hover { border-color: #002350; box-shadow: none; transform: none; }
-#page .rk-card-cat { font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; color: #5b6580; }
-#page .rk-card-title { font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 1.35; color: #14213d; }
-#page .rk-card-desc { font-size: 14px; color: #5b6580; }
-#page .rk-see-all { color: #002350; font-size: 16px; }
+#page .rk-card { border: 1px solid #e6e4dd; border-radius: 16px; box-shadow: none; padding: 16px 18px; background: #fff; }
+#page .rk-card:hover { border-color: #141414; box-shadow: none; transform: none; }
+#page .rk-card-cat { font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; color: #6b6a65; }
+#page .rk-card-title { font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 1.35; color: #141414; }
+#page .rk-card-desc { font-size: 14px; color: #6b6a65; }
+#page .rk-see-all { color: #141414; font-size: 16px; }
 
 /* ---- boxes around an article */
 #page .featured-image { margin: 0 0 24px; }
 #page .featured-image img { display: block; border-radius: 16px; width: 100%; height: auto; }
-#page footer.entry-meta { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e9f0; font-size: 15px; color: #5b6580; }
-#page footer.entry-meta a { color: #3b4660; text-decoration: none; }
-#page footer.entry-meta a:hover { color: #002350; }
+#page footer.entry-meta { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e6e4dd; font-size: 15px; color: #6b6a65; }
+#page footer.entry-meta a { color: #3d3d3a; text-decoration: none; }
+#page footer.entry-meta a:hover { color: #141414; }
 #page footer.entry-meta :is(.cat-links, .tags-links) { display: block; margin-bottom: 6px; }
 #page footer.entry-meta .gp-icon { display: inline-block; margin-right: 6px; }
 #page footer.entry-meta svg { width: 1em; height: 1em; vertical-align: -0.125em; fill: currentColor; }
 #page .post-navigation { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 16px; }
-#page .saboxplugin-wrap { margin: 40px 0 0; border: 1px solid #e5e9f0; border-radius: 16px; overflow: hidden; }
+#page .saboxplugin-wrap { margin: 40px 0 0; border: 1px solid #e6e4dd; border-radius: 16px; overflow: hidden; }
 
 /* author box (its own CSS is only on the WordPress pages) */
 .saboxplugin-wrap { padding: 20px; font-size: 15px; line-height: 1.6; }
 .saboxplugin-wrap .saboxplugin-gravatar { float: left; margin: 0 16px 8px 0; padding: 0; }
 .saboxplugin-wrap .saboxplugin-gravatar img { width: 64px; height: 64px; border-radius: 50%; display: block; }
-.saboxplugin-wrap .saboxplugin-authorname a { color: #14213d; font-weight: 800; font-size: 17px; text-decoration: none; }
+.saboxplugin-wrap .saboxplugin-authorname a { color: #141414; font-weight: 800; font-size: 17px; text-decoration: none; }
 .saboxplugin-wrap .saboxplugin-desc { margin: 4px 0 0; }
 .saboxplugin-wrap .saboxplugin-desc p { margin: 0; }
 .saboxplugin-wrap .saboxplugin-socials { clear: both; display: flex; gap: 4px; padding-top: 8px; box-shadow: none; background: none; }
-.saboxplugin-wrap .saboxplugin-socials a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #14213d; }
+.saboxplugin-wrap .saboxplugin-socials a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #141414; }
 .saboxplugin-wrap .saboxplugin-socials svg { width: 20px; height: 20px; }
 .saboxplugin-wrap .clearfix { clear: both; }
 .nk-prose > h2:first-child { margin-top: 0; }
@@ -182,7 +182,7 @@ dialog.nk-sheet { width: 100%; height: 100%; max-width: none; max-height: none; 
 /* an ad that Google puts inside something sticky must never follow the screen: then that part stops being sticky */
 /* (in the first layer: there "!important" beats the Tailwind classes) */
 @layer theme { .nk-bar:has(> :not(:first-child, #nk-mega)), :is(.nk-bar, .nk-toc, .nk-calc-result):has(.google-auto-placed, .adsbygoogle) { position: relative !important; top: auto !important; max-height: none !important; } }
-.nk-toc { scrollbar-width: thin; scrollbar-color: #c9d1de transparent; }
+.nk-toc { scrollbar-width: thin; scrollbar-color: #cfcdc5 transparent; }
 /* System font (iOS look, owner 2026-12-15): San Francisco on Apple devices, Segoe UI on Windows, Roboto on Android.
    Nothing is downloaded, so nothing moves when a font arrives. --font-inter keeps its name: lib/skin.js gives it to the calculators. */
 :root { --font-inter: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -190,30 +190,46 @@ dialog.nk-sheet { width: 100%; height: 100%; max-width: none; max-height: none; 
 /* ---- iOS look (owner 2026-12-15): grey page, white inset-grouped cards, thin dividers. CSS only, no blur, no shadows. */
 #page article .inside-article { background: #fff; border-radius: 16px; padding: 16px; }
 @media (min-width: 768px) { #page article .inside-article { padding: 36px 40px; } }
-#page .nk-calc > div { border-color: #e5e5ea; }
-#page .nk-calc .nk-calc-result { background: #f2f2f7; border-color: #f2f2f7; }
-#page .saboxplugin-wrap, #page .rk-card { border-color: #e5e5ea; }
+#page .nk-calc > div { border-color: #e6e4dd; }
+#page .nk-calc .nk-calc-result { background: #f5f4f0; border-color: #f5f4f0; }
+#page .saboxplugin-wrap, #page .rk-card { border-color: #e6e4dd; }
 .nk-prose > :is(h2, h3, h4), .nk-calc h2 { letter-spacing: -0.015em; }
 /* iPhone notch and rounded corners (viewport-fit=cover); phones: 12 px around the cards, like iOS inset-grouped lists */
 dialog.nk-sheet { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 /* overrides of Tailwind classes: only "!important" in the first layer beats the utilities' own "!important" */
 @layer theme {
-  .nk-bar { border-bottom-color: #d8d8dd !important; }
+  .nk-bar { border-bottom-color: #dad8d0 !important; }
   .nk-card { border-color: transparent !important; }
-  .nk-card:hover { border-color: #002350 !important; }
+  .nk-card:hover { border-color: #141414 !important; }
   #main details.tw\:rounded-2xl { background: #fff; border-color: transparent !important; }
-  #main details.tw\:rounded-2xl > summary + * { border-top: 1px solid #e5e5ea; padding-top: 12px !important; }
+  #main details.tw\:rounded-2xl > summary + * { border-top: 1px solid #e6e4dd; padding-top: 12px !important; }
   #main [aria-labelledby="nk-h-trust"] > div { background: #fff !important; }
-  .nk-footer { background: #fff !important; border-top-color: #d8d8dd !important; }
+  .nk-footer { background: #f5f4f0 !important; border-top-color: #dad8d0 !important; }
+  .nk-bar { background: #f5f4f0 !important; }
+  .nk-window .nk-card { background: #f5f4f0 !important; }
+  .nk-window .nk-card:hover { border-color: #141414 !important; }
   .nk-bar > div, .nk-footer > * { padding-left: max(20px, env(safe-area-inset-left)) !important; padding-right: max(20px, env(safe-area-inset-right)) !important; }
   @media (max-width: 767px) { #page .entry-header { margin-bottom: 16px !important; } }
   /* "Hva vil du regne ut?" on phones: one iOS grouped list instead of eight tall cards */
   @media (max-width: 639px) {
     .nk-tasks { gap: 0 !important; background: #fff; border-radius: 16px; overflow: hidden; }
-    .nk-tasks > li + li > a { border-top: 1px solid #e5e5ea !important; }
+    .nk-tasks > li + li > a { border-top: 1px solid #e6e4dd !important; }
     .nk-tasks a { border-radius: 0 !important; min-height: 56px !important; padding-top: 10px !important; padding-bottom: 10px !important; }
   }
   .nk-footer > :last-child { padding-bottom: max(32px, env(safe-area-inset-bottom)) !important; }
   @media (max-width: 767px) { #page { padding-left: max(12px, env(safe-area-inset-left)) !important; padding-right: max(12px, env(safe-area-inset-right)) !important; } }
   @media (min-width: 768px) { #page { padding-left: max(20px, env(safe-area-inset-left)) !important; padding-right: max(20px, env(safe-area-inset-right)) !important; } }
 }
+
+/* ---- black and off-white "Mac app" theme (owner 2026-12-16): warm off-white page, white windows, black buttons */
+@media (min-width: 640px) { .nk-facts li + li::before { content: "·"; margin-right: 8px; } }
+.nk-badge { box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); transition: border-color 0.15s; }
+.nk-badge:hover { border-color: #141414 !important; }
+.nk-window { background: #fff; border: 1px solid #e6e4dd; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 28px 64px -16px rgb(0 0 0 / 0.14); }
+.nk-window-bar { position: relative; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; background: #fbfaf8; border-bottom: 1px solid #e6e4dd; }
+.nk-window-bar span { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+.nk-window-bar span:nth-child(2) { background: #febc2e; }
+.nk-window-bar span:nth-child(3) { background: #28c840; }
+.nk-window-bar b { position: absolute; left: 0; right: 0; text-align: center; font-size: 13px; font-weight: 600; color: #6b6a65; pointer-events: none; }
+.nk-window-side { padding: 20px 10px; background: #fbfaf8; border-right: 1px solid #e6e4dd; }
+.nk-ui .nk-window-side svg { width: 18px; height: 18px; }
