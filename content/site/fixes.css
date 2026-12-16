@@ -106,3 +106,44 @@
   #page #mr-widget .mr-key { min-height: 52px; font-size: 21px }
   #page #mr-widget .mr-result-value { font-size: 34px }
 }
+/* /h-bjelke-kalkulator/ calculator: iOS look, accent #0B369C, follows the phone's light/dark setting (owner 2026-12-16). CSS only. */
+.postid-2466 #page .calculator { --hb-accent: #0b369c; --hb-accent-soft: #e8edf8; --hb-card: #fff; --hb-fill: #f2f2f7; --hb-line: #e5e5ea; --hb-text: #1c1c1e; --hb-sub: #6e6e73; --hb-ok: #1f7a34; --hb-ok-bg: #e9f6ec; --hb-warn: #8a5200; --hb-warn-bg: #fdf3e3; --hb-bad: #b3261e; --hb-bad-bg: #fdecea;
+  max-width: 560px; margin: 8px auto 24px; padding: 20px; background: var(--hb-card); color: var(--hb-text); border: 1px solid var(--hb-line); border-radius: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05) }
+.postid-2466 #page .calculator h2 { color: var(--hb-text); font-size: 22px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; margin: 0 0 16px }
+.postid-2466 #page .calculator .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; margin: 0 0 20px; background: var(--hb-fill); border: 0; border-radius: 12px }
+.postid-2466 #page .calculator .tabs .tab { width: auto; min-height: 44px; margin: 0; padding: 6px 10px; background: transparent; color: var(--hb-text); border: 0; border-radius: 9px; font-size: 15px; font-weight: 500; box-shadow: none; transform: none; transition: background-color .15s, box-shadow .15s }
+.postid-2466 #page .calculator .tabs .tab:hover { background: transparent }
+.postid-2466 #page .calculator .tabs .tab.active { background: var(--hb-card); color: var(--hb-accent); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04) }
+.postid-2466 #page .calculator .section { margin-bottom: 16px }
+.postid-2466 #page .calculator .label { color: var(--hb-sub); font-size: 13px; font-weight: 600; letter-spacing: .01em; margin: 0 0 6px 4px }
+.postid-2466 #page .calculator input, .postid-2466 #page .calculator select { width: 100%; min-height: 48px; padding: 0 14px; background-color: var(--hb-fill); color: var(--hb-text); border: 1px solid transparent; border-radius: 12px; font-size: 17px !important; box-shadow: none; transition: border-color .15s, box-shadow .15s, background-color .15s }
+.postid-2466 #page .calculator select { -webkit-appearance: none; appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center }
+.postid-2466 #page .calculator input:focus, .postid-2466 #page .calculator select:focus { outline: none; background-color: var(--hb-card); border-color: var(--hb-accent); box-shadow: 0 0 0 3px rgba(11,54,156,.18) }
+.postid-2466 #page .calculator > div > button, .postid-2466 #page .calculator #lookup > button, .postid-2466 #page .calculator #calc > button { width: 100%; min-height: 50px; margin-top: 4px; background: var(--hb-accent); color: #fff; border: 0; border-radius: 14px; font-size: 17px; font-weight: 600; transition: background-color .15s, transform .08s }
+.postid-2466 #page .calculator #lookup > button:hover, .postid-2466 #page .calculator #calc > button:hover { background: #092d82 }
+.postid-2466 #page .calculator #lookup > button:active, .postid-2466 #page .calculator #calc > button:active { transform: scale(.98) }
+.postid-2466 #page .calculator button:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: 2px }
+.postid-2466 #page .calculator .result { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; padding: 0; background: none; border: 0 }
+.postid-2466 #page .calculator .result-row { margin: 0; padding: 12px 14px; background: var(--hb-fill); border-radius: 14px }
+.postid-2466 #page .calculator .result-row:first-child { grid-column: 1 / -1; background: var(--hb-accent-soft) }
+.postid-2466 #page .calculator .result-row:last-child:nth-child(even) { grid-column: 1 / -1 }
+.postid-2466 #page .calculator .result-label { color: var(--hb-sub); font-size: 13px; font-weight: 500; margin: 0 0 4px }
+.postid-2466 #page .calculator .result-value { color: var(--hb-text); font-size: 22px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
+.postid-2466 #page .calculator .result-row:first-child .result-value { color: var(--hb-accent); font-size: 28px }
+.postid-2466 #page .calculator .status { margin-top: 10px; padding: 12px 14px; border: 0; border-radius: 14px; font-size: 15px; line-height: 1.45 }
+.postid-2466 #page .calculator .status-ok { background: var(--hb-ok-bg); color: var(--hb-ok) }
+.postid-2466 #page .calculator .status-warning { background: var(--hb-warn-bg); color: var(--hb-warn) }
+.postid-2466 #page .calculator .status-danger { background: var(--hb-bad-bg); color: var(--hb-bad) }
+.postid-2466 #page .calculator .disclaimer { margin-top: 18px; padding: 12px 14px; background: var(--hb-fill); color: var(--hb-sub); border-radius: 14px; font-size: 13px; line-height: 1.5 }
+.postid-2466 #page .calculator .disclaimer strong { color: var(--hb-text) }
+@media (max-width: 480px) {
+  .postid-2466 #page .calculator { padding: 16px; border-radius: 20px }
+  .postid-2466 #page .calculator .result-value { font-size: 20px }
+}
+@media (prefers-color-scheme: dark) {
+  .postid-2466 #page .calculator { --hb-accent: #8fb0ff; --hb-accent-soft: #1b2540; --hb-card: #1c1c1e; --hb-fill: #2c2c2e; --hb-line: #38383a; --hb-text: #f2f2f7; --hb-sub: #aeaeb2; --hb-ok: #6fdc8c; --hb-ok-bg: #13301c; --hb-warn: #ffc56b; --hb-warn-bg: #3a2a10; --hb-bad: #ff8a80; --hb-bad-bg: #3d1614; box-shadow: none }
+  .postid-2466 #page .calculator #lookup > button, .postid-2466 #page .calculator #calc > button { background: #0b369c; color: #fff }
+  .postid-2466 #page .calculator #lookup > button:hover, .postid-2466 #page .calculator #calc > button:hover { background: #1543b5 }
+  .postid-2466 #page .calculator input:focus, .postid-2466 #page .calculator select:focus { box-shadow: 0 0 0 3px rgba(143,176,255,.25) }
+  .postid-2466 #page .calculator input, .postid-2466 #page .calculator select { color-scheme: dark }
+}

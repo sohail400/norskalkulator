@@ -101,5 +101,95 @@
    "<p class=\"rk-subtitle\">Verktoyene flest nordmenn bruker akkurat na &ndash; rask, presis og alltid gratis.</p>",
    "<p class=\"rk-subtitle\">Verktøy for det matteregneren ikke regner ut: ligninger, trigonometri, trekanter og gangetabellen.</p>"
   ]
+ ],
+ "/h-bjelke-kalkulator/": [
+  [
+   "  'HE100B': { weight: 0.167, I: 450, W: 89, A: 21.3 },",
+   "  'HE100B': { weight: 0.200, I: 449.5, W: 89.9, A: 26 },"
+  ],
+  [
+   "  'HE120B': { weight: 0.213, I: 864, W: 144, A: 27.1 },",
+   "  'HE120B': { weight: 0.262, I: 864.3, W: 144, A: 34 },"
+  ],
+  [
+   "  'HE140B': { weight: 0.258, I: 1509, W: 216, A: 32.9 },",
+   "  'HE140B': { weight: 0.331, I: 1509, W: 215.6, A: 43 },"
+  ],
+  [
+   "  'HE160B': { weight: 0.309, I: 2492, W: 312, A: 39.4 },",
+   "  'HE160B': { weight: 0.418, I: 2491, W: 311.4, A: 54.3 },"
+  ],
+  [
+   "  'HE180B': { weight: 0.359, I: 3831, W: 426, A: 45.7 },",
+   "  'HE180B': { weight: 0.502, I: 3831, W: 425.6, A: 65.3 },"
+  ],
+  [
+   "  'HE200B': { weight: 0.412, I: 5696, W: 570, A: 52.5 },",
+   "  'HE200B': { weight: 0.601, I: 5696, W: 569.6, A: 78.1 },"
+  ],
+  [
+   "  'HE220B': { weight: 0.466, I: 8090, W: 736, A: 59.4 },",
+   "  'HE220B': { weight: 0.701, I: 8090, W: 735.5, A: 91 },"
+  ],
+  [
+   "  'HE240B': { weight: 0.519, I: 11260, W: 938, A: 66.0 },",
+   "  'HE240B': { weight: 0.816, I: 11250, W: 938.2, A: 106 },"
+  ],
+  [
+   "  'HE260B': { weight: 0.573, I: 14990, W: 1159, A: 73.0 },",
+   "  'HE260B': { weight: 0.912, I: 14910, W: 1147, A: 118.4 },"
+  ],
+  [
+   "  'HE280B': { weight: 0.626, I: 19270, W: 1380, A: 79.9 },",
+   "  'HE280B': { weight: 1.010, I: 19270, W: 1376, A: 131.4 },"
+  ],
+  [
+   "  'HE300B': { weight: 0.680, I: 25170, W: 1680, A: 86.8 },",
+   "  'HE300B': { weight: 1.148, I: 25160, W: 1677, A: 149.1 },"
+  ],
+  [
+   "  'HE320B': { weight: 0.774, I: 36660, W: 2290, A: 98.6 },",
+   "  'HE320B': { weight: 1.246, I: 30820, W: 1926, A: 161.3 },"
+  ],
+  [
+   "  'HE340B': { weight: 0.867, I: 48200, W: 2840, A: 110.5 },",
+   "  'HE340B': { weight: 1.315, I: 36650, W: 2156, A: 170.9 },"
+  ],
+  [
+   "  'HE360B': { weight: 0.961, I: 63720, W: 3540, A: 122.4 },",
+   "  'HE360B': { weight: 1.393, I: 43190, W: 2399, A: 180.6 },"
+  ],
+  [
+   "  'HE400B': { weight: 1.159, I: 107200, W: 5360, A: 147.6 }\n};",
+   "  'HE400B': { weight: 1.521, I: 57680, W: 2884, A: 197.8 }\n};"
+  ],
+  [
+   "<option value=\"HE320B\">HE320B (320&#215;320)</option>",
+   "<option value=\"HE320B\">HE320B (320&#215;300)</option>"
+  ],
+  [
+   "<option value=\"HE340B\">HE340B (340&#215;340)</option>",
+   "<option value=\"HE340B\">HE340B (340&#215;300)</option>"
+  ],
+  [
+   "<option value=\"HE360B\">HE360B (360&#215;360)</option>",
+   "<option value=\"HE360B\">HE360B (360&#215;300)</option>"
+  ],
+  [
+   "<option value=\"HE400B\">HE400B (400&#215;400)</option>",
+   "<option value=\"HE400B\">HE400B (400&#215;300)</option>"
+  ],
+  [
+   "(384 * E * data.I * 1e3)",
+   "(384 * E * data.I * 1e4)"
+  ],
+  [
+   "Spenning ${Math.round(stress)} MPa (86% kapasitet)",
+   "Spenning ${Math.round(stress)} MPa (${Math.round((stress/355)*100)}% av kapasitet)"
+  ],
+  [
+   "  let M, delta;\n  if (loadType === 'uniform') {\n    M = (loadValue * length * length) / 8;\n    delta = (5 * loadValue * Math.pow(length * 1000, 4)) / (384 * E * 450 * 1e3); // Using HE140B as ref\n  } else {\n    M = (loadValue * length) / 4;\n    delta = (loadValue * Math.pow(length * 1000, 3)) / (48 * E * 450 * 1e3);\n  }\n\n  const maxDeflection = (length * 1000) / deflectionLim;\n\n  document.getElementById('calcResult').innerHTML = `\n    <div class=\"result\">\n      <div class=\"result-row\">\n        <div class=\"result-label\">Maksimalt bøyemoment</div>\n        <div class=\"result-value\">${Math.round(M*100)/100} kNm</div>\n      </div>\n      <div class=\"result-row\">\n        <div class=\"result-label\">Beregnet nedbøyning</div>\n        <div class=\"result-value\">${Math.round(delta*10)/10} mm</div>\n      </div>\n      <div class=\"result-row\">\n        <div class=\"result-label\">Tillatt nedbøyning (L/${deflectionLim})</div>\n        <div class=\"result-value\">${Math.round(maxDeflection*10)/10} mm</div>\n      </div>\n      <div class=\"result-row\">\n        <div class=\"result-label\">Utnyttelse</div>\n        <div class=\"result-value\">${Math.round((delta/maxDeflection)*100)}%</div>\n      </div>\n    </div>\n    ${delta > maxDeflection ? '<div class=\"status status-warning\">⚠️ Nedbøyning overstiger grenseverdi - velg større bjelke</div>' : '<div class=\"status status-ok\">✓ Nedbøyningen er innenfor grenseverdien</div>'}\n  `;\n}",
+   "  let M, delta;\n  if (loadType === 'uniform') {\n    M = (loadValue * length * length) / 8;\n  } else {\n    M = (loadValue * length) / 4;\n  }\n\n  const maxDeflection = (length * 1000) / deflectionLim;\n\n  // Smallest HEB profile in the list that keeps both the deflection limit and 355 MPa bending stress (S355).\n  // I in cm4 (x 1e4 = mm4), W in cm3 (x 1e3 = mm3); a point load in kN is x 1000 = N.\n  let pick = null, last = null;\n  for (const name in beamData) {\n    const b = beamData[name];\n    const d = loadType === 'uniform'\n      ? (5 * loadValue * Math.pow(length * 1000, 4)) / (384 * E * b.I * 1e4)\n      : (loadValue * 1000 * Math.pow(length * 1000, 3)) / (48 * E * b.I * 1e4);\n    const st = (M * 1e6) / (b.W * 1e3);\n    last = { name: name, d: d, st: st };\n    if (d <= maxDeflection && st <= 355) { pick = last; break; }\n  }\n  const use = pick || last;\n  delta = use.d;\n\n  document.getElementById('calcResult').innerHTML = `\n    <div class=\"result\">\n      <div class=\"result-row\">\n        <div class=\"result-label\">Anbefalt H-bjelke</div>\n        <div class=\"result-value\">${pick ? pick.name : 'Ingen i listen'}</div>\n      </div>\n      <div class=\"result-row\">\n        <div class=\"result-label\">Maksimalt bøyemoment</div>\n        <div class=\"result-value\">${Math.round(M*100)/100} kNm</div>\n      </div>\n      <div class=\"result-row\">\n        <div class=\"result-label\">Beregnet nedbøyning (${use.name})</div>\n        <div class=\"result-value\">${Math.round(delta*10)/10} mm</div>\n      </div>\n      <div class=\"result-row\">\n        <div class=\"result-label\">Tillatt nedbøyning (L/${deflectionLim})</div>\n        <div class=\"result-value\">${Math.round(maxDeflection*10)/10} mm</div>\n      </div>\n      <div class=\"result-row\">\n        <div class=\"result-label\">Bøyespenning (${use.name})</div>\n        <div class=\"result-value\">${Math.round(use.st)} MPa</div>\n      </div>\n      <div class=\"result-row\">\n        <div class=\"result-label\">Utnyttelse</div>\n        <div class=\"result-value\">${Math.round((delta/maxDeflection)*100)}%</div>\n      </div>\n    </div>\n    ${pick ? '<div class=\"status status-ok\">✓ ' + pick.name + ' er den minste HEB-profilen som holder både nedbøyning og bøyespenning (S355)</div>' : '<div class=\"status status-danger\">⚠️ Ingen profil opp til HE400B holder for denne lasten og spennvidden – kontakt en rådgivende ingeniør</div>'}\n  `;\n}"
+  ]
  ]
 }
