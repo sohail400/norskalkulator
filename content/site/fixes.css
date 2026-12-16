@@ -140,3 +140,8 @@
   .postid-2466 #page .calculator { padding: 16px; border-radius: 20px }
   .postid-2466 #page .calculator .result-value { font-size: 20px }
 }
+/* /h-bjelke-kalkulator/ HEB table (page-tweaks.json): numbers right-aligned, readable on phones */
+#page .nk-hb-table table { table-layout: auto; min-width: 460px }
+#page .nk-hb-table td, #page .nk-hb-table th { white-space: nowrap }
+#page .nk-hb-table td:nth-child(n+3), #page .nk-hb-table th:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums }
+#page .nk-hb-table figcaption { margin-top: 8px; color: #5b6580; font-size: 14px; line-height: 1.5 }
