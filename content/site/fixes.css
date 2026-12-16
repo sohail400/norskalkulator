@@ -51,3 +51,58 @@
 #page .nk-mr-table th:nth-child(1) { width: 6.5em }
 #page .nk-mr-table th:nth-child(2) { width: 4em }
 #page .nk-mr-table td:nth-child(-n+2) { white-space: nowrap }
+/* /matteregner/ calculator: iOS look (owner 2026-12-16). Only colours, sizes and corners; markup and script unchanged.
+   #007AFF is used for large text and fills only; small blue text uses #0062cc for WCAG AA contrast. */
+#page #mr-widget { max-width: 440px; background: #fff; border: 1px solid #e5e5ea; border-radius: 22px; padding: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04) }
+#page #mr-widget .mr-h2 { background: none; color: #1c1c1e; padding: 0; margin: 0 0 6px; font-size: 28px; font-weight: 700 !important; letter-spacing: -.02em; border-radius: 0 }
+#page #mr-widget .mr-intro { color: #6e6e73; font-size: 15px; line-height: 1.5; margin: 0 0 16px }
+#page #mr-widget .mr-intro strong { color: #1c1c1e }
+#page #mr-widget .mr-display-row { background: #f2f2f7; border: 0; border-radius: 14px; margin-bottom: 6px; transition: box-shadow .15s }
+#page #mr-widget .mr-display-row:focus-within { box-shadow: 0 0 0 2px #007aff }
+#page #mr-widget .mr-input { background: transparent; color: #1c1c1e; font-size: 22px; padding: 14px 14px; min-height: 56px; font-variant-numeric: tabular-nums }
+#page #mr-widget .mr-input:focus { outline: none }
+#page #mr-widget .mr-input::placeholder { color: #8a8a8e; font-size: 17px }
+#page #mr-widget .mr-clear-x { border: 0; background: transparent; padding: 0 16px; min-width: 52px; font-size: 20px }
+#page #mr-widget .mr-preview { color: #6e6e73; opacity: 1; font-size: 15px; margin: 2px 4px 12px }
+#page #mr-widget .mr-error { background: #fff2f2; border: 0; border-radius: 14px; color: #a1001a; padding: 12px 14px }
+#page #mr-widget .mr-error-caret { background: rgba(161,0,26,.08); border-radius: 8px }
+#page #mr-widget .mr-keys { gap: 10px; margin-bottom: 10px }
+#page #mr-widget .mr-key { border: 0; border-radius: 16px; background: #f2f2f7; color: #1c1c1e; font-size: 22px; font-weight: 500; min-height: 56px; padding: 0; line-height: 1; transition: transform .08s ease, background-color .12s; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+#page #mr-widget .mr-key:hover { background: #e9e9ee }
+#page #mr-widget .mr-key:active { background: #dcdce1; transform: scale(.96) }
+#page #mr-widget .mr-key:focus-visible, #page #mr-widget .mr-mem-key:focus-visible, #page #mr-widget .mr-action-btn:focus-visible, #page #mr-widget .mr-clear-x:focus-visible { outline: 2px solid #007aff; outline-offset: 2px }
+#page #mr-widget .mr-key[data-val="C"], #page #mr-widget .mr-key[data-val="("], #page #mr-widget .mr-key[data-val=")"], #page #mr-widget .mr-key[data-val="DEL"], #page #mr-widget .mr-key[data-val="^"], #page #mr-widget .mr-key[data-val="√"], #page #mr-widget .mr-key[data-val="%"], #page #mr-widget .mr-key[data-val="π"] { background: #e5e5ea; font-size: 20px }
+#page #mr-widget .mr-key[data-val="C"] { color: #c4001a; font-weight: 600 }
+#page #mr-widget .mr-key[data-val="÷"], #page #mr-widget .mr-key[data-val="×"], #page #mr-widget .mr-key[data-val="−"], #page #mr-widget .mr-key[data-val="+"] { background: #e5f1ff; color: #0062cc; font-size: 28px; font-weight: 500 }
+#page #mr-widget .mr-key[data-val="÷"]:active, #page #mr-widget .mr-key[data-val="×"]:active, #page #mr-widget .mr-key[data-val="−"]:active, #page #mr-widget .mr-key[data-val="+"]:active { background: #cfe5ff }
+#page #mr-widget .mr-key.mr-key-eq { grid-column: 1 / -1; background: #007aff; color: #fff; font-size: 19px; font-weight: 700 }
+#page #mr-widget .mr-key.mr-key-eq:hover { background: #0071eb }
+#page #mr-widget .mr-key.mr-key-eq:active { background: #0062cc }
+#page #mr-widget .mr-mem-row { gap: 10px; margin-bottom: 18px }
+#page #mr-widget .mr-mem-key { border: 0; border-radius: 999px; background: #f2f2f7; color: #3a3a3c; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 }
+#page #mr-widget .mr-mem-key:hover { background: #e9e9ee }
+#page #mr-widget .mr-mem-key:active { background: #dcdce1 }
+#page #mr-widget .mr-mem-badge { background: #007aff; top: -5px; right: -3px; font-weight: 700 }
+#page #mr-widget .mr-result-card { background: linear-gradient(180deg, #f5f9ff, #eaf3ff); color: #1c1c1e; border: 1px solid #d6e7ff; border-radius: 18px; padding: 16px 18px; text-align: right }
+#page #mr-widget .mr-result-label { color: #0062cc; opacity: 1; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-align: left }
+#page #mr-widget .mr-result-value { color: #1c1c1e; font-size: 40px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums }
+#page #mr-widget .mr-result-note { color: #48484a; opacity: 1; font-size: 13px; text-align: left }
+#page #mr-widget .mr-actions-row { gap: 10px }
+#page #mr-widget .mr-action-btn { flex: 1; border: 0; border-radius: 999px; background: #e5f1ff; color: #0062cc; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 16px }
+#page #mr-widget .mr-action-btn:hover { background: #d8eaff }
+#page #mr-widget .mr-action-btn:active { background: #cfe5ff }
+#page #mr-widget .mr-steps, #page #mr-widget .mr-history { background: #f2f2f7; border: 0; border-radius: 16px; padding: 14px 16px }
+#page #mr-widget .mr-steps-title, #page #mr-widget .mr-history-title { color: #6e6e73; font-size: 13px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase }
+#page #mr-widget .mr-steps li { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #1c1c1e }
+#page #mr-widget .mr-history-clear { color: #0062cc; text-decoration: none; font-size: 15px; font-weight: 500; min-height: 44px }
+#page #mr-widget .mr-history-list { background: #fff; border-radius: 12px; max-height: 220px }
+#page #mr-widget .mr-history-item { border-bottom: 1px solid #e5e5ea; padding: 12px 14px; font-size: 15px; min-height: 44px; align-items: center }
+#page #mr-widget .mr-history-item:hover { background: #f7f7fa }
+#page #mr-widget .mr-history-expr { color: #6e6e73; opacity: 1 }
+#page #mr-widget .mr-history-empty { color: #6e6e73; opacity: 1; font-size: 15px }
+@media (max-width: 400px) {
+  #page #mr-widget { padding: 16px; border-radius: 20px }
+  #page #mr-widget .mr-keys, #page #mr-widget .mr-mem-row { gap: 8px }
+  #page #mr-widget .mr-key { min-height: 52px; font-size: 21px }
+  #page #mr-widget .mr-result-value { font-size: 34px }
+}
