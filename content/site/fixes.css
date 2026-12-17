@@ -145,3 +145,17 @@
 #page .nk-hb-table td, #page .nk-hb-table th { white-space: nowrap }
 #page .nk-hb-table td:nth-child(n+3), #page .nk-hb-table th:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums }
 #page .nk-hb-table figcaption { margin-top: 8px; color: #6b6a65; font-size: 14px; line-height: 1.5 }
+
+/* /taxi-pris-kalkulator/ (owner 2026-12-17): popular routes, day and evening price side by side, note under the result */
+#page #tpCalcWrap .tpRoutes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+#page #tpCalcWrap .tpRoutesLabel { flex-basis: 100%; font-size: 0.85rem; color: #3d3d3a; }
+#page #tpCalcWrap .tpRoute { min-height: 44px; padding: 0 14px; border: 1px solid #dad8d0; border-radius: 999px; background: #fff; color: #141414; font: inherit; font-size: 0.9rem; cursor: pointer; }
+@media (hover: hover) { #page #tpCalcWrap .tpRoute:hover { border-color: #141414; } }
+#page #tpCalcWrap .tpRate { display: block; white-space: nowrap; font-size: 0.78rem; color: #6b6a65; }
+#page #tpCalcWrap .tpRoute[aria-pressed="true"] { background: #141414; border-color: #141414; color: #fff; }
+#page #tpCalcWrap #tpResultCard { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#page #tpCalcWrap .tpResultCol + .tpResultCol { border-left: 1px solid rgb(255 255 255 / 0.25); padding-left: 12px; }
+#page #tpCalcWrap .tpResultValue { font-size: 1.6rem; line-height: 1.2; }
+@media (max-width: 480px) {
+  #page #tpCalcWrap .tpResultValue { font-size: 1.35rem; }
+}

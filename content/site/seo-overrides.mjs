@@ -171,6 +171,7 @@ export const titles = {
   '/hvor-mange-ukedager-er-det-i-et-ar/': "Hvor mange ukedager er det i et år? Man–fre per måned",
   '/fot-til-meter-kalkulator/': "Fot til meter kalkulator – 1 fot = 0,3048 meter",
   '/lengde-kalkulator/': "Lengdekalkulator – meter, cm, tommer, yard og mil",
+  '/taxi-pris-kalkulator/': "Taxi pris kalkulator 2026 – hva koster taxi dag og kveld?",
 };
 
 const matte = 'Gratis matematikk-kalkulatorer på nett: hastighet, målestokk, diagonal, grader og radianer, tilfeldige tall og mer.';
@@ -300,4 +301,5 @@ export const descriptions = {
   '/kubikk-kalkulator/': "Regn ut kubikkmeter (m³) og liter fra lengde, bredde og høyde i meter, cm, tommer eller fot. Nyttig for grus, betong, jord og vann.",
   '/hvor-mange-dager-er-det-i-ett-ar/': "Et vanlig år har 365 dager, og et skuddår har 366. Se hvorfor, hvilke år som er skuddår, og regn ut antall dager i et hvilket som helst år.",
   '/lengde-kalkulator/': "Konverter mellom meter, centimeter, tommer, fot, yard og mil. Rask og enkel omregning mellom metriske og britiske lengdemål.",
+  '/taxi-pris-kalkulator/': "Hva koster taxi? Legg inn km eller velg en flyplasstur, og se prisen på dagtid og kveld i Oslo, Bergen, Trondheim og resten av Norge.",
 };
