@@ -57,5 +57,22 @@
     "<p>Som bjelkekalkulator for stål gjør den det enkelt å sammenligne profiler, spennvidder og laster.</p>\n"
    ]
   ]
+ },
+ "/taxi-pris-kalkulator/": {
+  "modified": "2026-12-17T12:00:00+01:00",
+  "before": [
+   [
+    "#avsnitt-slik-beregnes-taxiprisen-din",
+    "<h3 class=\"wp-block-heading\">Taxipris i Oslo og Bergen</h3>\n<p>En tur på 10 km og 15 minutter koster rundt 401 kr på dagtid med Oslo Taxi, inkludert Oslopakke 3-tillegget på 23 kr, og rundt 506 kr på kveld og i helg. Med 07000 Bergen Taxi koster samme tur rundt 471 kr på dagtid og 598 kr på kveld. Beløpene er regnet med satsene i kalkulatoren. Sjekk alltid prisen i appen før du bestiller, fordi flere selskaper bruker dynamisk prising.</p>\n<h3 class=\"wp-block-heading\">Lange turer i distriktet</h3>\n<p>På lange turer, for eksempel i Innlandet rundt Lillehammer, Hamar og Gjøvik, er det kilometerprisen som betyr mest. En tur på 40 km som tar 40 minutter koster rundt 1 020 kr på dagtid med standardsatsene i kalkulatoren (100 kr i startpris + 600 kr for distansen + 320 kr for tiden). Velg «Standard / Gjennomsnitt», og spør det lokale selskapet om fastpris før lange turer.</p>\n"
+   ],
+   [
+    "#avsnitt-derfor-varierer-prisen-med-tidspunkt",
+    "<p>Taksameteret i bilen bruker det samme regnestykket: det starter på startprisen og legger til kilometerpris og minuttpris parallelt mens du kjører. Står bilen i kø, er det tidsprisen som øker. Derfor kan en kort tur i rushtiden koste like mye som en lengre tur uten kø.</p>\n"
+   ],
+   [
+    "#avsnitt-eksempel-taxipris-for-en-vanlig-tur + p",
+    "<p><strong>Hvor mye koster taxi?</strong> En taxitur på 10 km som tar 15 minutter koster rundt 370 kr på dagtid med standardsatsene i kalkulatoren (100 kr i startpris + 150 kr for distansen + 120 kr for tiden). Samme tur på kveld, natt eller i helgen koster rundt 470 kr. Det blir 37–47 kr per km for en kort drosjetur, fordi startprisen fordeles på få kilometer. Taxipriser per km blir lavere jo lengre turen er.</p>\n"
+   ]
+  ]
  }
 }
