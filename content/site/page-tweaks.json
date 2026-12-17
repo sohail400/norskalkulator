@@ -59,11 +59,11 @@
   ]
  },
  "/taxi-pris-kalkulator/": {
-  "modified": "2026-12-17T12:00:00+01:00",
+  "modified": "2026-12-17T18:00:00+01:00",
   "before": [
    [
     "#avsnitt-slik-beregnes-taxiprisen-din",
-    "<h3 class=\"wp-block-heading\">Taxipris i Oslo og Bergen</h3>\n<p>En tur på 10 km og 15 minutter koster rundt 401 kr på dagtid med Oslo Taxi, inkludert Oslopakke 3-tillegget på 23 kr, og rundt 506 kr på kveld og i helg. Med 07000 Bergen Taxi koster samme tur rundt 471 kr på dagtid og 598 kr på kveld. Beløpene er regnet med satsene i kalkulatoren. Sjekk alltid prisen i appen før du bestiller, fordi flere selskaper bruker dynamisk prising.</p>\n<h3 class=\"wp-block-heading\">Lange turer i distriktet</h3>\n<p>På lange turer, for eksempel i Innlandet rundt Lillehammer, Hamar og Gjøvik, er det kilometerprisen som betyr mest. En tur på 40 km som tar 40 minutter koster rundt 1 020 kr på dagtid med standardsatsene i kalkulatoren (100 kr i startpris + 600 kr for distansen + 320 kr for tiden). Velg «Standard / Gjennomsnitt», og spør det lokale selskapet om fastpris før lange turer.</p>\n"
+    "<h3 class=\"wp-block-heading\">Taxipris i Oslo og Bergen</h3>\n<p>En tur på 10 km som tar 15 minutter koster rundt 384 kr på dagtid med Oslo Taxi, inkludert Oslopakke 3-tillegget på 23 kr, og rundt 460 kr på kveld og i helg. Med Bergen Taxi koster samme tur rundt 414 kr på dagtid og 492 kr på kveld, inkludert bomavgiften på 10 kr. Beløpene er regnet med satsene i kalkulatoren. Til Gardermoen har Oslo Taxi også fastpriser: fra 829 til 1 249 kr for 1–4 passasjerer, avhengig av hvor i Oslo du blir hentet, og 300 kr ekstra utenom hverdager 06–17.</p>\n<h3 class=\"wp-block-heading\">Lange turer i distriktet</h3>\n<p>På lange turer, for eksempel i Innlandet rundt Lillehammer, Hamar og Gjøvik, er det kilometerprisen som betyr mest. En tur på 40 km som tar 40 minutter koster rundt 1 020 kr på dagtid med standardsatsene i kalkulatoren (100 kr i startpris + 600 kr for distansen + 320 kr for tiden). Velg «Standard / Gjennomsnitt», og spør det lokale selskapet om fastpris før lange turer.</p>\n"
    ],
    [
     "#avsnitt-derfor-varierer-prisen-med-tidspunkt",
@@ -72,7 +72,22 @@
    [
     "#avsnitt-eksempel-taxipris-for-en-vanlig-tur + p",
     "<p><strong>Hvor mye koster taxi?</strong> En taxitur på 10 km som tar 15 minutter koster rundt 370 kr på dagtid med standardsatsene i kalkulatoren (100 kr i startpris + 150 kr for distansen + 120 kr for tiden). Samme tur på kveld, natt eller i helgen koster rundt 470 kr. Det blir 37–47 kr per km for en kort drosjetur, fordi startprisen fordeles på få kilometer. Taxipriser per km blir lavere jo lengre turen er.</p>\n"
+   ],
+   [
+    "#avsnitt-ofte-stilte-sporsmal",
+    "<h2 id=\"avsnitt-satser-formel-og-kilder\" class=\"wp-block-heading\">Satser, formel og kilder</h2>\n<p>Kalkulatoren regner på samme måte som taksameteret, med parallelltakst:</p>\n<p><strong>Pris = startpris + (km × kilometerpris) + (minutter × minuttpris) + faste tillegg</strong></p>\n<figure class=\"wp-block-table nk-tp-table\"><table><caption>Satsene i kalkulatoren for 1–4 passasjerer: startpris + pris per km + pris per minutt</caption><thead><tr><th>Takstnivå</th><th>Dagtid</th><th>Kveld, natt og helg</th></tr></thead><tbody>\n<tr><td>Standard</td><td>100 kr + 15 kr/km + 8 kr/min</td><td>130 kr + 19 kr/km + 10 kr/min</td></tr>\n<tr><td>Oslo Taxi</td><td>75 kr + 15,53 kr/km + 8,69 kr/min</td><td>94 kr + 18,64 kr/km + 10,43 kr/min</td></tr>\n<tr><td>Bergen Taxi (07000)</td><td>102 kr + 10,20 kr/km + 13,30 kr/min</td><td>121 kr + 12,10 kr/km + 16,00 kr/min</td></tr>\n</tbody></table></figure>\n<p>Faste tillegg: Oslo Taxi tar 23 kr for Oslopakke 3, og Bergen Taxi tar 10 kr i bomavgift. Begge er lagt inn i kalkulatoren.</p>\n<h3 class=\"wp-block-heading\">Hvor satsene kommer fra</h3>\n<ul>\n<li><strong>Oslo Taxi:</strong> <a href=\"https://www.oslotaxi.no/priser\" target=\"_blank\" rel=\"noopener\">selskapets prisliste</a> for 1–4 passasjerer, med startpris ved bestilling. Dagtid er «Dag» (mandag–fredag 06–17), og kveld er «Kveld, natt og helg». Oslopakke 3-tillegget på 23 kr er med i selskapets egen jamførpris.</li>\n<li><strong>Bergen Taxi:</strong> <a href=\"https://www.bergentaxi.no/priser\" target=\"_blank\" rel=\"noopener\">selskapets prisliste</a>, gjeldende fra 20. april 2026. Dagtid er «Ukedag 09–15», og kveld er «Ukedag 18–06» og «Helg 06–18». Selskapet tar 10 kr i bomavgift på alle turer. På hverdager mellom 06–09 og 15–18 er satsene litt høyere enn i kalkulatoren.</li>\n<li><strong>Standard / Gjennomsnitt:</strong> et veiledende snitt for steder uten egen takst i kalkulatoren. En tur på 10 km og 15 minutter blir 370 kr, omtrent det samme som maksimalprisen ved bestilling (371 kr, se under).</li>\n<li><strong>Populære turer:</strong> distanse og kjøretid er beregnet med kjøreruter fra <a href=\"https://www.openstreetmap.org/\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> og gjelder uten kø.</li>\n</ul>\n<p>Satsene ble sist kontrollert 17. desember 2026. Selskapene kan endre prisene sine når som helst.</p>\n<h3 class=\"wp-block-heading\">Maksimalpris fra Konkurransetilsynet</h3>\n<p>Konkurransetilsynet fastsetter maksimalpriser for løyvepliktig drosjetransport og vurderer dem én gang i året. Noen områder og turer er unntatt, så sjekk hva som gjelder der du bor. Fra 1. desember 2026 er grensene blant annet 104 kr i starttakst ved bestilling (62 kr fra holdeplass eller gate), 13,10 kr per km for de første 10 kilometerne, 22,80 kr per km etter det og 544 kr per time i tidstakst. Se <a href=\"https://konkurransetilsynet.no/drosje/prisregulering-og-maksimalpriser/\" target=\"_blank\" rel=\"noopener\">Konkurransetilsynets side om prisregulering</a> og <a href=\"https://lovdata.no/dokument/LTI/forskrift/2026-10-21-2175\" target=\"_blank\" rel=\"noopener\">endringsforskriften på Lovdata</a>.</p>\n<h3 class=\"wp-block-heading\">Dette er ikke med i beregningen</h3>\n<ul>\n<li>bompenger og ferje underveis (utenom Bergen Taxis faste bomavgift)</li>\n<li>kø og venting utover reisetiden du legger inn</li>\n<li>høytidstillegg, egne nattsatser i helgen og gebyr for forhåndsbestilling</li>\n<li>dynamisk prising og fastpriser i appene</li>\n</ul>\n<p>Resultatet er derfor et anslag, ikke en garantert sluttpris. På <a href=\"/metodikk/\">metodikksiden</a> kan du lese hvordan vi lager og kontrollerer kalkulatorene. Skal du heller kjøre selv, kan du sammenligne med <a href=\"/bom-og-bensin-kalkulator/\">bom og bensin kalkulator</a> eller <a href=\"/kjoregodtgjorelse-kalkulator/\">kjøregodtgjørelse kalkulator</a>.</p>\n"
    ]
-  ]
+  ],
+  "software": {
+   "applicationCategory": "TravelApplication",
+   "description": "Gratis taxi pris kalkulator som anslår hva en taxitur koster i Norge ut fra distanse og reisetid, med pris for dagtid og for kveld, natt og helg. Bruker satsene fra prislistene til Oslo Taxi og Bergen Taxi og et veiledende snitt.",
+   "featureList": [
+    "Pris for dagtid og for kveld, natt og helg side om side",
+    "Satser fra Oslo Taxi og Bergen Taxi (kontrollert 17.12.2026)",
+    "Populære flyplassturer med ferdig utfylt distanse og kjøretid",
+    "Valgfri reisetid som anslås ut fra distansen",
+    "Viser startpris, kilometerpris, minuttpris og faste tillegg"
+   ]
+  }
  }
 }

@@ -159,3 +159,10 @@
 @media (max-width: 480px) {
   #page #tpCalcWrap .tpResultValue { font-size: 1.35rem; }
 }
+#page #tpCalcWrap .tpTitle { margin: 0; padding: 14px 18px; background: #141414; color: #fff; font-size: 20px; font-weight: 800; line-height: 24px; letter-spacing: -0.4px; border-radius: 4px 4px 0 0; }
+#page #tpCalcWrap .tpTrust a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+#page .nk-tp-table table { width: 100%; border-collapse: collapse; table-layout: auto !important; font-size: 0.95rem; }
+#page .nk-tp-table td:first-child { font-weight: 600; }
+@media (max-width: 480px) { #page .nk-tp-table table { font-size: 0.85rem; } #page .nk-tp-table :is(th, td) { padding: 8px 6px; } }
+#page .nk-tp-table caption { text-align: left; font-size: 0.9rem; color: #6b6a65; padding-bottom: 8px; }
+#page .nk-tp-table :is(th, td) { border-bottom: 1px solid #e6e4dd; padding: 10px 8px; text-align: left; vertical-align: top; }
