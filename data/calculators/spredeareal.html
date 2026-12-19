@@ -1,0 +1,189 @@
+<div class="nk-calc sa-calc">
+  <div class="nk-calc-inputs">
+    <h2>Beregn spredeareal</h2>
+    <div class="sa-grid">
+      <div class="input-group">
+        <label for="saOmrade">Fylke</label>
+        <select id="saOmrade">
+          <option value="andre">Andre fylker</option>
+          <option value="rogaland">Rogaland</option>
+          <option value="tromsFinnmark">Troms og Finnmark</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="saPeriode">År</label>
+        <select id="saPeriode">
+          <option value="2026">2026–2027</option>
+          <option value="2028">2028–2029</option>
+          <option value="2030">2030–2032</option>
+          <option value="2033">2033 og senere</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="sa-group">Husdyr (gjennomsnittlig antall)</p>
+    <div class="sa-grid">
+        <div class="input-group">
+          <label for="sa_melkeku">Melkeku</label>
+          <input type="number" id="sa_melkeku" data-dyr="melkeku" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="sa_ammeku">Ammeku</label>
+          <input type="number" id="sa_ammeku" data-dyr="ammeku" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="sa_ungdyr">Ungdyr storfe</label>
+          <input type="number" id="sa_ungdyr" data-dyr="ungdyr" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="sa_sau">Sau</label>
+          <input type="number" id="sa_sau" data-dyr="sau" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="sa_geit">Geit</label>
+          <input type="number" id="sa_geit" data-dyr="geit" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="sa_hestOver3">Hest over 3 år</label>
+          <input type="number" id="sa_hestOver3" data-dyr="hestOver3" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+    </div>
+    <div class="input-group">
+      <label for="saAvdratt">Middelavdrått per melkeku, tonn</label>
+      <input type="number" id="saAvdratt" min="0" max="20" step="0.1" inputmode="decimal" placeholder="7–9,5 tonn">
+      <span class="sa-help">La feltet stå tomt ved 7–9,5 tonn. Høyere avdrått gir mer fosfor per ku.</span>
+    </div>
+
+    <details class="sa-more">
+      <summary>Flere dyreslag: gris, fjørfe, hest under 3 år</summary>
+      <p class="sa-group">Hest</p>
+      <div class="sa-grid">
+        <div class="input-group">
+          <label for="sa_hestUnder3">Hest under 3 år</label>
+          <input type="number" id="sa_hestUnder3" data-dyr="hestUnder3" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+      </div>
+      <p class="sa-group">Gris</p>
+      <div class="sa-grid">
+        <div class="input-group">
+          <label for="sa_avlsgris">Avlsgris (inkl. smågris til 30 kg)</label>
+          <input type="number" id="sa_avlsgris" data-dyr="avlsgris" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="sa_satellitt">Avlsgris, satellitt i purkering</label>
+          <input type="number" id="sa_satellitt" data-dyr="satellitt" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="sa_nav">Avlsgris, nav i purkering</label>
+          <input type="number" id="sa_nav" data-dyr="nav" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="sa_unggris">Unggris til avl (30 kg til bedekning)</label>
+          <input type="number" id="sa_unggris" data-dyr="unggris" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="sa_slaktegris">Slaktegris (per gris, 30 kg til slakt)</label>
+          <input type="number" id="sa_slaktegris" data-dyr="slaktegris" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+      </div>
+      <p class="sa-group">Fjørfe (antall dyr i året)</p>
+      <div class="sa-grid">
+        <div class="input-group">
+          <label for="sa_verpehons">Verpehøne</label>
+          <input type="number" id="sa_verpehons" data-dyr="verpehons" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="sa_avlsfjorfe">Avlsdyr av høns, ender, kalkun og gjess</label>
+          <input type="number" id="sa_avlsfjorfe" data-dyr="avlsfjorfe" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="sa_livkylling">Livkylling</label>
+          <input type="number" id="sa_livkylling" data-dyr="livkylling" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="sa_kyllingRask">Slaktekylling, rasktvoksende</label>
+          <input type="number" id="sa_kyllingRask" data-dyr="kyllingRask" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="sa_kyllingSakte">Slaktekylling, saktevoksende</label>
+          <input type="number" id="sa_kyllingSakte" data-dyr="kyllingSakte" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="sa_andGass">And og gås for slakt</label>
+          <input type="number" id="sa_andGass" data-dyr="andGass" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="sa_kalkun">Kalkun for slakt</label>
+          <input type="number" id="sa_kalkun" data-dyr="kalkun" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+      </div>
+      <p class="sa-group">Andre husdyr</p>
+      <div class="sa-grid">
+        <div class="input-group">
+          <label for="sa_andre">Hjort, esel, lama og alpakka</label>
+          <input type="number" id="sa_andre" data-dyr="andre" min="0" step="1" inputmode="numeric" placeholder="0">
+        </div>
+      </div>
+    </details>
+
+    <p class="sa-group">Areal du sprer på</p>
+    <div class="sa-grid">
+      <div class="input-group">
+        <label for="saAreal">Fulldyrket og overflatedyrket, daa</label>
+        <input type="number" id="saAreal" min="0" step="1" inputmode="decimal" placeholder="0">
+      </div>
+      <div class="input-group">
+        <label for="saBeite">Godkjent innmarksbeite, daa</label>
+        <input type="number" id="saBeite" min="0" step="1" inputmode="decimal" placeholder="0">
+      </div>
+    </div>
+
+    <details class="sa-more">
+      <summary>Annen gjødsel og gjødsel levert bort</summary>
+      <div class="sa-grid">
+        <div class="input-group">
+          <label for="saAnnen">Fosfor fra annen gjødsel, kg P</label>
+          <input type="number" id="saAnnen" min="0" step="1" inputmode="decimal" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="saLevert">Fosfor levert til andre, kg P</label>
+          <input type="number" id="saLevert" min="0" step="1" inputmode="decimal" placeholder="0">
+        </div>
+      </div>
+      <span class="sa-help">Mottatt husdyrgjødsel, mineralgjødsel og annen fosforholdig gjødsel du sprer selv. Mengden står på analysen eller sekken.</span>
+    </details>
+
+    <div class="sa-buttons">
+      <button type="button" id="saBeregn" class="sa-primary">Beregn</button>
+      <button type="button" id="saNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="saResult">
+    <div class="nk-result-label" id="saMainLabel">Nødvendig spredeareal</div>
+    <div class="nk-result-number" id="saMain">–</div>
+    <p class="sa-sub" id="saSub">Legg inn antall dyr for å se hvor mye areal du trenger.</p>
+    <div class="sa-verdict" id="saVerdict" role="status"></div>
+    <table>
+      <tbody>
+        <tr><th scope="row">Fosfor fra husdyr</th><td id="saHusdyr">–</td></tr>
+        <tr><th scope="row">Fosfor totalt</th><td id="saFosfor">–</td></tr>
+        <tr><th scope="row">Fosforgrense</th><td id="saGrense">–</td></tr>
+        <tr><th scope="row">Arealet ditt tåler</th><td id="saKap">–</td></tr>
+        <tr><th scope="row">Fosfor per daa fulldyrket</th><td id="saPerDaa">–</td></tr>
+      </tbody>
+    </table>
+    <table class="sa-periods">
+      <caption>Areal du trenger når grensen skjerpes</caption>
+      <thead><tr><th scope="col">År</th><th scope="col">Grense</th><th scope="col">Areal</th></tr></thead>
+      <tbody id="saPerioder"></tbody>
+    </table>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Normtall og fosforgrenser fra <a href="https://lovdata.no/dokument/SF/forskrift/2025-01-29-115" target="_blank" rel="noopener">gjødselbrukforskriften</a> § 20 og vedlegg 1. Sist kontrollert 19.12.2026. Resultatet er veiledende: gjødslingsplanen din og kommunen avgjør.</p>
+  </div>
+</div>

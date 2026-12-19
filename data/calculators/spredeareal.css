@@ -1,0 +1,23 @@
+.sa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.sa-grid .input-group { justify-content: flex-end; }
+.sa-group { margin: 6px 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: #6b6a65; }
+.sa-help { font-size: 14px; line-height: 1.45; color: #6b6a65; }
+.sa-more { margin: 0 0 18px; border: 1px solid #e6e4dd; border-radius: 12px; padding: 0 14px; }
+.sa-more summary { min-height: 48px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: #141414; cursor: pointer; }
+.sa-more[open] { padding-bottom: 8px; }
+.sa-more[open] summary { margin-bottom: 6px; }
+.sa-buttons { display: flex; gap: 8px; }
+.sa-buttons button { flex: 1 1 0; min-height: 52px; margin: 0; padding: 0 18px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; color: #141414; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.sa-buttons .sa-primary { background: #141414; border-color: #141414; color: #fff; }
+.sa-buttons button:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }
+.sa-sub { margin: 4px 0 12px; font-size: 15px; line-height: 1.5; color: #3d3d3a; }
+.sa-verdict { border-radius: 12px; font-size: 15px; line-height: 1.5; font-weight: 600; color: #141414; }
+.sa-verdict:not(:empty) { padding: 12px 14px; background: #fff; border: 1px solid #e6e4dd; border-left: 4px solid #141414; }
+.sa-verdict.sa-bad { border-left-color: #b3261e; }
+.sa-periods caption { text-align: left; font-size: 14px; font-weight: 700; color: #141414; padding-bottom: 4px; }
+.sa-periods thead th { font-size: 13px; font-weight: 600; color: #6b6a65; }
+.sa-periods :is(th, td):not(:first-child) { text-align: right; }
+.sa-periods tr.sa-now :is(th, td) { font-weight: 800; color: #141414; }
+.sa-calc .info-footer a { color: #141414; text-decoration: underline; text-underline-offset: 3px; }
+.nk-calc-result.sa-dim .nk-result-number { color: #6b6a65; }
+@media (max-width: 420px) { .sa-grid { grid-template-columns: minmax(0, 1fr); } }

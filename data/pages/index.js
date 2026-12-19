@@ -7,8 +7,9 @@ import hvilkenUke from './hvilken-uke-er-det.js';
 import gangetabell from './gangetabell.js';
 import helligdager from './helligdager.js';
 import metodikk from './metodikk.js'; // info page without a calculator (owner 2026-12-16)
+import spredeareal from './spredeareal-kalkulator.js'; // owner's request 2026-12-19
 
-export const newPages = { [hvilkenUke.slug]: hvilkenUke, [gangetabell.slug]: gangetabell, [helligdager.slug]: helligdager, [metodikk.slug]: metodikk };
+export const newPages = { [hvilkenUke.slug]: hvilkenUke, [gangetabell.slug]: gangetabell, [helligdager.slug]: helligdager, [metodikk.slug]: metodikk, [spredeareal.slug]: spredeareal };
 
 export const dataPages = { [tabelltrekk.slug]: tabelltrekk, [trappekalkulator.slug]: trappekalkulator, ...newPages };
 
