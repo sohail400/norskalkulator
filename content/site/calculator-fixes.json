@@ -544,6 +544,126 @@
   [
    "    if (dlk_dimmerDone) {\r\n      rows.push(",
    "    if (document.getElementById('dlk_prisCard').style.display !== 'none') {\r\n      rows.splice(rows.length - 2, 0, { t: 'Pris for spotter: ' + document.getElementById('dlk_outPris').textContent + ' (' + document.getElementById('dlk_prisUnit').textContent + ')' });\r\n    }\r\n    if (dlk_dimmerDone) {\r\n      rows.push("
+  ],
+  [
+   "<h2>downlights kalkulator</h2>",
+   "<h2>Downlights kalkulator</h2>"
+  ],
+  [
+   "Som tommelfingerregel trenger du ett sted mellom 100 og 300 lumen per kvadratmeter, og én spot gir ofte rundt 400 til 500 lumen. For et bad på 4 m² blir det typisk 3 til 4 spotter, og for en stue på 20 m² rundt 6 til 8.",
+   "Kalkulatoren regner ut lysbehovet fra romtypen (100–400 lux) og plasserer spottene med maks takhøyde ÷ 2 mellom hver. Med 2,4 m tak og spotter på 600 lm blir det 4 spotter på et bad på 2 × 2 m og 12 i en stue på 5 × 4 m."
+  ],
+  [
+   "<p>Her er en praktisk oversikt over hva som er normalt for de vanligste romtypene:</p>",
+   "<p>Under finner du råd for stue, soverom og bad. Tallene er regnet ut med kalkulatoren.</p>"
+  ],
+  [
+   "Downlights i stue riktig lux",
+   "Downlights i stue: riktig lux"
+  ],
+  [
+   "Downlights i bad IP krav og sikkerhetsoner",
+   "Downlights på bad: IP-krav og sikkerhetssoner"
+  ],
+  [
+   "Downlights i soverom dempet og jevnt lys",
+   "Downlights i soverom: dempet og jevnt lys"
+  ],
+  [
+   "Formel og beregning slik fungerer kalkulatoren",
+   "Formel og beregning: slik fungerer kalkulatoren"
+  ],
+  [
+   "Dimmer-kalkulator velg riktig kapasitet",
+   "Dimmer-kalkulator: velg riktig kapasitet"
+  ],
+  [
+   "Symmetrisk rutenett slik planlegger du plasseringen",
+   "Symmetrisk rutenett: slik planlegger du plasseringen"
+  ],
+  [
+   "Viktig LED-dimmere er ikke det samme som halogendimmere",
+   "Viktig: LED-dimmere er ikke det samme som halogendimmere"
+  ],
+  [
+   "Kalkulatoren bruker den samme lysberegningsmetoden som profesjonelle lysplanleggere og elektrikere benytter, basert på europeisk standard EN 12464-1 for innendørs belysning. Her er den fullstendige formelen forklart steg for steg.</p>",
+   "Kalkulatoren bruker lumenmetoden, en vanlig og forenklet metode for lysberegning: lysmengden spottene må gi regnes ut fra areal, ønsket lux og hvor stor del av lyset som når ned. Deretter plasseres spottene etter avstandsregelen. Her er formelen forklart steg for steg.</p>"
+  ],
+  [
+   "<p>Kalkulatoren bruker disse verdiene basert på takhøyde:</p>\n\n\n\n<p>Kalkulatoren bruker disse verdiene basert på takhøyde:</p>",
+   "<p>Kalkulatoren bruker disse verdiene basert på takhøyde:</p>"
+  ],
+  [
+   "<tr><td>Hjemmekontor</td><td>300–500 lux</td></tr></tbody></table></figure>",
+   "<tr><td>Gang / trappegang</td><td>100–150 lux</td></tr><tr><td>Hjemmekontor</td><td>300–500 lux</td></tr></tbody></table></figure>\n<p>Kalkulatoren bruker midtverdien for hver romtype, for eksempel 175 lux i stue og 400 lux på hjemmekontor. Verdiene er vanlige anbefalinger for boliger, ikke krav i regelverket.</p>"
+  ],
+  [
+   "Kalkulatoren kjører beregningen i fem steg:</p>",
+   "Kalkulatoren kjører beregningen i seks steg:</p>"
+  ],
+  [
+   "<p>Steg 3 – Antall downlights fra lux-formelen:<br>Antall = ⌈ Lumen (armatur) ÷ Lumen per downlight</p>",
+   "<p>Steg 3 – Antall downlights fra lumen-beregningen:<br>Antall (lux) = Lumen (armatur) ÷ Lumen per downlight, rundet opp</p>"
+  ],
+  [
+   "<p>Steg 4 – Rutenettsjekk for symmetrisk plassering:<br>Rader = round(Rombredde ÷ Avstand mellom spots)<br>Kolonner = round(Romlengde ÷ Avstand mellom spots)<br>Rutenett-antall = Rader × Kolonner</p>",
+   "<p>Steg 4 – Rutenett etter avstandsregelen:<br>Maks avstand = Takhøyde ÷ 2<br>Kolonner = Romlengde ÷ Maks avstand, rundet av<br>Rader = Rombredde ÷ Maks avstand, rundet av</p>"
+  ],
+  [
+   "<p>Steg 5 – Endelig antall:<br>Anbefalt antall = max(lux-formel-antall, rutenett-antall)</p>",
+   "<p>Steg 5 – Endelig antall:<br>Anbefalt antall = Kolonner × Rader<br>Gir rutenettet færre spotter enn steg 3, utvides det til det dekker lux-antallet.</p>\n<p>Steg 6 – Avstand:<br>Avstand mellom spots = Romlengde ÷ Kolonner og Rombredde ÷ Rader<br>Avstand fra vegg = Avstand mellom spots ÷ 2</p>"
+  ],
+  [
+   "<p>Er du midt i et oppussingsprosjekt og planlegger mer enn bare belysning? Mange som installerer downlights gjør det som en del av en større renovering ny terrasse, ny kledning eller innredning. Bruk vår <strong><a href=\"https://norskalkulator.com/terrassebordkalkulator/\" data-type=\"link\" data-id=\"https://norskalkulator.com/terrassebordkalkulator/\" target=\"_blank\" rel=\"noreferrer noopener\">terrassebordkalkulator for materialberegning</a></strong> for å finne ut nøyaktig hvor mange brett du trenger til terrassen din, uten å kjøpe for mye eller for lite.</p>",
+   ""
+  ],
+  [
+   "<p>Det høyeste av de to tallene vinner. Dette sikrer at rommet verken er for mørkt (lux-formelen setter gulvet) eller har ujevnt plasserte spots (rutenettet setter symmetrien).</p>",
+   "<p>Lux-beregningen sørger for at rommet får nok lys, og avstandsregelen for at lyset blir jevnt. Derfor kan kalkulatoren anbefale flere spotter enn lux-behovet alene tilsier, særlig i små rom og på soverom.</p>"
+  ],
+  [
+   "<p>Er du i gang med et større oppussingsprosjekt? Vår [kalkulator for terrassebord og kledning] kan hjelpe deg beregne materialbehovet til utendørs flater på samme prosjekt.</p>",
+   ""
+  ],
+  [
+   "<p>Planlegger du også nye gulv eller vegger som en del av renoveringen? Vår [kalkulator for kubikkmeter og materialvolum] hjelper deg å beregne materialbehovet for andre deler av prosjektet.</p>",
+   ""
+  ],
+  [
+   "<p>Planlegger du også trapp med innfelt belysning? Vår [trappekalkulator for stigning og antall trinn] hjelper deg med å dimensjonere trappen riktig før du legger lysplanen.</p>",
+   ""
+  ],
+  [
+   "<p>Innfelt belysning brukes ikke bare i tak; mange velger også spots langs trapper for både sikkerhet og estetikk. Før du legger lysplanen for trappen, er det lurt å ha de korrekte målene på plass. Vår trappekalkulator for stigning, inntrinn og antall trinn hjelper deg å dimensjonere trappen riktig slik at elektrikeren kan planlegge kabelføring og plassering av trappebelysning i samme arbeidsgang.</p>",
+   ""
+  ],
+  [
+   "<p>Den norske standardregelen blant elektrikere og lysplanleggere er enkel:</p>",
+   "<p>En vanlig tommelfingerregel er:</p>"
+  ],
+  [
+   "lyskjeglersom",
+   "lyskjegler som"
+  ],
+  [
+   "for eksempel 3×4 betyr 3 rader og 4 kolonner, totalt 12 downlights",
+   "for eksempel 4 × 3 betyr 4 kolonner og 3 rader, totalt 12 downlights"
+  ],
+  [
+   "viser resultatet som «rader × kolonner»",
+   "viser resultatet som «kolonner × rader»"
+  ],
+  [
+   "<li><a href=\"#avsnitt-slik-bruker-du-downlights-kalkulator\"",
+   "<li><a href=\"#avsnitt-hva-er-downlights\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Hva er downlights?</a></li><li><a href=\"#avsnitt-slik-bruker-du-downlights-kalkulator\""
+  ],
+  [
+   "<li><a href=\"#avsnitt-dimmer-kalkulator-velg-riktig-kapasitet\"",
+   "<li><a href=\"#avsnitt-ma-man-ha-kasse-til-led-downlights\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Må man ha kasse til LED downlights?</a></li><li><a href=\"#avsnitt-dimmer-kalkulator-velg-riktig-kapasitet\""
+  ],
+  [
+   "<li><a href=\"#avsnitt-vanlige-sporsmal-om-downlights-kalkulator\"",
+   "<li><a href=\"#avsnitt-metode-kilder-og-noyaktighet\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Metode, kilder og nøyaktighet</a></li><li><a href=\"#avsnitt-vanlige-sporsmal-om-downlights-kalkulator\""
   ]
  ]
 }
