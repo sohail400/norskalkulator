@@ -13,6 +13,7 @@ const NICE = 'https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-ass
 
 const tall = (v, d = 1) => (Math.round(v * 10 ** d) / 10 ** d).toLocaleString('nb-NO', { maximumFractionDigits: d }).replace(/[\s\u00a0\u202f]/g, ' ');
 const cm = (v) => `${tall(v)} cm`;
+const tom = (v) => `${tall(v / 2.54)} tommer`;
 const K = GRENSER.kvinne;
 const M = GRENSER.mann;
 
@@ -23,7 +24,7 @@ const hoyder = [155, 160, 165, 170, 175, 180, 185, 190];
 const page = {
   slug: 'midjemal-kalkulator',
   published: '2026-12-19T16:00:00+01:00',
-  updated: '2026-12-19T16:00:00+01:00', // change only when the content really changes: also used in the sitemap
+  updated: '2026-12-19T17:30:00+01:00', // change only when the content really changes: also used in the sitemap
   title: 'Midjemål kalkulator – hva er normalt midjemål?',
   description: `Sjekk midjemålet ditt: over ${K.hoy} cm for kvinner og ${M.hoy} cm for menn regnes som bukfedme. Se risikonivå, midje-høyde-ratio og hvordan du måler riktig.`,
   h1: 'Midjemål kalkulator',
@@ -34,7 +35,7 @@ const page = {
     file: 'midjemal', // data/calculators/midjemal.{html,css,ui.js}
     math: 'lib/midjemal.js',
     name: 'Midjemål kalkulator',
-    description: 'Vurderer midjemålet ditt mot grensene for økt risiko og bukfedme for kvinner og menn, og regner ut midje-høyde-ratio.',
+    description: 'Vurderer midjemålet ditt mot grensene for økt risiko og bukfedme for kvinner og menn, og regner ut midje-høyde-ratio. Mål i cm eller tommer.',
     category: 'HealthApplication',
   },
 
@@ -109,6 +110,7 @@ const page = {
     { q: 'Hvor måler man midjemålet?', a: 'Midt mellom nederste ribbein og toppen av hoftekammen, med målebåndet vannrett rundt magen. Det er omtrent i navlehøyde. Mål etter en vanlig utpust, uten å trekke inn magen.' },
     { q: 'Hva er bukfedme?', a: `Bukfedme betyr at du har mye fett rundt magen. Helsedirektoratet definerer bukfedme hos voksne som et midjemål over ${K.hoy} cm hos kvinner og over ${M.hoy} cm hos menn.` },
     { q: 'Hva er en god midje-høyde-ratio?', a: 'Under 0,5, altså at midjen er mindre enn halvparten av høyden. Etter NICE sine grenser betyr 0,5–0,59 økt risiko og 0,6 eller mer høy risiko.' },
+    { q: 'Hva er grensene for midjemål i tommer?', a: `1 tomme er 2,54 cm. For kvinner er grensene ${tom(K.okt)} (${K.okt} cm) og ${tom(K.hoy)} (${K.hoy} cm), for menn ${tom(M.okt)} (${M.okt} cm) og ${tom(M.hoy)} (${M.hoy} cm). I kalkulatoren kan du velge tommer i stedet for cm.` },
     { q: 'Er midjemål bedre enn BMI?', a: 'De måler ulike ting. BMI viser vekt i forhold til høyde, mens midjemålet viser hvor mye fett du har rundt magen. Helsedirektoratet anbefaler å bruke begge.' },
   ],
 

@@ -1,18 +1,23 @@
 <div class="nk-calc mm-calc">
   <div class="nk-calc-inputs">
     <h2>Beregn midjemål</h2>
-    <fieldset class="mm-kjonn">
+    <fieldset class="mm-kjonn mm-seg">
       <legend>Kjønn</legend>
       <label><input type="radio" name="mmKjonn" value="kvinne" checked> Kvinne</label>
       <label><input type="radio" name="mmKjonn" value="mann"> Mann</label>
     </fieldset>
+    <fieldset class="mm-kjonn mm-seg">
+      <legend>Enhet</legend>
+      <label><input type="radio" name="mmEnhet" value="cm" checked> cm</label>
+      <label><input type="radio" name="mmEnhet" value="in"> tommer</label>
+    </fieldset>
     <div class="mm-grid">
       <div class="input-group">
-        <label for="mmMidje">Midjemål, cm</label>
+        <label for="mmMidje" id="mmMidjeLbl">Midjemål, cm</label>
         <input type="number" id="mmMidje" min="0" max="250" step="0.5" inputmode="decimal" placeholder="f.eks. 85">
       </div>
       <div class="input-group">
-        <label for="mmHoyde">Høyde, cm (valgfritt)</label>
+        <label for="mmHoyde" id="mmHoydeLbl">Høyde, cm (valgfritt)</label>
         <input type="number" id="mmHoyde" min="0" max="250" step="1" inputmode="decimal" placeholder="f.eks. 170">
       </div>
     </div>
