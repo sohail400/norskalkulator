@@ -261,5 +261,45 @@
     "Last ned resultatet som PDF"
    ]
   }
+ },
+ "/bompenge-kalkulator/": {
+  "modified": "2026-12-19T11:05:00+01:00",
+  "faq": {
+   "at": "#rank-math-faq",
+   "qa": [
+    [
+     "Hvor mye sparer jeg med AutoPASS-brikke?",
+     "Typisk 10–20 % per passering, pluss fordelene med timesregel og månedstak."
+    ],
+    [
+     "Hva er timesregel?",
+     "Du betaler kun for én passering per bomring hvis du passerer flere ganger innen 60 minutter."
+    ],
+    [
+     "Hva er månedstak?",
+     "Et takk for antall betalte passeringer per måned (typisk 60–75). Resten er gratis."
+    ],
+    [
+     "Er elbil gratis i bomringen?",
+     "Nei, men elbiler får ofte 50–90 % rabatt sammenlignet med bensin- og dieselbiler."
+    ],
+    [
+     "Hvordan fungerer rushtidsavgift?",
+     "I byer som Oslo og Bergen koster passeringer mer i rushtiden, vanligvis kl. 06:30–09:00 og 15:00–17:00."
+    ],
+    [
+     "Hvordan regner jeg ut bompenger for en tur på bomvei?",
+     "Tell bomstasjonene på bomveien du skal kjøre, for eksempel med reiseplanleggeren på autopass.no, og legg inn antall passeringer og taksten i kalkulatoren. Har du AutoPASS-avtale, trekkes rabatten fra i beregningen."
+    ],
+    [
+     "Finnes det en bompengeapp?",
+     "Ja, de fleste bompengeselskap og AutoPASS tilbyr app eller «Min side» med oversikt over passeringer og fakturaer."
+    ],
+    [
+     "Hva skjer hvis jeg ikke betaler bompengeregningen?",
+     "Ubetalte regninger kan sendes til inkasso og skape problemer ved senere passeringer."
+    ]
+   ]
+  }
  }
 }
