@@ -43,10 +43,12 @@
     ["Passer størrelsen i alle merker?", "Ikke alltid. Størrelsene varierer mellom merker og modeller, så prøv gjerne BH-en før du kjøper."]
   ]},
   "/bilforsikring-kalkulator-uten-fodselsnummer/": { "qa": [
-    ["Kan jeg få pris på bilforsikring uten fødselsnummer?", "Ja, et prisestimat. Kalkulatoren bruker bilens verdi, biltype, dekning, bonus, alder, bosted og kjørelengde. Et bindende tilbud fra et forsikringsselskap krever at du identifiserer deg."],
-    ["Hva koster bilforsikring i snitt?", "Omtrent 10 800 kroner i året (ca. 900 kr i måneden) for en privateid personbil, ifølge Finans Norges premiestatistikk per 30.06.2026. Med høy bonus blir prisen ofte lavere, mens en ny bil med full dekning og ung sjåfør kan koste over 20 000 kr."],
+    ["Kan jeg få pris på bilforsikring uten fødselsnummer?", "Ja, et prisestimat. Kalkulatoren bruker bilens verdi, biltype, dekning, bonus, alder, bosted og kjørelengde, og du kan ta med trafikkforsikringsavgiften. Et bindende tilbud fra et forsikringsselskap krever at du identifiserer deg."],
+    ["Hva koster bilforsikring i snitt?", "Omtrent 10 800 kroner i året (ca. 900 kr i måneden) for en privateid personbil, ifølge Finans Norges premiestatistikk per 30.06.2026. I kalkulatoren koster en mellomstor bil til 300 000 kr med kasko og 60 % bonus 9 680 kr i året, eller 12 060 kr med trafikkforsikringsavgift. Med maks bonus blir prisen lavere, mens en ung sjåfør med lite bonus fort betaler over 20 000 kr."],
     ["Hva påvirker prisen mest?", "Sjåførens alder, bonus, bilens modell og verdi, dekningen du velger, kjørelengde, bosted og egenandel."],
-    ["Kan jeg bruke kalkulatoren med D-nummer?", "Ja. Kalkulatoren spør verken om fødselsnummer eller D-nummer, så du får et prisestimat uansett. Skal du kjøpe forsikringen, må selskapet identifisere deg. Spør derfor selskapet om de godtar D-nummer før du bestiller."]
+    ["Kan jeg bruke kalkulatoren med D-nummer?", "Ja. Kalkulatoren spør verken om fødselsnummer eller D-nummer, så du får et prisestimat uansett. Skal du kjøpe forsikringen, må selskapet identifisere deg. Spør derfor selskapet om de godtar D-nummer før du bestiller."],
+    ["Er trafikkforsikringsavgiften med i prisen?", "Ja, hvis du lar avkrysningen stå på. Avgiften går til staten og er 6,52 kr per dag for bensin- og dieselbil (ca. 2 380 kr i året) og 9,16 kr per dag for elbil (ca. 3 340 kr i året), for avtaler fra 1. mars 2026. Bonusen gir ikke rabatt på avgiften."],
+    ["Hvordan sammenligner jeg to tilbud på bilforsikring?", "Legg inn årspris og egenandel for begge tilbudene under «Sammenlign to tilbud». Kalkulatoren regner årspris × antall år + antall skader × egenandel, viser hvilket tilbud som er billigst og ved hvor mange skader de koster det samme."]
   ]},
   "/bmi-kalkulator-barn/": { "qa": [
     ["Hvordan regnes BMI for barn ut?", "På samme måte som for voksne: vekt i kilo delt på høyden i meter i andre potens. Tallet tolkes deretter etter barnets alder og kjønn."],
