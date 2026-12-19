@@ -241,7 +241,7 @@ export const descriptions = {
   '/barnebidrag-kalkulator/': 'Barnebidrag Kalkulator basert på NAVs satser (juli 2025). Legg inn inntekt, barnets alder og samvær, og få resultatet i kroner.',
   '/batforsikring-kalkulator/': 'Bruk vår gratis båtforsikring kalkulator og få et raskt prisestimat. Se hva båtforsikring koster og hva den dekker.',
   '/belaningsgrad-kalkulator/': 'Bruk min belåningsgrad kalkulator til å regne ut belåningsgrad på sekunder. Se hva som er en god og maks belåningsgrad i Norge.',
-  '/bilforsikring-kalkulator-uten-fodselsnummer/': 'Forsikringskalkulator for bil: beregn pris på bilforsikring per år og måned ut fra bil, alder, bosted og bonus – uten fødselsnummer eller BankID.',
+  '/bilforsikring-kalkulator-uten-fodselsnummer/': 'Forsikringskalkulator for bil: beregn pris på bilforsikring uten fødselsnummer eller BankID, og sammenlign to tilbud med ulik egenandel.',
   '/bilkostnad-kalkulator/': 'Bruk vår bilkostnad kalkulator og se hva bilen faktisk koster deg per måned, år og kilometer: verditap, drivstoff, forsikring og mer.',
   '/bilverdi-kalkulator/': 'Beregn din bils markedsverdi gratis. Bilverdi kalkulatoren tar hensyn til alder, kilometer, tilstand og drivstofftype.',
   '/bitcoin-kalkulator-nok/': 'Bruk bitcoin kalkulator NOK til å finne 1 bitcoin i NOK akkurat nå og regne ut bitcoin profit i Norge. Gratis, ingen registrering.',
