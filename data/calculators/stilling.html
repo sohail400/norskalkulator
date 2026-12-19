@@ -1,0 +1,100 @@
+<div class="nk-calc sp-calc">
+  <div class="nk-calc-inputs">
+    <h2>Beregn stillingsprosent</h2>
+    <fieldset class="sp-seg">
+      <legend>Hva slags stilling?</legend>
+      <label><input type="radio" name="spModus" value="vanlig" checked> Vanlig stilling</label>
+      <label><input type="radio" name="spModus" value="laerer"> Lærer</label>
+    </fieldset>
+
+    <div id="spVanlig">
+      <fieldset class="sp-seg">
+        <legend>Hva vet du?</legend>
+        <label><input type="radio" name="spKjent" value="timer" checked> Timer per uke</label>
+        <label><input type="radio" name="spKjent" value="prosent"> Stillingsprosent</label>
+      </fieldset>
+      <div class="sp-grid">
+        <div class="input-group">
+          <label for="spVerdi" id="spVerdiLbl">Dine timer per uke</label>
+          <input type="number" id="spVerdi" min="0" step="0.5" inputmode="decimal" placeholder="f.eks. 22,5">
+        </div>
+        <div class="input-group">
+          <label for="spFull">Full stilling per uke</label>
+          <select id="spFull"><option value="37.5">37,5 timer (vanlig full stilling)</option><option value="40">40 timer (lovens maksimum)</option><option value="38">38 timer (skift og turnus)</option><option value="36">36 timer (helkontinuerlig skift)</option><option value="annet">Annet antall timer</option></select>
+        </div>
+      </div>
+      <div class="input-group" id="spAnnetW" hidden>
+        <label for="spAnnet">Timer i full stilling per uke</label>
+        <input type="number" id="spAnnet" min="1" max="60" step="0.1" inputmode="decimal" placeholder="f.eks. 35,5">
+      </div>
+      <div class="input-group">
+        <label for="spLonn">Årslønn i 100 % stilling, kr (valgfritt)</label>
+        <input type="number" id="spLonn" min="0" step="1000" inputmode="numeric" placeholder="f.eks. 600000">
+      </div>
+    </div>
+
+    <div id="spLaerer" hidden>
+      <fieldset class="sp-seg">
+        <legend>Hvordan teller du timene?</legend>
+        <label><input type="radio" name="spEnhet" value="uke45" checked> 45 min per uke</label>
+        <label><input type="radio" name="spEnhet" value="aar60"> Årsrammetimer</label>
+      </fieldset>
+      <div id="spRader">
+      <div class="sp-rad" data-rad>
+        <div class="input-group sp-fag">
+          <label for="spFag1">Fag og trinn</label>
+          <select id="spFag1" data-fag><optgroup label="Grunnskole"><option value="barn" selected>Barnetrinnet, alle fag (741/988)</option><option value="us-norsk">Ungdomstrinnet: norsk (og samisk/tegnspråk førstespråk, fordypning) (606/808)</option><option value="us-engelsk">Ungdomstrinnet: engelsk, engelsk fordypning, mat og helse (635/847)</option><option value="us-ovrige">Ungdomstrinnet: øvrige fag og valgfag (664/885)</option><option value="us-kh">Ungdomstrinnet: kunst og håndverk, kroppsøving (711/948)</option></optgroup><optgroup label="Videregående"><option value="vgs-642">Felles programfag Vg1: restaurant og mat, bygg, håndverk/design, frisør, naturbruk (642/856)</option><option value="vgs-635">Kroppsøving, felles programfag Vg2–Vg3 på flere yrkesfag (bl.a. TIP, bygg) (635/847)</option><option value="vgs-607">Felles programfag helse og oppvekst, elektro Vg1, naturbruk Vg3 (607,5/810)</option><option value="vgs-583">Felles programfag elektro Vg2–Vg3, salg/service/reiseliv Vg1, IM Vg1, MDD Vg1 (583,5/778)</option><option value="vgs-569">Religion og etikk Vg3 (569/759)</option><option value="vgs-554">Samfunnsfag, naturfag, historie, geografi, fremmedspråk Vg1 (554/739)</option><option value="vgs-525">Norsk yrkesfag Vg1–Vg2, engelsk og matematikk Vg1, mange valgfrie programfag (525/700)</option><option value="vgs-496">Norsk Vg1 studieforberedende, matematikk og realfag Vg2–Vg3, fremmedspråk Vg2–Vg3 (496/661)</option><option value="vgs-466">Norsk Vg2–Vg3 studieforberedende, norsk påbygg, samisk Vg2–Vg3 (466,5/622)</option></optgroup></select>
+        </div>
+        <div class="input-group sp-ant">
+          <label for="spAnt1" data-antlbl>Timer per uke</label>
+          <input type="number" id="spAnt1" data-ant min="0" step="0.5" inputmode="decimal" placeholder="0">
+        </div>
+        <button type="button" class="sp-fjern" data-fjern aria-label="Fjern faget">×</button>
+      </div>
+      <div class="sp-rad" data-rad>
+        <div class="input-group sp-fag">
+          <label for="spFag2">Fag og trinn</label>
+          <select id="spFag2" data-fag><optgroup label="Grunnskole"><option value="barn">Barnetrinnet, alle fag (741/988)</option><option value="us-norsk">Ungdomstrinnet: norsk (og samisk/tegnspråk førstespråk, fordypning) (606/808)</option><option value="us-engelsk">Ungdomstrinnet: engelsk, engelsk fordypning, mat og helse (635/847)</option><option value="us-ovrige" selected>Ungdomstrinnet: øvrige fag og valgfag (664/885)</option><option value="us-kh">Ungdomstrinnet: kunst og håndverk, kroppsøving (711/948)</option></optgroup><optgroup label="Videregående"><option value="vgs-642">Felles programfag Vg1: restaurant og mat, bygg, håndverk/design, frisør, naturbruk (642/856)</option><option value="vgs-635">Kroppsøving, felles programfag Vg2–Vg3 på flere yrkesfag (bl.a. TIP, bygg) (635/847)</option><option value="vgs-607">Felles programfag helse og oppvekst, elektro Vg1, naturbruk Vg3 (607,5/810)</option><option value="vgs-583">Felles programfag elektro Vg2–Vg3, salg/service/reiseliv Vg1, IM Vg1, MDD Vg1 (583,5/778)</option><option value="vgs-569">Religion og etikk Vg3 (569/759)</option><option value="vgs-554">Samfunnsfag, naturfag, historie, geografi, fremmedspråk Vg1 (554/739)</option><option value="vgs-525">Norsk yrkesfag Vg1–Vg2, engelsk og matematikk Vg1, mange valgfrie programfag (525/700)</option><option value="vgs-496">Norsk Vg1 studieforberedende, matematikk og realfag Vg2–Vg3, fremmedspråk Vg2–Vg3 (496/661)</option><option value="vgs-466">Norsk Vg2–Vg3 studieforberedende, norsk påbygg, samisk Vg2–Vg3 (466,5/622)</option></optgroup></select>
+        </div>
+        <div class="input-group sp-ant">
+          <label for="spAnt2" data-antlbl>Timer per uke</label>
+          <input type="number" id="spAnt2" data-ant min="0" step="0.5" inputmode="decimal" placeholder="0">
+        </div>
+        <button type="button" class="sp-fjern" data-fjern aria-label="Fjern faget">×</button>
+      </div>
+      </div>
+      <button type="button" id="spLeggTil" class="sp-legg">+ Legg til fag</button>
+      <span class="sp-help" id="spLHelp">Skriv inn undervisningstimer à 45 minutter per uke for hvert fag. Årsrammene er fra SFS 2213 (60/45 min).</span>
+      <details class="sp-more">
+        <summary>Antall undervisningsuker</summary>
+        <div class="input-group">
+          <label for="spUker">Undervisningsuker i skoleåret</label>
+          <input type="number" id="spUker" min="30" max="45" step="1" inputmode="numeric" value="38">
+        </div>
+        <span class="sp-help">Opplæringslova § 14-1: minst 38 skoleuker. Brukes bare når du teller timer per uke.</span>
+      </details>
+    </div>
+
+    <div class="sp-buttons">
+      <button type="button" id="spBeregn" class="sp-primary">Beregn</button>
+      <button type="button" id="spNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="spResult">
+    <div class="nk-result-label" id="spMainLabel">Stillingsprosent</div>
+    <div class="nk-result-number" id="spMain">–</div>
+    <p class="sp-sub" id="spSub">Legg inn timene dine for å se stillingsprosenten.</p>
+    <div class="sp-bar" aria-hidden="true"><span id="spBar"></span></div>
+    <table>
+      <tbody id="spTab"><tr><th scope="row">Timer per uke</th><td>–</td></tr><tr><th scope="row">Full stilling</th><td>–</td></tr><tr><th scope="row">Timer per dag (5 dager)</th><td>–</td></tr><tr><th scope="row">Timer per måned (snitt)</th><td>–</td></tr><tr><th scope="row">Timer per år (52 uker)</th><td>–</td></tr></tbody>
+    </table>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Lærer: årsrammer fra <a href="https://www.ks.no/contentassets/d0fdf9abf38c41dbbcf473efad6f4516/sfs-2213-protokoll-avtaletekst-og-vedlegg-1.pdf" target="_blank" rel="noopener">SFS 2213</a> (2026–2027). Sist kontrollert 19.12.2026. Resultatet er veiledende: arbeidsavtalen din og tariffavtalen gjelder.</p>
+  </div>
+</div>

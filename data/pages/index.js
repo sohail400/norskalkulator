@@ -10,8 +10,9 @@ import metodikk from './metodikk.js'; // info page without a calculator (owner 2
 import spredeareal from './spredeareal-kalkulator.js'; // owner's request 2026-12-19
 import yrkesskade from './yrkesskade-erstatning-kalkulator.js'; // owner's request 2026-12-19
 import midjemal from './midjemal-kalkulator.js'; // owner's request 2026-12-19
+import stillingsprosent from './stillingsprosent-kalkulator.js'; // owner's request 2026-12-19
 
-export const newPages = { [hvilkenUke.slug]: hvilkenUke, [gangetabell.slug]: gangetabell, [helligdager.slug]: helligdager, [metodikk.slug]: metodikk, [spredeareal.slug]: spredeareal, [yrkesskade.slug]: yrkesskade, [midjemal.slug]: midjemal };
+export const newPages = { [hvilkenUke.slug]: hvilkenUke, [gangetabell.slug]: gangetabell, [helligdager.slug]: helligdager, [metodikk.slug]: metodikk, [spredeareal.slug]: spredeareal, [yrkesskade.slug]: yrkesskade, [midjemal.slug]: midjemal, [stillingsprosent.slug]: stillingsprosent };
 
 export const dataPages = { [tabelltrekk.slug]: tabelltrekk, [trappekalkulator.slug]: trappekalkulator, ...newPages };
 
