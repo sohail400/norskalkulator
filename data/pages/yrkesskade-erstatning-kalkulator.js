@@ -126,6 +126,9 @@ const page = {
     { name: 'Nav: Grunnbeløpet i folketrygden', url: NAV_G },
   ],
 
+  next: ['ufoeretrygd-kalkulator', 'aap-kalkulator', 'grunnbelop-kalkulator'], // "Neste steg" under the result (owner 2026-12-19)
+  more: ['sykepenger-kalkulator', 'foreldrepenger-kalkulator', 'permittering-lonn-kalkulator', 'forsinkelsesrente-kalkulator', 'reiseforsikring-kalkulator', 'batforsikring-kalkulator'], // "Flere i <kategori>" under the FAQ, same category
+
   related: [
     { name: 'Uføretrygd kalkulator', text: 'Anslå uføretrygd fra Nav ut fra tidligere inntekt.', url: `${site}/ufoeretrygd-kalkulator/` },
     { name: 'AAP kalkulator', text: 'Regn ut arbeidsavklaringspenger.', url: `${site}/aap-kalkulator/` },

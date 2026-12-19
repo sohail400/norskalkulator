@@ -110,6 +110,9 @@ const page = {
     { name: 'Lovdata: § 20 Begrensninger for tilførsel av fosfor på jordbruksareal', url: LOV20 },
   ],
 
+  next: ['areal-kalkulator', 'volum-kalkulator', 'kubikk-til-tonn-kalkulator'], // "Neste steg" under the result (owner 2026-12-19)
+  more: ['prosentkalkulator-enkel-prosentregning-pa-nett', 'skalakalkulator', 'trekantkalkulator', 'lengde-kalkulator', 'kalkulator-for-diagonalen-til-et-rektangel', 'gjennomsnittlig-kalkulator'], // "Flere i <kategori>" under the FAQ, same category
+
   related: [
     { name: 'Areal kalkulator', text: 'Regn ut areal i kvadratmeter og dekar.', url: `${site}/areal-kalkulator/` },
     { name: 'Kubikk til tonn kalkulator', text: 'Regn om kubikk til tonn for jord, grus og andre materialer.', url: `${site}/kubikk-til-tonn-kalkulator/` },

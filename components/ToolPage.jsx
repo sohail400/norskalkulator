@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
 import ToolLayout, { PageHeader } from './layouts/ToolLayout';
-import { getTool } from '@/lib/tools';
+import { getTool, categoryPath } from '@/lib/tools';
+import { ToolList } from './Cards';
 
 const ORIGIN = 'https://norskalkulator.com';
 const read = (f) => fs.readFileSync(path.join(process.cwd(), f), 'utf8');
@@ -92,14 +93,16 @@ export default function ToolPage({ page, entry }) {
         <style dangerouslySetInnerHTML={{ __html: read('data/calculators/tool-page.css') + read(`data/calculators/${file}.css`) }} />
         <Html className="nk-tool" html={read(`data/calculators/${file}.html`)} />
         <script dangerouslySetInnerHTML={{ __html: calculatorScript(page.calculator) }} />
+        {page.next ? <div className="tw:mt-6"><ToolList id="nk-next-title" title="Neste steg" tools={page.next.map(getTool)} /></div> : null}
       </> : <style dangerouslySetInnerHTML={{ __html: read('data/calculators/tool-page.css') }} />}
       toc={headings.map((h) => ({ id: anchor(h), text: h }))}
-      related={page.related.length ? page.related.map((r) => ({ ...getTool(new URL(r.url).pathname.split('/')[1]), title: r.name, description: r.text })) : undefined}
+      related={page.more ? undefined : page.related.length ? page.related.map((r) => ({ ...getTool(new URL(r.url).pathname.split('/')[1]), title: r.name, description: r.text })) : undefined}
     >
       <div className="entry-content nk-prose" itemProp="text">
         {page.sections.map((s) => <Section key={s.h2} s={s} />)}
         <h2 id={anchor(page.faqTitle)}>{page.faqTitle}</h2>
         {page.faqs.map((f) => <div key={f.q} className="nk-faq"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+        {page.more ? <div className="tw:my-8"><ToolList id="nk-more-title" title={`Flere i ${page.category.name}`} all={{ href: categoryPath(slug), label: `Se alle i ${page.category.name}` }} tools={page.more.map(getTool)} /></div> : null}
         <h2 id={anchor('Kilder')}>Kilder</h2>
         <ul className="nk-sources">{page.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}</ul>
         <Html html={$.html('.saboxplugin-wrap')} />

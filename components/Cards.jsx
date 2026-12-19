@@ -38,6 +38,32 @@ export function ToolCard({ tool, text, short, as: Tag = 'span' }) {
   );
 }
 
+/** A white card with a list of tools (icon, title, line, chevron): "Neste steg" under a result, "Flere i …" under the FAQ. */
+export function ToolList({ title, tools, all, id }) {
+  return (
+    <section className={`nk-ui nk-tool-list ${card} tw:p-5 tw:md:p-6`} aria-labelledby={id}>
+      <div className="tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-3 tw:mb-2">
+        <h2 id={id} className="tw:m-0 tw:text-[20px] tw:md:text-[22px] tw:font-extrabold tw:tracking-tight tw:text-ink">{title}</h2>
+        {all ? <a href={all.href} className="tw:inline-flex tw:items-center tw:gap-2 tw:min-h-[44px] tw:px-4 tw:rounded-xl tw:border tw:border-line tw:text-[15px] tw:font-semibold tw:text-ink tw:no-underline tw:hover:border-ink">{all.label}<Icon name="arrow" className="tw:w-[16px] tw:h-[16px]" /></a> : null}
+      </div>
+      <ul className="tw:m-0 tw:p-0 tw:list-none">
+        {tools.map((t, i) => (
+          <li key={t.slug} className={`tw:m-0 ${i ? 'tw:border-t tw:border-line' : ''}`}>
+            <a href={toolPath(t.slug)} className="tw:flex tw:items-center tw:gap-3 tw:py-4 tw:no-underline tw:text-ink tw:hover:text-ink">
+              <Icon name={iconOf(t)} className="tw:shrink-0 tw:text-ink" />
+              <span className="tw:flex-1 tw:min-w-0">
+                <span className="tw:block tw:text-[16px] tw:leading-snug tw:font-semibold tw:text-ink">{t.title}</span>
+                {t.description ? <span className="tw:block tw:mt-[2px] tw:text-[14px] tw:leading-snug tw:text-muted">{t.description}</span> : null}
+              </span>
+              <Icon name="chevron" className="tw:shrink-0 tw:-rotate-90 tw:w-[18px] tw:h-[18px] tw:text-muted" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function RelatedTools({ item, items }) {
   return (
     <section className="nk-ui nk-related-tools tw:mt-14" aria-labelledby="nk-related-title">
