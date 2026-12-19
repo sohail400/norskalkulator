@@ -1,0 +1,48 @@
+<div class="nk-calc mm-calc">
+  <div class="nk-calc-inputs">
+    <h2>Beregn midjemål</h2>
+    <fieldset class="mm-kjonn">
+      <legend>Kjønn</legend>
+      <label><input type="radio" name="mmKjonn" value="kvinne" checked> Kvinne</label>
+      <label><input type="radio" name="mmKjonn" value="mann"> Mann</label>
+    </fieldset>
+    <div class="mm-grid">
+      <div class="input-group">
+        <label for="mmMidje">Midjemål, cm</label>
+        <input type="number" id="mmMidje" min="0" max="250" step="0.5" inputmode="decimal" placeholder="f.eks. 85">
+      </div>
+      <div class="input-group">
+        <label for="mmHoyde">Høyde, cm (valgfritt)</label>
+        <input type="number" id="mmHoyde" min="0" max="250" step="1" inputmode="decimal" placeholder="f.eks. 170">
+      </div>
+    </div>
+    <span class="mm-help">Mål midt mellom nederste ribbein og toppen av hoftekammen, etter en vanlig utpust.</span>
+    <div class="mm-buttons">
+      <button type="button" id="mmBeregn" class="mm-primary">Beregn</button>
+      <button type="button" id="mmNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="mmResult">
+    <div class="nk-result-label">Ditt midjemål</div>
+    <div class="nk-result-number" id="mmMain">–</div>
+    <p class="mm-sub" id="mmSub">Legg inn midjemålet ditt for å se hva det betyr.</p>
+    <div class="mm-verdict" id="mmVerdict" role="status"></div>
+    <div class="mm-scale" id="mmScale" aria-hidden="true"><span class="mm-s1"></span><span class="mm-s2"></span><span class="mm-s3"></span><i id="mmMark"></i></div>
+    <table>
+      <tbody>
+        <tr><th scope="row">Grense for økt risiko</th><td id="mmOkt">–</td></tr>
+        <tr><th scope="row">Grense for bukfedme</th><td id="mmHoy">–</td></tr>
+        <tr><th scope="row">Midje-høyde-ratio</th><td id="mmRatio">–</td></tr>
+        <tr><th scope="row">Halvparten av høyden din</th><td id="mmHalv">–</td></tr>
+      </tbody>
+    </table>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Grenser fra <a href="https://www.helsedirektoratet.no/forebygging-diagnose-og-behandling/diagnose-og-behandling/overvekt-og-fedme/kmi-kalkulator" target="_blank" rel="noopener">Helsedirektoratet</a>, NHI og NICE. Sist kontrollert 19.12.2026. Gjelder voksne, ikke gravide. Resultatet er veiledende og erstatter ikke en vurdering hos lege.</p>
+  </div>
+</div>
