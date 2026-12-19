@@ -1,0 +1,75 @@
+<div class="nk-calc bt-calc">
+  <div class="nk-calc-inputs">
+    <h2>Hvor mye betong trenger du?</h2>
+    <fieldset class="bt-seg">
+      <legend>Hva skal du støpe?</legend>
+      <label><input type="radio" name="btForm" value="plate" checked> Plate eller gulv</label>
+      <label><input type="radio" name="btForm" value="fundament"> Stripefundament</label>
+      <label><input type="radio" name="btForm" value="rund"> Rund søyle</label>
+      <label><input type="radio" name="btForm" value="firkant"> Punktfundament</label>
+    </fieldset>
+    <div class="bt-grid">
+      <div class="input-group" id="btAFelt">
+        <label for="btA" id="btALabel">Lengde (m)</label>
+        <input type="text" id="btA" inputmode="decimal" autocomplete="off" value="4">
+      </div>
+      <div class="input-group" id="btBFelt">
+        <label for="btB" id="btBLabel">Bredde (m)</label>
+        <input type="text" id="btB" inputmode="decimal" autocomplete="off" value="3">
+      </div>
+      <div class="input-group">
+        <label for="btC" id="btCLabel">Tykkelse (cm)</label>
+        <input type="text" id="btC" inputmode="decimal" autocomplete="off" value="10">
+      </div>
+      <div class="input-group">
+        <label for="btAntall">Antall</label>
+        <input type="number" id="btAntall" inputmode="numeric" min="1" max="999" step="1" value="1">
+      </div>
+    </div>
+    <p class="bt-help" id="btHelp">&nbsp;</p>
+    <details class="bt-mer" id="btMer">
+      <summary>Svinn, sekk og pris</summary>
+      <div class="input-group">
+        <label for="btSvinn">Ekstra for svinn (%)</label>
+        <input type="number" id="btSvinn" inputmode="decimal" min="0" max="50" step="1" value="5">
+      </div>
+      <div class="input-group">
+        <label for="btLiter">Liter ferdig betong per 25 kg sekk</label>
+        <input type="text" id="btLiter" inputmode="decimal" autocomplete="off" value="12,5">
+      </div>
+      <p class="bt-help">Står på sekken eller i produktdatabladet. Vanlig tørrbetong B20 gir ca. 12,5–13 liter per sekk.</p>
+      <div class="input-group">
+        <label for="btPris">Pris per sekk (kr, valgfritt)</label>
+        <input type="text" id="btPris" inputmode="decimal" autocomplete="off" placeholder="0">
+      </div>
+    </details>
+    <div class="bt-buttons">
+      <button type="button" id="btBeregn" class="bt-primary">Beregn</button>
+      <button type="button" id="btNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="btResult">
+    <div class="nk-result-label">Du trenger</div>
+    <div class="nk-result-number" id="btMain">–</div>
+    <p class="bt-sub" id="btSub">&nbsp;</p>
+    <table>
+      <tbody>
+        <tr><th scope="row">Betong</th><td id="btM3">–</td></tr>
+        <tr><th scope="row">Uten svinn</th><td id="btNetto">–</td></tr>
+        <tr><th scope="row">Sekker à 25 kg</th><td id="btSekker">–</td></tr>
+        <tr><th scope="row">Vekt tørrbetong</th><td id="btKg">–</td></tr>
+        <tr><th scope="row">Storsekker à 1&nbsp;000&nbsp;kg</th><td id="btStor">–</td></tr>
+        <tr><th scope="row">Vann til blanding</th><td id="btVann">–</td></tr>
+        <tr><th scope="row">Pris for sekkene</th><td id="btKost">–</td></tr>
+      </tbody>
+    </table>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Antall sekker er rundet opp. Vannmengden er et anslag ut fra produktdatablad; følg alltid anvisningen på sekken.</p>
+  </div>
+</div>
