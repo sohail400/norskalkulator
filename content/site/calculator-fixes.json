@@ -821,5 +821,63 @@
    "for å telle bomstasjonene på ruten.",
    "for å telle bomstasjonene på bomveien du skal kjøre."
   ]
+ ],
+ "/odin-fond-kalkulator/": [
+  [
+   "#1a3d6d",
+   "#141414"
+  ],
+  [
+   "#2563eb",
+   "#6b6a65"
+  ],
+  [
+   "#4a90d9",
+   "#a8a7a1"
+  ],
+  [
+   "#7fa8e0",
+   "#a8a7a1"
+  ],
+  [
+   "#c3d7ef",
+   "#d6d5cf"
+  ],
+  [
+   "#94a3b8",
+   "#8e8d88"
+  ],
+  [
+   "#e1eaf5",
+   "#ecebe6"
+  ],
+  [
+   "rgba(37,99,235,0.12)",
+   "rgba(20,20,20,0.12)"
+  ],
+  [
+   "[26, 61, 109]",
+   "[20, 20, 20]"
+  ],
+  [
+   "[244, 248, 253]",
+   "[245, 244, 240]"
+  ],
+  [
+   "[22, 35, 59]",
+   "[20, 20, 20]"
+  ],
+  [
+   " Gjør at tallet stemmer med det kalkulatoren faktisk bruker, og oppdater det når reglene endres.</p>",
+   "</p>"
+  ],
+  [
+   "<li><a href=\"#avsnitt-skatt-pa-fond-i-norge\"",
+   "<li><a href=\"#avsnitt-avkastning-pa-fond-slik-regnes-den\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Avkastning på fond: slik regnes den</a></li><li><a href=\"#avsnitt-hva-betyr-gebyret-for-avkastningen\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Hva betyr gebyret for avkastningen?</a></li><li><a href=\"#avsnitt-skatt-pa-fond-i-norge\""
+  ],
+  [
+   "<li><a href=\"#avsnitt-inflasjonsjustert-verdi\"",
+   "<li><a href=\"#avsnitt-aksjesparekonto-eller-vanlig-fondskonto\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Aksjesparekonto eller vanlig fondskonto</a></li><li><a href=\"#avsnitt-inflasjonsjustert-verdi\""
+  ]
  ]
 }

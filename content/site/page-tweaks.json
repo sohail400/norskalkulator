@@ -301,5 +301,69 @@
     ]
    ]
   }
+ },
+ "/odin-fond-kalkulator/": {
+  "modified": "2026-12-19T12:40:00+01:00",
+  "before": [
+   [
+    "#avsnitt-skatt-pa-fond-i-norge",
+    "<h2 id=\"avsnitt-avkastning-pa-fond-slik-regnes-den\" class=\"wp-block-heading\">Avkastning på fond: slik regnes den</h2>\n<p>Avkastning på fond er hvor mye verdien vokser i året, i prosent. Kalkulatoren regner med samme avkastning hvert år og rentes rente hver måned. Det årlige gebyret trekkes fra avkastningen først:</p>\n<p><strong>Månedlig avkastning = (1 + årlig avkastning − gebyr)<sup>1/12</sup> − 1</strong></p>\n<p>Startbeløpet vokser med denne avkastningen hver måned, og hvert månedlige sparebeløp vokser fra den måneden det settes inn. Til slutt trekkes skatten fra gevinsten, som om du solgte alt.</p>\n<p>Eksempel: Sparer du 1 000 kr i måneden i 20 år med 7 % årlig avkastning og 0,2 % gebyr, har du satt inn 240 000 kr. Før skatt er fondet da verdt 496 158 kr. Med 1,0 % gebyr blir det 453 439 kr. Avkastningen på 7 % er et eksempel, ikke en prognose: fondskurser svinger, og avkastningen kan bli både høyere og lavere.</p>\n<h2 id=\"avsnitt-hva-betyr-gebyret-for-avkastningen\" class=\"wp-block-heading\">Hva betyr gebyret for avkastningen?</h2>\n<p>Forvaltningshonoraret trekkes fra fondet hvert år, også når kursene faller. Over mange år blir forskjellen stor, fordi gebyret også tar av rentes rente. Indeksfond har normalt lavere gebyr enn aktivt forvaltede fond. Tabellen viser 1 000 kr i måneden med 7 % årlig avkastning før gebyr, før skatt.</p>\n<figure class=\"wp-block-table\"><table><thead><tr><th>Årlig gebyr</th><th>Verdi etter 10 år</th><th>Verdi etter 20 år</th><th>Gebyrkostnad etter 20 år</th></tr></thead><tbody><tr><td>0,2 %</td><td>169 297 kr</td><td>496 158 kr</td><td>11 378 kr</td></tr><tr><td>0,5 %</td><td>166 702 kr</td><td>479 626 kr</td><td>27 910 kr</td></tr><tr><td>1,0 %</td><td>162 473 kr</td><td>453 439 kr</td><td>54 098 kr</td></tr><tr><td>1,5 %</td><td>158 361 kr</td><td>428 866 kr</td><td>78 671 kr</td></tr><tr><td>2,0 %</td><td>154 363 kr</td><td>405 804 kr</td><td>101 732 kr</td></tr></tbody></table><figcaption>Gebyrkostnad = verdien uten gebyr (507 536 kr etter 20 år) minus verdien med gebyr. Innskudd 240 000 kr.</figcaption></figure>\n<p>Vil du se hvordan sparing vokser uten fond og skatt, kan du bruke <a href=\"/renters-rente-kalkulator/\">renters rente-kalkulatoren</a> eller <a href=\"/sparekalkulator/\">sparekalkulatoren</a>.</p>\n"
+   ],
+   [
+    "#avsnitt-inflasjonsjustert-verdi",
+    "<h2 id=\"avsnitt-aksjesparekonto-eller-vanlig-fondskonto\" class=\"wp-block-heading\">Aksjesparekonto eller vanlig fondskonto</h2>\n<p>På en aksjesparekonto (ASK) kan du kjøpe og selge aksjefond uten å betale skatt underveis. Du kan ta ut det du har satt inn uten skatt, og betaler skatt først når du tar ut mer enn innskuddet. Skattesatsen er den samme som på en vanlig fondskonto, 37,84 % i 2026, men utsatt skatt gjør at mer av pengene står og vokser.</p>\n<p>Rentefond kan ikke ligge i ASK. Gevinst på rentefond skattlegges med 22 %, uten oppjustering og skjerming. Vil du regne på skatten ved salg av fond og aksjer, kan du bruke <a href=\"/aksje-skatt-kalkulator/\">aksjeskattkalkulatoren</a>.</p>\n"
+   ]
+  ],
+  "faq": {
+   "at": "#rank-math-faq",
+   "qa": [
+    [
+     "Hvordan regner jeg ut avkastning på fond?",
+     "Trekk det årlige gebyret fra forventet avkastning, og regn rentes rente hver måned på startbeløpet og sparebeløpene. Kalkulatoren gjør dette for deg og trekker også fra skatt på gevinsten ved salg."
+    ],
+    [
+     "Hvordan beregner kalkulatoren avkastningen?",
+     "Kalkulatoren regner rentes rente hver måned på startbeløpet og den månedlige sparingen, basert på forventet årlig avkastning du oppgir. Skatten trekkes fra gevinsten til slutt."
+    ],
+    [
+     "Hvor mye betyr gebyret på fond?",
+     "Mye over tid. Sparer du 1 000 kr i måneden i 20 år med 7 % avkastning, gir 1,0 % gebyr 453 439 kr før skatt, mens 0,2 % gebyr gir 496 158 kr. Forskjellen er 42 719 kr."
+    ],
+    [
+     "Hvilken skattesats bør jeg bruke?",
+     "For aksjefond er den effektive satsen på gevinst og utbytte utover skjermingsfradraget 37,84 % i 2026 (22 % × 1,72). Det gjelder både utenfor og i aksjesparekonto (ASK), men i ASK utsettes skatten til du tar ut pengene. For rentefond er satsen 22 %. Velg fondstype i kalkulatoren, så brukes riktig sats."
+    ],
+    [
+     "Er resultatet en garanti?",
+     "Nei. Kalkulatoren viser et estimat basert på jevn årlig avkastning. I virkeligheten svinger fondskursene, og avkastningen kan være negativ. Kurtasje og eventuelle tegningsgebyrer kommer i tillegg til det årlige gebyret."
+    ],
+    [
+     "Hva er forskjellen på nominell verdi og inflasjonsjustert verdi?",
+     "Nominell verdi er sluttbeløpet i kroner. Inflasjonsjustert verdi (realverdi) viser hva beløpet er verdt i dagens penger, justert for prisstigning i sparetiden."
+    ],
+    [
+     "Kan jeg bruke kalkulatoren for alle typer fond?",
+     "Ja, for aksjefond, rentefond og kombinasjonsfond. Velg fondstype og legg inn forventet avkastning og gebyr for fondet du vurderer."
+    ],
+    [
+     "Er dette Odin Fonds egen kalkulator?",
+     "Nei. Kalkulatoren er uavhengig og ikke levert av Odin Fonds. Du kan bruke den til å regne på sparing i Odin-fond og andre fond ved å legge inn forventet avkastning."
+    ]
+   ]
+  },
+  "remove": [
+   ".tags-links"
+  ],
+  "software": {
+   "description": "Fondskalkulator for Odin og andre fond: beregner avkastning på fond med månedlig sparing, forvaltningsgebyr, skatt (37,84 % i 2026) og inflasjonsjustert verdi.",
+   "featureList": [
+    "Beregner fremtidig fondsverdi fra startbeløp, engangsinnskudd og månedlig sparing",
+    "Skiller mellom ordinær konto (VPS) og aksjesparekonto (ASK) med korrekt skattesats for hver",
+    "Beregner skjermingsfradrag og trekker fra forvaltningsgebyr før skatt",
+    "Viser gebyrkostnad i kroner og årlig avkastning etter skatt",
+    "Viser inflasjonsjustert kjøpekraft i tillegg til nominell sluttverdi",
+    "Last ned resultatet som PDF"
+   ]
+  }
  }
 }
