@@ -730,6 +730,86 @@
   [
    "$('dk-pdf').addEventListener('click', downloadPdf);",
    "$('dk-pdf').addEventListener('click', downloadPdf);\n  $('dk-calc').addEventListener('click', function () { render(); var c = document.querySelector('#dk-wrap .dk-card'); if (c && c.scrollIntoView) { c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });\n  $('dk-reset').addEventListener('click', function () { $('dk-amount').value = ''; $('dk-rate').value = '18,9'; $('dk-term').value = '12'; $('dk-estab').value = '0'; $('dk-adm').value = '0'; render(); $('dk-amount').focus(); });"
+  ],
+  [
+   "itemProp=\"headline\">klarna delbetaling kalkulator</h1>",
+   "itemProp=\"headline\">Klarna delbetaling kalkulator</h1>"
+  ],
+  [
+   "<h3 class=\"wp-block-heading\"><strong>Slik bruker du Klarna kalkulator</strong></h3>",
+   "<h2 id=\"avsnitt-slik-bruker-du-klarna-kalkulator\" class=\"wp-block-heading\"><strong>Slik bruker du Klarna kalkulator</strong></h2>"
+  ],
+  [
+   "<h3 class=\"wp-block-heading\"><strong>Klarna rente: slik beregnes delbetaling Klarna</strong></h3>",
+   "<h2 id=\"avsnitt-klarna-rente-slik-beregnes-delbetaling\" class=\"wp-block-heading\"><strong>Klarna rente: slik beregnes delbetaling</strong></h2>"
+  ],
+  [
+   "<h3 class=\"wp-block-heading\"><strong>Tips før du velger delbetaling Klarna</strong></h3>",
+   "<h2 id=\"avsnitt-tips-for-du-velger-delbetaling-klarna\" class=\"wp-block-heading\"><strong>Tips før du velger delbetaling Klarna</strong></h2>"
+  ],
+  [
+   "<h4 class=\"wp-block-heading\"><strong>Legg inn beløp og løpetid</strong></h4>",
+   "<h3 class=\"wp-block-heading\"><strong>Legg inn beløp og løpetid</strong></h3>"
+  ],
+  [
+   "<h4 class=\"wp-block-heading\"><strong>Fyll inn Klarna rente og gebyrer</strong></h4>",
+   "<h3 class=\"wp-block-heading\"><strong>Fyll inn Klarna rente og gebyrer</strong></h3>"
+  ],
+  [
+   "<h4 class=\"wp-block-heading\"><strong>Les resultatet og last ned PDF</strong></h4>",
+   "<h3 class=\"wp-block-heading\"><strong>Les resultatet og last ned PDF</strong></h3>"
+  ],
+  [
+   "<h4 class=\"wp-block-heading\"><strong>Formel for månedlig beløp</strong></h4>",
+   "<h3 class=\"wp-block-heading\"><strong>Formel for månedlig beløp</strong></h3>"
+  ],
+  [
+   "<h4 class=\"wp-block-heading\"><strong>Hva er effektiv rente?</strong></h4>",
+   "<h3 class=\"wp-block-heading\"><strong>Hva er effektiv rente?</strong></h3>"
+  ],
+  [
+   "<h4 class=\"wp-block-heading\"><strong>Sammenlign totalprisen</strong></h4>",
+   "<h3 class=\"wp-block-heading\"><strong>Sammenlign totalprisen</strong></h3>"
+  ],
+  [
+   "<h4 class=\"wp-block-heading\"><strong>Sjekk gjelden din</strong></h4>",
+   "<h3 class=\"wp-block-heading\"><strong>Sjekk gjelden din</strong></h3>"
+  ],
+  [
+   "Beløpene rundes opp til hele kroner.</p>",
+   "Beløpene rundes opp til hele kroner. Samme formel brukes for vanlige lån i <a href=\"/annuitetslaan-kalkulator/\">annuitetslån-kalkulatoren</a>.</p>"
+  ],
+  [
+   "<p>Skriv inn totalt ordrebeløp inkl. MVA og velg 6, 12, 24 eller 36 måneder.</p>",
+   "<p>Skriv inn totalt ordrebeløp inkl. MVA og velg 3, 6, 12, 24 eller 36 måneder.</p>"
+  ],
+  [
+   "<p>Regnet med kalkulatoren, 18,9 % rente og ingen gebyrer:</p>",
+   "<p>Tabellen under er regnet med kalkulatoren, med 18,9 % rente og ingen gebyrer. Den viser hvordan løpetiden påvirker prisen. Klarnas egne tall står i tabellen over.</p>"
+  ],
+  [
+   "<option value=\"6\">6 måneder</option>",
+   "<option value=\"3\">3 måneder</option>\n        <option value=\"6\">6 måneder</option>"
+  ],
+  [
+   "var TERMS = [6, 12, 24, 36];",
+   "var TERMS = [3, 6, 12, 24, 36];"
+  ],
+  [
+   "var xs = [215, 300, 385, 470]",
+   "var xs = [200, 271, 342, 413, 484]"
+  ],
+  [
+   "for (c = 0; c < 4; c++)",
+   "for (c = 0; c < 5; c++)"
+  ],
+  [
+   "<li><a href=\"#avsnitt-ofte-stilte-sporsmal-om-klarna-delbetaling\"",
+   "<li><a href=\"#avsnitt-slik-bruker-du-klarna-kalkulator\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Slik bruker du Klarna kalkulator</a></li><li><a href=\"#avsnitt-klarna-rente-slik-beregnes-delbetaling\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Klarna rente: slik beregnes delbetaling</a></li><li><a href=\"#avsnitt-tips-for-du-velger-delbetaling-klarna\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Tips før du velger delbetaling Klarna</a></li><li><a href=\"#avsnitt-metode-og-kilder\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Metode og kilder</a></li><li><a href=\"#avsnitt-ofte-stilte-sporsmal-om-klarna-delbetaling\""
+  ],
+  [
+   "lank\" rel=\"noreferrer noopener nofollow\">Forbrukerrådet</a>.</p>",
+   "lank\" rel=\"noreferrer noopener nofollow\">Forbrukerrådet</a>. Med <a href=\"/gjeldskalkulator/\">gjeldskalkulatoren</a> ser du hvor lang tid det tar å betale ned gjelden.</p>"
   ]
  ]
 }

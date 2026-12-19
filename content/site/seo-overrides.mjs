@@ -2,6 +2,7 @@
 // The WordPress originals stay untouched in content/. Delete a line here to go back to the original.
 // Titles: under 60 characters, main search words first. Descriptions: under 155.
 export const titles = {
+  '/klarna-delbetaling-kalkulator/': "Klarna delbetaling kalkulator – rente og månedskostnad", // on-page audit 2026-12-19
   // stuffed titles ("Beregn X Gratis") cleaned to "Keyword – benefit"; pages already in Google's top 10 left alone (competitor analysis 2026-12-15)
   '/kpi-kalkulator-lonn/': "KPI kalkulator lønn 2026 – reallønn og kjøpekraft",
   '/eiendomsskatt-kalkulator/': "Eiendomsskatt kalkulator Oslo 2026 – sats og bunnfradrag",
@@ -178,6 +179,7 @@ const matte = 'Gratis matematikk-kalkulatorer på nett: hastighet, målestokk, d
 const helse = 'Gratis kalkulatorer for helse og kropp: makspuls, 1RM, vekttap, Cooper-test, BH-størrelse og mer.';
 const author = 'Alle kalkulatorer og artikler av Sohail Shaikh på Norskalkulator.';
 export const descriptions = {
+  '/klarna-delbetaling-kalkulator/': "Klarna kalkulator for delbetaling: se månedlig beløp, Klarna rente, total kostnad og effektiv rente for 3 til 36 måneder. Gratis og raskt.",
   '/gjaerkalkulator/': "Gjærkalkulator: regn om mellom fersk gjær og tørrgjær (instant). Skriv inn gram, så ser du hvor mye du trenger av den andre typen.",
   '/faktorisering-algebra/': "Faktorisering algebra: faktoriser andregradsuttrykk, sett utenfor parentes eller bruk kvadratsetningene, og se hvilken regel som gjelder.",
   '/alkohol-amming-kalkulator/': "Alkohol amming kalkulator: regn ut hvor lang tid det tar før alkoholen er ute av morsmelken, ut fra vekt, barnets alder og hva du har drukket.",
