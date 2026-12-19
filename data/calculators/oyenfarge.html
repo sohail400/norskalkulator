@@ -1,0 +1,50 @@
+<div class="nk-calc of-calc">
+  <div class="nk-calc-inputs">
+    <h2>Hvilken øyenfarge får babyen?</h2>
+    <fieldset class="of-seg">
+      <legend>Mors øyenfarge</legend>
+      <label><input type="radio" name="ofMor" value="brun" checked> Brune</label>
+      <label><input type="radio" name="ofMor" value="gronn"> Grønne</label>
+      <label><input type="radio" name="ofMor" value="bla"> Blå</label>
+    </fieldset>
+    <fieldset class="of-seg">
+      <legend>Fars øyenfarge</legend>
+      <label><input type="radio" name="ofFar" value="brun"> Brune</label>
+      <label><input type="radio" name="ofFar" value="gronn"> Grønne</label>
+      <label><input type="radio" name="ofFar" value="bla" checked> Blå</label>
+    </fieldset>
+    <details class="of-mer" id="ofMer">
+      <summary>Besteforeldre (valgfritt, gir et sikrere svar)</summary>
+      <div class="of-grid">
+        <div class="input-group"><label for="ofMorMor">Mors mor</label><select id="ofMorMor"></select></div>
+        <div class="input-group"><label for="ofMorFar">Mors far</label><select id="ofMorFar"></select></div>
+        <div class="input-group"><label for="ofFarMor">Fars mor</label><select id="ofFarMor"></select></div>
+        <div class="input-group"><label for="ofFarFar">Fars far</label><select id="ofFarFar"></select></div>
+      </div>
+    </details>
+    <p class="of-help">Modellen har bare brune, grønne og blå øyne. Har du for eksempel grå eller hasselnøttbrune øyne, velg fargen som ligner mest.</p>
+    <div class="of-buttons">
+      <button type="button" id="ofBeregn" class="of-primary">Beregn</button>
+      <button type="button" id="ofNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="ofResult">
+    <div class="nk-result-label">Mest sannsynlig</div>
+    <div class="nk-result-number" id="ofMain">–</div>
+    <p class="of-sub" id="ofSub">&nbsp;</p>
+    <div class="of-bars" role="list">
+      <div class="of-bar" role="listitem"><span class="of-bar-l">Brune øyne</span><span class="of-track"><i id="ofBrunBar"></i></span><b id="ofBrun">–</b></div>
+      <div class="of-bar" role="listitem"><span class="of-bar-l">Grønne øyne</span><span class="of-track"><i id="ofGronnBar"></i></span><b id="ofGronn">–</b></div>
+      <div class="of-bar" role="listitem"><span class="of-bar-l">Blå øyne</span><span class="of-track"><i id="ofBlaBar"></i></span><b id="ofBla">–</b></div>
+    </div>
+    <p class="of-note" id="ofNote" role="status"></p>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Beregnet med den klassiske to-gen-modellen for øyenfarge. Øyenfarge styres av mange gener, så resultatet er et anslag og ingen garanti. Babyens øyenfarge kan endre seg det første leveåret.</p>
+  </div>
+</div>
