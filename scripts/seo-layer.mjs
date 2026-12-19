@@ -101,6 +101,8 @@ export function applySeo(html, p, entry) {
     for (const [sel, h] of tw.before || []) { const e = one(sel, 'before'); edits.push([loc(e).startOffset, loc(e).startOffset, h]); }
     for (const [sel, h] of tw.replace || []) cut(one(sel, 'replace'), h);
     for (const sel of tw.remove || []) cut(one(sel, 'remove'));
+    // a page's own FAQ replaces the old one (WordPress plugin block); the same words become its FAQ schema below
+    if (tw.faq) cut(one(tw.faq.at, 'faq'), tw.faq.qa.map(([q, x]) => `<h3 class="wp-block-heading">${esc(q)}</h3>\n<p>${esc(x)}</p>\n`).join(''));
     if (tw.modified) { // a real content change: the visible date and the schema dates follow it
       if (!time.length) throw new Error(`page-tweaks: no date on ${p}`);
       newDate = tw.modified;
@@ -243,6 +245,10 @@ export function applySeo(html, p, entry) {
     });
     page['@type'] = page.mainEntity.length ? ['WebPage', 'FAQPage'] : 'WebPage';
     if (!page.mainEntity.length) delete page.mainEntity;
+  }
+  if (TWEAK[p]?.faq) { // page-tweaks faq (2026-12-19): only these questions, exactly as shown
+    page['@type'] = ['WebPage', 'FAQPage'];
+    page.mainEntity = TWEAK[p].faq.qa.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } }));
   }
   // a calculator whose text already has questions as headings, each followed by its answer, gets FAQ schema built from
   // exactly that visible text (2026-12-15). Inside a "spørsmål"/FAQ section only that section is used.

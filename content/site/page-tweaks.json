@@ -115,7 +115,22 @@
   }
  },
  "/downlights-kalkulator/": {
-  "modified": "2026-12-19T09:00:00+01:00",
+  "modified": "2026-12-19T09:24:00+01:00",
+  "faq": {
+   "at": "#rank-math-faq",
+   "qa": [
+    ["Hvor mange downlights trenger jeg per m²?", "Det avhenger av romtype, takhøyde og lumen per spot. Med 2,4 m tak og spotter på 600 lm gir kalkulatoren 12 downlights i en stue på 20 m² (ca. én per 1,7 m²) og 9 i et soverom på 12 m² (ca. én per 1,3 m²). Fyll inn målene dine i kalkulatoren for et eksakt tall."],
+    ["Hvor mange downlights trenger jeg på badet?", "Badet trenger 200–300 lux. Med 2,4 m tak og spotter på 600 lm gir kalkulatoren 6 downlights på et bad på 3 × 2 m og 12 på et bad på 4 × 2,5 m."],
+    ["Hvor stor avstand skal det være mellom downlights?", "Avstanden mellom spottene bør ikke være mer enn takhøyden delt på 2. Med 2,4 m tak blir det maks 1,2 m, og med 2,8 m tak maks 1,4 m. Kalkulatoren legger spottene i et jevnt rutenett etter denne regelen."],
+    ["Hvor langt fra veggen skal downlights stå?", "Omtrent halvparten av avstanden mellom spottene. I en stue på 5 × 4 m med 2,4 m tak gir kalkulatoren 0,6 m fra kortveggene og 0,7 m fra langveggene. Tiltbare modeller kan stå opp til 50 cm fra veggen."],
+    ["Hvor mange lumen bør en downlight ha?", "Kalkulatoren regner med 5 W ≈ 450 lm, 7 W ≈ 600 lm, 10 W ≈ 800 lm og 12 W ≈ 1 000 lm. Sterkere spotter gir færre spotter, men aldri færre enn avstandsregelen (takhøyde ÷ 2) krever."],
+    ["Hva er downlights?", "Downlights er lamper som felles inn i taket og lyser rett ned, slik at bare en flat ring synes. Ordene downlights og spotter brukes om hverandre."],
+    ["Hva koster downlights?", "Prisen varierer med merke og effekt. Skriv inn prisen per downlight i kalkulatoren, så regner den ut hva spottene til rommet koster. Dimmer, eventuelle kasser og elektrikerens arbeid kommer i tillegg."],
+    ["Må man ha kasse til LED downlights?", "Det kommer an på armaturen og taket. Monteringsanvisningen sier om downlighten trenger kasse, om den kan dekkes av isolasjon og hvor stor avstand den må ha til brennbart materiale. La elektrikeren velge løsningen."],
+    ["Kan jeg montere downlights selv?", "Downlights er en del av det faste elektriske anlegget. Ifølge DSB skal de monteres og kobles til av en registrert elvirksomhet, med mindre du selv har relevant fagbrev og tre års praksis."],
+    ["Trenger jeg dimmer til downlights?", "Nei, men det gir bedre lys på kveldstid. LED-downlights trenger normalt en egen LED-dimmer. Velg en dimmer på minst 1,25 ganger total effekt: 12 spotter à 7 W er 84 W, som gir minst 105 W, altså en 200 W dimmer."]
+   ]
+  },
   "before": [
    ["#avsnitt-slik-bruker-du-downlights-kalkulator", "<h2 id=\"avsnitt-hva-er-downlights\" class=\"wp-block-heading\">Hva er downlights?</h2>\n<p>Downlights er lamper som felles inn i taket og lyser rett ned. Bare en flat ring synes under taket. I dagligtale brukes «downlights» og «spotter» om hverandre. Med LED bruker de lite strøm og gir lite varme. Hver downlight lyser opp et begrenset område, så i et rom trenger du flere av dem i et jevnt rutenett. Det er dette kalkulatoren regner ut.</p>\n<h3 class=\"wp-block-heading\">Hva koster downlights?</h3>\n<p>Prisen varierer med merke, effekt og om dimmer følger med. Skriv inn prisen per downlight i kalkulatoren, så regner den ut hva spottene til rommet koster til sammen. I tillegg kommer dimmer, eventuelle kasser og arbeidet til elektrikeren. Be derfor om et fast pristilbud fra elektrikeren før du bestemmer deg.</p>\n"],
    ["h3:contains(\"Downlights i soverom\")", "<h3 class=\"wp-block-heading\">Montere downlights på bad</h3>\n<p>Downlights er en del av det faste elektriske anlegget. Ifølge DSB skal de derfor monteres og kobles til av en registrert elvirksomhet, med mindre du selv har relevant fagbrev og tre års praksis. Det gjelder i alle rom, men på badet kommer sonekravene over i tillegg. Elektrikeren dokumenterer arbeidet med en samsvarserklæring.</p>\n<p>Selv kan du planlegge antall og plassering med kalkulatoren, velge armaturer med riktig IP-klasse og bestemme om du vil ha dimmer. Les mer hos DSB: <a href=\"https://www.dsb.no/sikkerhverdag/strom/elektrisk-arbeid-dette-kan-du-gjore-selv/\" target=\"_blank\" rel=\"noopener\">Elektrisk arbeid: Dette kan du gjøre selv</a>.</p>\n"],
