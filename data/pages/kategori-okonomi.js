@@ -14,7 +14,7 @@ export default {
   title: 'Økonomi-kalkulatorer: lønn, sparing og budsjett',
   description: 'Gratis økonomikalkulatorer for Norge: lønn etter skatt, feriepenger, sparing, budsjett, NAV-ytelser, KPI og valuta. Oppdatert for 2026.',
   h1: 'Økonomi-kalkulatorer',
-  intro: 'Her finner du 54 gratis økonomikalkulatorer for privatøkonomien i Norge. Regn ut nettolønn og feriepenger, se hva sparingen vokser til med renters rente, lag et budsjett, anslå dagpenger, AAP og foreldrepenger fra Nav, juster beløp med KPI og omregn valuta. Kalkulatorene er sortert etter hva du skal gjøre, og under listen forklarer vi de viktigste begrepene.',
+  intro: 'Her finner du 55 gratis økonomikalkulatorer for privatøkonomien i Norge. Regn ut nettolønn og feriepenger, se hva sparingen vokser til med renters rente, lag et budsjett, anslå dagpenger, AAP og foreldrepenger fra Nav, juster beløp med KPI og omregn valuta. Kalkulatorene er sortert etter hva du skal gjøre, og under listen forklarer vi de viktigste begrepene.',
   tasksTitle: 'Hva vil du regne ut?',
   tasks: [
     ['Hva får jeg utbetalt etter skatt?', 'lonnskalkulator'],
@@ -35,7 +35,7 @@ export default {
     { key: 'nav', h2: 'NAV og trygd', text: 'Dagpenger, sykepenger, AAP, foreldrepenger, pensjon og andre ytelser fra folketrygden.', also: ['ufoeretrygd-kalkulator', 'skattekalkulator-pensjonist'] },
     { key: 'kpi', h2: 'Inflasjon og KPI', text: 'Juster beløp og lønn for prisveksten med konsumprisindeksen.' },
     { key: 'valuta', h2: 'Valuta og edelmetaller', text: 'Omregn euro, pund, svenske kroner og bitcoin, og regn ut verdien av gull og sølv.' },
-    { key: 'forsikring', h2: 'Forsikring', text: 'Anslå hva båtforsikring og reiseforsikring koster.' },
+    { key: 'forsikring', h2: 'Forsikring', text: 'Anslå hva båtforsikring og reiseforsikring koster, og regn ut erstatning ved yrkesskade.' },
     { key: 'familie', h2: 'Familie og samliv', text: 'Barnebidrag, og hvordan formue og gjeld kan deles ved skilsmisse eller samlivsbrudd.', also: ['kjoepe-ut-ektefelle-av-bolig-kalkulator'] },
   ],
   sections: [

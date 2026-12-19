@@ -1,0 +1,110 @@
+<div class="nk-calc ys-calc">
+  <div class="nk-calc-inputs">
+    <h2>Beregn yrkesskadeerstatning</h2>
+    <div class="input-group">
+      <label for="ysSatser">Satser</label>
+      <select id="ysSatser">
+        <option value="na">Gjeldende satser (oppgjør før 1. juli 2027)</option>
+        <option value="ny">Nye satser (oppgjør fra 1. juli 2027)</option>
+      </select>
+    </div>
+
+    <p class="ys-group">Tap av framtidig inntekt</p>
+    <div class="ys-grid">
+      <div class="input-group">
+        <label for="ysAlder">Alder ved oppgjøret</label>
+        <input type="number" id="ysAlder" min="16" max="80" step="1" inputmode="numeric" placeholder="45">
+      </div>
+      <div class="input-group">
+        <label for="ysUfore">Ervervsmessig uføregrad, %</label>
+        <input type="number" id="ysUfore" min="0" max="100" step="1" inputmode="numeric" placeholder="0">
+      </div>
+      <div class="input-group">
+        <label for="ysInntekt">Pensjonsgivende inntekt, kr</label>
+        <input type="number" id="ysInntekt" min="0" step="1000" inputmode="numeric" placeholder="0">
+      </div>
+      <div class="input-group">
+        <label for="ysAar">Inntektsår</label>
+        <select id="ysAar">
+          <option value="2026">2026</option>
+          <option value="2025" selected>2025</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+          <option value="2022">2022</option>
+          <option value="2021">2021</option>
+        </select>
+      </div>
+    </div>
+    <span class="ys-help" id="ysInntektHelp">Bruk inntekten året før skaden ble konstatert, eller et senere år med høyere inntekt.</span>
+
+    <p class="ys-group">Ménerstatning</p>
+    <div class="ys-grid">
+      <div class="input-group">
+        <label for="ysMen">Medisinsk invaliditet</label>
+        <select id="ysMen">
+          <option value="0">Under 15 %</option>
+          <option value="15">15–24 %</option>
+          <option value="25">25–34 %</option>
+          <option value="35">35–44 %</option>
+          <option value="45">45–54 %</option>
+          <option value="55">55–64 %</option>
+          <option value="65">65–74 %</option>
+          <option value="75">75–84 %</option>
+          <option value="85">85–100 %</option>
+          <option value="over">Betydelig over 100 %</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="ysAlderSkade">Alder da skaden ble konstatert</label>
+        <input type="number" id="ysAlderSkade" min="0" max="80" step="1" inputmode="numeric" placeholder="Som ved oppgjøret">
+      </div>
+    </div>
+
+    <details class="ys-more">
+      <summary>Framtidige utgifter og grunnbeløp</summary>
+      <div class="ys-grid">
+        <div class="input-group">
+          <label for="ysUtgifter">Framtidige utgifter per år, kr</label>
+          <input type="number" id="ysUtgifter" min="0" step="100" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="ysG">G ved oppgjøret, kr</label>
+          <input type="number" id="ysG" min="50000" step="1" inputmode="numeric" placeholder="136549">
+        </div>
+      </div>
+      <span class="ys-help">Utgifter som følger av skaden, for eksempel behandling og reiser. G er 136 549 kr fra 1. mai 2026 og endres hvert år 1. mai.</span>
+    </details>
+
+    <div class="ys-buttons">
+      <button type="button" id="ysBeregn" class="ys-primary">Beregn</button>
+      <button type="button" id="ysNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="ysResult">
+    <div class="nk-result-label" id="ysMainLabel">Standardisert erstatning</div>
+    <div class="nk-result-number" id="ysMain">–</div>
+    <p class="ys-sub" id="ysSub">Legg inn uføregrad og inntekt, eller medisinsk invaliditet.</p>
+    <table>
+      <tbody>
+        <tr><th scope="row">Tap av framtidig inntekt</th><td id="ysInntektTap">–</td></tr>
+        <tr><th scope="row">Ménerstatning</th><td id="ysMenSum">–</td></tr>
+        <tr><th scope="row">Framtidige utgifter</th><td id="ysUtgSum">–</td></tr>
+        <tr class="nk-strong"><th scope="row">Sum</th><td id="ysSum">–</td></tr>
+      </tbody>
+    </table>
+    <p class="ys-detail" id="ysDetail"></p>
+    <table class="ys-compare">
+      <caption>Gjeldende og nye satser</caption>
+      <thead><tr><th scope="col"></th><th scope="col">Nå</th><th scope="col">Fra 1.7.2027</th></tr></thead>
+      <tbody id="ysCompare"></tbody>
+    </table>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Satser fra <a href="https://lovdata.no/dokument/SF/forskrift/1990-12-21-1027" target="_blank" rel="noopener">standardiseringsforskriften</a> og endringen som gjelder fra 1. juli 2027. Sist kontrollert 19.12.2026. Resultatet er veiledende: uføregrad, invaliditet og inntektsgrunnlag fastsettes i saken din.</p>
+  </div>
+</div>
