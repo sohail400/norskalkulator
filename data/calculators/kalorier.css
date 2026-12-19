@@ -1,0 +1,39 @@
+.km-sok { position: relative; }
+.km-sok ul { position: absolute; z-index: 20; top: 100%; left: 0; right: 0; margin: 4px 0 0; padding: 4px; list-style: none; background: #fff; border: 1px solid #d1d1d6; border-radius: 12px; box-shadow: 0 8px 24px rgba(20, 20, 20, 0.12); max-height: 360px; overflow-y: auto; }
+.km-sok li { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 8px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #141414; cursor: pointer; }
+.km-sok li span { flex: 0 0 auto; font-size: 13px; color: #6b6a65; white-space: nowrap; }
+.km-sok li[aria-selected="true"], .km-sok li:hover { background: #ecebe6; }
+.km-sok li.km-ingen { color: #6b6a65; cursor: default; background: none; }
+.km-valgt { margin: -4px 0 14px; padding: 10px 12px; border-radius: 12px; background: #f5f4f0; font-size: 14px; line-height: 1.45; color: #6b6a65; min-height: 42px; }
+.km-valgt strong { color: #141414; }
+.km-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 0 12px; }
+.km-grid .input-group { justify-content: flex-end; }
+.km-forh { margin: -4px 0 12px; min-height: 21px; font-size: 14px; color: #3d3d3a; }
+.km-add, .km-buttons button { min-height: 52px; margin: 0; padding: 0 18px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; color: #141414; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.km-add { width: 100%; }
+.km-add:disabled { color: #8a8984; cursor: not-allowed; }
+.km-add:focus-visible, .km-buttons button:focus-visible, .km-maltid button:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }
+.km-h3 { margin: 20px 0 8px; font-size: 15px; font-weight: 600; color: #141414; }
+.km-maltid { margin: 0 0 16px; padding: 0; list-style: none; border-top: 1px solid #e6e4dd; }
+.km-maltid li { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 0; border-bottom: 1px solid #e6e4dd; font-size: 15px; line-height: 1.35; }
+.km-maltid li > span { flex: 1 1 auto; min-width: 0; }
+.km-maltid small { display: block; font-size: 13px; color: #6b6a65; }
+.km-maltid b { flex: 0 0 auto; font-weight: 700; white-space: nowrap; }
+.km-maltid button { flex: 0 0 auto; width: 44px; height: 44px; margin: 0; padding: 0; border: 1px solid #d1d1d6; border-radius: 10px; background: #fff; color: #141414; font-size: 20px; line-height: 1; cursor: pointer; }
+.km-maltid .km-tom { color: #6b6a65; }
+.km-buttons { display: flex; gap: 8px; }
+.km-buttons button { flex: 1 1 0; }
+.km-buttons .km-primary { background: #141414; border-color: #141414; color: #fff; }
+.km-sub { margin: 4px 0 12px; font-size: 15px; line-height: 1.5; color: #3d3d3a; }
+.km-bar { display: flex; height: 12px; margin: 4px 0 8px; border-radius: 6px; overflow: hidden; background: #ecebe6; }
+.km-bar span { display: block; width: 0; height: 100%; }
+.km-b-p { background: #141414; }
+.km-b-f { background: #6b6a65; }
+.km-b-k { background: #a8a7a1; }
+.km-b-fi { background: #d6d5cf; }
+.km-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 14px; font-size: 13px; color: #3d3d3a; }
+.km-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; }
+.km-legend b { font-weight: 700; color: #141414; }
+.km-in { padding-left: 14px; font-weight: 400; color: #6b6a65; }
+.km-calc .info-footer a { color: #141414; text-decoration: underline; text-underline-offset: 3px; }
+.nk-calc-result.km-dim .nk-result-number { color: #6b6a65; }

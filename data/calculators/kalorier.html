@@ -1,0 +1,56 @@
+<div class="nk-calc km-calc">
+  <div class="nk-calc-inputs">
+    <h2>Regn ut kalorier i mat</h2>
+    <div class="input-group km-sok">
+      <label for="kmSok" id="kmSokLbl">Søk etter matvare</label>
+      <input type="text" id="kmSok" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="kmListe" autocomplete="off" spellcheck="false" placeholder="f.eks. banan, egg, grovbrød">
+      <ul id="kmListe" role="listbox" aria-labelledby="kmSokLbl" hidden></ul>
+    </div>
+    <p class="km-valgt" id="kmValgt" aria-live="polite">Ingen matvare valgt.</p>
+    <div class="km-grid">
+      <div class="input-group">
+        <label for="kmMengde" id="kmMengdeLbl">Mengde</label>
+        <input type="number" id="kmMengde" min="0" max="5000" step="any" inputmode="decimal" value="100">
+      </div>
+      <div class="input-group">
+        <label for="kmEnhet">Enhet</label>
+        <select id="kmEnhet"><option value="g">gram</option></select>
+      </div>
+    </div>
+    <p class="km-forh" id="kmForh"></p>
+    <button type="button" id="kmLeggTil" class="km-add">+ Legg til i måltidet</button>
+    <h3 class="km-h3">Måltidet ditt</h3>
+    <ul class="km-maltid" id="kmMaltid"><li class="km-tom">Ingen matvarer lagt til ennå.</li></ul>
+    <div class="km-buttons">
+      <button type="button" id="kmBeregn" class="km-primary">Beregn</button>
+      <button type="button" id="kmNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="kmResult">
+    <div class="nk-result-label">Kalorier totalt</div>
+    <div class="nk-result-number" id="kmMain">0 kcal</div>
+    <p class="km-sub" id="kmSub">Søk etter en matvare og legg den til for å se kalorier og næringsinnhold.</p>
+    <div class="km-bar" id="kmBar" aria-hidden="true"><span class="km-b-p" id="kmBp"></span><span class="km-b-f" id="kmBf"></span><span class="km-b-k" id="kmBk"></span><span class="km-b-fi" id="kmBfi"></span></div>
+    <p class="km-legend" id="kmLegend"><span><i class="km-b-p"></i>Protein <b id="kmEp">–</b></span><span><i class="km-b-f"></i>Fett <b id="kmEf">–</b></span><span><i class="km-b-k"></i>Karbo <b id="kmEk">–</b></span><span><i class="km-b-fi"></i>Fiber <b id="kmEfi">–</b></span></p>
+    <table>
+      <tbody>
+        <tr><th scope="row">Energi</th><td id="kmKj">–</td></tr>
+        <tr><th scope="row">Protein</th><td id="kmProtein">–</td></tr>
+        <tr><th scope="row">Fett</th><td id="kmFett">–</td></tr>
+        <tr><th scope="row">Karbohydrater</th><td id="kmKarbo">–</td></tr>
+        <tr><th scope="row"><span class="km-in">herav sukkerarter</span></th><td id="kmSukker">–</td></tr>
+        <tr><th scope="row">Kostfiber</th><td id="kmFiber">–</td></tr>
+        <tr><th scope="row">Salt</th><td id="kmSalt">–</td></tr>
+        <tr><th scope="row">Vekt totalt</th><td id="kmGram">–</td></tr>
+      </tbody>
+    </table>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Næringsverdier fra <a href="https://www.matvaretabellen.no/" target="_blank" rel="noopener">Matvaretabellen 2026</a>, Mattilsynet (CC BY 4.0). Verdiene gjelder spiselig del og kan avvike fra varedeklarasjonen på pakken.</p>
+  </div>
+</div>
