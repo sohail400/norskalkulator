@@ -1019,5 +1019,23 @@
    "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n",
    "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n\n    <a class=\"rk-card\" href=\"https://norskalkulator.com/oyenfarge-kalkulator/\">\n      <span class=\"rk-card-cat\">Helse kropp</span>\n      <h3 class=\"rk-card-title\">Øyenfarge Kalkulator</h3>\n      <p class=\"rk-card-desc\">Se sjansen for brune, grønne eller blå øyne hos babyen.</p>\n    </a>\n"
   ]
+ ],
+ "/toll-kalkulator/": [
+  [
+   "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n",
+   "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n\n    <a class=\"rk-card\" href=\"https://norskalkulator.com/bilimport-kalkulator/\">\n      <span class=\"rk-card-cat\">Bil motor</span>\n      <h3 class=\"rk-card-title\">Bilimport Kalkulator</h3>\n      <p class=\"rk-card-desc\">Regn ut engangsavgift, mva og vrakpant ved import av bil.</p>\n    </a>\n"
+  ]
+ ],
+ "/varebil-til-personbil-kalkulator/": [
+  [
+   "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n",
+   "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n\n    <a class=\"rk-card\" href=\"https://norskalkulator.com/bilimport-kalkulator/\">\n      <span class=\"rk-card-cat\">Bil motor</span>\n      <h3 class=\"rk-card-title\">Bilimport Kalkulator</h3>\n      <p class=\"rk-card-desc\">Regn ut engangsavgift, mva og vrakpant ved import av bil.</p>\n    </a>\n"
+  ]
+ ],
+ "/omregistreringsavgift-kalkulator/": [
+  [
+   " Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n",
+   " Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n\n    <a href=\"https://norskalkulator.com/bilimport-kalkulator/\" class=\"rk-card\">\n      <span class=\"rk-card-icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"11\" width=\"3\" height=\"7\" rx=\"1\" fill=\"#4a90d9\"/><rect x=\"7\" y=\"7\" width=\"3\" height=\"11\" rx=\"1\" fill=\"#2563eb\"/><rect x=\"12\" y=\"4\" width=\"3\" height=\"14\" rx=\"1\" fill=\"#1a3d6d\"/></svg></span>\n      <span class=\"rk-card-text\">\n        <span class=\"rk-card-title\">Bilimport Kalkulator</span>\n        <span class=\"rk-card-desc\">Importerer du bilen selv? Regn ut engangsavgift, mva og vrakpant.</span>\n      </span>\n      <span class=\"rk-arrow\">&#8594;</span>\n    </a>\n"
+  ]
  ]
 }

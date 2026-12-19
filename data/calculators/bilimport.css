@@ -1,0 +1,30 @@
+.bi-par { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; align-items: end; }
+.bi-par .input-group { justify-content: flex-end; }
+.nk-calc .bi-par :is(.input-group, input, select) { box-sizing: border-box !important; min-width: 0; }
+.bi-help { margin: -6px 0 16px; font-size: 14px; line-height: 1.45; color: #6b6a65; }
+.bi-seg { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; border: 0; }
+.bi-seg legend { padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 600; color: #141414; }
+.bi-seg label { flex: 1 1 0; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 10px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; font-size: 15px; font-weight: 600; line-height: 1.25; text-align: center; color: #141414; cursor: pointer; }
+.bi-seg label:has(input:checked) { background: #141414; border-color: #141414; color: #fff; }
+.bi-seg input { position: absolute; width: 1px !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; opacity: 0; pointer-events: none; }
+.bi-seg label:has(input:focus-visible) { outline: 3px solid #141414; outline-offset: 2px; }
+.bi-mer { margin: 0 0 16px; border: 1px solid #e6e4dd; border-radius: 12px; background: #fff; }
+.bi-mer summary { min-height: 48px; display: flex; align-items: center; padding: 10px 14px; line-height: 1.3; font-size: 15px; font-weight: 600; color: #141414; cursor: pointer; }
+.bi-mer[open] summary { border-bottom: 1px solid #e6e4dd; }
+.nk-calc .bi-mer .input-group { margin: 14px 0 12px; padding: 0 14px; }
+.nk-calc .bi-mer :is(.input-group, input) { box-sizing: border-box !important; }
+.bi-mer > p { margin-left: 14px; margin-right: 14px; margin-top: 0; }
+.bi-buttons { display: flex; gap: 8px; }
+.bi-buttons button { flex: 1 1 0; min-height: 52px; margin: 0; padding: 0 18px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; color: #141414; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.bi-buttons .bi-primary { background: #141414; border-color: #141414; color: #fff; }
+.bi-buttons button:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }
+.bi-sub { margin: 4px 0 12px; font-size: 15px; line-height: 1.5; color: #3d3d3a; }
+.nk-calc tr.bi-sum :is(th, td) { font-weight: 700; }
+.nk-calc table.bi-detalj { margin-top: 16px; }
+.bi-detalj caption { text-align: left; padding: 0 0 6px; font-size: 15px; font-weight: 600; color: #141414; }
+.bi-note { margin: 12px 0; font-size: 14px; line-height: 1.45; color: #3d3d3a; }
+.bi-note:empty { display: none; }
+[hidden].bi-par, .bi-help[hidden] { display: none !important; }
+.nk-calc table.bi-detalj td { white-space: normal; text-align: right; }
+.bi-x { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: #6b6a65; }
+@media (max-width: 420px) { .bi-seg label { flex-basis: 100%; } .bi-dato { grid-template-columns: minmax(0, 1fr); } }

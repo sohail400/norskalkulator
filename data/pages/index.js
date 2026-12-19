@@ -14,8 +14,9 @@ import stillingsprosent from './stillingsprosent-kalkulator.js'; // owner's requ
 import kalorierIMat from './kalorier-i-mat-kalkulator.js'; // owner's request 2026-12-19
 import valuta from './valuta-kalkulator.js'; // owner's request 2026-12-19
 import oyenfarge from './oyenfarge-kalkulator.js'; // owner's request 2026-12-19
+import bilimport from './bilimport-kalkulator.js'; // owner's request 2026-12-19
 
-export const newPages = { [hvilkenUke.slug]: hvilkenUke, [gangetabell.slug]: gangetabell, [helligdager.slug]: helligdager, [metodikk.slug]: metodikk, [spredeareal.slug]: spredeareal, [yrkesskade.slug]: yrkesskade, [midjemal.slug]: midjemal, [stillingsprosent.slug]: stillingsprosent, [kalorierIMat.slug]: kalorierIMat, [valuta.slug]: valuta, [oyenfarge.slug]: oyenfarge };
+export const newPages = { [hvilkenUke.slug]: hvilkenUke, [gangetabell.slug]: gangetabell, [helligdager.slug]: helligdager, [metodikk.slug]: metodikk, [spredeareal.slug]: spredeareal, [yrkesskade.slug]: yrkesskade, [midjemal.slug]: midjemal, [stillingsprosent.slug]: stillingsprosent, [kalorierIMat.slug]: kalorierIMat, [valuta.slug]: valuta, [oyenfarge.slug]: oyenfarge, [bilimport.slug]: bilimport };
 
 export const dataPages = { [tabelltrekk.slug]: tabelltrekk, [trappekalkulator.slug]: trappekalkulator, ...newPages };
 
