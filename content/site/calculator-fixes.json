@@ -423,5 +423,71 @@
    ">Hvor mye koster bilforsikring?</a></li></ul>",
    ">Hvor mye koster bilforsikring?</a></li><li><a href=\"#avsnitt-sjekk-at-tilbudene-har-samme-dekning\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Sjekk at tilbudene har samme dekning</a></li><li><a href=\"#avsnitt-slik-far-du-billigere-bilforsikring\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Slik får du billigere bilforsikring</a></li></ul>"
   ]
+ ],
+ "/downlights-kalkulator/": [
+  [
+   "Hvor mange downlights trenger du på badet?",
+   "Hvor mange spotter og downlights trenger du på badet?"
+  ],
+  [
+   "Her er en praktisk oversikt basert på vanlige norske badstørrelser:",
+   "Tallene under er regnet ut med kalkulatoren for et bad med 2,4 m takhøyde og spotter på 7 W / 600 lm:"
+  ],
+  [
+   "<thead><tr><th>Badstørrelse</th><th>Anbefalt antall downlights (7W/600lm)</th></tr></thead><tbody><tr><td>3–4 m²</td><td>2–3 stk</td></tr><tr><td>5–6 m²</td><td>3–4 stk</td></tr><tr><td>6–8 m²</td><td>4–6 stk</td></tr><tr><td>8–10 m²</td><td>6–7 stk</td></tr><tr><td>10–12 m²</td><td>7–9 stk</td></tr></tbody>",
+   "<thead><tr><th>Badstørrelse</th><th>Antall spotter (7 W / 600 lm)</th></tr></thead><tbody><tr><td>3,5–4 m²</td><td>4 stk</td></tr><tr><td>5–7 m²</td><td>6 stk</td></tr><tr><td>ca. 9 m²</td><td>9 stk</td></tr><tr><td>10–12 m²</td><td>12 stk</td></tr></tbody>"
+  ],
+  [
+   "For et standard bad på 6–8 m² med 2,4 m tak og 600 lm downlights gir kalkulatoren typisk 4–6 spots.",
+   "For et bad på 5–7 m² med 2,4 m tak og spotter på 600 lm gir kalkulatoren 6 spotter."
+  ],
+  [
+   "For et standard bad på 6–8 m² med 2,4 m takhøyde trenger du typisk 4–6 spotter à 7W/600lm for å oppnå anbefalt 200–300 lux.",
+   "Et bad på 5–7 m² med 2,4 m takhøyde trenger 6 spotter à 7 W / 600 lm for å nå anbefalt 200–300 lux."
+  ],
+  [
+   "<p>Bruk kalkulatoren øverst for et eksakt tall basert på ditt bads mål og takhøyde.</p>",
+   "<p>Bruk kalkulatoren øverst for et eksakt tall basert på ditt bads mål og takhøyde.</p>\n<h3 class=\"wp-block-heading\">Plassering av spotter på bad</h3>\n<p>Fordel spottene i et jevnt rutenett. På et bad på 3 × 2 m med 2,4 m tak gir kalkulatoren 6 spotter med ca. 1 m mellom hver og ca. 0,5 m fra veggen. Sett gjerne én spot foran speilet, så du får lys i ansiktet og ikke skygge. Over dusj og badekar gjelder sonekravene i NEK 400, så velg armaturer med riktig IP-klasse og la en elektriker gjøre installasjonen.</p>"
+  ],
+  [
+   "Avstand mellom downlights tommelfingerregler",
+   "Avstand mellom spotter og downlights – tommelfingerregler"
+  ],
+  [
+   "Hva er anbefalt avstand mellom downlights?",
+   "Hva er riktig avstand mellom spotter?"
+  ],
+  [
+   "Hvor langt fra veggen skal downlights plasseres?",
+   "Hvor langt fra veggen skal spotter plasseres?"
+  ],
+  [
+   "Fast downlights bør stå takhøyden delt på 3 fra veggen – ved 2,4 m tak gir det ca. 80 cm.",
+   "Omtrent halve avstanden mellom spottene. Ved 2,4 m takhøyde gir kalkulatoren typisk 0,4–0,8 m fra veggen for faste spotter, mens tiltbare modeller kan stå opp til 50 cm fra veggen."
+  ],
+  [
+   "<p>Husk at downlights ikke bør plasseres for langt ut fra veggen – kroppen din vil kaste skygge over arbeidsflaten. Tommelfingerregelen er maks. 40–50 cm fra veggen over benken.</p>",
+   "<p><strong>Plassering av spotter i stue:</strong> En stue på 5 × 4 m med 2,4 m tak trenger 12 spotter à 600 lm i et rutenett på 4 × 3, med ca. 1,3 m mellom spottene og 0,6–0,7 m fra veggen. Unngå spotter rett over sofaen der du sitter, og legg spisebord og sofa på hver sin krets med dimmer, så kan du styre lyset i hver sone.</p>"
+  ],
+  [
+   "<p>Med dimmer på soverommet får du full fleksibilitet – fullt lys når du kler av og på deg, og dempet lys for lesing i sengen.</p>",
+   "<p>Med dimmer på soverommet får du full fleksibilitet – fullt lys når du kler av og på deg, og dempet lys for lesing i sengen.</p>\n<p>Et soverom på 4 × 3 m med 2,4 m tak trenger 6 spotter à 600 lm i et rutenett på 3 × 2 for å nå 100–150 lux.</p>"
+  ],
+  [
+   "Hva er forskjellen på 5W og 10W downlights?",
+   "Hvor mange watt bør spotter i taket ha?"
+  ],
+  [
+   "En 5W downlight gir ca. 450 lumen, mens en 10W gir ca. 800 lumen – velg basert på rommets luxbehov.",
+   "Vanlige LED-spotter er på 5–12 W. Kalkulatoren regner med 5 W ≈ 450 lm, 7 W ≈ 600 lm, 10 W ≈ 800 lm og 12 W ≈ 1 000 lm. Velg ut fra lumen og rommets luxbehov, ikke watt alene. Watt trenger du for å velge riktig dimmer."
+  ],
+  [
+   "Hvor mange downlights trenger jeg pr m2?",
+   "Hvor mange spotter trenger jeg i taket?"
+  ],
+  [
+   "Som tommelfingerregel bruker du 1 downlight per 1–2 m², avhengig av lumen-output per downlight og ønsket lysnivå for rommet. Bruk kalkulatoren øverst for et nøyaktig tall basert på ditt rom og valgt lysstyrke.",
+   "Det avhenger av areal, takhøyde og lysbehov. Med 2,4 m tak og 600 lm per spot gir kalkulatoren 12 spotter i en stue på 20 m², 6 på et soverom på 12 m² og 6 på et bad på 6 m²."
+  ]
  ]
 }
