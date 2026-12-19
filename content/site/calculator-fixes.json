@@ -516,6 +516,34 @@
   [
    "<tr><td>100W</td><td>Opptil 6 stk. 7W spots</td></tr><tr><td>200W</td><td>Opptil 11 stk. 7W spots</td></tr><tr><td>250W</td><td>Opptil 14 stk. 7W spots</td></tr><tr><td>315W</td><td>Opptil 18 stk. 7W spots</td></tr><tr><td>400W</td><td>Opptil 22 stk. 7W spots</td></tr><tr><td>600W</td><td>Opptil 34 stk. 7W spots</td></tr>",
    "<tr><td>100W</td><td>Opptil 11 stk. 7W spots</td></tr><tr><td>200W</td><td>Opptil 22 stk. 7W spots</td></tr><tr><td>250W</td><td>Opptil 28 stk. 7W spots</td></tr><tr><td>315W</td><td>Opptil 36 stk. 7W spots</td></tr><tr><td>400W</td><td>Opptil 45 stk. 7W spots</td></tr><tr><td>600W</td><td>Opptil 68 stk. 7W spots</td></tr>"
+  ],
+  [
+   "  <div class=\"dlk_actions\">",
+   "  <div class=\"dlk_field\">\r\n    <label for=\"dlk_pris\">Pris per downlight (kr, valgfritt)</label>\r\n    <input type=\"number\" id=\"dlk_pris\" min=\"0\" max=\"100000\" step=\"1\" placeholder=\"f.eks. 250\">\r\n  </div>\r\n\r\n  <div class=\"dlk_actions\">"
+  ],
+  [
+   "<div class=\"dlk_note\" id=\"dlk_roomNote\"></div>",
+   "<div class=\"dlk_cardGrid dlk_prisCard\" id=\"dlk_prisCard\" style=\"display:none;margin-top:1.2rem\">\r\n        <div>\r\n          <div class=\"dlk_cardLabel\">Pris for spotter</div>\r\n          <div class=\"dlk_cardValue\" id=\"dlk_outPris\">—</div>\r\n          <div class=\"dlk_cardUnit\" id=\"dlk_prisUnit\"></div>\r\n        </div>\r\n      </div>\r\n      <div class=\"dlk_note\" id=\"dlk_roomNote\"></div>"
+  ],
+  [
+   "    dlk_outLumen.textContent = Math.round(lumenArmatur).toLocaleString('nb-NO');",
+   "    dlk_outLumen.textContent = Math.round(lumenArmatur).toLocaleString('nb-NO');\r\n    var dlk_prisSpot = dlk_num(document.getElementById('dlk_pris').value);\r\n    var dlk_prisCard = document.getElementById('dlk_prisCard');\r\n    if (dlk_prisSpot > 0) {\r\n      document.getElementById('dlk_outPris').textContent = Math.round(endeligAntall * dlk_prisSpot).toLocaleString('nb-NO') + ' kr';\r\n      document.getElementById('dlk_prisUnit').textContent = endeligAntall + ' × ' + dlk_prisSpot.toLocaleString('nb-NO') + ' kr, uten dimmer og montering';\r\n      dlk_prisCard.style.display = '';\r\n    } else {\r\n      dlk_prisCard.style.display = 'none';\r\n    }"
+  ],
+  [
+   "    dlk_customLumenInput.value = '';",
+   "    dlk_customLumenInput.value = '';\r\n    document.getElementById('dlk_pris').value = '';\r\n    document.getElementById('dlk_prisCard').style.display = 'none';"
+  ],
+  [
+   "'&b=' + encodeURIComponent(dlk_breddeInput.value) + '&lm=' + encodeURIComponent(lm);",
+   "'&b=' + encodeURIComponent(dlk_breddeInput.value) + '&lm=' + encodeURIComponent(lm) +\r\n      (document.getElementById('dlk_pris').value ? '&p=' + encodeURIComponent(document.getElementById('dlk_pris').value) : '');"
+  ],
+  [
+   "    dlk_breddeInput.value = q.get('b');",
+   "    dlk_breddeInput.value = q.get('b');\r\n    if (q.get('p')) document.getElementById('dlk_pris').value = q.get('p');"
+  ],
+  [
+   "    if (dlk_dimmerDone) {\r\n      rows.push(",
+   "    if (document.getElementById('dlk_prisCard').style.display !== 'none') {\r\n      rows.splice(rows.length - 2, 0, { t: 'Pris for spotter: ' + document.getElementById('dlk_outPris').textContent + ' (' + document.getElementById('dlk_prisUnit').textContent + ')' });\r\n    }\r\n    if (dlk_dimmerDone) {\r\n      rows.push("
   ]
  ]
 }
