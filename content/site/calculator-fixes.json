@@ -665,5 +665,27 @@
    "<li><a href=\"#avsnitt-vanlige-sporsmal-om-downlights-kalkulator\"",
    "<li><a href=\"#avsnitt-metode-kilder-og-noyaktighet\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Metode, kilder og nøyaktighet</a></li><li><a href=\"#avsnitt-vanlige-sporsmal-om-downlights-kalkulator\""
   ]
+ ],
+ "/klarna-delbetaling-kalkulator/": [
+  [
+   "<p>Standard rente er 18,9 %. Har avtalen",
+   "<p>Kalkulatoren er satt til 18,9 % som eksempel. Skriv inn renten fra ditt eget tilbud. Har avtalen"
+  ],
+  [
+   "<p>Med 18,9 % rente og ingen gebyrer:</p>",
+   "<p>Regnet med kalkulatoren, 18,9 % rente og ingen gebyrer:</p>"
+  ],
+  [
+   "Bruk den, ikke bare nominell rente, når du sammenligner tilbud.</p>",
+   "Bruk den, ikke bare nominell rente, når du sammenligner tilbud. Klarna oppgir 21,90 % effektiv rente i sine priseksempler for delbetaling, men sjekk alltid effektiv rente i tilbudet du får.</p>"
+  ],
+  [
+   "Renten varierer mellom tilbud og beløp. Eksempelet over bruker 18,9 %. Se alltid effektiv rente i selve tilbudet, og skriv den inn i kalkulatoren.",
+   "Renten varierer mellom tilbud og beløp. Klarnas egne priseksempler bruker 21,90 % effektiv rente, og noen butikker har kampanjer med 0 % rente. Se alltid effektiv rente i selve tilbudet, og skriv renten fra tilbudet inn i kalkulatoren."
+  ],
+  [
+   "<li><a href=\"#avsnitt-hva-er-klarna-delbetaling-kalkulator\"",
+   "<li><a href=\"#avsnitt-slik-fungerer-klarna-delbetaling\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Slik fungerer Klarna delbetaling</a></li><li><a href=\"#avsnitt-hva-er-klarna-delbetaling-kalkulator\""
+  ]
  ]
 }

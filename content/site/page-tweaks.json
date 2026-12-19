@@ -201,5 +201,18 @@
     "Last ned resultatet som PDF eller del det med en lenke"
    ]
   }
+ },
+ "/klarna-delbetaling-kalkulator/": {
+  "modified": "2026-12-19T10:15:00+01:00",
+  "before": [
+   [
+    "#avsnitt-hva-er-klarna-delbetaling-kalkulator",
+    "<h2 id=\"avsnitt-slik-fungerer-klarna-delbetaling\" class=\"wp-block-heading\">Slik fungerer Klarna delbetaling</h2>\n<p>Med Klarna delbetaling deler du opp et kjøp i faste månedlige beløp. Klarna kaller det finansiering og tilbyr 3–36 måneder. Du velger månedlig finansiering når du betaler med Klarna i kassen hos butikken. Delbetaling forutsetter godkjenning fra Klarna, og långiver er Klarna Bank AB (publ).</p>\n<p>Delbetaling er kreditt med renter. Det er noe annet enn «Betal i 3 deler», som Klarna tilbyr rentefritt. Noen butikker har også kampanjer med 0 % rente på delbetaling, så sjekk vilkårene i kassen.</p>\n"
+   ],
+   [
+    "h3:contains(\"Klarna delbetaling av 10 000 kr\")",
+    "<h3 class=\"wp-block-heading\">Hva koster Klarna delbetaling?</h3>\n<p>Det du betaler ekstra, er renter og eventuelle gebyrer i tilbudet. Klarna skriver at det ikke kommer ekstra gebyrer når du betaler i tide. Dette er Klarnas egne priseksempler for et kjøp på 10 000 kr med 21,90 % effektiv rente:</p>\n<figure class=\"wp-block-table\"><table class=\"has-fixed-layout\"><thead><tr><th>Måneder</th><th>Totalkostnad</th><th>Kostnad utover kjøpesummen</th></tr></thead><tbody><tr><td>6</td><td>10 578,53 kr</td><td>578,53 kr</td></tr><tr><td>12</td><td>11 101,12 kr</td><td>1 101,12 kr</td></tr><tr><td>24</td><td>12 195,15 kr</td><td>2 195,15 kr</td></tr><tr><td>36</td><td>13 353,39 kr</td><td>3 353,39 kr</td></tr></tbody></table></figure>\n<p>Kilde: <a href=\"https://www.klarna.com/no/betalingsmetoder/finansiering/\" target=\"_blank\" rel=\"noopener\">Klarna – Finansiering</a> (priseksempler, sjekket 19.12.2026). Kalkulatoren kan gi litt andre tall, fordi Klarna regner renter og siste betaling på sin egen måte. Det endelige beløpet står i tilbudet du får i kassen.</p>\n"
+   ]
+  ]
  }
 }
