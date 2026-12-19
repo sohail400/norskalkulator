@@ -26,3 +26,7 @@
 .mm-calc .info-footer a { color: #141414; text-decoration: underline; text-underline-offset: 3px; }
 .nk-calc-result.mm-dim .nk-result-number { color: #6b6a65; }
 @media (max-width: 420px) { .mm-grid { grid-template-columns: minmax(0, 1fr); } }
+.mm-fig { margin: 0 0 12px; display: flex; justify-content: center; }
+.mm-fig svg { display: block; width: 100%; max-width: 240px; height: auto; aspect-ratio: 240 / 262; }
+.mm-fig-t { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; fill: #6b6a65; }
+.mm-fig-v { font-size: 16px; font-weight: 800; fill: #141414; }

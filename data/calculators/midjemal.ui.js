@@ -29,6 +29,51 @@ function plass(m, g) {
   return Math.max(0, Math.min(1, p)) * 100;
 }
 
+// Body figure: line drawing (front view) whose waist follows the measured midjemål.
+var FIG = { kvinne: { S: 36, A: 29, B: 33, H: 41 }, mann: { S: 47, A: 35, B: 37, H: 37 } };
+var CX = 90;
+function glatt(pts) {
+  // Catmull-Rom through the points, as cubic Bézier curves
+  var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+  for (var i = 0; i < pts.length - 1; i++) {
+    var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    d += ' C' + [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]].map(function (v) { return v.toFixed(1); }).join(' ');
+  }
+  return d;
+}
+function tegn(kj, midje, nivaId) {
+  var f = FIG[kj] || FIG.kvinne;
+  var m = midje > 0 ? midje : (kj === 'mann' ? 88 : 74);
+  var W = Math.max(18, Math.min(56, m * 0.42 - 8));
+  var B = Math.max(f.B, W - 3), H = Math.max(f.H, W - 1);
+  var armX = Math.max(f.S + 3, W + 7, B + 6, H + 5);
+  var d = '', arms = '';
+  [-1, 1].forEach(function (s) {
+    var x = function (v) { return CX + s * v; };
+    d += ' M' + x(9) + ' 46 C' + x(9) + ' 60 ' + x(f.S - 6) + ' 60 ' + x(f.S) + ' 72'; // neck and shoulder
+    d += ' C' + x(armX + 6) + ' 82 ' + x(armX + 8) + ' 110 ' + x(armX + 8) + ' 150 L' + x(armX + 7) + ' 210'; // outer arm
+    d += ' Q' + x(armX + 3) + ' 222 ' + x(armX - 1) + ' 210 L' + x(armX - 1) + ' 160'; // hand
+    d += ' C' + x(armX - 1) + ' 120 ' + x(f.A + 3) + ' 104 ' + x(f.A) + ' 96'; // inner arm to armpit
+    arms += ' M' + x(f.S) + ' 72' + d.slice(d.lastIndexOf(' C' + x(armX + 6))) + ' Z';
+    d += ' ' + glatt([[x(f.A), 96], [x(B), 118], [x(W), 150], [x(H), 190], [x(H - 3), 228], [x(H - 6), 262]]); // torso side
+  });
+  // light fill of the torso so the waist shape reads at a glance
+  var side = function (s) { return [[CX + s * f.A, 96], [CX + s * B, 118], [CX + s * W, 150], [CX + s * H, 190], [CX + s * (H - 3), 228], [CX + s * (H - 6), 262]]; };
+  var hoyre = side(1).reverse();
+  var fill = glatt(side(-1)) + ' L' + hoyre[0][0] + ' 262 ' + glatt(hoyre).replace(/^M[^C]*/, '') + ' L' + (CX + f.S) + ' 72 C' + (CX + f.S - 6) + ' 60 ' + (CX + 9) + ' 60 ' + (CX + 9) + ' 46 L' + (CX - 9) + ' 46 C' + (CX - 9) + ' 60 ' + (CX - f.S + 6) + ' 60 ' + (CX - f.S) + ' 72 Z';
+  $m('mmArms').setAttribute('d', arms.trim());
+  $m('mmFill').setAttribute('d', fill);
+  d += ' M' + (CX - 5) + ' 262 L' + (CX - 2) + ' 236 Q' + CX + ' 230 ' + (CX + 2) + ' 236 L' + (CX + 5) + ' 262'; // legs
+  $m('mmBody').setAttribute('d', d.trim());
+  var line = $m('mmLine');
+  line.setAttribute('x1', (CX - W - 6).toFixed(1));
+  var farge = midje > 0 ? ({ lav: '#141414', okt: '#a15c00', hoy: '#b3261e' })[nivaId] : '#a8a7a1';
+  line.setAttribute('stroke', farge);
+  $m('mmArrowP').setAttribute('fill', farge);
+  $m('mmFigV').textContent = midje > 0 ? cm(midje) : '';
+  $m('mmFig').setAttribute('aria-label', midje > 0 ? 'Figur av ' + (kj === 'mann' ? 'en mann' : 'en kvinne') + ' med midjemål ' + cm(midje) : 'Figur som viser hvor midjen måles');
+}
+
 function calc() {
   var inp = { kjonn: kjonn(), enhet: enhet(), midje: numCm('mmMidje'), hoyde: numCm('mmHoyde') };
   var r = beregn(inp);
@@ -40,6 +85,7 @@ function calc() {
   $m('mmHoy').textContent = grenseTxt(g.hoy);
   $m('mmHalv').textContent = r.maksHalv ? cm(r.maksHalv) : '–';
   $m('mmRatio').textContent = r.ratio === null ? '–' : dec(r.ratio, 2) + ' (' + r.ratioNiva.navn.toLowerCase() + ')';
+  tegn(inp.kjonn, tom ? 0 : r.midje, r.niva.id);
   var mark = $m('mmMark');
   if (tom) {
     $m('mmMain').textContent = '–';
