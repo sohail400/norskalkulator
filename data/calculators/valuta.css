@@ -1,0 +1,19 @@
+.vk-par { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 8px; align-items: end; }
+.vk-par .input-group { justify-content: flex-end; }
+.vk-bytt { width: 48px; height: 48px; margin: 0 0 16px; padding: 0; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; color: #141414; font-size: 20px; line-height: 1; cursor: pointer; }
+.vk-bytt:focus-visible, .vk-buttons button:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }
+.vk-mer { margin: 0 0 16px; border: 1px solid #e6e4dd; border-radius: 12px; background: #fff; }
+.vk-mer summary { min-height: 48px; display: flex; align-items: center; padding: 10px 14px; line-height: 1.3; font-size: 15px; font-weight: 600; color: #141414; cursor: pointer; }
+.vk-mer[open] summary { border-bottom: 1px solid #e6e4dd; }
+.nk-calc .vk-mer .input-group { margin: 14px 0 12px; padding: 0 14px; }
+.nk-calc .vk-mer :is(.input-group, input) { box-sizing: border-box !important; }
+.vk-mer > p { margin-left: 14px; margin-right: 14px; }
+.vk-help { margin-top: 0; margin-bottom: 14px; font-size: 14px; line-height: 1.45; color: #6b6a65; }
+.vk-buttons { display: flex; gap: 8px; }
+.vk-buttons button { flex: 1 1 0; min-height: 52px; margin: 0; padding: 0 18px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; color: #141414; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.vk-buttons .vk-primary { background: #141414; border-color: #141414; color: #fff; }
+.vk-sub { margin: 4px 0 12px; font-size: 15px; line-height: 1.5; color: #3d3d3a; }
+.nk-calc table.vk-hurtig { margin-top: 16px; }
+.vk-hurtig caption { text-align: left; padding: 0 0 6px; font-size: 15px; font-weight: 600; color: #141414; }
+.vk-calc .info-footer a { color: #141414; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 420px) { .vk-par { grid-template-columns: minmax(0, 1fr) auto; } .vk-par .input-group:last-child { grid-column: 1 / -1; } .vk-bytt { align-self: end; } }

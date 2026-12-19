@@ -1,0 +1,215 @@
+{
+ "dato": "2026-12-18",
+ "kurser": {
+  "HUF": {
+   "navn": "Ungarske forinter",
+   "kurs": 0.029259,
+   "forrige": 0.029425,
+   "forrigeDato": "2026-12-17"
+  },
+  "DKK": {
+   "navn": "Danske kroner",
+   "kurs": 1.4313,
+   "forrige": 1.4393,
+   "forrigeDato": "2026-12-17"
+  },
+  "MMK": {
+   "navn": "Myanmar kyat",
+   "kurs": 0.00476,
+   "forrige": 0.004784,
+   "forrigeDato": "2026-12-17"
+  },
+  "TRY": {
+   "navn": "Tyrkiske lira",
+   "kurs": 0.1944,
+   "forrige": 0.1958,
+   "forrigeDato": "2026-12-17"
+  },
+  "RON": {
+   "navn": "Ny rumenske leu",
+   "kurs": 2.0001,
+   "forrige": 2.0115,
+   "forrigeDato": "2026-12-17"
+  },
+  "NZD": {
+   "navn": "New Zealand dollar",
+   "kurs": 5.3529,
+   "forrige": 5.361,
+   "forrigeDato": "2026-12-17"
+  },
+  "JPY": {
+   "navn": "Japanske yen",
+   "kurs": 0.061896,
+   "forrige": 0.062323,
+   "forrigeDato": "2026-12-17"
+  },
+  "HKD": {
+   "navn": "Hong Kong dollar",
+   "kurs": 1.2758,
+   "forrige": 1.2824,
+   "forrigeDato": "2026-12-17"
+  },
+  "CZK": {
+   "navn": "Tsjekkiske koruna",
+   "kurs": 0.43673,
+   "forrige": 0.43927,
+   "forrigeDato": "2026-12-17"
+  },
+  "CAD": {
+   "navn": "Kanadiske dollar",
+   "kurs": 6.9242,
+   "forrige": 6.9576,
+   "forrigeDato": "2026-12-17"
+  },
+  "BDT": {
+   "navn": "Bangladeshi taka",
+   "kurs": 0.0803,
+   "forrige": 0.0807,
+   "forrigeDato": "2026-12-17"
+  },
+  "USD": {
+   "navn": "Amerikanske dollar",
+   "kurs": 9.9963,
+   "forrige": 10.0457,
+   "forrigeDato": "2026-12-17"
+  },
+  "THB": {
+   "navn": "Thailandske baht",
+   "kurs": 0.29229,
+   "forrige": 0.29516,
+   "forrigeDato": "2026-12-17"
+  },
+  "PLN": {
+   "navn": "Polske zloty",
+   "kurs": 2.4108,
+   "forrige": 2.4145,
+   "forrigeDato": "2026-12-17"
+  },
+  "AUD": {
+   "navn": "Australske dollar",
+   "kurs": 6.466,
+   "forrige": 6.4698,
+   "forrigeDato": "2026-12-17"
+  },
+  "MYR": {
+   "navn": "Malaysiske ringgit",
+   "kurs": 2.388,
+   "forrige": 2.4018,
+   "forrigeDato": "2026-12-17"
+  },
+  "INR": {
+   "navn": "Indiske rupi",
+   "kurs": 0.10829,
+   "forrige": 0.10884,
+   "forrigeDato": "2026-12-17"
+  },
+  "IDR": {
+   "navn": "Indonesiske rupiah",
+   "kurs": 0.00054267,
+   "forrige": 0.00054456,
+   "forrigeDato": "2026-12-17"
+  },
+  "GBP": {
+   "navn": "Britiske pund",
+   "kurs": 12.7917,
+   "forrige": 12.8327,
+   "forrigeDato": "2026-12-17"
+  },
+  "CNY": {
+   "navn": "Kinesiske yuan",
+   "kurs": 1.4911,
+   "forrige": 1.4982,
+   "forrigeDato": "2026-12-17"
+  },
+  "BRL": {
+   "navn": "Brasilianske real",
+   "kurs": 1.7613,
+   "forrige": 1.756,
+   "forrigeDato": "2026-12-17"
+  },
+  "VND": {
+   "navn": "Vietnamesiske dong",
+   "kurs": 0.000384,
+   "forrige": 0.000385,
+   "forrigeDato": "2026-12-17"
+  },
+  "BYN": {
+   "navn": "Belarusiske nye rubler",
+   "kurs": 3.2888,
+   "forrige": 3.2994,
+   "forrigeDato": "2026-12-17"
+  },
+  "SGD": {
+   "navn": "Singapore dollar",
+   "kurs": 7.6796,
+   "forrige": 7.7177,
+   "forrigeDato": "2026-12-17"
+  },
+  "PKR": {
+   "navn": "Pakistanske rupi",
+   "kurs": 0.03613,
+   "forrige": 0.03631,
+   "forrigeDato": "2026-12-17"
+  },
+  "MXN": {
+   "navn": "Meksikanske peso",
+   "kurs": 0.5001,
+   "forrige": 0.5059,
+   "forrigeDato": "2026-12-17"
+  },
+  "ILS": {
+   "navn": "Ny israelsk shekel",
+   "kurs": 3.0134,
+   "forrige": 2.9862,
+   "forrigeDato": "2026-12-17"
+  },
+  "EUR": {
+   "navn": "Euro",
+   "kurs": 10.7,
+   "forrige": 10.76,
+   "forrigeDato": "2026-12-17"
+  },
+  "CHF": {
+   "navn": "Sveitsiske franc",
+   "kurs": 11.514,
+   "forrige": 11.5674,
+   "forrigeDato": "2026-12-17"
+  },
+  "ISK": {
+   "navn": "Islandske kroner",
+   "kurs": 0.0784,
+   "forrige": 0.0789,
+   "forrigeDato": "2026-12-17"
+  },
+  "ZAR": {
+   "navn": "Sørafrikanske rand",
+   "kurs": 0.5641,
+   "forrige": 0.5682,
+   "forrigeDato": "2026-12-17"
+  },
+  "TWD": {
+   "navn": "Nye taiwanske dollar",
+   "kurs": 0.30189,
+   "forrige": 0.30347,
+   "forrigeDato": "2026-12-17"
+  },
+  "SEK": {
+   "navn": "Svenske kroner",
+   "kurs": 0.9483,
+   "forrige": 0.9492,
+   "forrigeDato": "2026-12-17"
+  },
+  "PHP": {
+   "navn": "Filippinske peso",
+   "kurs": 0.15584,
+   "forrige": 0.1566,
+   "forrigeDato": "2026-12-17"
+  },
+  "KRW": {
+   "navn": "Sørkoreanske won",
+   "kurs": 0.007432,
+   "forrige": 0.007471,
+   "forrigeDato": "2026-12-17"
+  }
+ }
+}

@@ -13,8 +13,10 @@ const read = (f) => fs.readFileSync(path.join(process.cwd(), f), 'utf8');
 const Html = ({ as: Tag = 'div', html, ...p }) => <Tag {...p} dangerouslySetInnerHTML={{ __html: html }} />;
 
 /** The calculator's script: the tested functions from lib/ + the page code, in one closed scope. */
-function calculatorScript({ file, math }) {
-  return `(function(){\n${read(math).replace(/^export /gm, '')}\n${read('lib/result-actions.js').replace(/^export /gm, '')}\n${read(`data/calculators/${file}.ui.js`)}\n})();`;
+function calculatorScript({ file, math, data }) {
+  // data: optional JSON file, available to the page code as NK_DATA (e.g. the exchange-rate snapshot)
+  const json = data ? `var NK_DATA = ${JSON.stringify(JSON.parse(read(data))).replace(/</g, '\\u003c')};\n` : '';
+  return `(function(){\n${json}${read(math).replace(/^export /gm, '')}\n${read('lib/result-actions.js').replace(/^export /gm, '')}\n${read(`data/calculators/${file}.ui.js`)}\n})();`;
 }
 
 function buildHead(page, entry) {
