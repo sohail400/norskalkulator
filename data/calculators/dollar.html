@@ -1,0 +1,52 @@
+<div class="nk-calc ds-calc">
+  <div class="nk-calc-inputs">
+    <h2>Regn om dollar og kroner</h2>
+    <fieldset class="ds-seg">
+      <legend>Hva vil du regne om?</legend>
+      <label><input type="radio" name="dsRetning" value="usd" checked> Dollar til NOK</label>
+      <label><input type="radio" name="dsRetning" value="nok"> NOK til dollar</label>
+    </fieldset>
+    <div class="input-group">
+      <label for="dsBelop" id="dsBelopLabel">Beløp i dollar (USD)</label>
+      <input type="text" id="dsBelop" inputmode="decimal" autocomplete="off" value="100">
+    </div>
+    <details class="ds-mer" id="dsMer">
+      <summary>Påslag fra bank eller vekslingskontor</summary>
+      <div class="input-group">
+        <label for="dsPaslag">Påslag i prosent (valgfritt)</label>
+        <input type="text" id="dsPaslag" inputmode="decimal" autocomplete="off" placeholder="0">
+      </div>
+      <p class="ds-help">Kursen fra Norges Bank er en midtkurs. Banker, kortselskap og vekslingskontor tar ofte et påslag. Legg det inn for å se omtrent hva du får.</p>
+    </details>
+    <div class="ds-buttons">
+      <button type="button" id="dsBeregn" class="ds-primary">Beregn</button>
+      <button type="button" id="dsNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="dsResult">
+    <div class="nk-result-label" id="dsLabel">100 USD blir</div>
+    <div class="nk-result-number" id="dsMain">–</div>
+    <p class="ds-sub" id="dsSub">&nbsp;</p>
+    <table>
+      <tbody>
+        <tr><th scope="row">1 dollar i kroner</th><td id="dsKurs">–</td></tr>
+        <tr><th scope="row">100 kroner gir</th><td id="dsOmvendt">–</td></tr>
+        <tr><th scope="row">Endring siden forrige bankdag</th><td id="dsEndring">–</td></tr>
+        <tr><th scope="row">Med påslag</th><td id="dsNetto">–</td></tr>
+        <tr><th scope="row">Kursdato</th><td id="dsDato">–</td></tr>
+      </tbody>
+    </table>
+    <table class="ds-hurtig" aria-labelledby="dsHurtigT">
+      <caption id="dsHurtigT">Vanlige beløp</caption>
+      <tbody id="dsHurtig"></tbody>
+    </table>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Kurs fra <a href="https://www.norges-bank.no/tema/Statistikk/Valutakurser/" target="_blank" rel="noopener">Norges Bank</a> (midtkurs). Kursen er veiledende og ikke bindende for bankene.</p>
+  </div>
+</div>

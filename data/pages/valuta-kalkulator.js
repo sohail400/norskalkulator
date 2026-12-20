@@ -75,8 +75,8 @@ const page = {
     },
     {
       h2: 'Euro, dollar, pund og svenske kroner',
-      html: `<p>Har du bare én valuta å regne om, har vi egne kalkulatorer for de vanligste: <a href="${site}/euro-til-kroner-kalkulator/">euro til kroner</a>, <a href="${site}/pund-til-nok-kalkulator/">pund til kroner</a> og <a href="${site}/sek-til-nok-kalkulator/">svenske kroner til norske kroner</a>. Med <a href="${site}/bitcoin-kalkulator-nok/">bitcoin-kalkulatoren</a> kan du regne om bitcoin til kroner.</p>
-<p>I kalkulatoren over kan du også regne mellom dollar og kroner, polske zloty og kroner, eller mellom to utenlandske valutaer, for eksempel euro og dollar.</p>`,
+      html: `<p>Har du bare én valuta å regne om, har vi egne kalkulatorer for de vanligste: <a href="${site}/dollar-til-nok-kalkulator/">dollar til kroner</a>, <a href="${site}/euro-til-kroner-kalkulator/">euro til kroner</a>, <a href="${site}/pund-til-nok-kalkulator/">pund til kroner</a> og <a href="${site}/sek-til-nok-kalkulator/">svenske kroner til norske kroner</a>. Med <a href="${site}/bitcoin-kalkulator-nok/">bitcoin-kalkulatoren</a> kan du regne om bitcoin til kroner.</p>
+<p>I kalkulatoren over kan du også regne mellom polske zloty og kroner, eller mellom to utenlandske valutaer, for eksempel euro og dollar.</p>`,
     },
   ],
 
@@ -97,7 +97,7 @@ const page = {
   ],
 
   next: ['reiseforsikring-kalkulator', 'diett-kalkulator', 'budsjett-kalkulator'], // "Neste steg" under the result
-  more: ['euro-til-kroner-kalkulator', 'pund-til-nok-kalkulator', 'sek-til-nok-kalkulator', 'iban-kalkulator', 'bitcoin-kalkulator-nok', 'gullkalkulator'], // "Flere i <kategori>" under the FAQ
+  more: ['dollar-til-nok-kalkulator', 'euro-til-kroner-kalkulator', 'pund-til-nok-kalkulator', 'sek-til-nok-kalkulator', 'iban-kalkulator', 'bitcoin-kalkulator-nok', 'gullkalkulator'], // "Flere i <kategori>" under the FAQ
 
   related: [
     { name: 'Euro til kroner kalkulator', text: 'Omregn euro og kroner.', url: `${site}/euro-til-kroner-kalkulator/` },
