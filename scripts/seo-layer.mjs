@@ -246,6 +246,12 @@ export function applySeo(html, p, entry) {
     page['@type'] = page.mainEntity.length ? ['WebPage', 'FAQPage'] : 'WebPage';
     if (!page.mainEntity.length) delete page.mainEntity;
   }
+  // page-tweaks faqSchema (2026-12-20): the page keeps its own FAQ markup (edited with replace/before), and its FAQ
+  // schema is exactly these questions and answers, as shown on the page after the tweaks
+  if (TWEAK[p]?.faqSchema) {
+    page['@type'] = ['WebPage', 'FAQPage'];
+    page.mainEntity = TWEAK[p].faqSchema.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } }));
+  }
   if (TWEAK[p]?.faq) { // page-tweaks faq (2026-12-19): only these questions, exactly as shown
     page['@type'] = ['WebPage', 'FAQPage'];
     page.mainEntity = TWEAK[p].faq.qa.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } }));

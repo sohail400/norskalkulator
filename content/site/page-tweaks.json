@@ -391,5 +391,86 @@
     "<h3 class=\"wp-block-heading\">Hvordan regne ut kubikk for grus, jord eller sand</h3>\n<p>Mål lengde og bredde på flaten i meter og tykkelsen på laget i centimeter. Gjør centimeter om til meter før du ganger (10 cm = 0,10 m). Eksempel: Et grusbed på 6 × 4 meter med 10 cm tykkelse gir 6 × 4 × 0,10 = 2,4 m³. Vil du vite hva det veier, bruker du <a href=\"https://norskalkulator.com/kubikk-til-tonn-kalkulator/\">kubikk til tonn-kalkulatoren</a>.</p>\n"
    ]
   ]
+ },
+ "/skattekalkulator-pensjonist/": {
+  "modified": "2026-12-20T09:00:00+01:00",
+  "replace": [
+   [
+    "p:contains(\"Tabellen under viser omtrentlig skatteprosent\")",
+    "<p>Hvor mye skatt du betaler på pensjon avhenger av inntektsnivået ditt — jo høyere pensjon, jo høyere effektiv skatteprosent, siden det særskilte skattefradraget trappes gradvis ned. Har du bare pensjon, betaler du ingen skatt før pensjonen er rundt 294 000 kr i året, fordi skattefradraget for pensjonister dekker skatten. Tabellen viser skatten ved noen vanlige pensjoner i 2026:</p>"
+   ],
+   [
+    "table:contains(\"Ca. effektiv skatteprosent\")",
+    "<table class=\"rk-table\">\n    <thead>\n      <tr>\n        <th>Årlig pensjon</th>\n        <th>Skatt i året</th>\n        <th>Skatt per måned</th>\n        <th>Netto per måned</th>\n        <th>Effektiv skatt</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>250 000 kr</td>\n        <td>0 kr</td>\n        <td>0 kr</td>\n        <td>20 833 kr</td>\n        <td>0 %</td>\n      </tr>\n      <tr>\n        <td>300 000 kr</td>\n        <td>2 777 kr</td>\n        <td>231 kr</td>\n        <td>24 769 kr</td>\n        <td>0,9 %</td>\n      </tr>\n      <tr>\n        <td>350 000 kr</td>\n        <td>27 456 kr</td>\n        <td>2 288 kr</td>\n        <td>26 879 kr</td>\n        <td>7,8 %</td>\n      </tr>\n      <tr>\n        <td>400 000 kr</td>\n        <td>52 556 kr</td>\n        <td>4 380 kr</td>\n        <td>28 954 kr</td>\n        <td>13,1 %</td>\n      </tr>\n      <tr>\n        <td>450 000 kr</td>\n        <td>75 967 kr</td>\n        <td>6 331 kr</td>\n        <td>31 169 kr</td>\n        <td>16,9 %</td>\n      </tr>\n      <tr>\n        <td>500 000 kr</td>\n        <td>94 517 kr</td>\n        <td>7 876 kr</td>\n        <td>33 790 kr</td>\n        <td>18,9 %</td>\n      </tr>\n      <tr>\n        <td>600 000 kr</td>\n        <td>131 617 kr</td>\n        <td>10 968 kr</td>\n        <td>39 032 kr</td>\n        <td>21,9 %</td>\n      </tr>\n      <tr>\n        <td>700 000 kr</td>\n        <td>164 749 kr</td>\n        <td>13 729 kr</td>\n        <td>44 604 kr</td>\n        <td>23,5 %</td>\n      </tr>\n    </tbody>\n  </table>"
+   ],
+   [
+    "p:contains(\"Tallene er anslag basert på 2026-satsene\")",
+    "<p>Tallene er beregnet med satsene for 2026 fra Skatteetaten og forutsetter kun pensjonsinntekt, uten andre inntekter eller fradrag. Bruk kalkulatoren øverst på siden for din egen pensjon.</p>"
+   ],
+   [
+    "li:contains(\"Særskilt skattefradrag for pensjonister trekkes fra totalsummen\")",
+    "<li><strong>Særskilt skattefradrag for pensjonister trekkes fra totalsummen.</strong> Opptil 39 100 kr, men trappes ned med 19,1 % av pensjonen over 294 200 kr og med 6 % av pensjonen over 437 100 kr.</li>"
+   ],
+   [
+    "h3:contains(\"Ofte stilte spørsmål (FAQ)\")",
+    "<h2>Ofte stilte spørsmål (FAQ)</h2>"
+   ],
+   [
+    ".faq-item:contains(\"Hvilke satser brukes?\")",
+    "<div class=\"faq-item\">\n    <p><strong>Hvilke satser brukes?</strong></p>\n    <p>• Minstefradrag: 40 % av pensjon, maks 75 400 kr<br>• Personfradrag: 114 540 kr<br>• Trygdeavgift: 5,1 % (frikortgrense 99 650 kr)<br>• Trinnskatt: 1,7 %, 4,0 %, 13,7 %, 16,8 %, 17,8 % (2026‑trinn)<br>• Særskilt skattefradrag for pensjonister: inntil 39 100 kr, trappes ned med 19,1 % av pensjonen over 294 200 kr og 6 % over 437 100 kr.</p>\n    <p>Alle satser er basert på gjeldende regler fra Skatteetaten. For fullstendig teknisk dokumentasjon om nedtrappingsreglene for det særskilte skattefradraget, se <a href=\"https://www.skatteetaten.no/satser/skattefradrag-for-pensjonsinntekt/?year=2026\" target=\"_blank\" rel=\"noopener nofollow\">Skatteetatens satser for skattefradrag for pensjonsinntekt 2026</a>.</p>\n  </div>"
+   ],
+   [
+    ".faq-item:contains(\"Hvor mye skatt betaler jeg på 300 000 kr i pensjon?\")",
+    "<div class=\"faq-item\">\n    <p><strong>Hvor mye skatt betaler jeg på 300 000 kr i pensjon?</strong></p>\n    <p>Med 300 000 kr i pensjon og ingen andre inntekter betaler du om lag 2 777 kr i skatt i 2026, altså 0,9 %. Det blir rundt 231 kr i måneden, og du sitter igjen med 297 223 kr i året. Skatten er lav fordi skattefradraget for pensjonister nesten dekker hele skatten.</p>\n  </div>"
+   ],
+   [
+    ".faq-item:contains(\"Hvor mange prosent skatt betaler pensjonister i snitt?\")",
+    "<div class=\"faq-item\">\n    <p><strong>Hvor mange prosent skatt betaler pensjonister i snitt?</strong></p>\n    <p>Effektiv skatt på pensjon stiger med inntekten: 0 % opp til rundt 294 000 kr, 13,1 % ved 400 000 kr, 21,9 % ved 600 000 kr og rundt 28,5 % ved 1 million kr, siden det særskilte skattefradraget trappes ned.</p>\n  </div>"
+   ]
+  ],
+  "before": [
+   [
+    "h3:contains(\"Funksjoner – skattekalkulator pensjonist 2026\")",
+    "<p>Kalkulatoren bruker satsene for 2026, inkludert det økte skattefradraget for pensjonister som gjelder fra 1. januar 2026. Satsene for 2027 legges inn når Stortinget har vedtatt dem og Skatteetaten har publisert dem.</p>\n"
+   ],
+   [
+    "p:contains(\"Summen av trinn 3–5, minus fradraget\")",
+    "<p><strong>Eksempel med 400 000 kr i pensjon:</strong> Minstefradraget er 40 %, men høyst 75 400 kr. Alminnelig inntekt blir 400 000 − 75 400 − 114 540 = 210 060 kr, og 22 % skatt av det er 46 213 kr. Trygdeavgiften er 5,1 % = 20 400 kr, og trinnskatten 4 835 kr. Til sammen 71 449 kr. Skattefradraget for pensjonister er 39 100 − 19,1 % × (400 000 − 294 200) = 18 892 kr. Du betaler da 71 449 − 18 892 = 52 556 kr i skatt.</p>\n"
+   ],
+   [
+    "h3:contains(\"Ofte stilte spørsmål (FAQ)\")",
+    "<h2>Skatt på pensjon tidligere år (2022–2025)</h2>\n  <p>Kalkulatoren bruker satsene for 2026. Vil du sjekke skatten på pensjon for et tidligere år, ser du de viktigste satsene i tabellen. Satsene er hentet fra Skatteetaten.</p>\n\n  <table class=\"rk-table\">\n    <thead>\n      <tr>\n        <th>År</th>\n        <th>Skattefradrag for pensjonister (maks)</th>\n        <th>Nedtrapping fra</th>\n        <th>Minstefradrag pensjon (maks)</th>\n        <th>Personfradrag</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>2022</td>\n        <td>33 400 kr</td>\n        <td>210 950 kr</td>\n        <td>90 800 kr</td>\n        <td>58 250 kr</td>\n      </tr>\n      <tr>\n        <td>2023</td>\n        <td>32 825 kr</td>\n        <td>246 800 kr</td>\n        <td>86 250 kr</td>\n        <td>79 600 kr</td>\n      </tr>\n      <tr>\n        <td>2024</td>\n        <td>34 350 kr</td>\n        <td>258 400 kr</td>\n        <td>86 250 kr</td>\n        <td>88 250 kr</td>\n      </tr>\n      <tr>\n        <td>2025</td>\n        <td>36 000 kr</td>\n        <td>276 400 kr</td>\n        <td>73 150 kr</td>\n        <td>108 550 kr</td>\n      </tr>\n      <tr>\n        <td>2026</td>\n        <td>39 100 kr</td>\n        <td>294 200 kr</td>\n        <td>75 400 kr</td>\n        <td>114 540 kr</td>\n      </tr>\n    </tbody>\n  </table>\n  <p>Skattefradraget for pensjonister ble økt med virkning fra 1. januar 2026, fra 37 100 kr til 39 100 kr. Trinnskatt og trygdeavgift er de samme for pensjon som tidligere år, men beløpsgrensene for trinnskatt endres hvert år.</p>\n\n"
+   ],
+   [
+    ".faq-item:contains(\"Hvor mange prosent skatt betaler pensjonister i snitt?\")",
+    "<div class=\"faq-item\">\n    <p><strong>Hvor mye skatt betaler jeg på 400 000 kr i pensjon?</strong></p>\n    <p>Med 400 000 kr i pensjon betaler du om lag 52 556 kr i skatt i 2026, det vil si 13,1 %. Det er rundt 4 380 kr i måneden, og du får 347 444 kr etter skatt.</p>\n  </div>\n\n  "
+   ]
+  ],
+  "faqSchema": [
+   [
+    "Hvor nøyaktig er skattekalkulator pensjonist 2026?",
+    "Den følger skattereglene for 2026 med de satsene som er vedtatt. Individuelle forhold som formue, renteinntekter eller andre fradrag påvirker ikke beregningen. Bruk resultatet som et godt estimat."
+   ],
+   [
+    "Hvilke satser brukes?",
+    "• Minstefradrag: 40 % av pensjon, maks 75 400 kr • Personfradrag: 114 540 kr • Trygdeavgift: 5,1 % (frikortgrense 99 650 kr) • Trinnskatt: 1,7 %, 4,0 %, 13,7 %, 16,8 %, 17,8 % (2026‑trinn) • Særskilt skattefradrag for pensjonister: inntil 39 100 kr, trappes ned med 19,1 % av pensjonen over 294 200 kr og 6 % over 437 100 kr."
+   ],
+   [
+    "Kan jeg bruke den hvis jeg har både lønn og pensjon?",
+    "Denne versjonen er laget kun for pensjonsinntekt. For kombinerte inntekter anbefaler vi vår ordinære skattekalkulator som håndterer alle inntektsarter."
+   ],
+   [
+    "Hvor mye skatt betaler jeg på 300 000 kr i pensjon?",
+    "Med 300 000 kr i pensjon og ingen andre inntekter betaler du om lag 2 777 kr i skatt i 2026, altså 0,9 %. Det blir rundt 231 kr i måneden, og du sitter igjen med 297 223 kr i året. Skatten er lav fordi skattefradraget for pensjonister nesten dekker hele skatten."
+   ],
+   [
+    "Hvor mye skatt betaler jeg på 400 000 kr i pensjon?",
+    "Med 400 000 kr i pensjon betaler du om lag 52 556 kr i skatt i 2026, det vil si 13,1 %. Det er rundt 4 380 kr i måneden, og du får 347 444 kr etter skatt."
+   ],
+   [
+    "Hvor mange prosent skatt betaler pensjonister i snitt?",
+    "Effektiv skatt på pensjon stiger med inntekten: 0 % opp til rundt 294 000 kr, 13,1 % ved 400 000 kr, 21,9 % ved 600 000 kr og rundt 28,5 % ved 1 million kr, siden det særskilte skattefradraget trappes ned."
+   ]
+  ]
  }
 }

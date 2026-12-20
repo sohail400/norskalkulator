@@ -1121,5 +1121,31 @@
    "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n",
    "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n\n    <a class=\"rk-card\" href=\"https://norskalkulator.com/gram-til-dl/\">\n      <span class=\"rk-card-cat\">Matematikk</span>\n      <h3 class=\"rk-card-title\">Gram til DL Kalkulator</h3>\n      <p class=\"rk-card-desc\">Regn om gram til dl for mel, sukker, smør og ris.</p>\n    </a>\n"
   ]
+ ],
+ "/skattekalkulator-pensjonist/": [
+  [
+   "var maks = 37100;",
+   "var maks = 39100;"
+  ],
+  [
+   "if (brutto > 284950) {",
+   "if (brutto > 294200) {"
+  ],
+  [
+   "if (brutto <= 436050) {",
+   "if (brutto <= 437100) {"
+  ],
+  [
+   "maks -= (brutto - 284950) * 0.167;",
+   "maks -= (brutto - 294200) * 0.191;"
+  ],
+  [
+   "maks -= (436050 - 284950) * 0.167;",
+   "maks -= (437100 - 294200) * 0.191;"
+  ],
+  [
+   "maks -= (brutto - 436050) * 0.06;",
+   "maks -= (brutto - 437100) * 0.06;"
+  ]
  ]
 }
