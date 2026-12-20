@@ -1,0 +1,44 @@
+.kp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; align-items: end; }
+.nk-calc .kp-grid :is(.input-group, input) { box-sizing: border-box !important; min-width: 0; }
+.kp-seg { position: relative; display: flex; gap: 8px; margin: 0 0 16px; padding: 0; border: 0; }
+.kp-seg legend { padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 600; color: #141414; }
+.kp-seg label { flex: 1 1 0; display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; font-size: 16px; font-weight: 600; color: #141414; cursor: pointer; }
+.kp-seg label:has(input:checked) { background: #141414; border-color: #141414; color: #fff; }
+.kp-seg input { position: absolute; width: 1px !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; opacity: 0; pointer-events: none; }
+.kp-seg label:has(input:focus-visible) { outline: 3px solid #141414; outline-offset: 2px; }
+.nk-calc.kp-calc [hidden] { display: none !important; }
+.kp-help { margin: -6px 0 16px; font-size: 14px; line-height: 1.45; color: #6b6a65; }
+.kp-mer { margin: 0 0 16px; border: 1px solid #e6e4dd; border-radius: 12px; background: #fff; }
+.kp-mer summary { min-height: 48px; display: flex; align-items: center; padding: 10px 14px; line-height: 1.3; font-size: 15px; font-weight: 600; color: #141414; cursor: pointer; }
+.kp-mer[open] summary { border-bottom: 1px solid #e6e4dd; }
+.nk-calc .kp-mer .input-group { margin: 14px 0 12px; padding: 0 14px; }
+.nk-calc .kp-mer :is(.input-group, input, select) { box-sizing: border-box !important; }
+.kp-mer > p { margin: 0 14px 14px; }
+.kp-buttons { display: flex; gap: 8px; }
+.kp-buttons button { flex: 1 1 0; min-height: 52px; margin: 0; padding: 0 18px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; color: #141414; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.kp-buttons .kp-primary { background: #141414; border-color: #141414; color: #fff; }
+.kp-buttons button:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }
+.kp-sub { margin: 4px 0 12px; font-size: 15px; line-height: 1.5; color: #3d3d3a; }
+.nk-calc.kp-calc td { white-space: normal; text-align: right; }
+.kp-note { margin: 12px 0; font-size: 14px; line-height: 1.45; color: #3d3d3a; }
+.kp-note:empty { display: none; }
+.kp-karakterer { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 8px; }
+.nk-calc .kp-karakterer :is(.input-group, input) { box-sizing: border-box !important; min-width: 0; }
+.nk-calc .kp-karakterer input { text-align: center; padding-left: 4px; padding-right: 4px; }
+.kp-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; line-height: 1.3; color: #141414; cursor: pointer; }
+.nk-calc .kp-check input { width: 20px !important; height: 20px !important; min-height: 0 !important; margin: 0 !important; flex: 0 0 auto; accent-color: #141414; }
+.kp-check-inline { margin: 0 0 16px; min-height: 48px; }
+.kp-fag { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; padding: 8px 14px 4px; }
+.kp-p { color: #6b6a65; font-size: 13px; white-space: nowrap; }
+.kp-sprak { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.nk-calc .kp-sprak :is(.input-group, select) { box-sizing: border-box !important; min-width: 0; }
+.kp-help-boks { margin: 0 14px 14px !important; }
+.kp-boks { padding: 6px 14px 4px; }
+.nk-calc .kp-boks .input-group { margin: 8px 0 12px; padding: 0; }
+.kp-mer summary span { margin-left: 6px; font-weight: 500; color: #6b6a65; }
+.kp-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.kp-duo-cell { box-sizing: border-box !important; min-width: 0; }
+.nk-calc .kp-big { overflow-wrap: break-word; }
+.kp-duo-cell.kp-av .kp-big { font-size: 20px; color: #6b6a65; }
+.kp-duo .nk-result-label { overflow-wrap: anywhere; }
+@media (max-width: 520px) { .kp-fag, .kp-sprak, .kp-grid { grid-template-columns: minmax(0, 1fr); } .kp-check-inline { margin-top: -4px; } .kp-karakterer { gap: 0 6px; } .kp-duo .nk-result-label { font-size: 13px; } .kp-duo-cell.kp-av .kp-big { font-size: 17px; } }

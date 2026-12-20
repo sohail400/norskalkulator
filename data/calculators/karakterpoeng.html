@@ -1,0 +1,114 @@
+<div class="nk-calc kp-calc">
+  <div class="nk-calc-inputs">
+    <h2>Regn ut karakterpoeng</h2>
+    <fieldset class="kp-seg">
+      <legend>Når søker du?</legend>
+      <label><input type="radio" name="kpAar" value="2027" checked> Opptak 2027</label>
+      <label><input type="radio" name="kpAar" value="2028"> Opptak 2028</label>
+    </fieldset>
+    <fieldset class="kp-seg">
+      <legend>Karakterene dine</legend>
+      <label><input type="radio" name="kpModus" value="antall" checked> Antall karakterer</label>
+      <label><input type="radio" name="kpModus" value="snitt"> Jeg vet snittet</label>
+    </fieldset>
+    <div id="kpAntallFelt">
+      <p class="kp-help">Skriv hvor mange av hver karakter du har på vitnemålet, både standpunkt og eksamen.</p>
+      <div class="kp-karakterer">
+        <div class="input-group"><label for="kpK6">6-ere</label><input type="number" id="kpK6" inputmode="numeric" min="0" max="40" step="1" value="3"></div>
+        <div class="input-group"><label for="kpK5">5-ere</label><input type="number" id="kpK5" inputmode="numeric" min="0" max="40" step="1" value="10"></div>
+        <div class="input-group"><label for="kpK4">4-ere</label><input type="number" id="kpK4" inputmode="numeric" min="0" max="40" step="1" value="8"></div>
+        <div class="input-group"><label for="kpK3">3-ere</label><input type="number" id="kpK3" inputmode="numeric" min="0" max="40" step="1" value="2"></div>
+        <div class="input-group"><label for="kpK2">2-ere</label><input type="number" id="kpK2" inputmode="numeric" min="0" max="40" step="1" value="0"></div>
+      </div>
+    </div>
+    <div class="input-group" id="kpSnittFelt" hidden>
+      <label for="kpSnitt">Karaktersnitt (1–6)</label>
+      <input type="text" id="kpSnitt" inputmode="decimal" autocomplete="off" value="4,61">
+    </div>
+    <div class="kp-grid">
+      <div class="input-group">
+        <label for="kpFodt">Fødselsår</label>
+        <input type="number" id="kpFodt" inputmode="numeric" min="1940" max="2015" step="1" value="2008">
+      </div>
+      <label class="kp-check kp-check-inline"><input type="checkbox" id="kpForstegang" checked> Førstegangsvitnemål</label>
+    </div>
+    <details class="kp-mer" id="kpRealfagBoks">
+      <summary>Realfag og språk <span id="kpRealfagSum"></span></summary>
+      <div class="kp-fag" id="kpFag"></div>
+      <div class="kp-sprak" id="kpSprakFelt">
+        <div class="input-group">
+          <label for="kpSprak1">Fremmedspråk 1 (programfag)</label>
+          <select id="kpSprak1"></select>
+        </div>
+        <div class="input-group">
+          <label for="kpSprak2">Fremmedspråk 2 (programfag)</label>
+          <select id="kpSprak2"></select>
+        </div>
+      </div>
+      <p class="kp-help kp-help-boks" id="kpRealfagHjelp"></p>
+    </details>
+    <details class="kp-mer" id="kpTilleggBoks">
+      <summary>Tilleggspoeng <span id="kpTilleggSum"></span></summary>
+      <div class="kp-boks">
+        <label class="kp-check"><input type="checkbox" id="kpMilitaer"> <span>Militær førstegangstjeneste eller siviltjeneste</span></label>
+        <label class="kp-check" id="kpFolkeFelt"><input type="checkbox" id="kpFolke"> <span>Ett år på folkehøgskole</span></label>
+        <div class="input-group" id="kpUtdFelt">
+          <label for="kpUtd">Høyere utdanning eller fagskole</label>
+          <select id="kpUtd">
+            <option value="ingen" selected>Ingen</option>
+            <option value="s30">30–59 studiepoeng / fagskolepoeng</option>
+            <option value="s60">60 studiepoeng / fagskolepoeng eller mer</option>
+          </select>
+        </div>
+        <div class="input-group" id="kpKjonnFelt">
+          <label for="kpKjonn">Kjønnspoeng for studiet du søker</label>
+          <select id="kpKjonn">
+            <option value="0" selected>Ingen</option>
+            <option value="1">1 poeng</option>
+            <option value="2">2 poeng</option>
+          </select>
+        </div>
+        <label class="kp-check" id="kpSamiskFelt" hidden><input type="checkbox" id="kpSamisk"> <span>Samisk som førstespråk i videregående</span></label>
+      </div>
+    </details>
+    <div class="kp-buttons">
+      <button type="button" id="kpBeregn" class="kp-primary">Beregn</button>
+      <button type="button" id="kpNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="kpResult">
+    <div class="kp-duo">
+      <div class="kp-duo-cell" id="kpFgvCelle">
+        <div class="nk-result-label">Førstegangskvote</div>
+        <div class="nk-result-number kp-big" id="kpFgv">–</div>
+      </div>
+      <div class="kp-duo-cell">
+        <div class="nk-result-label">Ordinær kvote</div>
+        <div class="nk-result-number kp-big" id="kpOrd">–</div>
+      </div>
+    </div>
+    <p class="kp-sub" id="kpSub">&nbsp;</p>
+    <table>
+      <tbody>
+        <tr><th scope="row">Karaktersnitt</th><td id="kpRSnitt">–</td></tr>
+        <tr><th scope="row">Karakterpoeng (snitt × 10)</th><td id="kpRKar">–</td></tr>
+        <tr><th scope="row">Realfag- og språkpoeng</th><td id="kpRReal">–</td></tr>
+        <tr><th scope="row">Kjønnspoeng</th><td id="kpRKjonn">–</td></tr>
+        <tr id="kpRSamiskRad" hidden><th scope="row">Samisk førstespråk</th><td id="kpRSamisk">–</td></tr>
+        <tr><th scope="row">Skolepoeng</th><td id="kpRSkole">–</td></tr>
+        <tr><th scope="row">Alderspoeng</th><td id="kpRAlder">–</td></tr>
+        <tr><th scope="row">Tilleggspoeng</th><td id="kpRTillegg">–</td></tr>
+        <tr><th scope="row">Konkurransepoeng</th><td id="kpRKonk">–</td></tr>
+      </tbody>
+    </table>
+    <p class="kp-note" id="kpNote" role="status"></p>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Basert på opptaksforskriften og Samordna opptak sine regler for poengberegning. Endelig poengsum får du fra Samordna opptak.</p>
+  </div>
+</div>
