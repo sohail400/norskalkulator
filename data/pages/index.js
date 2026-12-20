@@ -19,10 +19,11 @@ import betong from './betong-kalkulator.js'; // owner's request 2026-12-19
 import protein from './protein-kalkulator.js'; // owner's request 2026-12-20
 import karakterpoeng from './karakterpoeng-kalkulator.js'; // owner's request 2026-12-20
 import barnetrygd from './barnetrygd-kalkulator.js';
-import lonnsoppgjor from './lonnsoppgjor-kalkulator.js'; // owner's request 2026-12-20
+import lonnsoppgjor from './lonnsoppgjor-kalkulator.js';
+import gramdl from './gram-til-dl.js'; // owner's request 2026-12-20
 import iban from './iban-kalkulator.js'; // owner's request 2026-12-20
 
-export const newPages = { [hvilkenUke.slug]: hvilkenUke, [gangetabell.slug]: gangetabell, [helligdager.slug]: helligdager, [metodikk.slug]: metodikk, [spredeareal.slug]: spredeareal, [yrkesskade.slug]: yrkesskade, [midjemal.slug]: midjemal, [stillingsprosent.slug]: stillingsprosent, [kalorierIMat.slug]: kalorierIMat, [valuta.slug]: valuta, [oyenfarge.slug]: oyenfarge, [bilimport.slug]: bilimport, [betong.slug]: betong, [protein.slug]: protein, [iban.slug]: iban, [karakterpoeng.slug]: karakterpoeng, [barnetrygd.slug]: barnetrygd, [lonnsoppgjor.slug]: lonnsoppgjor };
+export const newPages = { [hvilkenUke.slug]: hvilkenUke, [gangetabell.slug]: gangetabell, [helligdager.slug]: helligdager, [metodikk.slug]: metodikk, [spredeareal.slug]: spredeareal, [yrkesskade.slug]: yrkesskade, [midjemal.slug]: midjemal, [stillingsprosent.slug]: stillingsprosent, [kalorierIMat.slug]: kalorierIMat, [valuta.slug]: valuta, [oyenfarge.slug]: oyenfarge, [bilimport.slug]: bilimport, [betong.slug]: betong, [protein.slug]: protein, [iban.slug]: iban, [karakterpoeng.slug]: karakterpoeng, [barnetrygd.slug]: barnetrygd, [lonnsoppgjor.slug]: lonnsoppgjor, [gramdl.slug]: gramdl };
 
 export const dataPages = { [tabelltrekk.slug]: tabelltrekk, [trappekalkulator.slug]: trappekalkulator, ...newPages };
 

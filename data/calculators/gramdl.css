@@ -1,0 +1,18 @@
+.gd-seg { position: relative; display: flex; gap: 8px; margin: 0 0 16px; padding: 0; border: 0; min-width: 0; }
+.gd-seg legend { padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 600; color: #141414; }
+.gd-seg label { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 6px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; font-size: 16px; font-weight: 600; line-height: 1.2; text-align: center; color: #141414; cursor: pointer; box-sizing: border-box; }
+.gd-seg label:has(input:checked) { background: #141414; border-color: #141414; color: #fff; }
+.gd-seg input { position: absolute; width: 1px !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; opacity: 0; pointer-events: none; }
+.gd-seg label:has(input:focus-visible) { outline: 3px solid #141414; outline-offset: 2px; }
+.nk-calc.gd-calc [hidden] { display: none !important; }
+.nk-calc .gd-calc select, .nk-calc.gd-calc select { box-sizing: border-box !important; width: 100%; min-width: 0; }
+.gd-buttons { display: flex; gap: 8px; }
+.gd-buttons button { flex: 1 1 0; min-height: 52px; margin: 0; padding: 0 18px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; color: #141414; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.gd-buttons .gd-primary { background: #141414; border-color: #141414; color: #fff; }
+.gd-buttons button:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }
+.gd-sub { margin: 4px 0 12px; font-size: 15px; line-height: 1.5; color: #3d3d3a; }
+.nk-calc.gd-calc td { white-space: normal; text-align: right; }
+.gd-tabell-tittel { margin: 16px 0 4px; font-size: 15px; font-weight: 600; color: #141414; }
+.nk-calc.gd-calc .gd-tabell th[scope="col"] { text-align: left; font-size: 14px; color: #6b6a65; font-weight: 600; }
+.nk-calc.gd-calc .gd-tabell th[scope="col"]:last-child { text-align: right; }
+.nk-calc.gd-calc .gd-tabell td:first-child { text-align: left; }

@@ -1,0 +1,48 @@
+<div class="nk-calc gd-calc">
+  <div class="nk-calc-inputs">
+    <h2>Gram til dl</h2>
+    <fieldset class="gd-seg">
+      <legend>Hva vil du regne om?</legend>
+      <label><input type="radio" name="gdRetning" value="g" checked> Gram til dl</label>
+      <label><input type="radio" name="gdRetning" value="dl"> Dl til gram</label>
+    </fieldset>
+    <div class="input-group">
+      <label for="gdVare">Ingrediens</label>
+      <select id="gdVare"></select>
+    </div>
+    <div class="input-group">
+      <label for="gdMengde" id="gdMengdeLabel">Mengde i gram</label>
+      <input type="text" id="gdMengde" inputmode="decimal" autocomplete="off" value="100">
+    </div>
+    <div class="gd-buttons">
+      <button type="button" id="gdBeregn" class="gd-primary">Beregn</button>
+      <button type="button" id="gdNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="gdResult">
+    <div class="nk-result-label" id="gdLabel">Hvetemel i dl</div>
+    <div class="nk-result-number" id="gdMain">–</div>
+    <p class="gd-sub" id="gdSub">&nbsp;</p>
+    <table>
+      <tbody>
+        <tr><th scope="row">Desiliter</th><td id="gdRDl">–</td></tr>
+        <tr><th scope="row">Milliliter</th><td id="gdRMl">–</td></tr>
+        <tr><th scope="row">Spiseskjeer</th><td id="gdRSs">–</td></tr>
+        <tr><th scope="row">Gram</th><td id="gdRG">–</td></tr>
+      </tbody>
+    </table>
+    <p class="gd-tabell-tittel" id="gdTabellTittel">Vanlige mengder</p>
+    <table class="gd-tabell">
+      <thead><tr><th scope="col">Gram</th><th scope="col">Dl</th></tr></thead>
+      <tbody id="gdTabell"></tbody>
+    </table>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Vekter fra Matvaretabellen 2026, Mattilsynet (CC BY 4.0). Vekten per dl varierer litt med hvor hardt du pakker målet.</p>
+  </div>
+</div>
