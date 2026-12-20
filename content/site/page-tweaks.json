@@ -365,5 +365,31 @@
     "Last ned resultatet som PDF"
    ]
   }
+ },
+ "/kubikk-til-tonn-kalkulator/": {
+  "modified": "2026-12-20T12:00:00+01:00",
+  "before": [
+   [
+    "h3:contains(\"Eksempel på beregning\")",
+    "<p>Vet du ikke volumet ennå? Regn ut kubikk med lengde × bredde × høyde i <a href=\"https://norskalkulator.com/kubikk-kalkulator/\">kubikk-kalkulatoren</a>, og bruk svaret her.</p>\n"
+   ],
+   [
+    "#avsnitt-hvordan-regne-om-m3-til-tonn",
+    "<h2 id=\"avsnitt-hvor-mye-veier-1-kubikk-sand\" class=\"wp-block-heading\">Hvor mye veier 1 kubikk sand?</h2>\n<p>1 kubikk sand veier omtrent <strong>1,6 tonn</strong> (1 600 kg). Tørr, løs sand ligger rundt 1,4 tonn per m³, mens fuktig og komprimert sand kan veie nærmere 1,9 tonn. Bruk den høyeste verdien når du planlegger transport, så du ikke undervurderer lasten.</p>\n<h2 id=\"avsnitt-hvor-mye-veier-1-kubikk-betong\" class=\"wp-block-heading\">Hvor mye veier 1 kubikk betong?</h2>\n<p>1 kubikk armert betong veier omtrent <strong>2,4 tonn</strong> (2 400 kg). Uarmert betong ligger rundt 2,2–2,3 tonn per m³, og lettbetong kan gå ned mot 1,4 tonn. Skal du vite hvor mange sekker betong du trenger, bruk <a href=\"https://norskalkulator.com/betong-kalkulator/\">betongkalkulatoren</a>.</p>\n"
+   ],
+   [
+    "#avsnitt-nar-brukes-kubikk-til-tonn-beregning",
+    "<h3 class=\"wp-block-heading\">Hvor mange kubikk er 1 tonn?</h3>\n<p>1 tonn grus tilsvarer omtrent 0,56 m³ (1 ÷ 1,8). 1 tonn sand eller pukk er ca. 0,63 m³, 1 tonn jord ca. 0,67 m³ og 1 tonn betong ca. 0,42 m³.</p>\n<h2 id=\"avsnitt-hvor-mange-kubikk-tar-en-lastebil\" class=\"wp-block-heading\">Hvor mange kubikk tar en lastebil?</h2>\n<p>Hvor mange kubikk en lastebil tar, avgjøres som regel av hvor mange tonn bilen har lov til å laste, ikke av størrelsen på planet. Spør transportøren om nyttelasten og del på tettheten: 20 tonn grus ÷ 1,8 t/m³ ≈ 11 m³, mens 20 tonn jord ÷ 1,5 t/m³ ≈ 13 m³.</p>\n"
+   ]
+  ]
+ },
+ "/kubikk-kalkulator/": {
+  "modified": "2026-12-20T12:00:00+01:00",
+  "before": [
+   [
+    "#avsnitt-eksempel-slik-regner-du-ut-kubikkmeter-for-et-akvarium",
+    "<h3 class=\"wp-block-heading\">Hvordan regne ut kubikk for grus, jord eller sand</h3>\n<p>Mål lengde og bredde på flaten i meter og tykkelsen på laget i centimeter. Gjør centimeter om til meter før du ganger (10 cm = 0,10 m). Eksempel: Et grusbed på 6 × 4 meter med 10 cm tykkelse gir 6 × 4 × 0,10 = 2,4 m³. Vil du vite hva det veier, bruker du <a href=\"https://norskalkulator.com/kubikk-til-tonn-kalkulator/\">kubikk til tonn-kalkulatoren</a>.</p>\n"
+   ]
+  ]
  }
 }

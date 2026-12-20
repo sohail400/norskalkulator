@@ -930,6 +930,22 @@
   [
    "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n",
    "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n\n    <a class=\"rk-card\" href=\"https://norskalkulator.com/spredeareal-kalkulator/\">\n      <span class=\"rk-card-cat\">Matematikk</span>\n      <h3 class=\"rk-card-title\">Spredeareal Kalkulator</h3>\n      <p class=\"rk-card-desc\">Beregn spredeareal og fosfor fra husdyrgjødsel.</p>\n    </a>\n"
+  ],
+  [
+   "<option value=\"1.6\">Grus (1,6 t/m³)</option>",
+   "<option value=\"1.8\">Grus (1,8 t/m³)</option>"
+  ],
+  [
+   "<option value=\"2.4\">Asfalt (2,4 t/m³)</option>",
+   "<option value=\"2.3\">Asfalt (2,3 t/m³)</option>"
+  ],
+  [
+   "{ navn: 'Grus', tetthet: 1.6 }",
+   "{ navn: 'Grus', tetthet: 1.8 }"
+  ],
+  [
+   "{ navn: 'Asfalt', tetthet: 2.4 }",
+   "{ navn: 'Asfalt', tetthet: 2.3 }"
   ]
  ],
  "/bmi-kalkulator/": [
