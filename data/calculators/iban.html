@@ -1,0 +1,42 @@
+<div class="nk-calc ib-calc">
+  <div class="nk-calc-inputs">
+    <h2>IBAN fra kontonummer</h2>
+    <fieldset class="ib-seg">
+      <legend>Hva vil du gjøre?</legend>
+      <label><input type="radio" name="ibModus" value="konto" checked> Lag IBAN</label>
+      <label><input type="radio" name="ibModus" value="iban"> Sjekk IBAN</label>
+    </fieldset>
+    <div class="input-group">
+      <label for="ibInput" id="ibLabel">Norsk kontonummer (11 siffer)</label>
+      <input type="text" id="ibInput" inputmode="numeric" autocomplete="off" autocapitalize="characters" spellcheck="false" value="7694.05.23121">
+    </div>
+    <p class="ib-help" id="ibHelp">Skriv kontonummeret med eller uten punktum og mellomrom. Alt regnes ut i nettleseren din, ingenting sendes videre.</p>
+    <div class="ib-buttons">
+      <button type="button" id="ibBeregn" class="ib-primary">Beregn</button>
+      <button type="button" id="ibNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="ibResult">
+    <div class="nk-result-label" id="ibMainLabel">IBAN</div>
+    <div class="nk-result-number ib-main" id="ibMain">–</div>
+    <p class="ib-sub" id="ibSub" role="status">&nbsp;</p>
+    <table>
+      <tbody>
+        <tr><th scope="row">IBAN, elektronisk</th><td id="ibElek">–</td></tr>
+        <tr><th scope="row">Kontonummer</th><td id="ibKonto">–</td></tr>
+        <tr><th scope="row">Bankregisternummer</th><td id="ibBank">–</td></tr>
+        <tr><th scope="row">Kontogruppe</th><td id="ibGruppe">–</td></tr>
+        <tr><th scope="row">Kontrollsiffer (MOD 11)</th><td id="ibKontroll">–</td></tr>
+        <tr><th scope="row">IBAN-kontroll (MOD 97)</th><td id="ibIbanKontroll">–</td></tr>
+      </tbody>
+    </table>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Kalkulatoren sjekker at kontonummeret og IBAN-en er riktig bygd opp, ikke at kontoen finnes eller hvem som eier den. BIC (SWIFT-kode) finner du hos banken din.</p>
+  </div>
+</div>

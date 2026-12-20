@@ -97,7 +97,7 @@ const page = {
   ],
 
   next: ['reiseforsikring-kalkulator', 'diett-kalkulator', 'budsjett-kalkulator'], // "Neste steg" under the result
-  more: ['euro-til-kroner-kalkulator', 'pund-til-nok-kalkulator', 'sek-til-nok-kalkulator', 'bitcoin-kalkulator-nok', 'gullkalkulator', 'soelvpris-kalkulator'], // "Flere i <kategori>" under the FAQ
+  more: ['euro-til-kroner-kalkulator', 'pund-til-nok-kalkulator', 'sek-til-nok-kalkulator', 'iban-kalkulator', 'bitcoin-kalkulator-nok', 'gullkalkulator'], // "Flere i <kategori>" under the FAQ
 
   related: [
     { name: 'Euro til kroner kalkulator', text: 'Omregn euro og kroner.', url: `${site}/euro-til-kroner-kalkulator/` },
