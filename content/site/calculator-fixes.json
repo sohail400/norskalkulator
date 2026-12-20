@@ -34,6 +34,10 @@
   [
    "BEREGNET BARNETILSYNSBIDRAG / BAREBIDRAG",
    "BEREGNET BARNEBIDRAG"
+  ],
+  [
+   "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n",
+   "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n\n    <a class=\"rk-card\" href=\"https://norskalkulator.com/barnetrygd-kalkulator/\">\n      <span class=\"rk-card-cat\">Okonomi</span>\n      <h3 class=\"rk-card-title\">Barnetrygd Kalkulator</h3>\n      <p class=\"rk-card-desc\">Regn ut barnetrygd, utvidet barnetrygd og småbarnstillegg.</p>\n    </a>\n"
   ]
  ],
  "/matteregner/": [
@@ -1048,6 +1052,18 @@
   [
    "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n",
    "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n\n    <a class=\"rk-card\" href=\"https://norskalkulator.com/karakterpoeng-kalkulator/\">\n      <span class=\"rk-card-cat\">Matematikk</span>\n      <h3 class=\"rk-card-title\">Karakterpoeng Kalkulator</h3>\n      <p class=\"rk-card-desc\">Regn ut skolepoeng og konkurransepoeng for Samordna opptak.</p>\n    </a>\n"
+  ]
+ ],
+ "/samlivsbrudd-kalkulator/": [
+  [
+   "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n",
+   "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n\n    <a class=\"rk-card\" href=\"https://norskalkulator.com/barnetrygd-kalkulator/\">\n      <span class=\"rk-card-cat\">Okonomi</span>\n      <h3 class=\"rk-card-title\">Barnetrygd Kalkulator</h3>\n      <p class=\"rk-card-desc\">Regn ut barnetrygd, utvidet barnetrygd og småbarnstillegg.</p>\n    </a>\n"
+  ]
+ ],
+ "/referansebudsjettet-kalkulator/": [
+  [
+   "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n",
+   "<h2 class=\"rk-title\">Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n\n    <a class=\"rk-card\" href=\"https://norskalkulator.com/barnetrygd-kalkulator/\">\n      <span class=\"rk-card-cat\">Okonomi</span>\n      <h3 class=\"rk-card-title\">Barnetrygd Kalkulator</h3>\n      <p class=\"rk-card-desc\">Regn ut barnetrygd, utvidet barnetrygd og småbarnstillegg.</p>\n    </a>\n"
   ]
  ]
 }
