@@ -16,8 +16,9 @@ import valuta from './valuta-kalkulator.js'; // owner's request 2026-12-19
 import oyenfarge from './oyenfarge-kalkulator.js'; // owner's request 2026-12-19
 import bilimport from './bilimport-kalkulator.js'; // owner's request 2026-12-19
 import betong from './betong-kalkulator.js'; // owner's request 2026-12-19
+import protein from './protein-kalkulator.js'; // owner's request 2026-12-20
 
-export const newPages = { [hvilkenUke.slug]: hvilkenUke, [gangetabell.slug]: gangetabell, [helligdager.slug]: helligdager, [metodikk.slug]: metodikk, [spredeareal.slug]: spredeareal, [yrkesskade.slug]: yrkesskade, [midjemal.slug]: midjemal, [stillingsprosent.slug]: stillingsprosent, [kalorierIMat.slug]: kalorierIMat, [valuta.slug]: valuta, [oyenfarge.slug]: oyenfarge, [bilimport.slug]: bilimport, [betong.slug]: betong };
+export const newPages = { [hvilkenUke.slug]: hvilkenUke, [gangetabell.slug]: gangetabell, [helligdager.slug]: helligdager, [metodikk.slug]: metodikk, [spredeareal.slug]: spredeareal, [yrkesskade.slug]: yrkesskade, [midjemal.slug]: midjemal, [stillingsprosent.slug]: stillingsprosent, [kalorierIMat.slug]: kalorierIMat, [valuta.slug]: valuta, [oyenfarge.slug]: oyenfarge, [bilimport.slug]: bilimport, [betong.slug]: betong, [protein.slug]: protein };
 
 export const dataPages = { [tabelltrekk.slug]: tabelltrekk, [trappekalkulator.slug]: trappekalkulator, ...newPages };
 
