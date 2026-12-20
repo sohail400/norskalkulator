@@ -14,7 +14,7 @@ export default {
   title: 'Økonomi-kalkulatorer: lønn, sparing og budsjett',
   description: 'Gratis økonomikalkulatorer for Norge: lønn etter skatt, feriepenger, sparing, budsjett, NAV-ytelser, KPI og valuta. Oppdatert for 2026.',
   h1: 'Økonomi-kalkulatorer',
-  intro: 'Her finner du 59 gratis økonomikalkulatorer for privatøkonomien i Norge. Regn ut nettolønn og feriepenger, se hva sparingen vokser til med renters rente, lag et budsjett, anslå dagpenger, AAP og foreldrepenger fra Nav, juster beløp med KPI og omregn valuta. Kalkulatorene er sortert etter hva du skal gjøre, og under listen forklarer vi de viktigste begrepene.',
+  intro: 'Her finner du 60 gratis økonomikalkulatorer for privatøkonomien i Norge. Regn ut nettolønn og feriepenger, se hva sparingen vokser til med renters rente, lag et budsjett, anslå dagpenger, AAP og foreldrepenger fra Nav, juster beløp med KPI og omregn valuta. Kalkulatorene er sortert etter hva du skal gjøre, og under listen forklarer vi de viktigste begrepene.',
   tasksTitle: 'Hva vil du regne ut?',
   tasks: [
     ['Hva får jeg utbetalt etter skatt?', 'lonnskalkulator'],
@@ -29,7 +29,7 @@ export default {
   popularTitle: 'Mest brukte økonomikalkulatorer',
   popular: ['lonnskalkulator', 'feriepengekalkulator', 'hoeyrentekonto-kalkulator', 'budsjett-kalkulator', 'klarna-delbetaling-kalkulator', 'prisindeks-kalkulator'],
   groups: [
-    { key: 'lonn', h2: 'Lønn og inntekt', text: 'Fra bruttolønn til utbetalt lønn, timelønn, stillingsprosent, feriepenger og lønnsutvikling.', also: ['tabelltrekk-kalkulator', 'skattekalkulator', 'marginalskatt-kalkulator'] },
+    { key: 'lonn', h2: 'Lønn og inntekt', text: 'Fra bruttolønn til utbetalt lønn, timelønn, stillingsprosent, feriepenger, lønnsoppgjør og lønnsutvikling.', also: ['tabelltrekk-kalkulator', 'skattekalkulator', 'marginalskatt-kalkulator'] },
     { key: 'sparing', h2: 'Sparing og investering', text: 'Renters rente, høyrentekonto, BSU, IPS, fond og avkastning på investeringer.', also: ['aksjegevinst-skatt-kalkulator', 'gevinstskatt-kalkulator'] },
     { key: 'budsjett', h2: 'Budsjett og gjeld', text: 'Månedsbudsjett, levekostnader, gjeld, delbetaling, forsinkelsesrente og husleie.', also: ['lanekalkulator-2026', 'refinansiere-kalkulator', 'stromforbruk-kalkulator'] },
     { key: 'nav', h2: 'NAV og trygd', text: 'Dagpenger, sykepenger, AAP, foreldrepenger, pensjon og andre ytelser fra folketrygden.', also: ['ufoeretrygd-kalkulator', 'skattekalkulator-pensjonist'] },
