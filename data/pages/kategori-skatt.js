@@ -14,7 +14,7 @@ export default {
   title: 'Skattekalkulatorer 2026: lønn, trinnskatt og fradrag',
   description: 'Gratis skattekalkulatorer for 2026: tabelltrekk, skatt på lønn og pensjon, trinnskatt, fradrag, formuesskatt, aksjer, MVA og toll.',
   h1: 'Skattekalkulatorer',
-  intro: 'Her finner du 23 gratis skattekalkulatorer med norske satser for 2026. Finn riktig tabelltrekk, regn ut skatt på lønn og pensjon, se trinnskatt og marginalskatt, sjekk fradrag for renter og reise, og beregn formuesskatt, skatt på aksjer, MVA og toll. Kalkulatorene er sortert etter tema, og under listen finner du satsene for 2026 med kilde.',
+  intro: 'Her finner du 24 gratis skattekalkulatorer med norske satser for 2026. Finn riktig tabelltrekk, regn ut skatt på lønn og pensjon, se trinnskatt og marginalskatt, sjekk fradrag for renter og reise, og beregn formuesskatt, skatt på aksjer, MVA og toll. Kalkulatorene er sortert etter tema, og under listen finner du satsene for 2026 med kilde.',
   popularTitle: 'Mest brukte skattekalkulatorer',
   popular: ['tabelltrekk-kalkulator', 'skattekalkulator', 'skattekalkulator-pensjonist', 'formuesskatt-kalkulator', 'reisefradragskalkulator', 'ufoeretrygd-kalkulator'],
   groups: [
@@ -22,7 +22,7 @@ export default {
     { key: 'fradrag', h2: 'Fradrag', text: 'Se hva fradrag for renter, arbeidsreise og pendling gir deg tilbake.' },
     { key: 'formue', h2: 'Formue og eiendom', text: 'Formuesskatt, formuesverdi, eiendomsskatt og skatt på utleie.' },
     { key: 'aksjer', h2: 'Aksjer og gevinst', text: 'Skatt på aksjeutbytte og gevinst ved salg.' },
-    { key: 'naering', h2: 'Næring, MVA og toll', text: 'Enkeltpersonforetak, arbeidsgiverkostnader, firmabil, merverdiavgift og toll ved import.' },
+    { key: 'naering', h2: 'Næring, MVA og toll', text: 'Enkeltpersonforetak, arbeidsgiveravgift, arbeidsgiverkostnader, firmabil, merverdiavgift og toll ved import.' },
     { key: 'trygd', h2: 'Uføretrygd', text: 'Anslå uføretrygd og barnetillegg, som skattlegges som personinntekt.' },
   ],
   sections: [

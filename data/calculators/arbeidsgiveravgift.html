@@ -1,0 +1,75 @@
+<div class="nk-calc ag-calc">
+  <div class="nk-calc-inputs">
+    <h2>Regn ut arbeidsgiveravgift</h2>
+    <div class="input-group">
+      <label for="agKommune">Kommune der virksomheten drives</label>
+      <input type="text" id="agKommune" list="agKommuner" autocomplete="off" placeholder="Skriv kommunenavn, f.eks. Bergen" value="Oslo">
+      <datalist id="agKommuner"></datalist>
+    </div>
+    <div class="input-group">
+      <label for="agSone">Sone</label>
+      <select id="agSone"></select>
+    </div>
+    <p class="ag-help" id="agSoneHelp" role="status"></p>
+    <fieldset class="ag-seg">
+      <legend>Lønn</legend>
+      <label><input type="radio" name="agPer" value="aar" checked> Per år</label>
+      <label><input type="radio" name="agPer" value="mnd"> Per måned</label>
+    </fieldset>
+    <div class="input-group">
+      <label for="agLonn" id="agLonnLabel">Brutto årslønn uten feriepenger (kr)</label>
+      <input type="text" id="agLonn" inputmode="numeric" autocomplete="off" value="600 000">
+    </div>
+    <fieldset class="ag-seg ag-seg3">
+      <legend>Feriepenger</legend>
+      <label><input type="radio" name="agFerie" value="vanlig" checked> 10,2 %</label>
+      <label><input type="radio" name="agFerie" value="femUker"> 12 %</label>
+      <label><input type="radio" name="agFerie" value="ingen"> Ingen</label>
+    </fieldset>
+    <div class="input-group">
+      <label for="agPensjon">Arbeidsgivers pensjonsinnskudd (% av lønn)</label>
+      <input type="text" id="agPensjon" inputmode="decimal" autocomplete="off" value="2">
+    </div>
+    <label class="ag-check"><input type="checkbox" id="agOver60"> Den ansatte er over 60 år (2,3 prosentpoeng ekstra feriepenger)</label>
+    <label class="ag-check"><input type="checkbox" id="agLandbruk"> Landbruk eller fiske</label>
+    <div class="input-group" id="agBruktWrap" hidden>
+      <label for="agBrukt">Fribeløp allerede brukt i år (kr)</label>
+      <input type="text" id="agBrukt" inputmode="numeric" autocomplete="off" value="0">
+    </div>
+    <div class="ag-buttons">
+      <button type="button" id="agBeregn" class="ag-primary">Beregn</button>
+      <button type="button" id="agNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="agResult">
+    <div class="nk-result-label">Arbeidsgiveravgift per år</div>
+    <div class="nk-result-number" id="agMain">–</div>
+    <p class="ag-sub" id="agSub">&nbsp;</p>
+    <table>
+      <tbody>
+        <tr><th scope="row">Lønn</th><td id="agRLonn">–</td></tr>
+        <tr><th scope="row">Feriepenger</th><td id="agRFerie">–</td></tr>
+        <tr><th scope="row">Pensjonsinnskudd</th><td id="agRPensjon">–</td></tr>
+        <tr><th scope="row">Avgiftsgrunnlag</th><td id="agRGrunnlag">–</td></tr>
+        <tr><th scope="row" id="agRAvgiftLabel">Arbeidsgiveravgift</th><td id="agRAvgift">–</td></tr>
+        <tr><th scope="row">Arbeidsgiveravgift per måned</th><td id="agRMnd">–</td></tr>
+        <tr><th scope="row">Total lønnskostnad per år</th><td id="agRTotal">–</td></tr>
+        <tr><th scope="row">Total lønnskostnad per måned</th><td id="agRTotalMnd">–</td></tr>
+      </tbody>
+    </table>
+    <h3 class="ag-h3">Samme lønn i alle soner</h3>
+    <table class="ag-soner">
+      <thead><tr><th scope="col">Sone</th><th scope="col">Sats</th><th scope="col">Avgift per år</th></tr></thead>
+      <tbody id="agSoner"></tbody>
+    </table>
+    <p class="ag-note" id="agNote" role="status"></p>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Satser og soner for 2026 fra Skatteetaten. Avgiften beregnes også av feriepenger og pensjonsinnskudd. Fribeløpet i sone Ia gjelder per foretak per år.</p>
+  </div>
+</div>
