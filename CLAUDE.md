@@ -35,13 +35,20 @@ The owner sends URLs one by one; each gets the keyword placement of `/tabelltrek
 - **Meta description** (`seo-overrides.mjs` descriptions): keyword + a real calculated answer with numbers first, then what the page shows; ≤ 155 chars.
 - **H1** (page-tweaks `replace` `["h1", …]`, keep the classes and `itemProp="headline"`; also renames the schema name): keyword + what the visitor gets.
 - **Kort svar** (`content/site/short-answers.json`): one or two sentences under the H1 with the keyword and a calculated example.
+- **Before you start**: if the page is already top 3 for its keyword, do not rewrite its title or H1 without asking the owner (only add content). One primary keyword per page: check no other page targets it (cannibalisation); pick distinct keywords and link the pages. Look at Google's top results for the keyword (search intent): if they all show tables/examples, add them.
+- **First paragraph**: keyword in the first 100 words of the intro, not only in Kort svar.
 - **H2s**: keyword in about half (rename via page-tweaks `replace` by `#id`, keep the id); FAQ heading «Spørsmål og svar om <keyword>». Useful extra sections: examples, «Vanlige feil med …», tables.
+- **H3s**: keyword or a close variant in a few (about 1 in 5–10; tabelltrekk 2 of 18), only where natural; the rest carry sub-topics and long-tail terms. Keep any id.
 - **FAQ**: 8–13 questions, about half with the keyword, written as real searches. Rank Math FAQ → page-tweaks `faq: {at: "#rank-math-faq", qa}` (keep the old Q&As verbatim, add new); no Rank Math FAQ → `content/site/new-faqs.json` (`title` key for the heading). FAQ schema follows automatically.
 - **Kilder**: 3–5 official/primary sources (Nav, Skatteetaten, Lovdata, SSB, DiBK, Standard Norge, manufacturer data), descriptive anchor text («Utsteder: hva siden er»), `target="_blank" rel="noopener"` (not nofollow), `<h2 id="avsnitt-kilder">Kilder</h2><ul class="nk-sources">` after the FAQ (page-tweaks `before` `.rk-wrap`). Open every link (curl, 200) before adding.
+- **Internal links**: 2–3 links to the page from related pages with the keyword as anchor (rk-card via calculator-fixes or a sentence); the page links to 2–3 related tools.
+- **Image alt**: the main image's alt describes the image and has the keyword once (page-tweaks).
+- **Calculator first**: on phones the calculator stays above the fold; new text goes below it.
+- **Schema check after build**: FAQ schema = visible FAQ, H1 = schema name, dateModified updated.
 - **Numbers**: every example answer is run in the live calculator first (Playwright, block ad/tracking hosts). Never invent facts.
-- page-tweaks `modified` = today (visible date + schema). Keyword density about 1–2 %; do not stuff.
+- page-tweaks `modified` = today (visible date + schema). Keyword density about 1 % of the visible words in main (count and report it); do not stuff.
 - Old WordPress posts change only through these files (rule 1); data-file pages can be edited directly.
-- Then: `npm run build`, `mobile-a11y --only <slug>`, `tests/ui.mjs`, `tests/tracking.mjs`, commit + push to `speed-gb6cku`, show the owner a before/after table, merge to `main` only after "Yes, go live", then check the live page.
+- Then: `npm run build`, `mobile-a11y --only <slug>`, `tests/ui.mjs`, `tests/tracking.mjs`, commit + push to `speed-gb6cku`, show the owner a before/after table (title, description, H1, H2s, H3s, FAQ, Kilder, density), merge to `main` only after "Yes, go live", then check the live page. Note date + changes per page; re-check the ranking after 4–6 weeks before changing it again.
 - Done: `/matteregner/`, `/h-bjelke-kalkulator/` (2026-12-21). Open: h-bjelke calculator lacks Nullstill + Last ned PDF (three-button rule); its related box says «Populaere» (WordPress typo). New tools still on the owner's list: pensjonsalder, CHF til NOK, HbA1c (only when asked).
 
 ## Pages with a data file (audit/REPORT.md §20)
