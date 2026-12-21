@@ -107,6 +107,7 @@ ${eksempler.map((x) => { const r = bil(x); return `<tr><td>${x.navn}${x.stand ==
 <li><strong>Slå opp bilen hos Statens vegvesen.</strong> Der kan du søke på registreringsnummeret og se historikk, kilometerstand, EU-kontroll og tekniske opplysninger.</li>
 <li><strong>Sjekk heftelser i Løsøreregisteret.</strong> Salgspant og annen pant i kjøretøy registreres der, og du vil ikke kjøpe en bil med gjeld.</li>
 <li><strong>Regn med omregistreringsavgift</strong> når du kjøper. Se ${a('omregistreringsavgift-kalkulator', 'omregistreringsavgift-kalkulatoren')}.</li>
+<li><strong>Sjekk hva forsikringen koster</strong> før du bestemmer deg. Med ${a('bilforsikring-kalkulator-uten-fodselsnummer', 'bilforsikring kalkulator uten fødselsnummer')} får du et prisestimat uten å logge inn.</li>
 </ul>
 <p>Skal du bytte inn bilen hos en forhandler, kan du bruke ${a('innbyttepris-bil-kalkulator', 'innbyttepris-kalkulatoren')}. For et annet anslag på verdien, prøv ${a('bilverdi-kalkulator', 'bilverdi-kalkulatoren')}.</p>`,
     },
