@@ -1,6 +1,7 @@
 // Pages whose content lives in a data file instead of the WordPress copy in content/posts. Key = slug.
 import tabelltrekk from './tabelltrekk-kalkulator.js';
 import trappekalkulator from './trappekalkulator.js'; // rewritten at the owner's request 2026-12-15
+import bruktbil from './broom-bruktbilkalkulator.js'; // rewritten at the owner's request 2026-12-21 (neutral, URL kept)
 
 // Brand-new pages (owner's request 2026-12-15): no WordPress copy, lib/new-pages.js builds their entry.
 import hvilkenUke from './hvilken-uke-er-det.js';
@@ -28,7 +29,7 @@ import arbeidsgiveravgift from './arbeidsgiveravgift-kalkulator.js'; // owner's 
 
 export const newPages = { [hvilkenUke.slug]: hvilkenUke, [gangetabell.slug]: gangetabell, [helligdager.slug]: helligdager, [metodikk.slug]: metodikk, [spredeareal.slug]: spredeareal, [yrkesskade.slug]: yrkesskade, [midjemal.slug]: midjemal, [stillingsprosent.slug]: stillingsprosent, [kalorierIMat.slug]: kalorierIMat, [valuta.slug]: valuta, [oyenfarge.slug]: oyenfarge, [bilimport.slug]: bilimport, [betong.slug]: betong, [protein.slug]: protein, [iban.slug]: iban, [karakterpoeng.slug]: karakterpoeng, [barnetrygd.slug]: barnetrygd, [lonnsoppgjor.slug]: lonnsoppgjor, [gramdl.slug]: gramdl, [dollar.slug]: dollar, [laneevne.slug]: laneevne, [arbeidsgiveravgift.slug]: arbeidsgiveravgift };
 
-export const dataPages = { [tabelltrekk.slug]: tabelltrekk, [trappekalkulator.slug]: trappekalkulator, ...newPages };
+export const dataPages = { [tabelltrekk.slug]: tabelltrekk, [trappekalkulator.slug]: trappekalkulator, [bruktbil.slug]: bruktbil, ...newPages };
 
 // Category pages (/kategori/<slug>/, page 1) whose text lives in a data file: pillar pages. Key = category slug.
 import okonomi from './kategori-okonomi.js';

@@ -38,7 +38,7 @@ export const tools = [
   { slug: 'bom-og-bensin-kalkulator', title: 'Bom og Bensin Kalkulator', category: 'bil-motor', description: 'Drivstoffkostnad og bompenger samlet', keywords: ['bom og bensin kalkulator'], popular: false },
   { slug: 'bompenge-kalkulator', title: 'Bompenge Kalkulator', category: 'bil-motor', description: 'Anslå bompengeutgiftene dine', keywords: ['bompenge kalkulator'], popular: false },
   { slug: 'bostoette-kalkulator', title: 'Bostøttekalkulator', category: 'okonomi', group: 'nav', description: 'Estimer bostøtte basert på inntekt', keywords: ['bostøtte kalkulator'], popular: false },
-  { slug: 'broom-bruktbilkalkulator', title: 'Broom Bruktbilkalkulator', category: 'bil-motor', description: 'Anslå pris på bruktbil basert på markedsdata', keywords: ['broom bruktbilkalkulator'], popular: false },
+  { slug: 'broom-bruktbilkalkulator', title: 'Bruktbilkalkulator', category: 'bil-motor', description: 'Hva er bilen verdt? Anslag fra listepris, alder og km', keywords: ['bruktbilkalkulator', 'bruktbil pris', 'hva er bilen verdt', 'broom'], popular: false },
   { slug: 'brutto-vs-netto', title: 'Brutto vs Netto Kalkulator', category: 'okonomi', group: 'lonn', description: 'Se forskjellen mellom brutto- og nettolønn', keywords: ['brutto vs netto'], popular: false },
   { slug: 'brok-kalkulator', title: 'Brøk Kalkulator', category: 'matematikk', description: 'Regn ut, forkort og konverter brøker', keywords: ['brøk', 'brøk forkorter', 'brøk kalkulator', 'forkort brøk', 'kalkulator brøk', 'kalkulator med brøk'], popular: false },
   { slug: 'bsu-kalkulator', title: 'BSU Kalkulator', category: 'okonomi', group: 'sparing', description: 'Beregn sparing og skattefradrag med BSU', keywords: ['bsu', 'bsu kalkulator'], popular: false },

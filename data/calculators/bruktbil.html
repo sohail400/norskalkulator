@@ -1,0 +1,68 @@
+<div class="nk-calc bk-calc">
+  <div class="nk-calc-inputs">
+    <h2>Hva er bilen verdt?</h2>
+    <div class="input-group">
+      <label for="bkListepris">Listepris som ny (kr)</label>
+      <input type="text" id="bkListepris" inputmode="numeric" autocomplete="off" value="450 000">
+    </div>
+    <p class="bk-help">Prisen bilen kostet ny, med utstyret den har. Du finner den ofte i den gamle salgsannonsen, kjøpekontrakten eller hos en forhandler av merket.</p>
+    <div class="bk-grid">
+      <div class="input-group">
+        <label for="bkAar">Årsmodell</label>
+        <select id="bkAar"></select>
+      </div>
+      <div class="input-group">
+        <label for="bkDrivstoff">Drivstoff</label>
+        <select id="bkDrivstoff"></select>
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="bkKm">Kilometerstand</label>
+      <input type="text" id="bkKm" inputmode="numeric" autocomplete="off" value="75 000">
+    </div>
+    <p class="bk-help" id="bkKmHelp" role="status"></p>
+    <div class="input-group">
+      <label for="bkStand">Stand</label>
+      <select id="bkStand"></select>
+    </div>
+    <p class="bk-help" id="bkStandHelp"></p>
+    <div class="bk-buttons">
+      <button type="button" id="bkBeregn" class="bk-primary">Beregn</button>
+      <button type="button" id="bkNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="bkResult">
+    <div class="nk-result-label">Anslått verdi ved privat salg</div>
+    <div class="nk-result-number" id="bkMain">–</div>
+    <p class="bk-sub" id="bkSub">&nbsp;</p>
+    <table>
+      <tbody>
+        <tr><th scope="row">Prisspenn (± 10 %)</th><td id="bkSpenn">–</td></tr>
+        <tr><th scope="row">Typisk pris hos forhandler</th><td id="bkForhandler">–</td></tr>
+        <tr><th scope="row">Verditap siden ny</th><td id="bkTap">–</td></tr>
+        <tr><th scope="row">Verditap neste år</th><td id="bkTapAar">–</td></tr>
+      </tbody>
+    </table>
+    <h3 class="bk-h3">Slik er verdien regnet ut</h3>
+    <table>
+      <tbody>
+        <tr><th scope="row" id="bkRAlder">Alder</th><td id="bkRAndel">–</td></tr>
+        <tr><th scope="row" id="bkRKmLabel">Kilometerstand</th><td id="bkRKm">–</td></tr>
+        <tr><th scope="row" id="bkRStandLabel">Stand</th><td id="bkRStand">–</td></tr>
+      </tbody>
+    </table>
+    <h3 class="bk-h3">Anslått verdi de neste årene</h3>
+    <table class="bk-frem">
+      <thead><tr><th scope="col">År</th><th scope="col">Kilometerstand</th><th scope="col">Verdi</th></tr></thead>
+      <tbody id="bkFrem"></tbody>
+    </table>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Et anslag fra en enkel modell, ikke en takst. Sammenlign med annonser for samme modell, årsmodell og kilometerstand før du setter pris.</p>
+  </div>
+</div>
