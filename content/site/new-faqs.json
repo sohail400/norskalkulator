@@ -42,7 +42,7 @@
     ["Viser kalkulatoren andre størrelsessystemer?", "Ja. I tillegg til norsk/europeisk størrelse ser du størrelsen i US/CA, UK og AU/NZ."],
     ["Passer størrelsen i alle merker?", "Ikke alltid. Størrelsene varierer mellom merker og modeller, så prøv gjerne BH-en før du kjøper."]
   ]},
-  "/bilforsikring-kalkulator-uten-fodselsnummer/": { "title": "Spørsmål og svar om bilforsikring uten fødselsnummer", "qa": [
+  "/bilforsikring-kalkulator-uten-fodselsnummer/": { "title": "Spørsmål og svar om bilforsikring kalkulator uten fødselsnummer", "qa": [
     ["Kan jeg få pris på bilforsikring uten fødselsnummer?", "Ja, et prisestimat. Kalkulatoren bruker bilens verdi, biltype, dekning, bonus, alder, bosted og kjørelengde, og du kan ta med trafikkforsikringsavgiften. Et bindende tilbud fra et forsikringsselskap krever at du identifiserer deg."],
     ["Hva koster bilforsikring i snitt?", "Omtrent 10 800 kroner i året (ca. 900 kr i måneden) for en privateid personbil, ifølge Finans Norges premiestatistikk per 30.06.2026. I kalkulatoren koster en mellomstor bil til 300 000 kr med kasko og 60 % bonus 9 680 kr i året, eller 12 060 kr med trafikkforsikringsavgift. Med maks bonus blir prisen lavere, mens en ung sjåfør med lite bonus fort betaler over 20 000 kr."],
     ["Hva påvirker prisen mest?", "Sjåførens alder, bonus, bilens modell og verdi, dekningen du velger, kjørelengde, bosted og egenandel."],
