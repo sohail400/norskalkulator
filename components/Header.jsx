@@ -1,4 +1,4 @@
-// Sticky header: logo, category menu, top categories and search. On phones: logo, search and a full-screen menu.
+// Sticky header: logo, category menu, all categories and a search button. On phones: logo, search and a full-screen menu.
 import Icon from './Icon';
 import SearchBox from './SearchBox';
 import MegaMenu from './MegaMenu';
@@ -32,16 +32,16 @@ export default function Header({ current }) {
         <div className="nk-bar tw:sticky tw:top-0 tw:z-50 tw:bg-white tw:border-b tw:border-line">
         <div className="tw:max-w-[1160px] tw:mx-auto tw:px-5 tw:h-[64px] tw:lg:h-[72px] tw:flex tw:items-center tw:gap-7">
           <Logo />
-          <nav aria-label="Hovedmeny" className="tw:hidden tw:lg:flex tw:items-center tw:gap-6 tw:text-[16px]">
+          <nav aria-label="Hovedmeny" className="nk-topnav tw:hidden tw:lg:flex tw:items-center tw:gap-x-[18px] tw:text-[15px] tw:min-w-0">
             <button type="button" id="nk-cat-button" aria-expanded="false" aria-controls="nk-mega" className="tw:inline-flex tw:items-center tw:gap-1 tw:min-h-[44px] tw:p-0 tw:bg-transparent tw:text-ink tw:font-semibold tw:text-[16px]">Kategorier<Icon name="chevron" className="tw:w-[18px] tw:h-[18px]" /></button>
             {headerLinks.map(getCategory).map((c) => (
-              <a key={c.slug} href={categoryPath(c.slug)} aria-current={c.slug === current ? 'page' : undefined} className={`tw:inline-flex tw:items-center tw:min-h-[44px] tw:hover:text-primary ${c.slug === current ? 'tw:text-primary tw:font-semibold' : 'tw:text-ink-soft'}`}>{c.short || c.name}</a>
+              <a key={c.slug} href={categoryPath(c.slug)} aria-current={c.slug === current ? 'page' : undefined} className={`${['maltid', 'dato-og-tid'].includes(c.slug) ? 'tw:hidden tw:xl:inline-flex' : 'tw:inline-flex'} tw:items-center tw:min-h-[44px] tw:whitespace-nowrap tw:hover:text-primary ${c.slug === current ? 'tw:text-primary tw:font-semibold' : 'tw:text-ink-soft'}`}>{c.short || c.name}</a>
             ))}
           </nav>
-          <div className="tw:hidden tw:lg:block tw:ml-auto"><SearchBox id="nk-search-top" /></div>
-          <div className="tw:flex tw:lg:hidden tw:ml-auto tw:gap-1">
+          {/* No search box in the bar (owner 2026-12-21: the homepage has one); the icon opens the search sheet on all widths */}
+          <div className="tw:flex tw:ml-auto tw:gap-1">
             <button type="button" data-open="nk-find" aria-label="Søk" className={round}><Icon name="search" /></button>
-            <button type="button" data-open="nk-menu" aria-label="Meny" className={round}><Icon name="menu" /></button>
+            <button type="button" data-open="nk-menu" aria-label="Meny" className={`${round} tw:lg:hidden`}><Icon name="menu" /></button>
           </div>
         </div>
         <MegaMenu />

@@ -56,6 +56,7 @@ The owner asked for technical SEO fixes after launch. `content/` stays the verba
 Replaces the WordPress theme on every page. **No page addresses were added or changed; do not add any.**
 - Tokens and base styles: `app/globals.css` (Tailwind v4, prefix `tw:`, utilities are `!important`). Base rules for articles use `:where(.entry-content)` so a calculator's own CSS always wins.
 - Data: `data/tools.js` (249 tools; `node scripts/make-tools.mjs` adds new posts and keeps edits), `data/categories.js`, `data/site.js` (header, footer, homepage text). Menus, homepage, category cards, related tools, llms.txt and `public/search-index.json` (`scripts/build-search.mjs`, before every build) come from these; the audit fails if they do not match the pages.
+- Header (owner 2026-12-21): all categories as links (Måltid and Dato og tid only from 1280 px, they do not fit below), no search box in the bar; a search icon opens the search sheet on all widths (the homepage has the big search).
 - Components: `components/` (Header, MegaMenu, SearchBox, HomePage, CategoryPage, Cards, Footer …), `components/layouts/ToolLayout.jsx`. The full A–Å list is the homepage section `/#alle-kalkulatorer`, not a page.
 - Menus and search run on one small plain script, `components/client/ui.js` → `/assets/ui-<hash>.js`. Pages carry no React code in the browser: keep it so (speed, and React would disturb the calculators).
 - `lib/article.js` cuts a WordPress article into header/intro/content without rewriting it.

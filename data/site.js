@@ -1,7 +1,7 @@
 // Texts and links used on every page (header, footer) and on the homepage.
 export const ORIGIN = 'https://norskalkulator.com';
 
-export const headerLinks = ['okonomi', 'skatt', 'lan-kreditt', 'helse-kropp', 'blog'];
+export const headerLinks = ['okonomi', 'skatt', 'lan-kreditt', 'hus-hjem', 'bil-motor', 'helse-kropp', 'matematikk', 'maltid', 'dato-og-tid', 'blog']; // all categories (owner 2026-12-21)
 
 // the links in the old WordPress footer, kept so that the best pages keep their links from every page
 export const footerTools = ['tabelltrekk-kalkulator', 'trappekalkulator', 'h-bjelke-kalkulator', 'tommermannskledning-kalkulator', 'matteregner', 'kubikk-til-tonn-kalkulator', 'downlights-kalkulator', 'bilforsikring-kalkulator-uten-fodselsnummer', 'ipe-bjelke-kalkulator', 'levekostnad-kalkulator', 'trekantkalkulator', 'broom-bruktbilkalkulator', 'tommer-kubikk-kalkulator', 'tv-storrelse-kalkulator', 'varebil-til-personbil-kalkulator', 'skattekalkulator-pensjonist', 'ukekalkulator', 'dekk-kalkulator', 'taxi-pris-kalkulator', 'lonnskalkulator', 'tuning-kalkulator', 'takvinkel-kalkulator', 'eurobonus-kalkulator'];

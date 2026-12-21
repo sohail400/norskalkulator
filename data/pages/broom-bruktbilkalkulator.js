@@ -82,12 +82,12 @@ ${aarListe.map((n) => `<tr><td>${n} år</td><td>${pst(KURVE.vanlig[n])}</td><td>
     {
       h2: 'Eksempler på bruktbilpriser',
       html: `<p>Anslått verdi ved privat salg i desember ${AAR}, med normal stand der ikke annet står:</p>
-<table>
+<div class="nk-scroll" style="overflow-x:auto"><table>
 <thead><tr><th scope="col">Bil</th><th scope="col">Listepris</th><th scope="col">Årsmodell</th><th scope="col">Km</th><th scope="col">Privat</th><th scope="col">Forhandler</th></tr></thead>
 <tbody>
 ${eksempler.map((x) => { const r = bil(x); return `<tr><td>${x.navn}${x.stand === 4 ? ' (god stand)' : ''}</td><td>${kr(x.listepris)}</td><td>${x.arsmodell}</td><td>${km(x.km)}</td><td>${kr(r.privat)}</td><td>${kr(r.forhandler)}</td></tr>`; }).join('\n')}
 </tbody>
-</table>
+</table></div>
 <p>Samme bil som elbil gir ${kr(eEl.privat)} i stedet for ${kr(e.privat)}. Med ${km(150000)} i stedet for ${km(ex.km)} faller anslaget til ${kr(eMyeKm.privat)}, og i god stand stiger det til ${kr(eGod.privat)}.</p>`,
     },
     {
