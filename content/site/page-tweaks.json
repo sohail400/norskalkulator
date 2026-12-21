@@ -590,5 +590,71 @@
     "<p>Når du vet hva bilen er verdt, kan du anslå hva forsikringen koster med vår <a href=\"https://norskalkulator.com/bilforsikring-kalkulator-uten-fodselsnummer/\">bilforsikring kalkulator</a>.</p>\n"
    ]
   ]
+ },
+ "/tommer-kubikk-kalkulator/": {
+  "modified": "2026-12-21T16:00:00+01:00",
+  "before": [
+   [
+    "#rank-math-faq",
+    "<h2 class=\"wp-block-heading\" id=\"avsnitt-slik-regner-du-ut-kubikk\">Tømmer kubikk: slik regner du ut kubikkmeter (m³)</h2>\n<p>Kubikkmeter (m³) er volumet av en kube som er 1 meter lang, 1 meter bred og 1 meter høy. Slik regner du ut kubikk:</p>\n<ul>\n<li><strong>Kasse, rom eller container:</strong> lengde × bredde × høyde, alt i meter. En kasse på 2 × 1 × 0,5 m er 1 m³.</li>\n<li><strong>Tømmerstokk:</strong> π × radius² × lengde, med radius i meter (Huber-metoden). En stokk med 20 cm midtdiameter og 4 m lengde er π × 0,1² × 4 = 0,1257 m³.</li>\n</ul>\n<p>Gjør alltid om til meter før du ganger: 20 cm = 0,2 m, og radius er halve diameteren. Tømmer kubikk kalkulatoren gjør omregningen for deg og viser utregningen under resultatet. For kasser, rom og andre former kan du bruke <a href=\"https://norskalkulator.com/kubikk-kalkulator/\">kubikk kalkulator</a> eller <a href=\"https://norskalkulator.com/volum-kalkulator/\">volum kalkulator</a>.</p>\n<h3 class=\"wp-block-heading\">Hvordan måle kubikk på en tømmerstokk</h3>\n<p>Mål lengden på stokken i meter og diameteren midt på stokken i centimeter. Er stokken oval, mål to ganger på kryss og bruk snittet. Vil du ha volumet uten bark, kryss av for barkfradrag: med 8 %% fradrag blir en stokk på 30 cm × 5 m 0,2991 m³ i stedet for 0,3534 m³.</p>\n<h2 class=\"wp-block-heading\" id=\"avsnitt-hvor-mye-er-1-kubikk\">Hvor mye er 1 kubikk?</h2>\n<p>1 kubikk er det samme som 1 kubikkmeter (1 m³) = 1 000 liter. En IBC-tank på 1 000 liter rommer altså 1 kubikk. I tømmer tilsvarer 1 m³ omtrent 8 stokker på 20 cm × 4 m (1,005 m³) eller 3 stokker på 30 cm × 5 m (1,060 m³).</p>\n<h3 class=\"wp-block-heading\">Tabell: hvor mange stokker er 1, 3, 5 og 6 kubikk tømmer?</h3>\n<p>Minste antall stokker som gir minst så mange kubikk, regnet med tømmer kubikk kalkulatoren (Huber-metoden, uten barkfradrag):</p>\n<figure class=\"wp-block-table\"><table><thead><tr><th>Kubikk</th><th>Stokker 20 cm × 4 m</th><th>Stokker 30 cm × 5 m</th></tr></thead><tbody>\n<tr><td>1 m³</td><td>8 stokker (1,005 m³)</td><td>3 stokker (1,060 m³)</td></tr>\n<tr><td>3 m³</td><td>24 stokker (3,016 m³)</td><td>9 stokker (3,181 m³)</td></tr>\n<tr><td>5 m³</td><td>40 stokker (5,027 m³)</td><td>15 stokker (5,301 m³)</td></tr>\n<tr><td>6 m³</td><td>48 stokker (6,032 m³)</td><td>17 stokker (6,008 m³)</td></tr>\n</tbody></table></figure>\n<h3 class=\"wp-block-heading\">Hvor mange kubikk er et tre?</h3>\n<p>Det avhenger av hvor tykt og høyt treet er. En stamme med 30 cm midtdiameter og 15 m tømmerlengde gir 1,060 m³ med Huber-metoden. Tømmerstokken regnes normalt fra rett over roten og opp til der stammen er 5 cm i diameter, og den groveste delen opp til cirka 12 cm brukes mest til sagtømmer (Store norske leksikon).</p>\n<h2 class=\"wp-block-heading\" id=\"avsnitt-kubikk-for-transport\">Tømmer kubikk for transport og salg</h2>\n<p>Ved salg og transport trenger du både volum og vekt. Velg treslag i kalkulatoren for å få et vektanslag: 10 stokker furu på 30 cm × 5 m er 3,534 m³ og veier omtrent 1,84 tonn når kalkulatoren regner med 520 kg/m³. Fersk tømmer kan veie mer, så bruk <a href=\"https://norskalkulator.com/kubikk-til-tonn-kalkulator/\">kubikk til tonn kalkulator</a> for andre materialer og fuktighet.</p>\n<p>Hvor mange kubikk en tømmerbil tar, avhenger av vekten på lasset. Statens vegvesen oppgir at kjøring med 60 tonn totalvekt bare er lov på strekninger som er angitt som 60 tonn i veglistene for tømmertransport. Ved salg måles sagtømmer som regel automatisk stokk for stokk på sagbruket, mens massevirke lassmåles (Store norske leksikon).</p>\n<h2 class=\"wp-block-heading\" id=\"avsnitt-sporsmal-og-svar\">Spørsmål og svar om tømmer kubikk</h2>\n"
+   ],
+   [
+    ".rk-wrap",
+    "<h2 id=\"avsnitt-kilder\" class=\"wp-block-heading\">Kilder</h2>\n<ul class=\"nk-sources\">\n<li><a href=\"https://snl.no/t%C3%B8mmer_-_felt_tre\" target=\"_blank\" rel=\"noopener\">Store norske leksikon: tømmer, hva en tømmerstokk er og hva som blir sagtømmer</a></li>\n<li><a href=\"https://snl.no/trem%C3%A5ling_-_skogbruk\" target=\"_blank\" rel=\"noopener\">Store norske leksikon: tremåling, kubering og måling av tømmer på sagbruket</a></li>\n<li><a href=\"https://www.vegvesen.no/kjoretoy/yrkestransport/veglister-og-dispensasjoner/tommer/\" target=\"_blank\" rel=\"noopener\">Statens vegvesen: transport av tømmer, vogntoglengde og totalvekt</a></li>\n<li><a href=\"https://www.nibio.no/tjenester/skogkalkulatorer\" target=\"_blank\" rel=\"noopener\">NIBIO: skogkalkulatorer for volum og tilvekst</a></li>\n</ul>\n"
+   ]
+  ],
+  "faq": {
+   "at": "#rank-math-faq",
+   "qa": [
+    [
+     "Hva er en Tømmer Kubikk Kalkulator?",
+     "En Tømmer Kubikk Kalkulator hjelper deg med å beregne volumet av én eller flere tømmerstokker i kubikkmeter (m³) basert på diameter og lengde."
+    ],
+    [
+     "Hvordan beregnes volumet av en tømmerstokk?",
+     "Volumet beregnes ved hjelp av diameter og lengde. Kalkulatoren utfører beregningen automatisk og viser resultatet i m³."
+    ],
+    [
+     "Hvilken diameter skal jeg bruke?",
+     "Bruk diameteren målt midt på tømmerstokken, dersom kalkulatoren benytter Huber-metoden."
+    ],
+    [
+     "Kan jeg beregne flere stokker samtidig?",
+     "Ja. Angi antall stokker, så beregner kalkulatoren både volum per stokk og totalt volum."
+    ],
+    [
+     "Er resultatet nøyaktig?",
+     "Ja. Resultatet er basert på de oppgitte målene. Kontroller at diameter og lengde er riktig oppgitt for best mulig nøyaktighet."
+    ],
+    [
+     "Hvordan regner man ut kubikkmeter?",
+     "Gang lengde × bredde × høyde i meter for en kasse eller et rom. For en tømmerstokk bruker du π × radius² × lengde: 20 cm midtdiameter og 4 m lengde gir 0,1257 m³."
+    ],
+    [
+     "Hvor mye er 1 kubikk?",
+     "1 kubikk er 1 kubikkmeter (m³), det vil si en kube på 1 × 1 × 1 meter. Det tilsvarer 1 000 liter."
+    ],
+    [
+     "Hvor mange kubikk er 1000 liter?",
+     "1 000 liter er nøyaktig 1 kubikk (1 m³)."
+    ],
+    [
+     "Hvor mange stokker er 5 kubikk tømmer?",
+     "Med stokker på 20 cm × 4 m trengs 40 stokker (5,027 m³). Med stokker på 30 cm × 5 m trengs 15 stokker (5,301 m³)."
+    ],
+    [
+     "Hvor mange kubikk er et tre?",
+     "Det avhenger av diameter og høyde. En stamme med 30 cm midtdiameter og 15 m tømmerlengde gir 1,060 m³ i tømmer kubikk kalkulatoren."
+    ],
+    [
+     "Hvor mange kubikk tar en tømmerbil?",
+     "Det avhenger av vekten på tømmeret. Totalvekten for tømmervogntog er inntil 60 tonn på strekninger som er angitt som 60 tonn i Statens vegvesens veglister. Regn om fra vekt til kubikk med kubikk til tonn kalkulatoren."
+    ],
+    [
+     "Hvordan måler jeg en tømmerstokk?",
+     "Mål lengden i meter og diameteren midt på stokken i centimeter. Er stokken oval, mål to ganger på kryss og bruk snittet."
+    ]
+   ]
+  }
  }
 }
