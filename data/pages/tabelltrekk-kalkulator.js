@@ -58,13 +58,6 @@ const page = {
 <li><strong>Les av resultatet:</strong> skattetrekk og utbetalt lønn per måned, og beløpene for hele året.</li>
 </ol>
 <p>Vet du bare årslønnen, kan du bruke <a href="${site}/lonnskalkulator/">lønnskalkulatoren</a> for å finne månedslønnen først.</p>`,
-      sub: [
-        {
-          h3: 'Tabela 8000 kalkulator og tax table 8000 Norway',
-          html: `<p lang="pl">Kalkulator podatku tabela 8000 (Norwegia): wpisz miesięczną pensję brutto i numer tabeli z karty podatkowej (skattekort). Przy pensji ${kr(45000)} miesięcznie tabela 8000 pobiera ${kr(kort.trekk)} podatku, a wypłata wynosi ${kr(kort.netto)}.</p>
-<p lang="en">Tax table 8000 Norway calculator: enter your monthly gross salary and the table number from your tax card (skattekort). With ${kr(45000)} a month, table 8000 deducts ${kr(kort.trekk)} in tax and you are paid ${kr(kort.netto)}.</p>`,
-        },
-      ],
     },
     {
       h2: 'Satser i skattetabellene 2026',
