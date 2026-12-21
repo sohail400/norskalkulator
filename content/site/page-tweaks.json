@@ -59,6 +59,10 @@
    [
     "#avsnitt-hvordan-bruke-h-bjelke-kalkulator",
     "<p>Som bjelkekalkulator for stål gjør den det enkelt å sammenligne profiler, spennvidder og laster.</p>\n"
+   ],
+   [
+    ".rk-wrap",
+    "<h2 id=\"avsnitt-kilder\" class=\"wp-block-heading\">Kilder</h2>\n<p>Profilverdiene for HEB-bjelkene kommer fra ArcelorMittals profiltabell. Kravene til bærende konstruksjoner står i byggteknisk forskrift, og DiBK viser til Eurokodene, der Eurokode 3 gjelder stålkonstruksjoner.</p>\n<ul class=\"nk-sources\"><li><a href=\"https://sections.arcelormittal.com/repo/Sections/Sections_MB_ArcelorMittal_FR_EN_DE_V2026-3.pdf\" target=\"_blank\" rel=\"noopener\">ArcelorMittal: profiltabell for HE-bjelker (HEB) etter EN 10365</a></li><li><a href=\"https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/10/10-2\" target=\"_blank\" rel=\"noopener\">DiBK: veiledning til TEK17 § 10-2 Konstruksjonssikkerhet</a></li><li><a href=\"https://lovdata.no/dokument/SF/forskrift/2017-06-19-840/KAPITTEL_10\" target=\"_blank\" rel=\"noopener\">Lovdata: byggteknisk forskrift (TEK17) kapittel 10 om konstruksjonssikkerhet</a></li><li><a href=\"https://standard.no/fagomrader/eurokoder/eurokode-3-prosjektering-av-stalkonstruksjoner/\" target=\"_blank\" rel=\"noopener\">Standard Norge: Eurokode 3 (NS-EN 1993) for prosjektering av stålkonstruksjoner</a></li></ul>\n"
    ]
   ],
   "replace": [
