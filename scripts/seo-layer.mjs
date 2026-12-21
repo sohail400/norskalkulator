@@ -34,6 +34,8 @@ export const FIX_CSS = fs.readFileSync('content/site/fixes.css', 'utf8');
 // ---- internal links that go through a redirect (owner 2026-12-21): point them at the final page
 const REDIR = new Map(fs.readFileSync('public/_redirects', 'utf8').split('\n').map((l) => l.trim().split(/\s+/)).filter((x) => x.length >= 3 && /^30[178]$/.test(x[2]) && x[0].startsWith('/') && !x[0].includes('*') && !x[0].includes(':')).map((x) => [x[0], x[1]]));
 const LINKFIX = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync('content/site/link-fixes.json', 'utf8'))).filter(([k]) => k.startsWith('/')));
+// external links that broke (owner 2026-12-21, Screaming Frog): full old URL -> new URL, or null = keep the text, drop the link
+const EXTFIX = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync('content/site/link-fixes.json', 'utf8'))).filter(([k]) => /^https?:/.test(k)));
 function finalTarget(path) {
   if (path in LINKFIX) return LINKFIX[path];
   let t = path;
@@ -62,11 +64,15 @@ export function applySeo(html, p, entry) {
   $('span.tags-links').each((_, e) => cut(e));
   $('a[href]').each((_, a) => {
     if ($(a).closest('span.tags-links').length) return;
-    const m = a.attribs.href.match(/^(https:\/\/norskalkulator\.com)?(\/[^?#]*)([?#].*)?$/);
+    const unwrap = () => { const l = loc(a); edits.push([l.startTag.startOffset, l.startTag.endOffset, ''], [l.endTag.startOffset, l.endTag.endOffset, '']); };
+    const href = a.attribs.href;
+    if (href in EXTFIX) return EXTFIX[href] === null ? unwrap() : setAttr(a, 'href', EXTFIX[href]);
+    if (/^https?:/.test(href) && /[^\x00-\x7f]/.test(href)) return setAttr(a, 'href', href.replace(/[^\x00-\x7f]/g, encodeURIComponent)); // e.g. lovdata …/§2
+    const m = href.match(/^(https:\/\/norskalkulator\.com)?(\/[^?#]*)([?#].*)?$/);
     if (!m) return;
     const t = finalTarget(m[2]);
     if (t === undefined) return;
-    if (t === null) { const l = loc(a); return edits.push([l.startTag.startOffset, l.startTag.endOffset, ''], [l.endTag.startOffset, l.endTag.endOffset, '']); }
+    if (t === null) return unwrap();
     setAttr(a, 'href', (m[1] || '') + t + (m[3] || ''));
   });
 
@@ -83,7 +89,8 @@ export function applySeo(html, p, entry) {
   const title = titles[p] || $('head title').text();
   const desc = descriptions[p] || $('meta[name=description]').attr('content') || '';
   const h1 = $('h1').first();
-  const name = clean(h1.text());
+  const h1Tweak = (TWEAK[p]?.replace || []).find(([sel]) => sel === 'h1'); // page-tweaks may correct the H1 itself
+  const name = clean(h1Tweak ? cheerio.load(h1Tweak[1])('h1').text() : h1.text());
   if (titles[p]) cut($('head title')[0], `<title>${esc(title)}</title>`);
   if (descriptions[p]) { const m = $('meta[name=description]')[0]; if (m) setAttr(m, 'content', desc); else head.push(`<meta name="description" content="${esc(desc)}"/>`); }
   if (!$('link[rel=canonical]').length) head.push(`<link rel="canonical" href="${url}"/>`);

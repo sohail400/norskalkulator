@@ -472,5 +472,13 @@
     "Effektiv skatt på pensjon stiger med inntekten: 0 % opp til rundt 294 000 kr, 13,1 % ved 400 000 kr, 21,9 % ved 600 000 kr og rundt 28,5 % ved 1 million kr, siden det særskilte skattefradraget trappes ned."
    ]
   ]
+ },
+ "/formuesskatt-kalkulator/": {
+  "replace": [
+   [
+    "h1",
+    "<h1 class=\"entry-title tw:text-left tw:normal-case tw:text-[30px] tw:md:text-[40px] tw:leading-[1.15] tw:font-extrabold tw:tracking-tight tw:text-ink tw:break-words\" itemProp=\"headline\">Formuesskatt kalkulator 2026</h1>"
+   ]
+  ]
  }
 }

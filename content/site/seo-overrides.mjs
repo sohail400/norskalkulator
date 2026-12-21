@@ -2,6 +2,21 @@
 // The WordPress originals stay untouched in content/. Delete a line here to go back to the original.
 // Titles: under 60 characters, main search words first. Descriptions: under 155.
 export const titles = {
+  '/alkohol-amming-kalkulator/': "Alkohol og amming kalkulator – når er melken alkoholfri?", // Screaming Frog: title under 30 characters (2026-12-21)
+  '/brutto-vs-netto/': "Brutto vs netto lønn 2026 – forskjell og eksempel", // Screaming Frog: title under 30 characters (2026-12-21)
+  '/folt-temperatur-kalkulator/': "Følt temperatur kalkulator – vindkjøling og tabell", // Screaming Frog: title under 30 characters (2026-12-21)
+  '/fot-til-cm/': "Fot til cm – regn om fot og tommer til centimeter", // Screaming Frog: title under 30 characters (2026-12-21)
+  '/fritt-testosteron-kalkulator/': "Fritt testosteron kalkulator – fra total og SHBG", // Screaming Frog: title under 30 characters (2026-12-21)
+  '/gevinstskatt-kalkulator/': "Gevinstskatt kalkulator 2026 – bolig, aksjer og krypto", // Screaming Frog: title under 30 characters (2026-12-21)
+  '/innbyttepris-bil-kalkulator/': "Innbyttepris bil – hva får du for bilen i innbytte?", // Screaming Frog: title under 30 characters (2026-12-21)
+  '/loennsutvikling-kalkulator/': "Lønnsutvikling kalkulator – nominell lønn og reallønn", // Screaming Frog: title under 30 characters (2026-12-21)
+  '/mensen-kalkulator/': "Når får jeg mensen? Kalkulator for neste mens og eggløsning", // Screaming Frog: title under 30 characters (2026-12-21)
+  '/midje-hofte-ratio-kalkulator/': "Midje-hofte-ratio kalkulator – regn ut og tolk WHR", // Screaming Frog: title under 30 characters (2026-12-21)
+  '/sosiale-kostnader-kalkulator/': "Sosiale kostnader kalkulator – hva koster en ansatt?", // Screaming Frog: title under 30 characters (2026-12-21)
+  '/vind-temperatur-kalkulator/': "Vind og temperatur kalkulator – hvor kaldt føles det?", // Screaming Frog: title under 30 characters (2026-12-21)
+  '/kategori/bil-motor/': "Bil og motor – kalkulatorer for bilkostnad og drivstoff", // Screaming Frog: title under 30 characters (2026-12-21)
+  '/kategori/helse-kropp/': "Helse og kropp – kalkulatorer for BMI, kalorier og trening", // Screaming Frog: title under 30 characters (2026-12-21)
+  '/kategori/matematikk/': "Matematikk – kalkulatorer for prosent, brøk og geometri", // Screaming Frog: title under 30 characters (2026-12-21)
   '/klarna-delbetaling-kalkulator/': "Klarna delbetaling kalkulator – rente og månedskostnad", // on-page audit 2026-12-19
   '/odin-fond-kalkulator/': "Odin fond kalkulator – avkastning på fond, gebyr og skatt", // 2026-12-19: "fond avkastning kalkulator" (owner)
   // stuffed titles ("Beregn X Gratis") cleaned to "Keyword – benefit"; pages already in Google's top 10 left alone (competitor analysis 2026-12-15)

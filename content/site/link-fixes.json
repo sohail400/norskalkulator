@@ -7,5 +7,13 @@
  "/forsinkelsesrente/": "/forsinkelsesrente-kalkulator/",
  "/hva-er-inflasjon-hvordan-beregnes-inflasjon-i-norge/": "/hva-er-inflasjon-hvordan-beregnes/",
  "/tv-avstand-kalkulator/": "/tv-storrelse-kalkulator/",
- "/ansettelseskostnad-kalkulator/": "/anstallningskostnad-kalkylator/"
+ "/ansettelseskostnad-kalkulator/": "/anstallningskostnad-kalkylator/",
+ "_note2": "External links that return 404 or no longer exist (owner 2026-12-21, checked with curl): old URL -> official replacement page, or null = text stays, link removed.",
+ "https://lanekassen.no/en-US/rules-and-regulations/andre-regler/standardvilkar/": "https://lanekassen.no/en-US/rules-and-regulations/other-rules/standardvilkar/",
+ "https://ndla.no/nb/r/matematikk-1t-y---ba/arealformler/7d52c90cca": "https://ndla.no/r/matematikk-1t-y---ba/areal-og-omkrets-av-plane-figurer/bbfa38dc21",
+ "https://www.autopass.no/no/bompengekalkulator": "https://www.autopass.no/no/kunde/takster-og-rabatter/",
+ "https://www.helsenorge.no/kosthold/kroppsmasseindeks-bmi/": "https://www.helsenorge.no/overvekt-og-fedme/",
+ "https://www.skatteetaten.no/person/skatt/skattemelding/finn-poster/lonn-og-trygd/feriepenger/": "https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/arbeid-trygd-og-pensjon/feriepenger/",
+ "https://www.skatteetaten.no/person/skatt/skatteoppgjor/inntekter-og-fradrag/kapitalinntekter/salg-av-forbruksgoder/": null,
+ "https://www.bilsportenssjekk.no/": null
 }
