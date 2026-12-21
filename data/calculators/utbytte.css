@@ -1,0 +1,22 @@
+.ut-seg { position: relative; display: flex; gap: 8px; margin: 0 0 16px; padding: 0; border: 0; min-width: 0; }
+.ut-seg legend { padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 600; color: #141414; }
+.ut-seg label { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 6px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; font-size: 16px; font-weight: 600; line-height: 1.2; text-align: center; color: #141414; cursor: pointer; box-sizing: border-box; }
+.ut-seg label:has(input:checked) { background: #141414; border-color: #141414; color: #fff; }
+.ut-seg input { position: absolute; width: 1px !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; opacity: 0; pointer-events: none; }
+.ut-seg label:has(input:focus-visible) { outline: 3px solid #141414; outline-offset: 2px; }
+.nk-calc.ut-calc [hidden] { display: none !important; }
+.ut-help { margin: -6px 0 16px; font-size: 14px; line-height: 1.45; color: #6b6a65; }
+.ut-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; align-items: end; }
+.nk-calc .ut-grid :is(.input-group, select) { box-sizing: border-box !important; min-width: 0; width: 100%; }
+.ut-buttons { display: flex; gap: 8px; }
+.ut-buttons button { flex: 1 1 0; min-height: 52px; margin: 0; padding: 0 18px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; color: #141414; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.ut-buttons .ut-primary { background: #141414; border-color: #141414; color: #fff; }
+.ut-buttons button:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }
+.ut-sub { margin: 4px 0 12px; font-size: 15px; line-height: 1.5; color: #3d3d3a; }
+.nk-calc.ut-calc td { white-space: normal; text-align: right; }
+.ut-note { margin: 12px 0; font-size: 14px; line-height: 1.45; color: #3d3d3a; }
+.ut-note:empty { display: none; }
+@media (max-width: 520px) { .ut-seg3 label { font-size: 15px; } .ut-grid { grid-template-columns: 1fr; } }
+.ut-check { display: flex; align-items: center; min-height: 44px; gap: 10px; margin: 0 0 14px; font-size: 15px; line-height: 1.4; color: #141414; cursor: pointer; }
+.ut-check input { width: 24px !important; height: 24px !important; min-height: 0 !important; margin: 0 !important; flex: 0 0 auto; accent-color: #141414; }
+.ut-h3 { margin: 18px 0 6px; font-size: 16px; font-weight: 700; color: #141414; }

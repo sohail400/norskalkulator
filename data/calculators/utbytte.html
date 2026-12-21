@@ -1,0 +1,60 @@
+<div class="nk-calc ut-calc">
+  <div class="nk-calc-inputs">
+    <h2>Regn ut skatt på utbytte</h2>
+    <fieldset class="ut-seg">
+      <legend>Hvem eier aksjene?</legend>
+      <label><input type="radio" name="utEier" value="person" checked> Privatperson</label>
+      <label><input type="radio" name="utEier" value="as"> Aksjeselskap</label>
+    </fieldset>
+    <div class="input-group">
+      <label for="utUtbytte">Utbytte (kr)</label>
+      <input type="text" id="utUtbytte" inputmode="numeric" autocomplete="off" value="10 000">
+    </div>
+    <div id="utPerson">
+      <div class="input-group">
+        <label for="utInngang">Hva aksjene kostet (inngangsverdi, kr)</label>
+        <input type="text" id="utInngang" inputmode="numeric" autocomplete="off" value="100 000">
+      </div>
+      <p class="ut-help">Kjøpesummen for aksjene du eier 31. desember, med kurtasje. Står i skattemeldingen eller hos banken/meglerhuset.</p>
+      <div class="ut-grid">
+        <div class="input-group">
+          <label for="utRente">Skjermingsrente (%)</label>
+          <input type="text" id="utRente" inputmode="decimal" autocomplete="off" value="3,6">
+        </div>
+        <div class="input-group">
+          <label for="utKilde">Kildeskatt i utlandet (%)</label>
+          <input type="text" id="utKilde" inputmode="decimal" autocomplete="off" value="0">
+        </div>
+      </div>
+      <div class="input-group">
+        <label for="utUbenyttet">Ubenyttet skjerming fra tidligere år (kr)</label>
+        <input type="text" id="utUbenyttet" inputmode="numeric" autocomplete="off" value="0">
+      </div>
+      <label class="ut-check"><input type="checkbox" id="utAsk"> Aksjene er på aksjesparekonto (ASK)</label>
+    </div>
+    <div id="utSelskap" hidden>
+      <label class="ut-check"><input type="checkbox" id="utKonsern"> Selskapet eier 90 % eller mer av selskapet som betaler utbytte</label>
+    </div>
+    <div class="ut-buttons">
+      <button type="button" id="utBeregn" class="ut-primary">Beregn</button>
+      <button type="button" id="utNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="utResult">
+    <div class="nk-result-label">Skatt på utbyttet</div>
+    <div class="nk-result-number" id="utMain">–</div>
+    <p class="ut-sub" id="utSub">&nbsp;</p>
+    <table>
+      <tbody id="utRows"></tbody>
+    </table>
+    <p class="ut-note" id="utNote" role="status"></p>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Satser fra Skatteetaten: oppjusteringsfaktor 1,72 for 2026 (37,84 % skatt), skjermingsrente 3,6 % for 2025. Skjermingsrenten for 2026 kommer i januar 2027.</p>
+  </div>
+</div>

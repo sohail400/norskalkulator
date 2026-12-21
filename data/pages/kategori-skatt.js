@@ -14,7 +14,7 @@ export default {
   title: 'Skattekalkulatorer 2026: lønn, trinnskatt og fradrag',
   description: 'Gratis skattekalkulatorer for 2026: tabelltrekk, skatt på lønn og pensjon, trinnskatt, fradrag, formuesskatt, aksjer, MVA og toll.',
   h1: 'Skattekalkulatorer',
-  intro: 'Her finner du 24 gratis skattekalkulatorer med norske satser for 2026. Finn riktig tabelltrekk, regn ut skatt på lønn og pensjon, se trinnskatt og marginalskatt, sjekk fradrag for renter og reise, og beregn formuesskatt, skatt på aksjer, MVA og toll. Kalkulatorene er sortert etter tema, og under listen finner du satsene for 2026 med kilde.',
+  intro: 'Her finner du 25 gratis skattekalkulatorer med norske satser for 2026. Finn riktig tabelltrekk, regn ut skatt på lønn og pensjon, se trinnskatt og marginalskatt, sjekk fradrag for renter og reise, og beregn formuesskatt, skatt på aksjer, MVA og toll. Kalkulatorene er sortert etter tema, og under listen finner du satsene for 2026 med kilde.',
   popularTitle: 'Mest brukte skattekalkulatorer',
   popular: ['tabelltrekk-kalkulator', 'skattekalkulator', 'skattekalkulator-pensjonist', 'formuesskatt-kalkulator', 'reisefradragskalkulator', 'ufoeretrygd-kalkulator'],
   groups: [
@@ -56,7 +56,7 @@ export default {
     {
       h2: 'Skatt på pensjon, aksjer og næring',
       html: `<p>Pensjon skattlegges med lavere trygdeavgift enn lønn, 5,1 prosent, og minstefradraget for pensjon er 40 prosent, høyst 75 400 kroner. ${a('skattekalkulator-pensjonist', 'Skattekalkulatoren for pensjonister')} viser pensjon etter skatt.</p>
-<p>Utbytte og gevinst på aksjer beregnes med ${a('aksje-skatt-kalkulator', 'aksjeskattkalkulatoren')}. Driver du enkeltpersonforetak, er trygdeavgiften på næringsinntekt 10,8 prosent; se ${a('enkeltmannsforetak-skatt-kalkulator', 'skattekalkulatoren for enkeltmannsforetak')}. Til merverdiavgift og import bruker du ${a('mva-kalkulator', 'MVA-kalkulatoren')} og ${a('toll-kalkulator', 'tollkalkulatoren')}.</p>`,
+<p>Utbytte og gevinst på aksjer beregnes med ${a('aksje-skatt-kalkulator', 'aksjeskattkalkulatoren')}, og skatten på utbytte alene med ${a('utbytteskatt-kalkulator', 'utbytteskattkalkulatoren')}. Driver du enkeltpersonforetak, er trygdeavgiften på næringsinntekt 10,8 prosent; se ${a('enkeltmannsforetak-skatt-kalkulator', 'skattekalkulatoren for enkeltmannsforetak')}. Til merverdiavgift og import bruker du ${a('mva-kalkulator', 'MVA-kalkulatoren')} og ${a('toll-kalkulator', 'tollkalkulatoren')}.</p>`,
     },
   ],
   faqTitle: 'Ofte stilte spørsmål om skatt',

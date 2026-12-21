@@ -1169,5 +1169,11 @@
    "</svg></span> Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n",
    "</svg></span> Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n\n    <a href=\"https://norskalkulator.com/arbeidsgiveravgift-kalkulator/\" class=\"rk-card\">\n      <span class=\"rk-card-icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"11\" width=\"3\" height=\"7\" rx=\"1\" fill=\"#4a90d9\"/><rect x=\"7\" y=\"7\" width=\"3\" height=\"11\" rx=\"1\" fill=\"#2563eb\"/><rect x=\"12\" y=\"4\" width=\"3\" height=\"14\" rx=\"1\" fill=\"#1a3d6d\"/></svg></span>\n      <span class=\"rk-card-text\">\n        <span class=\"rk-card-title\">Arbeidsgiveravgift Kalkulator</span>\n        <span class=\"rk-card-desc\">Se hva den ansatte koster med arbeidsgiveravgift i din sone.</span>\n      </span>\n      <span class=\"rk-arrow\">&#8594;</span>\n    </a>\n"
   ]
+ ],
+ "/aksjegevinst-skatt-kalkulator/": [
+  [
+   "</svg></span> Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n",
+   "</svg></span> Relaterte kalkulatorer</h2>\n  <div class=\"rk-grid\">\n\n    <a href=\"https://norskalkulator.com/utbytteskatt-kalkulator/\" class=\"rk-card\">\n      <span class=\"rk-card-icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"11\" width=\"3\" height=\"7\" rx=\"1\" fill=\"#4a90d9\"/><rect x=\"7\" y=\"7\" width=\"3\" height=\"11\" rx=\"1\" fill=\"#2563eb\"/><rect x=\"12\" y=\"4\" width=\"3\" height=\"14\" rx=\"1\" fill=\"#1a3d6d\"/></svg></span>\n      <span class=\"rk-card-text\">\n        <span class=\"rk-card-title\">Utbytteskatt Kalkulator</span>\n        <span class=\"rk-card-desc\">Regn ut skatt på aksjeutbytte med skjermingsfradrag.</span>\n      </span>\n      <span class=\"rk-arrow\">&#8594;</span>\n    </a>\n"
+  ]
  ]
 }
