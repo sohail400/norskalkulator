@@ -31,6 +31,18 @@ const PHONE = JSON.parse(fs.readFileSync('content/site/phone-layout.json', 'utf8
 const rules = (o) => Object.entries(o || {}).map(([s, c]) => `${s}{${c.split(';').join('!important;')}!important}`).join('');
 export const FIX_CSS = fs.readFileSync('content/site/fixes.css', 'utf8');
 
+// ---- internal links that go through a redirect (owner 2026-12-21): point them at the final page
+const REDIR = new Map(fs.readFileSync('public/_redirects', 'utf8').split('\n').map((l) => l.trim().split(/\s+/)).filter((x) => x.length >= 3 && /^30[178]$/.test(x[2]) && x[0].startsWith('/') && !x[0].includes('*') && !x[0].includes(':')).map((x) => [x[0], x[1]]));
+const LINKFIX = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync('content/site/link-fixes.json', 'utf8'))).filter(([k]) => k.startsWith('/')));
+function finalTarget(path) {
+  if (path in LINKFIX) return LINKFIX[path];
+  let t = path;
+  for (let i = 0; i < 5 && REDIR.has(t); i++) t = REDIR.get(t);
+  if (t === path) return undefined;
+  if (t === '/' || !t.startsWith('/')) throw new Error(`internal link to ${path} redirects to ${t}: add it to content/site/link-fixes.json`);
+  return t;
+}
+
 export function applySeo(html, p, entry) {
   for (const [a, b] of Array.isArray(CALCFIX[p]) ? CALCFIX[p] : []) {
     if (!html.includes(a)) throw new Error(`calculator-fixes: text not found on ${p}: ${a.slice(0, 60)}`);
@@ -45,6 +57,18 @@ export function applySeo(html, p, entry) {
   const addAttr = (e, text) => edits.push([tagEnd(e), tagEnd(e), ` ${text}`]);
   const setAttr = (e, name, value) => { const a = loc(e).attrs?.[name.toLowerCase()]; const t = `${name}="${esc(value)}"`; if (a) edits.push([a.startOffset, a.endOffset, t]); else addAttr(e, t); };
   const head = [];
+
+  // ---- internal links (owner 2026-12-21): no tag links, no links through a redirect
+  $('span.tags-links').each((_, e) => cut(e));
+  $('a[href]').each((_, a) => {
+    if ($(a).closest('span.tags-links').length) return;
+    const m = a.attribs.href.match(/^(https:\/\/norskalkulator\.com)?(\/[^?#]*)([?#].*)?$/);
+    if (!m) return;
+    const t = finalTarget(m[2]);
+    if (t === undefined) return;
+    if (t === null) { const l = loc(a); return edits.push([l.startTag.startOffset, l.startTag.endOffset, ''], [l.endTag.startOffset, l.endTag.endOffset, '']); }
+    setAttr(a, 'href', (m[1] || '') + t + (m[3] || ''));
+  });
 
   // ---- speed: pages are plain HTML, the Next.js/React browser code has nothing to do
   // (jsPDF is only used on a button click, and the heat pump chart waits for DOMContentLoaded, so they can load later too)

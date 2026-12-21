@@ -1,0 +1,11 @@
+{
+ "_note": "Internal links (owner 2026-12-21): links to an address that 301s to the homepage are pointed at the matching page here; null = keep the text, drop the link. Links to addresses that 301 elsewhere follow public/_redirects automatically. Tag links (span.tags-links) are removed. Applied by scripts/seo-layer.mjs; the redirects themselves stay.",
+ "/kategori/lonn-og-skattekalkulatorer/": "/kategori/skatt/",
+ "/refinansiere-boliglan-kalkulator/": "/refinansiere-kalkulator/",
+ "/snoelast-kalkulator/": "/snoelastkalkulator/",
+ "/promillekalkulator-2026-alkoholniva-kalkulator/": "/promille-kalkulator/",
+ "/forsinkelsesrente/": "/forsinkelsesrente-kalkulator/",
+ "/hva-er-inflasjon-hvordan-beregnes-inflasjon-i-norge/": "/hva-er-inflasjon-hvordan-beregnes/",
+ "/tv-avstand-kalkulator/": "/tv-storrelse-kalkulator/",
+ "/ansettelseskostnad-kalkulator/": "/anstallningskostnad-kalkylator/"
+}
