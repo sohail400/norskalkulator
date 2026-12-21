@@ -1,0 +1,47 @@
+<div class="nk-calc ks-calc">
+  <div class="nk-calc-inputs">
+    <h2>Hvor mye kontantstøtte får du?</h2>
+    <div class="input-group">
+      <label for="ksFodtMnd">Barnet er født</label>
+      <div class="ks-dato">
+        <select id="ksFodtMnd" aria-label="Fødselsmåned"></select>
+        <select id="ksFodtAar" aria-label="Fødselsår"></select>
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="ksTimer">Avtalt tid i barnehage per uke</label>
+      <select id="ksTimer"></select>
+    </div>
+    <p class="ks-help">Det er tiden dere har fått tildelt i barnehagen som teller, ikke hvor mye dere bruker den.</p>
+    <label class="ks-check"><input type="checkbox" id="ksStartJa"> Barnet begynner i barnehage på fulltid</label>
+    <div class="input-group" id="ksStartFelt" hidden>
+      <label for="ksStartMnd">Første måned med fulltidsplass</label>
+      <div class="ks-dato">
+        <select id="ksStartMnd" aria-label="Startmåned"></select>
+        <select id="ksStartAar" aria-label="Startår"></select>
+      </div>
+    </div>
+    <label class="ks-check"><input type="checkbox" id="ksDelt"> Delt fast bosted (støtten deles 50/50)</label>
+    <div class="ks-buttons">
+      <button type="button" id="ksBeregn" class="ks-primary">Beregn</button>
+      <button type="button" id="ksNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="ksResult">
+    <div class="nk-result-label">Kontantstøtte per måned</div>
+    <div class="nk-result-number" id="ksMain">–</div>
+    <p class="ks-sub" id="ksSub">&nbsp;</p>
+    <table>
+      <tbody id="ksRows"></tbody>
+    </table>
+    <p class="ks-note" id="ksNote" role="status"></p>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Sats fra Nav: 7 500 kr per måned per barn. Nav trekker ikke skatt av kontantstøtten. Nav avgjør hva du får utbetalt.</p>
+  </div>
+</div>

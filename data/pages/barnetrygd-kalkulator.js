@@ -99,7 +99,7 @@ const page = {
     { name: 'Stortinget: Innst. 2 S (2026–2027), nasjonalbudsjettet og statsbudsjettet for 2027', url: INNST },
   ],
 
-  next: ['barnebidrag-kalkulator', 'foreldrepenger-kalkulator', 'budsjett-kalkulator'], // "Neste steg" under the result
+  next: ['kontantstotte-kalkulator', 'barnebidrag-kalkulator', 'foreldrepenger-kalkulator'], // "Neste steg" under the result
   more: ['referansebudsjettet-kalkulator', 'barnetillegg-kalkulator', 'samlivsbrudd-kalkulator', 'lonnskalkulator', 'grunnbelop-kalkulator', 'terminkalkulator'], // "Flere i <kategori>" under the FAQ
 
   related: [
