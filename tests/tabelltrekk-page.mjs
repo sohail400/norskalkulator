@@ -42,10 +42,11 @@ let cells = 0, off = 0;
 for (const [t, fradrag, ...v] of rows) { if (fradrag !== (t - 8000) * 1000) bad++; v.forEach((x, i) => { const l = [40000, 50000, 60000][i]; cells++; if (x !== beregn(t, l).trekk) ok(`table ${t}/${l}`, false, x); if (official[t]) { off++; if (x !== trekk(t, l)) ok(`table ${t}/${l} official`, false, x); } }); }
 ok(`table: ${cells} amounts, ${off} also in the stored official tables`, cells === rows.length * 3 && rows.length === 41);
 // fixed facts (not calculated): value → where it comes from
-const FACTS = ['2026', '2027', '2025', '2020', '2024', '7100', '7110', '7150', '7160', '7170', '7300', '7700', '6300', '6700', '0100', '0101', '9010', '9400', '9100', '8000', '8050', '8100', '8400', '10,5', '12', '12,12', '46', '50', '100', '1', '2'];
+const FACTS = ['2026', '2027', '2025', '2020', '2024', '7100', '7110', '7150', '7160', '7170', '7300', '7700', '6300', '6700', '0100', '0101', '7109', '7111', '7112', '7113', '7114', '8070', '9010', '9400', '9100', '8000', '8050', '8100', '8400', '10,5', '12', '12,12', '46', '50', '100', '1', '2'];
 const e1 = beregn(8000, 40000), e2 = beregn(8100, 55000), e3 = beregn(8000, 55000), n9 = beregn(9100, 40000), n8 = beregn(8100, 40000);
 const d1 = beregn(8000, 50000);
-const calc = [e1, e2, e3, n9, n8, d1].flatMap((x) => Object.values(x)).map(Math.abs).concat([40050, 10000, 50000, 100000, 114540, 95700, 84216, e1.trekk - beregn(8010, 40000).trekk, d1.trekk / 2, 50000 - d1.trekk / 2, ...RATES.trinn.flat()]);
+const k1 = beregn(8000, 45000), t8070 = [40000, 50000, 60000].map((l) => beregn(8070, l).trekk); // Polish/English lines and the tabell 8070 FAQ
+const calc = [e1, e2, e3, n9, n8, d1, k1].flatMap((x) => Object.values(x)).map(Math.abs).concat([40050, 10000, 50000, 100000, 114540, 95700, 84216, e1.trekk - beregn(8010, 40000).trekk, d1.trekk / 2, 50000 - d1.trekk / 2, ...RATES.trinn.flat(), 45000, 40000, 60000, 70000, 90000, 110000, 120000, 130000, 140000, ...t8070]);
 const prose = squash(main.find('.entry-content').clone().find('.tax-calculator, .saboxplugin-wrap, .nk-table, .nk-related').remove().end().find('li,p,h2,h3').append(' ').end().text()).replace(/(\d) (?=\d{3}(?!\d))/g, '$1');
 const unknown = [...new Set(prose.match(/\d+(?:,\d+)?/g))].filter((x) => !FACTS.includes(x) && !calc.includes(Number(x)) && !['22', '7,6', '40,48', '1,7', '17,8'].includes(x));
 ok('every number in the text is calculated or a listed fact', !unknown.length, unknown.join(' '));
