@@ -42,7 +42,7 @@ The owner sends URLs one by one; each gets the keyword placement of `/tabelltrek
 - page-tweaks `modified` = today (visible date + schema). Keyword density about 1–2 %; do not stuff.
 - Old WordPress posts change only through these files (rule 1); data-file pages can be edited directly.
 - Then: `npm run build`, `mobile-a11y --only <slug>`, `tests/ui.mjs`, `tests/tracking.mjs`, commit + push to `speed-gb6cku`, show the owner a before/after table, merge to `main` only after "Yes, go live", then check the live page.
-- Done: `/matteregner/`, `/h-bjelke-kalkulator/` (2026-12-21). Open: h-bjelke calculator lacks Nullstill + Last ned PDF (three-button rule); its related box says «Populaere» (WordPress typo). New tools still on the owner's list: pensjonsalder, CHF til NOK, HbA1c (only when asked).
+- Done: `/matteregner/`, `/h-bjelke-kalkulator/`, `/bilforsikring-kalkulator-uten-fodselsnummer/` (2026-12-21). On pages whose FAQ is in new-faqs.json, Kilder goes in page-tweaks `end` (placed after the FAQ, before the author box). Open: h-bjelke calculator lacks Nullstill + Last ned PDF (three-button rule); its related box says «Populaere» (WordPress typo). New tools still on the owner's list: pensjonsalder, CHF til NOK, HbA1c (only when asked).
 
 ## Pages with a data file (audit/REPORT.md §20)
 `/tabelltrekk-kalkulator/` was rewritten at the owner's request. Content: `data/pages/tabelltrekk-kalkulator.js`; template: `components/ToolPage.jsx`; maths: `lib/tabelltrekk.js` (the page's script is built from it); calculator markup/CSS/page code: `data/calculators/`. Old address variants redirect to it through `content/site/redirect-overrides.json`.
