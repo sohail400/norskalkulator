@@ -15,7 +15,7 @@ const SHORT = JSON.parse(fs.readFileSync('content/site/short-answers.json', 'utf
 const ALT = JSON.parse(fs.readFileSync('content/site/alt-text.json', 'utf8')); // path -> { image file name: alt text }, for images WordPress left without one
 const LABELS = JSON.parse(fs.readFileSync('content/site/labels.json', 'utf8')); // path -> { inputId: label }, where no label is nearby
 const FAQ = JSON.parse(fs.readFileSync('content/site/faq-fixes.json', 'utf8')); // path -> { question: answer as shown on the page }
-const TWEAK = JSON.parse(fs.readFileSync('content/site/page-tweaks.json', 'utf8')); // path -> { before, replace, remove, software, modified }: owner-approved page additions (2026-12-16)
+const TWEAK = JSON.parse(fs.readFileSync('content/site/page-tweaks.json', 'utf8')); // path -> { before, replace, remove, end, software, modified }: owner-approved page additions (2026-12-16)
 const OG = { url: `${ORIGIN}/og/norskalkulator.png`, w: 1200, h: 630 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const clean = (s) => String(s ?? '').replace(/[\s\u00a0]+/g, ' ').trim();
@@ -201,6 +201,14 @@ export function applySeo(html, p, entry) {
     if (at == null) throw new Error(`new-faqs: no place for ${p}`);
     const { title = 'Vanlige spørsmål', qa } = NEWFAQ[p];
     edits.push([at, at, `<section class="nk-faq"><h2>${esc(title)}</h2>${qa.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</section>`]);
+  }
+  // page-tweaks `end` (2026-12-21): HTML right after the written FAQ, before the author box (Kilder on pages whose FAQ is in new-faqs.json)
+  if (tw?.end) {
+    const box = $('main .saboxplugin-wrap').first()[0];
+    const body = $('main .entry-content').first()[0];
+    const at = box ? loc(box).startOffset : body ? loc(body).endTag.startOffset : null;
+    if (at == null) throw new Error(`page-tweaks end: no place for ${p}`);
+    edits.push([at, at, tw.end]);
   }
 
   // ---- inputs without a label get the visible text next to them as aria-label

@@ -31,11 +31,11 @@ The owner asked for technical SEO fixes after launch. `content/` stays the verba
 
 ## On-page SEO checklist (owner 2026-12-21, "tabelltrekk pattern")
 The owner sends URLs one by one; each gets the keyword placement of `/tabelltrekk-kalkulator/` (ranks well). URL never changes. Do not check search volume in CalmSEO (owner). The primary keyword is the page's main search term (slug/H1).
+- **Before you start**: if the page is already top 3 for its keyword, do not rewrite its title or H1 without asking the owner (only add content). One primary keyword per page: check no other page targets it (cannibalisation); pick distinct keywords and link the pages. Look at Google's top results for the keyword (search intent): if they all show tables/examples, add them.
 - **Title** (`seo-overrides.mjs` titles): keyword first, then `–`/`:` and the main sub-topics; ≤ 60 chars. Year only if the content changes yearly.
 - **Meta description** (`seo-overrides.mjs` descriptions): keyword + a real calculated answer with numbers first, then what the page shows; ≤ 155 chars.
 - **H1** (page-tweaks `replace` `["h1", …]`, keep the classes and `itemProp="headline"`; also renames the schema name): keyword + what the visitor gets.
 - **Kort svar** (`content/site/short-answers.json`): one or two sentences under the H1 with the keyword and a calculated example.
-- **Before you start**: if the page is already top 3 for its keyword, do not rewrite its title or H1 without asking the owner (only add content). One primary keyword per page: check no other page targets it (cannibalisation); pick distinct keywords and link the pages. Look at Google's top results for the keyword (search intent): if they all show tables/examples, add them.
 - **First paragraph**: keyword in the first 100 words of the intro, not only in Kort svar.
 - **H2s**: keyword in about half (rename via page-tweaks `replace` by `#id`, keep the id); FAQ heading «Spørsmål og svar om <keyword>». Useful extra sections: examples, «Vanlige feil med …», tables.
 - **H3s**: keyword or a close variant in a few (about 1 in 5–10; tabelltrekk 2 of 18), only where natural; the rest carry sub-topics and long-tail terms. Keep any id.
@@ -49,7 +49,7 @@ The owner sends URLs one by one; each gets the keyword placement of `/tabelltrek
 - page-tweaks `modified` = today (visible date + schema). Keyword density about 1 % of the visible words in main (count and report it); do not stuff.
 - Old WordPress posts change only through these files (rule 1); data-file pages can be edited directly.
 - Then: `npm run build`, `mobile-a11y --only <slug>`, `tests/ui.mjs`, `tests/tracking.mjs`, commit + push to `speed-gb6cku`, show the owner a before/after table (title, description, H1, H2s, H3s, FAQ, Kilder, density), merge to `main` only after "Yes, go live", then check the live page. Note date + changes per page; re-check the ranking after 4–6 weeks before changing it again.
-- Done: `/matteregner/`, `/h-bjelke-kalkulator/` (2026-12-21). Open: h-bjelke calculator lacks Nullstill + Last ned PDF (three-button rule); its related box says «Populaere» (WordPress typo). New tools still on the owner's list: pensjonsalder, CHF til NOK, HbA1c (only when asked).
+- Done: `/matteregner/`, `/h-bjelke-kalkulator/`, `/bilforsikring-kalkulator-uten-fodselsnummer/` (2026-12-21). On pages whose FAQ is in new-faqs.json, Kilder goes in page-tweaks `end` (placed after the FAQ, before the author box). Open: h-bjelke calculator lacks Nullstill + Last ned PDF (three-button rule); its related box says «Populaere» (WordPress typo). New tools still on the owner's list: pensjonsalder, CHF til NOK, HbA1c (only when asked).
 
 ## Pages with a data file (audit/REPORT.md §20)
 `/tabelltrekk-kalkulator/` was rewritten at the owner's request. Content: `data/pages/tabelltrekk-kalkulator.js`; template: `components/ToolPage.jsx`; maths: `lib/tabelltrekk.js` (the page's script is built from it); calculator markup/CSS/page code: `data/calculators/`. Old address variants redirect to it through `content/site/redirect-overrides.json`.
