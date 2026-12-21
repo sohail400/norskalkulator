@@ -46,7 +46,7 @@
   }
  },
  "/h-bjelke-kalkulator/": {
-  "modified": "2026-12-16T18:00:00+01:00",
+  "modified": "2026-12-21T12:00:00+01:00",
   "before": [
    [
     "#avsnitt-h-bjelke-baereevne-hvor-mye-taler-en-h-bjelke",
@@ -60,7 +60,66 @@
     "#avsnitt-hvordan-bruke-h-bjelke-kalkulator",
     "<p>Som bjelkekalkulator for stål gjør den det enkelt å sammenligne profiler, spennvidder og laster.</p>\n"
    ]
-  ]
+  ],
+  "replace": [
+   [
+    "h1",
+    "<h1 class=\"entry-title tw:text-left tw:normal-case tw:text-[30px] tw:md:text-[40px] tw:leading-[1.15] tw:font-extrabold tw:tracking-tight tw:text-ink tw:break-words\" itemProp=\"headline\">H-bjelke kalkulator: bæreevne, nedbøyning og HEB-tabell</h1>"
+   ],
+   [
+    "#avsnitt-vanlige-sporsmal",
+    "<h2 id=\"avsnitt-vanlige-sporsmal\" class=\"wp-block-heading\">Spørsmål og svar om H-bjelke</h2>"
+   ],
+   [
+    "#avsnitt-baereevne-og-styrke-for-stalbjelker",
+    "<h2 id=\"avsnitt-baereevne-og-styrke-for-stalbjelker\" class=\"wp-block-heading\">Bæreevne og styrke for H-bjelker og stålbjelker</h2>"
+   ]
+  ],
+  "faq": {
+   "at": "#rank-math-faq",
+   "qa": [
+    [
+     "Hva er en H-bjelke kalkulator?",
+     "En H-bjelke kalkulator hjelper deg med å beregne nedbøyning, bøyemoment og anbefalt H-bjelke basert på oppgitte verdier."
+    ],
+    [
+     "Hvor mye tåler en H-bjelke?",
+     "Det avhenger av profilen, spennvidden og lasten. Med 5 m spenn, 10 kN/m jevnt fordelt last og krav L/300 er HEB 160 den minste H-bjelken som holder i kalkulatoren. Med 6 m spenn og 15 kN/m blir det HEB 220."
+    ],
+    [
+     "Hvilken H-bjelke trenger jeg for 4 meter spenn?",
+     "Med 10 kN/m jevnt fordelt last og krav L/300 gir kalkulatoren HEB 140 for 4 m spenn. Øker lasten eller spennet, trenger du en større H-bjelke. Skriv inn dine tall i fanen «Beregning»."
+    ],
+    [
+     "Er en H-bjelke det samme som en stålbjelke?",
+     "Ja, H-bjelker er en type stålbjelke med et H-formet tverrsnitt, ofte kalt HEB-profil. De brukes mye i bærende konstruksjoner på grunn av god bæreevne i forhold til vekt."
+    ],
+    [
+     "Hva er forskjellen på HEA og HEB?",
+     "HEB-profiler har tykkere flenser og steg enn HEA-profiler med samme høyde, noe som gir høyere bæreevne og stivhet. HEA velges ofte der vekt er viktigere enn maksimal styrke, mens HEB brukes ved høyere last eller lengre spenn."
+    ],
+    [
+     "Hva betyr HEB 200?",
+     "Tallet er høyden i millimeter. En HEB 200 er 200 mm høy og 200 mm bred og veier 61,3 kg per meter."
+    ],
+    [
+     "Er resultatene fra kalkulatoren nøyaktige?",
+     "Kalkulatoren gir et estimat. For bærende konstruksjoner bør beregningene alltid kontrolleres av en kvalifisert ingeniør."
+    ],
+    [
+     "Hvilke enheter bruker kalkulatoren?",
+     "Kalkulatoren bruker meter (m) for lengde og kilonewton (kN) for belastning."
+    ],
+    [
+     "Kan jeg bruke kalkulatoren til boligprosjekter?",
+     "Ja, kalkulatoren kan brukes som et hjelpemiddel ved planlegging av bolig- og byggeprosjekter, men den erstatter ikke profesjonelle beregninger."
+    ],
+    [
+     "Hvilke faktorer påvirker valg av H-bjelke?",
+     "Spennlengde, belastning, materialkvalitet og tillatt nedbøyning er de viktigste faktorene ved valg av H-bjelke."
+    ]
+   ]
+  }
  },
  "/taxi-pris-kalkulator/": {
   "modified": "2026-12-17T18:00:00+01:00",
