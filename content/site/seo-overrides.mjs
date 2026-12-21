@@ -131,7 +131,7 @@ export const titles = {
   '/barnebidrag-kalkulator/': "Barnebidrag kalkulator 2026 – bidrag etter NAVs satser",
   '/batforsikring-kalkulator/': 'Båtforsikring Kalkulator: Pris på Båtforsikring (2026)',
   '/belaningsgrad-kalkulator/': 'Belåningsgrad Kalkulator – Regn ut Belåningsgraden Din',
-  '/bilforsikring-kalkulator-uten-fodselsnummer/': 'Bilforsikring kalkulator uten fødselsnummer – beregn pris',
+  '/bilforsikring-kalkulator-uten-fodselsnummer/': "Bilforsikring kalkulator uten fødselsnummer – pris og bonus", // on-page SEO like /tabelltrekk-kalkulator/ (owner 2026-12-21)
   '/bilkostnad-kalkulator/': 'Bilkostnad kalkulator: dette koster bilen deg i 2026',
   '/bmr-kalkulator/': 'BMR Kalkulator Regn Ut Basalstoffskifte (2026)',
   '/boligpriskalkulator/': 'Boligpriskalkulator Beregn boligprisveksten i Norge',
@@ -263,7 +263,7 @@ export const descriptions = {
   '/barnebidrag-kalkulator/': 'Barnebidrag Kalkulator basert på NAVs satser (juli 2025). Legg inn inntekt, barnets alder og samvær, og få resultatet i kroner.',
   '/batforsikring-kalkulator/': 'Bruk vår gratis båtforsikring kalkulator og få et raskt prisestimat. Se hva båtforsikring koster og hva den dekker.',
   '/belaningsgrad-kalkulator/': 'Bruk min belåningsgrad kalkulator til å regne ut belåningsgrad på sekunder. Se hva som er en god og maks belåningsgrad i Norge.',
-  '/bilforsikring-kalkulator-uten-fodselsnummer/': 'Forsikringskalkulator for bil: beregn pris på bilforsikring uten fødselsnummer eller BankID, og sammenlign to tilbud med ulik egenandel.',
+  '/bilforsikring-kalkulator-uten-fodselsnummer/': "Bilforsikring kalkulator uten fødselsnummer: bil til 300 000 kr med kasko og 60 % bonus koster ca. 12 060 kr/år. Se pris etter alder og egenandel.", // on-page SEO like /tabelltrekk-kalkulator/ (owner 2026-12-21): example answer first
   '/bilkostnad-kalkulator/': 'Bruk vår bilkostnad kalkulator og se hva bilen faktisk koster deg per måned, år og kilometer: verditap, drivstoff, forsikring og mer.',
   '/bilverdi-kalkulator/': 'Beregn din bils markedsverdi gratis. Bilverdi kalkulatoren tar hensyn til alder, kilometer, tilstand og drivstofftype.',
   '/bitcoin-kalkulator-nok/': 'Bruk bitcoin kalkulator NOK til å finne 1 bitcoin i NOK akkurat nå og regne ut bitcoin profit i Norge. Gratis, ingen registrering.',

@@ -42,7 +42,7 @@
     ["Viser kalkulatoren andre størrelsessystemer?", "Ja. I tillegg til norsk/europeisk størrelse ser du størrelsen i US/CA, UK og AU/NZ."],
     ["Passer størrelsen i alle merker?", "Ikke alltid. Størrelsene varierer mellom merker og modeller, så prøv gjerne BH-en før du kjøper."]
   ]},
-  "/bilforsikring-kalkulator-uten-fodselsnummer/": { "qa": [
+  "/bilforsikring-kalkulator-uten-fodselsnummer/": { "title": "Spørsmål og svar om bilforsikring uten fødselsnummer", "qa": [
     ["Kan jeg få pris på bilforsikring uten fødselsnummer?", "Ja, et prisestimat. Kalkulatoren bruker bilens verdi, biltype, dekning, bonus, alder, bosted og kjørelengde, og du kan ta med trafikkforsikringsavgiften. Et bindende tilbud fra et forsikringsselskap krever at du identifiserer deg."],
     ["Hva koster bilforsikring i snitt?", "Omtrent 10 800 kroner i året (ca. 900 kr i måneden) for en privateid personbil, ifølge Finans Norges premiestatistikk per 30.06.2026. I kalkulatoren koster en mellomstor bil til 300 000 kr med kasko og 60 % bonus 9 680 kr i året, eller 12 060 kr med trafikkforsikringsavgift. Med maks bonus blir prisen lavere, mens en ung sjåfør med lite bonus fort betaler over 20 000 kr."],
     ["Hva påvirker prisen mest?", "Sjåførens alder, bonus, bilens modell og verdi, dekningen du velger, kjørelengde, bosted og egenandel."],
@@ -50,7 +50,12 @@
     ["Er trafikkforsikringsavgiften med i prisen?", "Ja, hvis du lar avkrysningen stå på. Avgiften går til staten og er 6,52 kr per dag for bensin- og dieselbil (ca. 2 380 kr i året) og 9,16 kr per dag for elbil (ca. 3 340 kr i året), for avtaler fra 1. mars 2026. Bonusen gir ikke rabatt på avgiften."],
     ["Hvordan sammenligner jeg to tilbud på bilforsikring?", "Legg inn årspris, gebyrer og egenandel for begge tilbudene under «Sammenlign to tilbud på bilforsikring». Kalkulatoren regner (årspris + gebyrer) × antall år + antall skader × (egenandel + annen kostnad per skade), viser hvilket tilbud som er billigst og ved hvor mange skader de koster det samme."],
     ["Lønner det seg med høy egenandel på bilforsikringen?", "Ja, hvis du sjelden har skader og har råd til å betale egenandelen når en skade skjer. Høy egenandel gir lavere premie hvert år. Legg inn to tilbud med ulik egenandel under «Sammenlign to tilbud på bilforsikring», så ser du ved hvor mange skader den lave egenandelen blir billigst."],
-    ["Hvordan regner jeg med bonusfall etter en skade?", "Spør selskapet hva premien blir etter én skade med bonusen du har nå. Regn ut hvor mye mer du betaler totalt til bonusen er tilbake, og legg beløpet inn som «annen kostnad per skade» i sammenligningen."]
+    ["Hvordan regner jeg med bonusfall etter en skade?", "Spør selskapet hva premien blir etter én skade med bonusen du har nå. Regn ut hvor mye mer du betaler totalt til bonusen er tilbake, og legg beløpet inn som «annen kostnad per skade» i sammenligningen."],
+    ["Er bilforsikring kalkulatoren gratis og uten BankID?", "Ja. Du trenger verken fødselsnummer, BankID eller e-post for å bruke bilforsikring kalkulatoren. Du velger bilens verdi, biltype, dekning, bonus, alder, bosted og kjørelengde, og får et prisestimat med en gang."],
+    ["Hvor mye koster bilforsikring for en ung sjåfør?", "I kalkulatoren betaler en sjåfør under 23 år uten bonus 38 680 kr i året for en mellomstor bil til 300 000 kr med kasko, medregnet trafikkforsikringsavgift. Med en liten bil til 150 000 kr blir det 26 541 kr."],
+    ["Hva koster bilforsikring på elbil?", "En elbil til 400 000 kr med kasko og 60 % bonus koster 15 531 kr i året i kalkulatoren. Trafikkforsikringsavgiften for elbil er 9,16 kr per dag, høyere enn for bensin- og dieselbil."],
+    ["Hva koster bare ansvarsforsikring på bil?", "Med 60 % bonus og ellers standardvalg gir kalkulatoren 5 460 kr i året for ansvar og 7 460 kr for delkasko, begge med trafikkforsikringsavgift. Ansvarsforsikring er lovpålagt for alle registrerte motorvogner."],
+    ["Hvor mye sparer jeg med maks bonus på bilforsikringen?", "For en mellomstor bil til 300 000 kr med kasko faller prisen fra 12 060 kr med 60 % bonus til 8 430 kr med maks bonus (75 %), altså 3 630 kr mindre i året."]
   ]},
   "/bmi-kalkulator-barn/": { "qa": [
     ["Hvordan regnes BMI for barn ut?", "På samme måte som for voksne: vekt i kilo delt på høyden i meter i andre potens. Tallet tolkes deretter etter barnets alder og kjønn."],
