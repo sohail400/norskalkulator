@@ -1,0 +1,51 @@
+<div class="nk-calc pp-calc">
+  <div class="nk-calc-inputs">
+    <h2>Regn ut pleiepenger</h2>
+    <fieldset class="pp-seg">
+      <legend>Hvem pleier du?</legend>
+      <label><input type="radio" name="ppType" value="barn" checked> Sykt barn</label>
+      <label><input type="radio" name="ppType" value="sluttfase"> Livets sluttfase</label>
+    </fieldset>
+    <div class="input-group">
+      <label for="ppInntekt">Årsinntekt før skatt (kr)</label>
+      <input type="text" id="ppInntekt" inputmode="numeric" autocomplete="off" value="600 000">
+    </div>
+    <p class="pp-help">For arbeidstakere bruker Nav vanligvis snittet av de 3 siste månedene før perioden, regnet om til år.</p>
+    <div class="input-group">
+      <label for="ppGrad">Hvor mye av arbeidstiden er du borte? (%)</label>
+      <input type="text" id="ppGrad" inputmode="numeric" autocomplete="off" value="100">
+    </div>
+    <div class="pp-grid">
+      <div class="input-group">
+        <label for="ppFra">Fra dato</label>
+        <input type="date" id="ppFra">
+      </div>
+      <div class="input-group">
+        <label for="ppTil">Til dato</label>
+        <input type="date" id="ppTil">
+      </div>
+    </div>
+    <label class="pp-check"><input type="checkbox" id="ppArbeidstaker" checked> Jeg er arbeidstaker (gir feriepenger)</label>
+    <div class="pp-buttons">
+      <button type="button" id="ppBeregn" class="pp-primary">Beregn</button>
+      <button type="button" id="ppNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="ppResult">
+    <div class="nk-result-label">Pleiepenger for perioden</div>
+    <div class="nk-result-number" id="ppMain">–</div>
+    <p class="pp-sub" id="ppSub">&nbsp;</p>
+    <table>
+      <tbody id="ppRows"></tbody>
+    </table>
+    <p class="pp-note" id="ppNote" role="status"></p>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Regler fra folketrygdloven kapittel 9 og Nav. Grunnbeløpet er 136 549 kr fra 1. mai 2026. Beløpene er før skatt. Nav avgjør hva du får utbetalt.</p>
+  </div>
+</div>

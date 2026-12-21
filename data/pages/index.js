@@ -28,8 +28,9 @@ import laneevne from './laneevne-kalkulator.js'; // owner's request 2026-12-21
 import arbeidsgiveravgift from './arbeidsgiveravgift-kalkulator.js'; // owner's request 2026-12-21
 import utbytteskatt from './utbytteskatt-kalkulator.js'; // owner's request 2026-12-21
 import kontantstotte from './kontantstotte-kalkulator.js'; // owner's request 2026-12-21
+import pleiepenger from './pleiepenger-kalkulator.js'; // owner's request 2026-12-21
 
-export const newPages = { [hvilkenUke.slug]: hvilkenUke, [gangetabell.slug]: gangetabell, [helligdager.slug]: helligdager, [metodikk.slug]: metodikk, [spredeareal.slug]: spredeareal, [yrkesskade.slug]: yrkesskade, [midjemal.slug]: midjemal, [stillingsprosent.slug]: stillingsprosent, [kalorierIMat.slug]: kalorierIMat, [valuta.slug]: valuta, [oyenfarge.slug]: oyenfarge, [bilimport.slug]: bilimport, [betong.slug]: betong, [protein.slug]: protein, [iban.slug]: iban, [karakterpoeng.slug]: karakterpoeng, [barnetrygd.slug]: barnetrygd, [lonnsoppgjor.slug]: lonnsoppgjor, [gramdl.slug]: gramdl, [dollar.slug]: dollar, [laneevne.slug]: laneevne, [arbeidsgiveravgift.slug]: arbeidsgiveravgift, [utbytteskatt.slug]: utbytteskatt, [kontantstotte.slug]: kontantstotte };
+export const newPages = { [hvilkenUke.slug]: hvilkenUke, [gangetabell.slug]: gangetabell, [helligdager.slug]: helligdager, [metodikk.slug]: metodikk, [spredeareal.slug]: spredeareal, [yrkesskade.slug]: yrkesskade, [midjemal.slug]: midjemal, [stillingsprosent.slug]: stillingsprosent, [kalorierIMat.slug]: kalorierIMat, [valuta.slug]: valuta, [oyenfarge.slug]: oyenfarge, [bilimport.slug]: bilimport, [betong.slug]: betong, [protein.slug]: protein, [iban.slug]: iban, [karakterpoeng.slug]: karakterpoeng, [barnetrygd.slug]: barnetrygd, [lonnsoppgjor.slug]: lonnsoppgjor, [gramdl.slug]: gramdl, [dollar.slug]: dollar, [laneevne.slug]: laneevne, [arbeidsgiveravgift.slug]: arbeidsgiveravgift, [utbytteskatt.slug]: utbytteskatt, [kontantstotte.slug]: kontantstotte, [pleiepenger.slug]: pleiepenger };
 
 export const dataPages = { [tabelltrekk.slug]: tabelltrekk, [trappekalkulator.slug]: trappekalkulator, [bruktbil.slug]: bruktbil, ...newPages };
 
