@@ -1,0 +1,94 @@
+<div class="nk-calc le-calc">
+  <div class="nk-calc-inputs">
+    <h2>Hvor mye kan du låne?</h2>
+    <fieldset class="le-seg">
+      <legend>Hvor mange søker lånet?</legend>
+      <label><input type="radio" name="leSokere" value="1" checked> Én søker</label>
+      <label><input type="radio" name="leSokere" value="2"> To søkere</label>
+    </fieldset>
+    <div class="le-grid">
+      <div class="input-group">
+        <label for="leInntekt1" id="leInntekt1Label">Brutto årsinntekt (kr)</label>
+        <input type="text" id="leInntekt1" inputmode="numeric" autocomplete="off" value="650 000">
+      </div>
+      <div class="input-group" id="leInntekt2Wrap" hidden>
+        <label for="leInntekt2">Brutto årsinntekt, søker 2 (kr)</label>
+        <input type="text" id="leInntekt2" inputmode="numeric" autocomplete="off" value="550 000">
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="leEk">Egenkapital (kr)</label>
+      <input type="text" id="leEk" inputmode="numeric" autocomplete="off" value="300 000">
+    </div>
+    <fieldset class="le-barn">
+      <legend>Barn i husholdningen</legend>
+      <div class="le-grid3">
+        <div class="input-group"><label for="leB0">0–5 år</label><select id="leB0"></select></div>
+        <div class="input-group"><label for="leB6">6–12 år</label><select id="leB6"></select></div>
+        <div class="input-group"><label for="leB13">13–17 år</label><select id="leB13"></select></div>
+      </div>
+    </fieldset>
+    <fieldset class="le-seg le-seg3">
+      <legend>Bil</legend>
+      <label><input type="radio" name="leBil" value="ingen" checked> Ingen</label>
+      <label><input type="radio" name="leBil" value="el"> Elbil</label>
+      <label><input type="radio" name="leBil" value="bensin"> Bensinbil</label>
+    </fieldset>
+    <div class="le-grid">
+      <div class="input-group">
+        <label for="leGjeld">Annen gjeld (kr)</label>
+        <input type="text" id="leGjeld" inputmode="numeric" autocomplete="off" value="0">
+      </div>
+      <div class="input-group">
+        <label for="leGjeldMnd">Betaling på annen gjeld per måned (kr)</label>
+        <input type="text" id="leGjeldMnd" inputmode="numeric" autocomplete="off" value="0">
+      </div>
+    </div>
+    <p class="le-help">Studielån, billån, forbrukslån og kredittkort. Bruk hele kredittrammen, slik banken gjør.</p>
+    <div class="input-group">
+      <label for="leBo">Boutgifter per måned (kr)</label>
+      <input type="text" id="leBo" inputmode="numeric" autocomplete="off" value="0" placeholder="f.eks. 3 000">
+    </div>
+    <p class="le-help">Strøm, kommunale avgifter, forsikring og felleskostnader for boligen du vil kjøpe. Ikke med i SIFO-budsjettet.</p>
+    <div class="le-grid">
+      <div class="input-group">
+        <label for="leRente">Rente på boliglånet (%)</label>
+        <input type="text" id="leRente" inputmode="decimal" autocomplete="off" value="5">
+      </div>
+      <div class="input-group">
+        <label for="leAar">Nedbetalingstid</label>
+        <select id="leAar"><option value="30" selected>30 år</option><option value="25">25 år</option><option value="20">20 år</option><option value="15">15 år</option></select>
+      </div>
+    </div>
+    <div class="le-buttons">
+      <button type="button" id="leBeregn" class="le-primary">Beregn</button>
+      <button type="button" id="leNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="leResult">
+    <div class="nk-result-label">Du kan låne omtrent</div>
+    <div class="nk-result-number" id="leMain">–</div>
+    <p class="le-sub" id="leSub">&nbsp;</p>
+    <table>
+      <tbody>
+        <tr id="leRowGjeld"><th scope="row">Grense: 5 × inntekt</th><td id="leGGjeld">–</td></tr>
+        <tr id="leRowEk"><th scope="row">Grense: 10 % egenkapital</th><td id="leGEk">–</td></tr>
+        <tr id="leRowBet"><th scope="row">Grense: betjeningsevne</th><td id="leGBet">–</td></tr>
+        <tr><th scope="row">Utbetalt lønn per måned</th><td id="leNetto">–</td></tr>
+        <tr><th scope="row">Livsopphold (SIFO) per måned</th><td id="leLiv">–</td></tr>
+        <tr><th scope="row">Til lån etter alle utgifter</th><td id="leRom">–</td></tr>
+        <tr><th scope="row" id="leTerminLabel">Terminbeløp</th><td id="leTermin">–</td></tr>
+        <tr><th scope="row" id="leStressLabel">Terminbeløp i stresstesten</th><td id="leStress">–</td></tr>
+      </tbody>
+    </table>
+    <p class="le-note" id="leNote" role="status"></p>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Et anslag etter utlånsforskriften og SIFOs referansebudsjett 2026. Banken gjør sin egen vurdering, og 10 % av lånene kan gis utenfor kravene (8 % i Oslo).</p>
+  </div>
+</div>

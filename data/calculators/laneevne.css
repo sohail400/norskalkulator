@@ -1,0 +1,24 @@
+.le-seg { position: relative; display: flex; gap: 8px; margin: 0 0 16px; padding: 0; border: 0; min-width: 0; }
+.le-seg legend { padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 600; color: #141414; }
+.le-seg label { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 6px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; font-size: 16px; font-weight: 600; line-height: 1.2; text-align: center; color: #141414; cursor: pointer; box-sizing: border-box; }
+.le-seg label:has(input:checked) { background: #141414; border-color: #141414; color: #fff; }
+.le-seg input { position: absolute; width: 1px !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; opacity: 0; pointer-events: none; }
+.le-seg label:has(input:focus-visible) { outline: 3px solid #141414; outline-offset: 2px; }
+.nk-calc.le-calc [hidden] { display: none !important; }
+.le-help { margin: -6px 0 16px; font-size: 14px; line-height: 1.45; color: #6b6a65; }
+.le-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; align-items: end; }
+.nk-calc .le-grid :is(.input-group, select) { box-sizing: border-box !important; min-width: 0; width: 100%; }
+.le-buttons { display: flex; gap: 8px; }
+.le-buttons button { flex: 1 1 0; min-height: 52px; margin: 0; padding: 0 18px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; color: #141414; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.le-buttons .le-primary { background: #141414; border-color: #141414; color: #fff; }
+.le-buttons button:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }
+.le-sub { margin: 4px 0 12px; font-size: 15px; line-height: 1.5; color: #3d3d3a; }
+.nk-calc.le-calc td { white-space: normal; text-align: right; }
+.le-note { margin: 12px 0; font-size: 14px; line-height: 1.45; color: #3d3d3a; }
+.le-note:empty { display: none; }
+@media (max-width: 520px) { .le-seg3 label { font-size: 15px; } .le-grid { grid-template-columns: 1fr; } }
+.le-barn { margin: 0 0 8px; padding: 0; border: 0; min-width: 0; }
+.le-barn legend { padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 600; color: #141414; }
+.le-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; }
+.nk-calc .le-grid3 :is(.input-group, select) { box-sizing: border-box !important; min-width: 0; width: 100%; }
+.nk-calc.le-calc tr.le-bind th, .nk-calc.le-calc tr.le-bind td { font-weight: 700; }
