@@ -195,6 +195,7 @@ const matte = 'Gratis matematikk-kalkulatorer på nett: hastighet, målestokk, d
 const helse = 'Gratis kalkulatorer for helse og kropp: makspuls, 1RM, vekttap, Cooper-test, BH-størrelse og mer.';
 const author = 'Alle kalkulatorer og artikler av Sohail Shaikh på Norskalkulator.';
 export const descriptions = {
+  '/matteregner/': "Matteregner med utregning steg for steg: 2 + 3 × 4 = 14 og (2 + 3) × 4 = 20. Regn med parenteser, potenser, kvadratrot og prosent. Gratis.", // on-page SEO like /tabelltrekk-kalkulator/ (owner 2026-12-21): example answers first
   '/klarna-delbetaling-kalkulator/': "Klarna kalkulator for delbetaling: se månedlig beløp, Klarna rente, total kostnad og effektiv rente for 3 til 36 måneder. Gratis og raskt.",
   '/odin-fond-kalkulator/': "Fond kalkulator for Odin og andre fond: se avkastning på fond med månedlig sparing, gebyr, skatt og inflasjon. Se hva gebyret koster deg.",
   '/gjaerkalkulator/': "Gjærkalkulator: regn om mellom fersk gjær og tørrgjær (instant). Skriv inn gram, så ser du hvor mye du trenger av den andre typen.",
