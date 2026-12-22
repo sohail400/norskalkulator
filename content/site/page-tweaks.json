@@ -663,6 +663,18 @@
    [
     "#avsnitt-hvor-mange-uker-er-x-dager",
     "<h3 class=\"wp-block-heading\">Hvor mange måneder er X uker?</h3>\n<p>Gang antall uker med 7 og del på 30,44, som er gjennomsnittlig antall dager i en måned. 15 uker = 105 dager ≈ 3,45 måneder, 49 uker = 343 dager ≈ 11,27 måneder og 61 uker = 427 dager ≈ 14,03 måneder. Tabellen over viser måneder for flere antall uker.</p>\n"
+   ],
+   [
+    "#avsnitt-ofte-stilte-sporsmal",
+    "<h2 id=\"avsnitt-slik-regner-ukekalkulatoren\" class=\"wp-block-heading\">Slik regner ukekalkulatoren: metode, formel og nøyaktighet</h2>\n<p>Ukekalkulatoren teller kalenderdager mellom startdato og sluttdato og gjør dem om til uker. Slik er regnestykket:</p>\n<ul>\n<li><strong>Antall dager</strong> = sluttdato − startdato, pluss 1 dag hvis «Inkluder sluttdagen» er krysset av (det er standard).</li>\n<li><strong>Uker</strong> = antall dager ÷ 7, avrundet til to desimaler.</li>\n<li><strong>Fullførte uker</strong> = hele uker i perioden, og <strong>resterende dager</strong> = antall dager − fullførte uker × 7.</li>\n<li><strong>Hverdager og helgedager</strong> telles dag for dag: mandag til fredag er hverdager, lørdag og søndag er helgedager.</li>\n</ul>\n<p>Eksempel: Fra 4. januar til 10. januar 2027 med sluttdagen inkludert blir det 7 dager, altså 1 uke, med 5 hverdager og 2 helgedager. Uten sluttdagen blir det 6 dager, eller 0,86 uker.</p>\n<h3 class=\"wp-block-heading\">Dette tar ukekalkulatoren hensyn til</h3>\n<ul>\n<li><strong>Skuddår:</strong> Kalkulatoren bruker den faktiske kalenderen, så 29. februar telles med i skuddår. Et skuddår har 366 døgn, et vanlig år 365.</li>\n<li><strong>Sommertid:</strong> Datoene regnes som hele døgn, så overgangen til og fra sommertid gir ikke en dag for mye eller for lite.</li>\n<li><strong>Rekkefølge:</strong> Skriver du en sluttdato som kommer før startdatoen, bytter kalkulatoren om datoene og sier fra under resultatet.</li>\n<li><strong>Helligdager:</strong> Trekkes ikke fra. Helligdagene i Norge er fastsatt i helligdagsloven, og du finner alle røde dager på siden <a href=\"https://norskalkulator.com/helligdager/\">Helligdager</a>.</li>\n</ul>\n<h3 class=\"wp-block-heading\">Nøyaktighet og personvern</h3>\n<p>Antall dager, hele uker og hverdager er eksakte for datoene du skriver inn. Bare uker med desimaler er avrundet, til to desimaler. Vi har kontrollert ukekalkulatoren mot en uavhengig datoberegning, også over skuddår, sommertid og med datoene i omvendt rekkefølge (sist kontrollert 22.12.2026). Beregningen skjer i nettleseren din, og datoene du skriver inn, sendes ikke videre.</p>\n<p>Ukenummer følger den internasjonale standarden ISO 8601: Uken starter på mandag, og uke 1 er uken med årets første torsdag. Se dagens ukenummer på siden <a href=\"https://norskalkulator.com/hvilken-uke-er-det/\">Hvilken uke er det?</a></p>\n"
+   ],
+   [
+    ".rk-wrap",
+    "<h2 id=\"avsnitt-kilder\" class=\"wp-block-heading\">Kilder</h2>\n<ul class=\"nk-sources\">\n<li><a href=\"https://snl.no/uke\" target=\"_blank\" rel=\"noopener\">Store norske leksikon: uke, hvor lang en uke er og hvilken uke som er uke 1</a></li>\n<li><a href=\"https://snl.no/skudd%C3%A5r\" target=\"_blank\" rel=\"noopener\">Store norske leksikon: skuddår, 366 døgn og regelen for skuddår</a></li>\n<li><a href=\"https://lovdata.no/dokument/NL/lov/1995-02-24-12\" target=\"_blank\" rel=\"noopener\">Lovdata: lov om helligdager og helligdagsfred</a></li>\n<li><a href=\"https://www.arbeidstilsynet.no/arbeidsforhold/ferie/\" target=\"_blank\" rel=\"noopener\">Arbeidstilsynet: ferie, feriedager og hvordan ferie beregnes</a></li>\n</ul>\n"
+   ],
+   [
+    "a[href=\"#avsnitt-ofte-stilte-sporsmal\"]",
+    "<a href=\"#avsnitt-slik-regner-ukekalkulatoren\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Slik regner ukekalkulatoren: metode, formel og nøyaktighet</a>"
    ]
   ],
   "replace": [
@@ -705,6 +717,26 @@
    [
     "p:contains(\"Derfor er en måned ikke det samme som nøyaktig fire uker\")",
     "<p>Derfor er en måned ikke det samme som nøyaktig fire uker. I snitt har en måned 30,44 dager, som er omtrent 4,35 uker.</p>"
+   ],
+   [
+    "#avsnitt-ofte-stilte-sporsmal",
+    "<h2 id=\"avsnitt-ofte-stilte-sporsmal\" class=\"wp-block-heading\">Spørsmål og svar om ukekalkulatoren</h2>"
+   ],
+   [
+    "a[href=\"#avsnitt-ofte-stilte-sporsmal\"]",
+    "<a href=\"#avsnitt-ofte-stilte-sporsmal\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Spørsmål og svar om ukekalkulatoren</a>"
+   ],
+   [
+    "#avsnitt-hvor-mange-uker-er-det-i-aret",
+    "<h2 id=\"avsnitt-hvor-mange-uker-er-det-i-aret\" class=\"wp-block-heading\">Hvor mange uker er det i året: 52 eller 53?</h2>"
+   ],
+   [
+    "a[href=\"#avsnitt-hvor-mange-uker-er-det-i-aret\"]",
+    "<a href=\"#avsnitt-hvor-mange-uker-er-det-i-aret\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Hvor mange uker er det i året: 52 eller 53?</a>"
+   ],
+   [
+    "p:contains(\"Arbeidstilsynet forklarer blant annet\")",
+    "<p>For informasjon om norske regler for ferie og arbeidsdager bør du bruke offentlige kilder. <a href=\"https://www.arbeidstilsynet.no/arbeidsforhold/ferie/\" target=\"_blank\" rel=\"noopener\">Arbeidstilsynet forklarer</a> blant annet hvordan arbeidsdager og ferie beregnes etter norske regler.</p>"
    ]
   ],
   "faq": {
@@ -757,8 +789,27 @@
     [
      "Hvor mange måneder er 49 uker?",
      "49 uker er 343 dager, som er omtrent 11,27 måneder. Gang antall uker med 7 og del på 30,44."
+    ],
+    [
+     "Trekker ukekalkulatoren fra helligdager?",
+     "Nei. Hverdager er mandag til fredag, og helligdager trekkes ikke fra. Trenger du antall arbeidsdager, må du trekke fra de røde dagene i perioden selv."
     ]
    ]
+  },
+  "software": {
+   "description": "Gratis ukekalkulator som regner ut antall uker mellom to datoer, med totalt antall dager, hele uker, resterende dager, hverdager og helgedager. Valgfritt å ta med sluttdagen, og resultatet kan lastes ned som PDF.",
+   "featureList": [
+    "Uker mellom to datoer med to desimaler",
+    "Totalt antall dager, hele uker og resterende dager",
+    "Hverdager (mandag–fredag) og helgedager",
+    "Valg for å inkludere sluttdagen",
+    "Tar hensyn til skuddår og sommertid",
+    "Last ned resultatet som PDF"
+   ],
+   "potentialAction": {
+    "@type": "UseAction",
+    "target": "https://norskalkulator.com/ukekalkulator/#uke-start-date"
+   }
   }
  },
  "/hvor-mange-uker-er-det-til-jul/": {
