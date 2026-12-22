@@ -386,10 +386,15 @@
     ["Hvor mye søvn trenger voksne?", "7–9 timer for voksne mellom 18 og 64 år, og 7–8 timer fra 65 år."],
     ["Hvorfor bør jeg våkne etter en hel syklus?", "Da er det lettere å våkne, fordi du er i lett søvn."]
   ]},
-  "/taco-kalkulator/": { "qa": [
+  "/taco-kalkulator/": { "title": "Spørsmål og svar om taco kalkulator", "qa": [
     ["Hvor mye kjøttdeig trenger jeg per person?", "100 g kjøttdeig, 50 g revet ost og 3 tortillalefser per person."],
     ["Hvor mye trenger jeg til 6 personer?", "600 g kjøttdeig, 18 tortillalefser og 300 g revet ost."],
-    ["Hvordan regnes krydder og saus?", "Én pakke per fire personer, rundet opp til hele pakker."]
+    ["Hvordan regnes krydder og saus?", "Én pakke per fire personer, rundet opp til hele pakker."],
+    ["Hvor mye kjøttdeig regner tacokalkulatoren per person?", "100 g per person. Til 10 personer blir det 1 000 g kjøttdeig."],
+    ["Hvor mange tortillalefser trenger jeg per person?", "Kalkulatoren regner 3 tortillalefser per person, altså 30 lefser til 10 personer."],
+    ["Hvor mye taco trenger jeg til 20 personer?", "2 000 g kjøttdeig, 60 tortillalefser, 1 000 g revet ost og 5 poser tacokrydder, med 5 bokser mais, 5 beger rømme og 5 glass tacosaus."],
+    ["Hvor mye revet ost trenger jeg til taco?", "50 g per person. Til 8 personer blir det 400 g revet ost."],
+    ["Kan taco kalkulatoren brukes til barn?", "Ja. Mengdene er regnet for vanlige voksenporsjoner, så med mange små barn blir det gjerne mat til overs. Har dere tenåringer med god appetitt, kan det lønne seg å legge til en person."]
   ]},
   "/teoriproeven-kalkulator/": { "qa": [
     ["Hvor mange feil kan jeg ha på teoriprøven for bil?", "For klasse B er det 45 spørsmål, og du må ha 38 riktige. Du kan altså ha 7 feil."],

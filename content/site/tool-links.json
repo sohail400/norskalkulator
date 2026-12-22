@@ -14,5 +14,9 @@
   "after": "#dk-wrap",
   "next": ["ekstra-nedbetaling-kalkulator", "annuitetslaan-kalkulator", "gjeldskalkulator"],
   "more": ["budsjett-kalkulator", "referansebudsjettet-kalkulator", "forsinkelsesrente-kalkulator", "renters-rente-kalkulator", "levekostnad-kalkulator", "hoeyrentekonto-kalkulator"]
+ },
+ "/taco-kalkulator/": {
+  "after": "#tk-wrap",
+  "next": ["pizza-kalkulator", "kalorier-i-mat-kalkulator", "gram-til-dl"]
  }
 }

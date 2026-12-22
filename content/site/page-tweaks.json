@@ -885,5 +885,28 @@
     "target": "https://norskalkulator.com/fritt-testosteron-kalkulator/#tt-testosterone"
    }
   }
+ },
+ "/taco-kalkulator/": {
+  "modified": "2026-12-22T17:00:00+01:00",
+  "replace": [
+   [
+    "h1",
+    "<h1 class=\"entry-title tw:text-left tw:normal-case tw:text-[30px] tw:md:text-[40px] tw:leading-[1.15] tw:font-extrabold tw:tracking-tight tw:text-ink tw:break-words\" itemProp=\"headline\">Taco kalkulator: kjøttdeig, lefser og tilbehør per person</h1>"
+   ]
+  ],
+  "end": "<h2 id=\"avsnitt-kilder\">Kilder</h2>\n<ul class=\"nk-sources\">\n<li><a href=\"https://mattilsynet.no/mat-og-drikke/forbrukere/kjokkenhygiene\" target=\"_blank\" rel=\"noopener\">Mattilsynet: kjøkkenhygiene, gjennomsteking av kjøttdeig og trygg oppvarming</a></li>\n<li><a href=\"https://mattilsynet.no/mat-og-drikke/forbrukere/rad-for-oppbevaring-av-mat\" target=\"_blank\" rel=\"noopener\">Mattilsynet: råd for oppbevaring av mat og rester</a></li>\n</ul>\n",
+  "software": {
+   "description": "Gratis taco kalkulator som regner ut hvor mye kjøttdeig, tortillalefser, revet ost, tacokrydder og tilbehør du trenger til taco, ut fra antall personer. Pakker og grønnsaker rundes opp til hele enheter.",
+   "featureList": [
+    "Mengde kjøttdeig, lefser og ost per antall personer",
+    "Tacokrydder, mais, rømme og tacosaus rundet opp til hele pakker",
+    "Grønnsaker rundet opp til hele stykker",
+    "Handleliste for 1 person og oppover"
+   ],
+   "potentialAction": {
+    "@type": "UseAction",
+    "target": "https://norskalkulator.com/taco-kalkulator/#tk-persons"
+   }
+  }
  }
 }

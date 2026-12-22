@@ -233,7 +233,7 @@ export const descriptions = {
   '/folt-temperatur-kalkulator/': 'Følt temperatur kalkulator: regn ut hvor kaldt det føles ut fra lufttemperatur og vindstyrke (vindkjøling), med omregningstabell.',
   '/lonnsutvikling-kalkulator/': 'Lønnsutvikling kalkulator: se hvordan lønnen din har utviklet seg mot prisveksten, eller lag en prognose for lønnen framover.',
   '/pizza-kalkulator/': 'Pizza kalkulator: regn ut hvor mange pizzaer dere trenger, ut fra antall personer, hvor sultne dere er, størrelse og bunn.',
-  '/taco-kalkulator/': 'Taco kalkulator: regn ut hvor mye kjøttdeig, tortilla og tilbehør du trenger til fredagstacoen, ut fra antall personer.',
+  '/taco-kalkulator/': 'Taco kalkulator: 100 g kjøttdeig og 3 lefser per person, så 10 personer trenger 1 000 g kjøttdeig og 30 lefser. Få handlelisten for tacoen.',
   '/firmabil-kalkulator-skatteetaten/': 'Firmabil kalkulator 2026: regn ut skattepliktig fordel av firmabil etter Skatteetatens regler, og skattekostnaden per måned.',
   '/barnetillegg-uforetrygd-kalkulator/': "Hvor mye barnetillegg kan du få til uføretrygden? Skriv inn trygdetid og antall barn under 18 år og se høyeste beløp per år og måned.",
   '/kpi-kalkulator/': 'KPI kalkulator for kundesenter: regn ut kostnad per interaksjon (Cost Per Interaction) ut fra totale kostnader og antall henvendelser.',
