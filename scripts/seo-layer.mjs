@@ -221,7 +221,8 @@ export function applySeo(html, p, entry) {
     if (L.next) { const c = $('main').find(L.after).first()[0]; if (!c) throw new Error(`tool-links: ${L.after} not found on ${p}`); move('nk-next-slot', loc(c).endOffset); }
     if (L.more) {
       const box = $('main .saboxplugin-wrap').first()[0];
-      const at = rk.length ? loc(rk[0]).startOffset : box ? loc(box).startOffset : null;
+      // a written FAQ (new-faqs.json) sits at the author box, after the old blocks: then «Flere i» goes there too, after the FAQ
+      const at = rk.length && !(NEWFAQ[p] && box) ? loc(rk[0]).startOffset : box ? loc(box).startOffset : null;
       if (at == null) throw new Error(`tool-links: no place for «Flere i» on ${p}`);
       move('nk-more-slot', at);
     }

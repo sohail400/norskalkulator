@@ -36,7 +36,7 @@ The owner sends URLs one by one; each gets the keyword placement of `/tabelltrek
 - **Title** (`seo-overrides.mjs` titles): keyword first, then `–`/`:` and the main sub-topics; ≤ 60 chars. Year only if the content changes yearly.
 - **Meta description** (`seo-overrides.mjs` descriptions): keyword + a real calculated answer with numbers first, then what the page shows; ≤ 155 chars.
 - **H1** (page-tweaks `replace` `["h1", …]`, keep the classes and `itemProp="headline"`; also renames the schema name): keyword + what the visitor gets.
-- **Kort svar** (`content/site/short-answers.json`): one or two sentences under the H1 with the keyword and a calculated example.
+- **Kort svar** (`content/site/short-answers.json`): one or two sentences under the H1 with the keyword and a calculated example. The box stays plain: thin grey border, no black left border (owner 2026-12-22); never add accent borders to it on any page.
 - **First paragraph**: keyword in the first 100 words of the intro, not only in Kort svar.
 - **H2s**: keyword in about half (rename via page-tweaks `replace` by `#id`, keep the id); FAQ heading «Spørsmål og svar om <keyword>». Useful extra sections: examples, «Vanlige feil med …», tables.
 - **H3s**: keyword or a close variant in a few (about 1 in 5–10; tabelltrekk 2 of 18), only where natural; the rest carry sub-topics and long-tail terms. Keep any id.

@@ -7,7 +7,7 @@ export const titles = {
   '/brutto-vs-netto/': "Brutto vs netto lønn 2026 – forskjell og eksempel", // Screaming Frog: title under 30 characters (2026-12-21)
   '/folt-temperatur-kalkulator/': "Følt temperatur kalkulator – vindkjøling og tabell", // Screaming Frog: title under 30 characters (2026-12-21)
   '/fot-til-cm/': "Fot til cm – regn om fot og tommer til centimeter", // Screaming Frog: title under 30 characters (2026-12-21)
-  '/fritt-testosteron-kalkulator/': "Fritt testosteron kalkulator – fra total og SHBG", // Screaming Frog: title under 30 characters (2026-12-21)
+  '/fritt-testosteron-kalkulator/': "Fritt testosteron kalkulator – fra testosteron og SHBG", // Screaming Frog: title under 30 characters (2026-12-21)
   '/gevinstskatt-kalkulator/': "Gevinstskatt kalkulator 2026 – bolig, aksjer og krypto", // Screaming Frog: title under 30 characters (2026-12-21)
   '/innbyttepris-bil-kalkulator/': "Innbyttepris bil – hva får du for bilen i innbytte?", // Screaming Frog: title under 30 characters (2026-12-21)
   '/loennsutvikling-kalkulator/': "Lønnsutvikling kalkulator – nominell lønn og reallønn", // Screaming Frog: title under 30 characters (2026-12-21)
@@ -229,7 +229,7 @@ export const descriptions = {
   '/jeg-regner-selv/': 'Jeg regner selv: øv deg på matte med oppgavehefter fra enkel addisjon og oppover, og få en enkel forklaring hvis du svarer feil.',
   '/malingskalkulator/': 'Malingskalkulator: regn ut hvor mange liter maling du trenger og hva den koster, ut fra malingstype, dekkeevne og antall strøk.',
   '/bsu-kalkulator/': 'BSU kalkulator 2026: se hvor mye du kan spare i BSU til du fyller 33, med renter og 10 % skattefradrag opptil 2 750 kr i året.',
-  '/fritt-testosteron-kalkulator/': 'Fritt testosteron kalkulator: regn ut fritt og biotilgjengelig testosteron fra total testosteron, SHBG og albumin (Vermeulen).',
+  '/fritt-testosteron-kalkulator/': 'Fritt testosteron kalkulator: 15 nmol/L total og SHBG 40 gir 0,27 nmol/L fritt (1,8 %). Regn ut fritt og biotilgjengelig testosteron (Vermeulen).',
   '/folt-temperatur-kalkulator/': 'Følt temperatur kalkulator: regn ut hvor kaldt det føles ut fra lufttemperatur og vindstyrke (vindkjøling), med omregningstabell.',
   '/lonnsutvikling-kalkulator/': 'Lønnsutvikling kalkulator: se hvordan lønnen din har utviklet seg mot prisveksten, eller lag en prognose for lønnen framover.',
   '/pizza-kalkulator/': 'Pizza kalkulator: regn ut hvor mange pizzaer dere trenger, ut fra antall personer, hvor sultne dere er, størrelse og bunn.',

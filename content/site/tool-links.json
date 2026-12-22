@@ -4,5 +4,10 @@
   "after": ".uke-kalkulator",
   "next": ["hvilken-uke-er-det", "dato-kalkulator", "hvor-mange-uker-er-det-til-jul"],
   "more": ["hvor-mange-dager-er-det-i-ett-ar", "hvor-mange-ukedager-er-det-i-et-ar", "helligdager", "tid-kalkulator", "hvor-mange-timer-er-et-ar", "hvor-mange-minutter-er-et-ar"]
+ },
+ "/fritt-testosteron-kalkulator/": {
+  "after": "#tt-wrap",
+  "next": ["midjemal-kalkulator", "bmi-kalkulator", "fettprosent-kalkulator"],
+  "more": ["blodtrykk-kalkulator", "biologisk-alder-kalkulator", "bmr-kalkulator", "protein-kalkulator", "makspuls-kalkulator", "sovn-kalkulator"]
  }
 }

@@ -41,4 +41,4 @@
 .nk-prose :is(.nk-text, .nk-sources) a { color: #141414; text-decoration: underline; text-underline-offset: 3px; }
 .nk-sources a { display: inline-block; padding: 10px 0; }
 @media (max-width: 600px) { .nk-prose > figure.nk-table table { font-size: 13px; } .nk-prose > figure.nk-table :is(th, td) { padding: 8px 4px; } }
-.nk-short { margin: 0 0 24px; padding: 14px 18px; border: 1px solid #e6e4dd; border-left: 4px solid #141414; border-radius: 12px; background: #f5f4f0; color: #141414; font-size: 17px; line-height: 1.55; }
+.nk-short { margin: 0 0 24px; padding: 14px 18px; border: 1px solid #e6e4dd; border-radius: 12px; background: #f5f4f0; color: #141414; font-size: 17px; line-height: 1.55; }

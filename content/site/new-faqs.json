@@ -113,10 +113,18 @@
     ["Hvordan regner jeg fot og tommer til cm?", "Gang fot med 30,48 og tommer med 2,54, og legg sammen. 6 fot er for eksempel 182,88 cm."],
     ["Hvordan regner jeg cm til fot?", "Del antall centimeter på 30,48. 180 cm er omtrent 5,91 fot."]
   ]},
-  "/fritt-testosteron-kalkulator/": { "qa": [
+  "/fritt-testosteron-kalkulator/": { "title": "Spørsmål og svar om fritt testosteron", "qa": [
     ["Hva er fritt testosteron?", "Den delen av testosteronet i blodet som ikke er bundet til proteiner. Biotilgjengelig testosteron er fritt testosteron pluss det som er bundet til albumin."],
     ["Hvilken formel bruker kalkulatoren?", "Vermeulen-formelen (1999), som regner ut fritt testosteron fra total testosteron, SHBG og albumin."],
-    ["Hvilke enheter kan jeg bruke?", "Total testosteron kan legges inn i ng/dL, ng/mL, nmol/dL, nmol/mL eller nmol/L, og albumin i g/dL eller g/L."]
+    ["Hvilke enheter kan jeg bruke?", "Total testosteron kan legges inn i ng/dL, ng/mL, nmol/dL, nmol/mL eller nmol/L, og albumin i g/dL eller g/L."],
+    ["Hvordan regner man ut fritt testosteron?", "Det regnes ut fra total testosteron, SHBG og albumin med Vermeulen-formelen. Formelen løser en andregradslikning for hvor mye testosteron som ikke er bundet til SHBG eller albumin."],
+    ["Hva er normalt fritt testosteron?", "Referanseområdet varierer mellom laboratorier og analysemetoder. Sammenlign derfor med området som står på ditt eget prøvesvar, og snakk med lege om tolkningen."],
+    ["Hvorfor trenger kalkulatoren SHBG?", "SHBG binder testosteron hardt, så mengden SHBG avgjør hvor mye som er fritt. Med total testosteron 15 nmol/L gir SHBG 20 nmol/L 0,40 nmol/L fritt, mens SHBG 60 nmol/L gir 0,20 nmol/L."],
+    ["Hva skjer med fritt testosteron når SHBG er høy?", "Høy SHBG gir en lavere fri andel, selv om total testosteron er uendret. Derfor kan total testosteron alene gi et misvisende bilde når SHBG er høy eller lav."],
+    ["Hvordan gjør jeg om testosteron fra nmol/L til ng/dL?", "Gang med 28,84. 15 nmol/L er 432,6 ng/dL. Fra ng/dL til nmol/L deler du på 28,84."],
+    ["Hva gjør jeg hvis albumin ikke er målt?", "La standardverdien 43 g/L (4,3 g/dL) stå. Albumin påvirker resultatet mindre enn SHBG, men ved lavt albumin blir estimatet mer usikkert."],
+    ["Er beregnet fritt testosteron like nøyaktig som en direkte måling?", "Det beregnede tallet er et estimat. Vermeulen-formelen stemmer godt med likevektsdialyse i de fleste situasjoner, men den er usikker under graviditet og ved behandling som gir høyt DHT."],
+    ["Kan fritt testosteron kalkulatoren brukes av kvinner?", "Formelen er den samme for kvinner og menn, men ISSAM advarer om at beregningen ikke er pålitelig under graviditet. Bruk laboratoriets referanseområde for kvinner."]
   ]},
   "/folt-temperatur-kalkulator/": { "qa": [
     ["Hva er følt temperatur?", "Hvor kaldt det kjennes på bar hud når vinden fører varme bort fra kroppen. Det kalles også vindavkjøling."],
