@@ -1,0 +1,13 @@
+.bh-help { margin: -6px 0 16px; font-size: 14px; line-height: 1.45; color: #6b6a65; }
+.bh-buttons { display: flex; gap: 8px; }
+.bh-buttons button { flex: 1 1 0; min-height: 52px; margin: 0; padding: 0 18px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; color: #141414; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.bh-buttons .bh-primary { background: #141414; border-color: #141414; color: #fff; }
+.bh-buttons button:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }
+.bh-sub { margin: 4px 0 12px; font-size: 15px; line-height: 1.5; color: #3d3d3a; }
+.bh-note { margin: 12px 0; font-size: 14px; line-height: 1.45; color: #3d3d3a; }
+.bh-note:empty { display: none; }
+.bh-alder { margin: 0 0 14px; padding: 0; border: 0; min-width: 0; }
+.bh-alder legend { padding: 0; margin-bottom: 4px; font-size: 15px; font-weight: 600; color: #141414; }
+.bh-check { display: flex; align-items: center; min-height: 44px; gap: 10px; font-size: 15px; color: #141414; cursor: pointer; }
+.bh-check input { width: 24px !important; height: 24px !important; min-height: 0 !important; margin: 0 !important; flex: 0 0 auto; accent-color: #141414; }
+.nk-calc.bh-calc td { white-space: nowrap; text-align: right; }

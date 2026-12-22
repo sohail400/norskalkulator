@@ -1,0 +1,50 @@
+<div class="nk-calc bh-calc">
+  <div class="nk-calc-inputs">
+    <h2>Hva koster barnehagen?</h2>
+    <div class="input-group">
+      <label for="bhBarn">Antall barn i barnehage</label>
+      <select id="bhBarn"><option value="1">1 barn</option><option value="2">2 barn</option><option value="3">3 barn</option><option value="4">4 barn</option></select>
+    </div>
+    <fieldset class="bh-alder">
+      <legend>Hvilke barn er 2–5 år? (eldste først)</legend>
+      <div id="bhAlder"></div>
+    </fieldset>
+    <div class="input-group">
+      <label for="bhInntekt">Husholdningens inntekt i fjor (kr, før skatt)</label>
+      <input type="text" id="bhInntekt" inputmode="numeric" autocomplete="off" value="800 000">
+    </div>
+    <div class="input-group">
+      <label for="bhKommune">Kommune</label>
+      <select id="bhKommune"></select>
+    </div>
+    <div class="input-group">
+      <label for="bhPeriode">Gjelder</label>
+      <select id="bhPeriode"></select>
+    </div>
+    <div class="input-group">
+      <label for="bhKost">Matpenger per barn per måned (valgfritt)</label>
+      <input type="text" id="bhKost" inputmode="numeric" autocomplete="off" placeholder="0">
+    </div>
+    <div class="bh-buttons">
+      <button type="button" id="bhBeregn" class="bh-primary">Beregn</button>
+      <button type="button" id="bhNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="bhResult">
+    <div class="nk-result-label">Du betaler per måned</div>
+    <div class="nk-result-number" id="bhMain">–</div>
+    <p class="bh-sub" id="bhSub">&nbsp;</p>
+    <table>
+      <tbody id="bhRows"></tbody>
+    </table>
+    <p class="bh-note" id="bhNote" role="status"></p>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Makspris og regler fra Utdanningsdirektoratet og Lovdata, for heltidsplass. Kommunen avgjør hva du skal betale.</p>
+  </div>
+</div>
