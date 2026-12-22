@@ -1,0 +1,12 @@
+.nk-calc.pa-calc [hidden] { display: none !important; }
+.pa-help { margin: -6px 0 16px; font-size: 14px; line-height: 1.45; color: #6b6a65; }
+.pa-dato { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: 0 8px; }
+.nk-calc .pa-dato select { box-sizing: border-box !important; min-width: 0; width: 100%; padding-left: 10px !important; padding-right: 4px !important; }
+.pa-buttons { display: flex; gap: 8px; }
+.pa-buttons button { flex: 1 1 0; min-height: 52px; margin: 0; padding: 0 18px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; color: #141414; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.pa-buttons .pa-primary { background: #141414; border-color: #141414; color: #fff; }
+.pa-buttons button:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }
+.pa-sub { margin: 4px 0 12px; font-size: 15px; line-height: 1.5; color: #3d3d3a; }
+.nk-calc.pa-calc td { white-space: nowrap; text-align: right; }
+.pa-note { margin: 12px 0; font-size: 14px; line-height: 1.45; color: #3d3d3a; }
+.pa-note:empty { display: none; }

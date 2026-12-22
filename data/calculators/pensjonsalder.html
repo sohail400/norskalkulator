@@ -1,0 +1,35 @@
+<div class="nk-calc pa-calc">
+  <div class="nk-calc-inputs">
+    <h2>Når kan du ta ut pensjon?</h2>
+    <div class="input-group">
+      <label for="paDag">Fødselsdato</label>
+      <div class="pa-dato">
+        <select id="paDag" aria-label="Dag"></select>
+        <select id="paMnd" aria-label="Måned"></select>
+        <select id="paAar" aria-label="År"></select>
+      </div>
+    </div>
+    <p class="pa-help">Kalkulatoren bruker reglene som gjelder i dag: tidligst fra 62 år med høy nok opptjening, og alderspensjon for alle fra 67 år.</p>
+    <div class="pa-buttons">
+      <button type="button" id="paBeregn" class="pa-primary">Beregn</button>
+      <button type="button" id="paNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="paResult">
+    <div class="nk-result-label">Alderspensjon fra 67 år, første måned</div>
+    <div class="nk-result-number" id="paMain">–</div>
+    <p class="pa-sub" id="paSub">&nbsp;</p>
+    <table>
+      <tbody id="paRows"></tbody>
+    </table>
+    <p class="pa-note" id="paNote" role="status"></p>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Regler fra folketrygdloven og Nav per 22.12.2026. Om du kan gå av før 67 år, avhenger av opptjeningen din: se Din pensjon på nav.no.</p>
+  </div>
+</div>
