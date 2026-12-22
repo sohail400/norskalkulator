@@ -901,7 +901,8 @@
     "Mengde kjøttdeig, lefser og ost per antall personer",
     "Tacokrydder, mais, rømme og tacosaus rundet opp til hele pakker",
     "Grønnsaker rundet opp til hele stykker",
-    "Handleliste for 1 person og oppover"
+    "Handleliste for 1 person og oppover",
+    "Last ned handlelisten som PDF"
    ],
    "potentialAction": {
     "@type": "UseAction",
