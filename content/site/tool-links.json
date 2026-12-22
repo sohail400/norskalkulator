@@ -9,5 +9,10 @@
   "after": "#tt-wrap",
   "next": ["midjemal-kalkulator", "bmi-kalkulator", "fettprosent-kalkulator"],
   "more": ["blodtrykk-kalkulator", "biologisk-alder-kalkulator", "bmr-kalkulator", "protein-kalkulator", "makspuls-kalkulator", "sovn-kalkulator"]
+ },
+ "/klarna-delbetaling-kalkulator/": {
+  "after": "#dk-wrap",
+  "next": ["ekstra-nedbetaling-kalkulator", "annuitetslaan-kalkulator", "gjeldskalkulator"],
+  "more": ["budsjett-kalkulator", "referansebudsjettet-kalkulator", "forsinkelsesrente-kalkulator", "renters-rente-kalkulator", "levekostnad-kalkulator", "hoeyrentekonto-kalkulator"]
  }
 }

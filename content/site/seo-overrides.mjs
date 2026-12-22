@@ -199,7 +199,7 @@ export const descriptions = {
   '/ukekalkulator/': 'Hvor mange uker er det i et år? 52 uker og 1 dag (52,14 uker). Ukekalkulatoren viser uker, dager og hverdager mellom to datoer. Gratis.',
   '/h-bjelke-kalkulator/': "H-bjelke kalkulator: 5 m spenn med 10 kN/m gir HEB 160. Finn minste HEB for spenn og last, og se bæreevne, nedbøyning og tabell for HEB 100–400.", // on-page SEO like /tabelltrekk-kalkulator/ (owner 2026-12-21)
   '/matteregner/': "Matteregner med utregning steg for steg: 2 + 3 × 4 = 14 og (2 + 3) × 4 = 20. Regn med parenteser, potenser, kvadratrot og prosent. Gratis.", // on-page SEO like /tabelltrekk-kalkulator/ (owner 2026-12-21): example answers first
-  '/klarna-delbetaling-kalkulator/': "Klarna kalkulator for delbetaling: se månedlig beløp, Klarna rente, total kostnad og effektiv rente for 3 til 36 måneder. Gratis og raskt.",
+  '/klarna-delbetaling-kalkulator/': "Klarna delbetaling kalkulator: 10 000 kr over 12 måneder med 18,9 % rente gir 922 kr i måneden og 1 054 kr i renter. Se effektiv rente og totalpris.",
   '/odin-fond-kalkulator/': "Fond kalkulator for Odin og andre fond: se avkastning på fond med månedlig sparing, gebyr, skatt og inflasjon. Se hva gebyret koster deg.",
   '/gjaerkalkulator/': "Gjærkalkulator: regn om mellom fersk gjær og tørrgjær (instant). Skriv inn gram, så ser du hvor mye du trenger av den andre typen.",
   '/faktorisering-algebra/': "Faktorisering algebra: faktoriser andregradsuttrykk, sett utenfor parentes eller bruk kvadratsetningene, og se hvilken regel som gjelder.",

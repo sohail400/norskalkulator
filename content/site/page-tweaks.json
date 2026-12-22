@@ -297,19 +297,23 @@
   }
  },
  "/klarna-delbetaling-kalkulator/": {
-  "modified": "2026-12-19T10:48:00+01:00",
+  "modified": "2026-12-22T16:00:00+01:00",
   "before": [
    [
     "#avsnitt-hva-er-klarna-delbetaling-kalkulator",
-    "<h2 id=\"avsnitt-slik-fungerer-klarna-delbetaling\" class=\"wp-block-heading\">Slik fungerer Klarna delbetaling</h2>\n<p>Med Klarna delbetaling deler du opp et kjøp i faste månedlige beløp. Klarna kaller det finansiering og tilbyr 3–36 måneder. Du velger månedlig finansiering når du betaler med Klarna i kassen hos butikken. Delbetaling forutsetter godkjenning fra Klarna, og långiver er Klarna Bank AB (publ).</p>\n<p>Delbetaling er kreditt med renter. Det er noe annet enn «Betal i 3 deler», som Klarna tilbyr rentefritt. Noen butikker har også kampanjer med 0 % rente på delbetaling, så sjekk vilkårene i kassen.</p>\n"
+    "<h2 id=\"avsnitt-slik-fungerer-klarna-delbetaling\" class=\"wp-block-heading\">Slik fungerer Klarna delbetaling</h2>\n<p>Med Klarna delbetaling deler du opp et kjøp i faste månedlige beløp. Klarna kaller det finansiering og tilbyr 3–36 måneder. Du velger månedlig finansiering når du betaler med Klarna i kassen hos butikken. Delbetaling forutsetter godkjenning fra Klarna, og långiver er Klarna Bank AB (publ). Kjøpet må være på minst 600 kr og høyst 60 000 kr.</p>\n<p>Delbetaling er kreditt med renter. Det er noe annet enn «Betal i 3 deler», som Klarna tilbyr rentefritt. Noen butikker har også kampanjer med 0 % rente på delbetaling, så sjekk vilkårene i kassen.</p>\n"
    ],
    [
     "h3:contains(\"Klarna delbetaling av 10 000 kr\")",
-    "<h3 class=\"wp-block-heading\">Hva koster Klarna delbetaling?</h3>\n<p>Det du betaler ekstra, er renter og eventuelle gebyrer i tilbudet. Klarna skriver at det ikke kommer ekstra gebyrer når du betaler i tide. Dette er Klarnas egne priseksempler for et kjøp på 10 000 kr med 21,90 % effektiv rente:</p>\n<figure class=\"wp-block-table\"><table class=\"has-fixed-layout\"><thead><tr><th>Måneder</th><th>Totalkostnad</th><th>Kostnad utover kjøpesummen</th></tr></thead><tbody><tr><td>6</td><td>10 578,53 kr</td><td>578,53 kr</td></tr><tr><td>12</td><td>11 101,12 kr</td><td>1 101,12 kr</td></tr><tr><td>24</td><td>12 195,15 kr</td><td>2 195,15 kr</td></tr><tr><td>36</td><td>13 353,39 kr</td><td>3 353,39 kr</td></tr></tbody></table></figure>\n<p>Kilde: <a href=\"https://www.klarna.com/no/betalingsmetoder/finansiering/\" target=\"_blank\" rel=\"noopener\">Klarna – Finansiering</a> (priseksempler, sjekket 19.12.2026). Kalkulatoren kan gi litt andre tall, fordi Klarna regner renter og siste betaling på sin egen måte. Det endelige beløpet står i tilbudet du får i kassen.</p>\n"
+    "<h3 class=\"wp-block-heading\">Hva koster Klarna delbetaling?</h3>\n<p>Det du betaler ekstra, er renter og eventuelle gebyrer i tilbudet. Klarna skriver at det ikke kommer ekstra gebyrer når du betaler i tide. Klarna oppgir 21,90 % effektiv rente (APR) for finansiering over 3–36 måneder. Dette er Klarnas eget priseksempel:</p>\n<figure class=\"wp-block-table\"><table class=\"has-fixed-layout\"><thead><tr><th>Kjøp</th><th>Måneder</th><th>Årlig rente</th><th>Kostnad</th><th>Totalt</th></tr></thead><tbody><tr><td>10 000 kr</td><td>6</td><td>21,9 %</td><td>578,53 kr</td><td>10 578,53 kr</td></tr></tbody></table></figure>\n<p>Kilde: <a href=\"https://www.klarna.com/no/betalingsmetoder/finansiering/\" target=\"_blank\" rel=\"noopener\">Klarna – Finansiering</a> (priseksempel, sjekket 22.12.2026). Kalkulatoren kan gi litt andre tall, fordi Klarna regner renter og siste betaling på sin egen måte. Det endelige beløpet står i tilbudet du får i kassen.</p>\n"
    ],
    [
     "#avsnitt-ofte-stilte-sporsmal-om-klarna-delbetaling",
-    "<h3 class=\"wp-block-heading\">Betal ned tidligere</h3>\n<p>Klarna skriver at du kan betale hele beløpet når som helst, uten ekstra gebyr. Vil du se hvor mye du sparer på å betale ned raskere, kan du bruke <a href=\"/ekstra-nedbetaling-kalkulator/\">kalkulatoren for ekstra nedbetaling</a>.</p>\n<h2 id=\"avsnitt-metode-og-kilder\" class=\"wp-block-heading\">Metode og kilder</h2>\n<ul>\n<li><strong>Månedlig beløp:</strong> annuitetsformelen med månedsrente = årsrente ÷ 12. Administrasjonsgebyret legges til hver måned, og beløpene rundes opp til hele kroner.</li>\n<li><strong>Effektiv rente:</strong> regnes ut fra beløpet du faktisk får (kjøpesum minus etableringsgebyr) og alle månedlige betalinger, og oppgis som årlig rente med rentes rente hver måned.</li>\n<li><strong>Forutsetninger:</strong> like store betalinger hver måned og første betaling én måned etter kjøpet. Klarna kan regne renter og siste betaling litt annerledes, så tilbudet du får i kassen er fasit.</li>\n<li><strong>Kilder:</strong> Klarnas priseksempler (<a href=\"https://www.klarna.com/no/betalingsmetoder/finansiering/\" target=\"_blank\" rel=\"noopener\">Klarna – Finansiering</a>, sjekket 19.12.2026), <a href=\"https://www.gjeldsregisteret.no\" target=\"_blank\" rel=\"noopener\">Gjeldsregisteret</a> og <a href=\"https://www.forbrukerradet.no\" target=\"_blank\" rel=\"noopener\">Forbrukerrådet</a>.</li>\n</ul>\n<p>Kalkulatoren ble sist kontrollert 19.12.2026 mot håndregning. Les mer om hvordan vi lager kalkulatorene i <a href=\"/metodikk/\">metodikken vår</a>, og si gjerne fra via <a href=\"/kontakt-oss/\">kontaktsiden</a> hvis du finner en feil.</p>\n"
+    "<h3 class=\"wp-block-heading\">Betal ned tidligere</h3>\n<p>Klarna skriver at du kan betale hele beløpet når som helst, uten ekstra gebyr. Vil du se hvor mye du sparer på å betale ned raskere, kan du bruke <a href=\"/ekstra-nedbetaling-kalkulator/\">kalkulatoren for ekstra nedbetaling</a>.</p>\n<h2 id=\"avsnitt-metode-og-kilder\" class=\"wp-block-heading\">Metode og kilder</h2>\n<ul>\n<li><strong>Månedlig beløp:</strong> annuitetsformelen med månedsrente = årsrente ÷ 12. Administrasjonsgebyret legges til hver måned, og beløpene rundes opp til hele kroner.</li>\n<li><strong>Effektiv rente:</strong> regnes ut fra beløpet du faktisk får (kjøpesum minus etableringsgebyr) og alle månedlige betalinger, og oppgis som årlig rente med rentes rente hver måned.</li>\n<li><strong>Forutsetninger:</strong> like store betalinger hver måned og første betaling én måned etter kjøpet. Klarna kan regne renter og siste betaling litt annerledes, så tilbudet du får i kassen er fasit.</li>\n<li><strong>Kilder:</strong> Klarnas priseksempel og vilkår (sjekket 22.12.2026), Gjeldsregisteret og finansavtaleloven. Lenkene står i listen Kilder nederst på siden.</li>\n</ul>\n<p>Kalkulatoren ble sist kontrollert 22.12.2026 mot håndregning og Klarnas priseksempel. Les mer om hvordan vi lager kalkulatorene i <a href=\"/metodikk/\">metodikken vår</a>, og si gjerne fra via <a href=\"/kontakt-oss/\">kontaktsiden</a> hvis du finner en feil.</p>\n"
+   ],
+   [
+    ".rk-wrap",
+    "<h2 id=\"avsnitt-kilder\" class=\"wp-block-heading\">Kilder</h2>\n<ul class=\"nk-sources\">\n<li><a href=\"https://www.klarna.com/no/betalingsmetoder/finansiering/\" target=\"_blank\" rel=\"noopener\">Klarna: finansiering over 3–36 måneder, effektiv rente og priseksempel</a></li>\n<li><a href=\"https://www.gjeldsregisteret.com/faq\" target=\"_blank\" rel=\"noopener\">Gjeldsregisteret: spørsmål og svar om hvilken gjeld som registreres</a></li>\n<li><a href=\"https://www.gjeldsregisteret.com/om-gjeldsopplysninger-for-privatpersoner\" target=\"_blank\" rel=\"noopener\">Gjeldsregisteret: gjeldsopplysninger for privatpersoner</a></li>\n<li><a href=\"https://lovdata.no/dokument/NL/lov/2020-12-18-146\" target=\"_blank\" rel=\"noopener\">Lovdata: finansavtaleloven, med definisjonen av effektiv rente</a></li>\n</ul>\n"
    ]
   ],
   "faq": {
@@ -338,6 +342,26 @@
     [
      "Er Klarna kalkulator nøyaktig?",
      "Den gir en god antydning basert på annuitetsformelen. Eksakt beløp kan avvike litt fra tilbudet du får."
+    ],
+    [
+     "Hvor mye koster 10 000 kr på Klarna delbetaling over 12 måneder?",
+     "Med 18,9 % rente og uten gebyrer viser kalkulatoren 922 kr i måneden, 1 054 kr i kredittkostnad og 11 054 kr totalt. Klarnas eget priseksempel er 10 000 kr over 6 måneder med 21,9 % årlig rente, som koster 578,53 kr."
+    ],
+    [
+     "Hvor lenge kan jeg dele opp betalingen med Klarna?",
+     "Klarna tilbyr finansiering over 3–36 måneder. Kjøpet må være på minst 600 kr og høyst 60 000 kr, og du må være over 18 år og bli godkjent av Klarna."
+    ],
+    [
+     "Hva er forskjellen på Klarna delbetaling og Betal i 3 deler?",
+     "Betal i 3 deler deler kjøpet i tre rentefrie avdrag. Delbetaling (finansiering) går over 3–36 måneder og er kreditt med renter, med mindre butikken har en kampanje med 0 % rente."
+    ],
+    [
+     "Blir Klarna delbetaling registrert i Gjeldsregisteret?",
+     "Gjeldsregisteret skriver at kjøp med delbetaling, for eksempel over 12 måneder, er kreditt som skal rapporteres. Du kan se din egen usikrede gjeld hos Gjeldsregisteret."
+    ],
+    [
+     "Hvordan påvirker gebyrer den effektive renten ved delbetaling?",
+     "Gebyrer gjør kreditten dyrere. 10 000 kr over 12 måneder med 18,9 % rente gir 20,63 % effektiv rente uten gebyrer, og 30,58 % med 39 kr i månedlig administrasjonsgebyr."
     ]
    ]
   },
@@ -354,7 +378,17 @@
     "Varsel ved svært høy effektiv rente",
     "Last ned resultatet som PDF"
    ]
-  }
+  },
+  "replace": [
+   [
+    "#avsnitt-ofte-stilte-sporsmal-om-klarna-delbetaling",
+    "<h2 id=\"avsnitt-ofte-stilte-sporsmal-om-klarna-delbetaling\" class=\"wp-block-heading\">Spørsmål og svar om Klarna delbetaling</h2>"
+   ],
+   [
+    "a[href=\"#avsnitt-ofte-stilte-sporsmal-om-klarna-delbetaling\"]",
+    "<a href=\"#avsnitt-ofte-stilte-sporsmal-om-klarna-delbetaling\" class=\"tw:block tw:py-[6px] tw:text-[14px] tw:leading-snug tw:text-muted tw:hover:text-primary\">Spørsmål og svar om Klarna delbetaling</a>"
+   ]
+  ]
  },
  "/bompenge-kalkulator/": {
   "modified": "2026-12-19T11:05:00+01:00",
