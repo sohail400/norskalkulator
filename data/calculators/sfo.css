@@ -1,0 +1,10 @@
+.sf-help { margin: -6px 0 16px; font-size: 14px; line-height: 1.45; color: #6b6a65; }
+.sf-buttons { display: flex; gap: 8px; }
+.sf-buttons button { flex: 1 1 0; min-height: 52px; margin: 0; padding: 0 18px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; color: #141414; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.sf-buttons .sf-primary { background: #141414; border-color: #141414; color: #fff; }
+.sf-buttons button:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }
+.sf-sub { margin: 4px 0 12px; font-size: 15px; line-height: 1.5; color: #3d3d3a; }
+.sf-note { margin: 12px 0; font-size: 14px; line-height: 1.45; color: #3d3d3a; }
+.sf-note:empty { display: none; }
+.sf-help { margin: 0 0 14px !important; }
+.nk-calc.sf-calc td { white-space: nowrap; text-align: right; }

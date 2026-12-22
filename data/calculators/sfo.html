@@ -1,0 +1,56 @@
+<div class="nk-calc sf-calc">
+  <div class="nk-calc-inputs">
+    <h2>Hva koster SFO?</h2>
+    <p class="sf-help">Prisene under er eksempler. Bytt til prisene i din kommune.</p>
+    <div class="input-group">
+      <label for="sfFull">Pris per måned uten gratistimer (som på 4. trinn)</label>
+      <input type="text" id="sfFull" inputmode="numeric" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label for="sfPris13">Pris per måned for samme plass på 1.–3. trinn</label>
+      <input type="text" id="sfPris13" inputmode="numeric" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label for="sfBarn">Antall barn i SFO</label>
+      <select id="sfBarn"><option value="1">1 barn</option><option value="2">2 barn</option><option value="3">3 barn</option><option value="4">4 barn</option></select>
+    </div>
+    <div id="sfTrinn"></div>
+    <div class="input-group">
+      <label for="sfInntekt">Husholdningens inntekt i fjor (kr, før skatt)</label>
+      <input type="text" id="sfInntekt" inputmode="numeric" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label for="sfMnd">Betalingsmåneder i året</label>
+      <select id="sfMnd"><option value="10">10 måneder</option><option value="11">11 måneder</option><option value="12">12 måneder</option></select>
+    </div>
+    <div class="input-group">
+      <label for="sfSoesken">Søskenrabatt i kommunen, prosent (valgfritt)</label>
+      <input type="text" id="sfSoesken" inputmode="numeric" autocomplete="off" placeholder="0">
+    </div>
+    <div class="input-group">
+      <label for="sfKost">Matpenger per barn per måned (valgfritt)</label>
+      <input type="text" id="sfKost" inputmode="numeric" autocomplete="off" placeholder="0">
+    </div>
+    <div class="sf-buttons">
+      <button type="button" id="sfBeregn" class="sf-primary">Beregn</button>
+      <button type="button" id="sfNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="sfResult">
+    <div class="nk-result-label">Du betaler per måned</div>
+    <div class="nk-result-number" id="sfMain">–</div>
+    <p class="sf-sub" id="sfSub">&nbsp;</p>
+    <table>
+      <tbody id="sfRows"></tbody>
+    </table>
+    <p class="sf-note" id="sfNote" role="status"></p>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Nasjonale regler fra Lovdata og Utdanningsdirektoratet. Prisen og søskenrabatten bestemmer kommunen din.</p>
+  </div>
+</div>
