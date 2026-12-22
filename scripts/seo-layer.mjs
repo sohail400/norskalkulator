@@ -16,6 +16,7 @@ const ALT = JSON.parse(fs.readFileSync('content/site/alt-text.json', 'utf8')); /
 const LABELS = JSON.parse(fs.readFileSync('content/site/labels.json', 'utf8')); // path -> { inputId: label }, where no label is nearby
 const FAQ = JSON.parse(fs.readFileSync('content/site/faq-fixes.json', 'utf8')); // path -> { question: answer as shown on the page }
 const TWEAK = JSON.parse(fs.readFileSync('content/site/page-tweaks.json', 'utf8')); // path -> { before, replace, remove, end, software, modified }: owner-approved page additions (2026-12-16)
+const LINKS = JSON.parse(fs.readFileSync('content/site/tool-links.json', 'utf8')); // path -> { after, next, more }: tool lists on WordPress posts (owner 2026-12-22)
 const OG = { url: `${ORIGIN}/og/norskalkulator.png`, w: 1200, h: 630 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const clean = (s) => String(s ?? '').replace(/[\s\u00a0]+/g, ' ').trim();
@@ -209,6 +210,23 @@ export function applySeo(html, p, entry) {
     const at = box ? loc(box).startOffset : body ? loc(body).endTag.startOffset : null;
     if (at == null) throw new Error(`page-tweaks end: no place for ${p}`);
     edits.push([at, at, tw.end]);
+  }
+
+  // ---- tool lists (owner 2026-12-22): «Neste steg» after the calculator, «Flere i …» after the FAQ where the old
+  // WordPress related blocks were; those .rk-wrap blocks (and their style) go away on these pages
+  if (LINKS[p]) {
+    const L = LINKS[p];
+    const move = (id, at) => { const e = $(`#${id}`)[0]; if (!e) throw new Error(`tool-links: #${id} missing on ${p}`); edits.push([at, at, html.slice(loc(e).startOffset, loc(e).endOffset)]); cut(e); };
+    const rk = $('main .entry-content .rk-wrap');
+    if (L.next) { const c = $('main').find(L.after).first()[0]; if (!c) throw new Error(`tool-links: ${L.after} not found on ${p}`); move('nk-next-slot', loc(c).endOffset); }
+    if (L.more) {
+      const box = $('main .saboxplugin-wrap').first()[0];
+      const at = rk.length ? loc(rk[0]).startOffset : box ? loc(box).startOffset : null;
+      if (at == null) throw new Error(`tool-links: no place for «Flere i» on ${p}`);
+      move('nk-more-slot', at);
+    }
+    rk.each((_, e) => cut(e));
+    $('main .entry-content style').each((_, e) => { if (/\.rk-wrap\s*\{/.test($(e).text())) cut(e); });
   }
 
   // ---- inputs without a label get the visible text next to them as aria-label
