@@ -656,5 +656,118 @@
     ]
    ]
   }
+ },
+ "/ukekalkulator/": {
+  "modified": "2026-12-22T10:00:00+01:00",
+  "before": [
+   [
+    "#avsnitt-hvor-mange-uker-er-x-dager",
+    "<h3 class=\"wp-block-heading\">Hvor mange måneder er X uker?</h3>\n<p>Gang antall uker med 7 og del på 30,44, som er gjennomsnittlig antall dager i en måned. 15 uker = 105 dager ≈ 3,45 måneder, 49 uker = 343 dager ≈ 11,27 måneder og 61 uker = 427 dager ≈ 14,03 måneder. Tabellen over viser måneder for flere antall uker.</p>\n"
+   ]
+  ],
+  "replace": [
+   [
+    "p:contains(\"Fra 31. oktober er det 31 dager til 1. desember\")",
+    "<p>Hvor lenge er det til 1. desember? Fra 1. november er det 30 dager til 1. desember, altså <strong>4 uker og 2 dager</strong> (uten å telle sluttdatoen). Legg inn dagens dato som startdato og 1. desember som sluttdato, så viser ukekalkulatoren hvor lenge det er igjen i dager og uker.</p>"
+   ],
+   [
+    "p:contains(\"Fra 31. oktober er det 54 dager til julaften\")",
+    "<p>Fra 31. oktober er det 54 dager til julaften, altså omtrent <strong>7,7 uker</strong>. Vil du telle til første juledag eller til juleferien, endrer du bare sluttdatoen. Vil du bare se nedtellingen, viser siden <a href=\"https://norskalkulator.com/hvor-mange-uker-er-det-til-jul/\">hvor mange uker er det til jul</a> uker, dager og timer igjen til julaften.</p>"
+   ],
+   [
+    "p:contains(\"Bruk datoen som startdato og dagens dato som sluttdato\")",
+    "<p>Bruk datoen som startdato og dagens dato som sluttdato. Da får du antall uker som har gått, for eksempel siden en fødsel, en oppstart eller et kjøp. Vil du vite hvilken dato det var for 6 uker siden, trekker du fra 6 × 7 = 42 dager fra dagens dato. For 3 uker siden er det 21 dager tilbake.</p>"
+   ],
+   [
+    "figure:has(td:contains(\"427 dager\"))",
+    "<figure class=\"wp-block-table\"><table class=\"has-fixed-layout\"><thead><tr><th>Uker</th><th>Dager</th><th>Måneder (ca.)</th></tr></thead><tbody><tr><td>1 uke</td><td>7 dager</td><td>0,23 måneder</td></tr><tr><td>2 uker</td><td>14 dager</td><td>0,46 måneder</td></tr><tr><td>3 uker</td><td>21 dager</td><td>0,69 måneder</td></tr><tr><td>4 uker</td><td>28 dager</td><td>0,92 måneder</td></tr><tr><td>5 uker</td><td>35 dager</td><td>1,15 måneder</td></tr><tr><td>6 uker</td><td>42 dager</td><td>1,38 måneder</td></tr><tr><td>7 uker</td><td>49 dager</td><td>1,61 måneder</td></tr><tr><td>8 uker</td><td>56 dager</td><td>1,84 måneder</td></tr><tr><td>10 uker</td><td>70 dager</td><td>2,30 måneder</td></tr><tr><td>12 uker</td><td>84 dager</td><td>2,76 måneder</td></tr><tr><td>14 uker</td><td>98 dager</td><td>3,22 måneder</td></tr><tr><td>15 uker</td><td>105 dager</td><td>3,45 måneder</td></tr><tr><td>18 uker</td><td>126 dager</td><td>4,14 måneder</td></tr><tr><td>20 uker</td><td>140 dager</td><td>4,60 måneder</td></tr><tr><td>21 uker</td><td>147 dager</td><td>4,83 måneder</td></tr><tr><td>26 uker</td><td>182 dager</td><td>5,98 måneder</td></tr><tr><td>30 uker</td><td>210 dager</td><td>6,90 måneder</td></tr><tr><td>34 uker</td><td>238 dager</td><td>7,82 måneder</td></tr><tr><td>39 uker</td><td>273 dager</td><td>8,97 måneder</td></tr><tr><td>49 uker</td><td>343 dager</td><td>11,27 måneder</td></tr><tr><td>52 uker</td><td>364 dager</td><td>11,96 måneder</td></tr><tr><td>61 uker</td><td>427 dager</td><td>14,03 måneder</td></tr></tbody></table></figure>"
+   ],
+   [
+    "figure:has(td:contains(\"342 dager\"))",
+    "<figure class=\"wp-block-table\"><table class=\"has-fixed-layout\"><thead><tr><th>Dager</th><th>Uker</th></tr></thead><tbody><tr><td>19 dager</td><td>2 uker og 5 dager (2,71 uker)</td></tr><tr><td>21 dager</td><td>3 uker</td></tr><tr><td>25 dager</td><td>3 uker og 4 dager (3,57 uker)</td></tr><tr><td>30 dager</td><td>4 uker og 2 dager (4,29 uker)</td></tr><tr><td>40 dager</td><td>5 uker og 5 dager (5,71 uker)</td></tr><tr><td>45 dager</td><td>6 uker og 3 dager (6,43 uker)</td></tr><tr><td>50 dager</td><td>7 uker og 1 dag (7,14 uker)</td></tr><tr><td>60 dager</td><td>8 uker og 4 dager (8,57 uker)</td></tr><tr><td>75 dager</td><td>10 uker og 5 dager (10,71 uker)</td></tr><tr><td>90 dager</td><td>12 uker og 6 dager (12,86 uker)</td></tr><tr><td>120 dager</td><td>17 uker og 1 dag (17,14 uker)</td></tr><tr><td>342 dager</td><td>48 uker og 6 dager (48,86 uker)</td></tr></tbody></table></figure>"
+   ],
+   [
+    "p:contains(\"Eksempel med startdato 1. november 2026\")",
+    "<p>Hvilken dato er det om 6 uker? Legg til 6 × 7 = 42 dager. Eksempel med startdato 1. januar 2027:</p>"
+   ],
+   [
+    "figure:has(th:contains(\"Fra i dag\"))",
+    "<figure class=\"wp-block-table\"><table class=\"has-fixed-layout\"><thead><tr><th>Fra i dag</th><th>Antall dager</th><th>Dato</th></tr></thead><tbody><tr><td>3 uker fra i dag</td><td>21 dager</td><td>22. januar 2027</td></tr><tr><td>4 uker fra i dag</td><td>28 dager</td><td>29. januar 2027</td></tr><tr><td>6 uker fra i dag</td><td>42 dager</td><td>12. februar 2027</td></tr><tr><td>8 uker fra i dag</td><td>56 dager</td><td>26. februar 2027</td></tr><tr><td>10 uker fra i dag</td><td>70 dager</td><td>12. mars 2027</td></tr><tr><td>12 uker fra nå</td><td>84 dager</td><td>26. mars 2027</td></tr><tr><td>20 uker fra nå</td><td>140 dager</td><td>21. mai 2027</td></tr></tbody></table></figure>"
+   ],
+   [
+    "p:contains(\"Norge følger ISO 8601\")",
+    "<p>Når vi snakker om <strong>ukenummer</strong>, kan et kalenderår ha enten 52 eller 53 nummererte uker. Norge følger ISO 8601 for ukenummerering, der mandag er første dag i uken. 2026 har 53 ukenumre, mens 2027 har 52. Se alle ukenumre for 2026 og 2027 på siden <a href=\"https://norskalkulator.com/hvilken-uke-er-det/\">Hvilken uke er det?</a></p>"
+   ],
+   [
+    "p:contains(\"Med hverdager mener vi mandag til fredag\")",
+    "<p>Med hverdager mener vi mandag til fredag i denne beregningen. For et helt år kan du se <a href=\"https://norskalkulator.com/hvor-mange-ukedager-er-det-i-et-ar/\">hvor mange ukedager det er i et år</a>, fordelt på måneder.</p>"
+   ],
+   [
+    "p:contains(\"Derfor er en måned ikke det samme som nøyaktig fire uker\")",
+    "<p>Derfor er en måned ikke det samme som nøyaktig fire uker. I snitt har en måned 30,44 dager, som er omtrent 4,35 uker.</p>"
+   ]
+  ],
+  "faq": {
+   "at": "#rank-math-faq",
+   "qa": [
+    [
+     "Hvor mange dager er 3 uker?",
+     "3 uker er 21 dager. Du regner 3 × 7 = 21."
+    ],
+    [
+     "Hvor mange dager er det til 1. januar?",
+     "Det avhenger av startdatoen og hvilket år du mener. Bruk uke kalkulatoren med startdato og 1. januar som sluttdato for et nøyaktig resultat."
+    ],
+    [
+     "Hvordan regner man ut uker mellom to datoer?",
+     "Finn antall dager mellom startdato og sluttdato og del på 7. Hvis sluttdagen skal inkluderes, telles den med i beregningen."
+    ],
+    [
+     "Tar uke kalkulatoren hensyn til skuddår?",
+     "Ja. Kalkulatoren beregner faktiske kalenderdager og håndterer 29. februar i skuddår korrekt."
+    ],
+    [
+     "Hva er 12 uker fra i dag?",
+     "Legg til 84 dager på dagens dato. Bruk kalkulatoren med dagens dato som startdato for å se den nøyaktige datoen."
+    ],
+    [
+     "Hvor mange uker er 90 dager?",
+     "90 dager er 12 uker og 6 dager, altså 12,86 uker."
+    ],
+    [
+     "Hvor lenge er 12 uker?",
+     "12 uker er 84 dager, omtrent 2,8 måneder."
+    ],
+    [
+     "Hvor mange dager er 6 uker?",
+     "6 uker er 42 dager (6 × 7)."
+    ],
+    [
+     "Hvor mange uker er det igjen av året?",
+     "Det avhenger av datoen du teller fra. Sett startdato til i dag og sluttdato til 31. desember. Per 31. oktober 2026 er det 61 dager, eller 8,71 uker, igjen av året."
+    ],
+    [
+     "Hvor mange uker er det i ett år?",
+     "Ett år har 52 uker og 1 dag (365 ÷ 7 = 52,14 uker). Et skuddår har 52 uker og 2 dager. Det er altså ikke alltid nøyaktig 52 uker i et år, og noen år har 53 ukenumre."
+    ],
+    [
+     "Hvor mange uker er det i en måned?",
+     "En måned har i snitt 30,44 dager, som er omtrent 4,35 uker. Februar har 4 uker (28 dager), mens måneder med 31 dager har 4 uker og 3 dager."
+    ],
+    [
+     "Hvor mange måneder er 49 uker?",
+     "49 uker er 343 dager, som er omtrent 11,27 måneder. Gang antall uker med 7 og del på 30,44."
+    ]
+   ]
+  }
+ },
+ "/hvor-mange-uker-er-det-til-jul/": {
+  "modified": "2026-12-22T10:00:00+01:00",
+  "before": [
+   [
+    ".rk-wrap",
+    "<h2 id=\"avsnitt-hvor-mange-uker-er-det-til-julaften\" class=\"wp-block-heading\">Hvor mange uker er det til julaften?</h2>\n<p>Nedtellingen over viser hvor mange uker, dager og timer det er igjen til julaften 24. desember. Lurer du på hvor lenge det er til 24. desember fra en bestemt dato, kan du regne med 7 dager per uke: fra 1. desember er det 23 dager til julaften, altså 3 uker og 2 dager.</p>\n"
+   ]
+  ]
  }
 }
