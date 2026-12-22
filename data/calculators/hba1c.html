@@ -1,0 +1,36 @@
+<div class="nk-calc hb-calc">
+  <div class="nk-calc-inputs">
+    <h2>Regn om HbA1c</h2>
+    <fieldset class="hb-seg">
+      <legend>Hva har du?</legend>
+      <label><input type="radio" name="hbType" value="mmol" checked> mmol/mol</label>
+      <label><input type="radio" name="hbType" value="prosent"> Prosent</label>
+      <label><input type="radio" name="hbType" value="glukose"> Snittsukker</label>
+    </fieldset>
+    <div class="input-group">
+      <label for="hbVerdi" id="hbVerdiLabel">HbA1c i mmol/mol</label>
+      <input type="text" id="hbVerdi" inputmode="decimal" autocomplete="off" value="48">
+    </div>
+    <div class="hb-buttons">
+      <button type="button" id="hbBeregn" class="hb-primary">Beregn</button>
+      <button type="button" id="hbNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="hbResult">
+    <div class="nk-result-label" id="hbLabel">HbA1c 48 mmol/mol er</div>
+    <div class="nk-result-number" id="hbMain">–</div>
+    <p class="hb-sub" id="hbSub">&nbsp;</p>
+    <table>
+      <tbody id="hbRows"></tbody>
+    </table>
+    <p class="hb-note" id="hbNote" role="status"></p>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Grensene er fra Helsedirektoratet. Kalkulatoren stiller ingen diagnose og erstatter ikke lege. Snakk med legen din om dine egne prøvesvar.</p>
+  </div>
+</div>
