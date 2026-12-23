@@ -1,0 +1,37 @@
+<div class="nk-calc mk-calc">
+  <div class="nk-calc-inputs">
+    <h2>Oversett morsekode</h2>
+    <div class="input-group">
+      <label for="mkRetning">Retning</label>
+      <select id="mkRetning"><option value="til">Tekst til morse</option><option value="fra">Morse til tekst</option></select>
+    </div>
+    <div class="input-group">
+      <label for="mkInn" id="mkInnLabel">Skriv tekst</label>
+      <textarea id="mkInn" rows="4" maxlength="500" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    </div>
+    <div class="mk-buttons">
+      <button type="button" id="mkBeregn" class="mk-primary">Oversett</button>
+      <button type="button" id="mkNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="mkResult">
+    <div class="nk-result-label" id="mkLabel">Morsekode</div>
+    <output class="mk-out" id="mkUt" for="mkInn" aria-live="polite">–</output>
+    <p class="mk-note" id="mkNote" role="status"></p>
+    <div class="input-group">
+      <label for="mkFart">Fart på lyden</label>
+      <select id="mkFart"><option value="160">Sakte</option><option value="100" selected>Normal</option><option value="60">Rask</option></select>
+    </div>
+    <div class="mk-buttons mk-lyd">
+      <button type="button" id="mkSpill">Spill av lyd</button>
+    </div>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Internasjonal morsekode (ITU-R M.1677-1) med Æ, Ø og Å. Teksten blir bare behandlet i nettleseren din.</p>
+  </div>
+</div>
