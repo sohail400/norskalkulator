@@ -1,0 +1,50 @@
+<div class="nk-calc bp-calc">
+  <div class="nk-calc-inputs">
+    <h2>Hvor mye barnepensjon?</h2>
+    <div class="input-group">
+      <label for="bpForeldre">Hvem har barnet mistet?</label>
+      <select id="bpForeldre"><option value="en">Én av foreldrene</option><option value="begge">Begge foreldrene (eller den eneste juridiske forelderen)</option></select>
+    </div>
+    <div class="input-group">
+      <label for="bpMnd">Barnets fødselsmåned</label>
+      <select id="bpMnd"></select>
+    </div>
+    <div class="input-group">
+      <label for="bpAar">Barnets fødselsår</label>
+      <select id="bpAar"></select>
+    </div>
+    <div class="input-group">
+      <label for="bpTid">Trygdetid for avdøde (år, maks 40)</label>
+      <input type="text" id="bpTid" inputmode="numeric" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label for="bpBarn">Antall barn med barnepensjon</label>
+      <select id="bpBarn"><option value="1">1 barn</option><option value="2">2 barn</option><option value="3">3 barn</option><option value="4">4 barn</option><option value="5">5 barn</option></select>
+    </div>
+    <div class="input-group">
+      <label for="bpUfore">Barnets uføretrygd per måned (valgfritt)</label>
+      <input type="text" id="bpUfore" inputmode="numeric" autocomplete="off" placeholder="0">
+    </div>
+    <div class="bp-buttons">
+      <button type="button" id="bpBeregn" class="bp-primary">Beregn</button>
+      <button type="button" id="bpNullstill">Nullstill</button>
+    </div>
+  </div>
+
+  <div class="nk-calc-result" id="bpResult">
+    <div class="nk-result-label">Barnepensjon per måned per barn, før skatt</div>
+    <div class="nk-result-number" id="bpMain">–</div>
+    <p class="bp-sub" id="bpSub">&nbsp;</p>
+    <table>
+      <tbody id="bpRows"></tbody>
+    </table>
+    <p class="bp-note" id="bpNote" role="status"></p>
+    <div class="nk-actions">
+      <button type="button" id="nkPdf">Last ned PDF</button>
+      <button type="button" id="nkShare">Del</button>
+      <button type="button" id="nkCopy">Kopier</button>
+    </div>
+    <p class="nk-status" id="nkStatus" role="status" aria-live="polite"></p>
+    <p class="info-footer">Anslag etter folketrygdloven kapittel 18. Nav avgjør hva barnet får.</p>
+  </div>
+</div>
