@@ -1028,5 +1028,32 @@
     "<h2 class=\"wp-block-heading\" id=\"verdiokning-bolig\">Verdiøkning bolig: boligpriser og prisutvikling</h2>\n<p>Kalkulatoren viser verdiøkningen på bolig fra 1992 til 2025 ut fra SSBs prisindeks. Fra 2015 til 2025 steg boligprisene i hele landet med 52,5 prosent: en bolig til 3 000 000 kr i 2015 tilsvarer 4 575 000 kr i 2025.</p>\n<h3 class=\"wp-block-heading\">Boligpriser Oslo</h3>\n<p>I Oslo med Bærum steg boligprisene med 71,2 prosent i samme periode, slik at 3 000 000 kr blir 5 136 000 kr. For blokkleiligheter var økningen 75,1 prosent og for eneboliger 63,5 prosent. Velg «Oslo med Bærum» i kalkulatoren for andre år. Hva en bestemt bolig kan være verdt i dag, ser du i <a href=\"/hva-er-min-bolig-verdt-kalkulator/\">hva er min bolig verdt kalkulator</a>.</p>\n"
    ]
   ]
+ },
+ "/tid-kalkulator/": {
+  "modified": "2026-12-24T12:00:00+01:00",
+  "before": [
+   [
+    "#avsnitt-ofte-stilte-sporsmal",
+    "<h2 class=\"wp-block-heading\" id=\"tidskalkulator-timekalkulator\">Tidskalkulator og timekalkulator for arbeidstimer</h2>\n<p>Du kan bruke verktøyet som tidskalkulator når du vil vite hvor lang tid det er mellom to klokkeslett, og som timekalkulator når timene skal føres på en timeliste. Fra 08:00 til 15:30 er det 7 timer og 30 minutter, altså 7,5 timer i desimaltid. Trekk selv fra ubetalt pause.</p>\n"
+   ]
+  ]
+ },
+ "/areal-kalkulator/": {
+  "modified": "2026-12-24T12:00:00+01:00",
+  "before": [
+   [
+    "#avsnitt-vanlige-sporsmal-om-arealberegning",
+    "<h2 class=\"wp-block-heading\" id=\"kvadratmeter-kalkulator\">Kvadratmeter kalkulator: slik regner du ut m²</h2>\n<p>En kvadratmeter kalkulator ganger lengden med bredden. Et rom på 4 × 5 meter er 20 m². Har rommet flere deler, regner du ut hver del for seg og legger dem sammen. Velg «rektangel» i kalkulatoren øverst på siden og skriv inn målene i meter.</p>\n"
+   ]
+  ]
+ },
+ "/1rm-kalkulator/": {
+  "modified": "2026-12-24T12:00:00+01:00",
+  "before": [
+   [
+    "h3:contains(\"Markløft kalkulator: Beregn\")",
+    "<p>Bruk benkpress kalkulatoren med et sett du klarte med god teknikk, helst med få repetisjoner. Da slipper du å teste en tung enkeltrepetisjon for å få et anslag på maks i benkpress.</p>\n"
+   ]
+  ]
  }
 }

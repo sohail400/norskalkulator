@@ -23,3 +23,7 @@ Re-check ranking 4–6 weeks after the date before changing a page again.
 - Calculators rebuilt on SSB data (07221, 08184, 14545); old index series broke at 2015 and m² prices had no source.
 - Home value page: text/FAQ (9 questions) updated to the new calculator, «boligverdi kalkulator» added, Kilder, new meta description. Title and H1 unchanged (no Search Console data).
 - Same day: search phrases added (owner). Home value page: H2 «Hva er boligen min verdt?», 4 more FAQ (13), «verdiestimat». /boligpriskalkulator/: section «Verdiøkning bolig: boligpriser og prisutvikling» with Oslo figures. Titles and H1s unchanged.
+
+## 2026-12-24 /tid-kalkulator/, /areal-kalkulator/, /1rm-kalkulator/
+- kalkula.net gap (owner): tidskalkulator/timekalkulator, kvadratmeter kalkulator, benkpress kalkulator added to title, meta description and a short section. H1s unchanged. Rankings not checked (no Search Console data).
+- Old titles: «Klokkekalkulator – Minutter til timer og tid kalkulator», «Areal kalkulator: Areal av Rektangel, Sirkel og Trekant», «1RM kalkulator – Beregn maksløft i benkpress og markløft».

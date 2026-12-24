@@ -2,6 +2,9 @@
 // The WordPress originals stay untouched in content/. Delete a line here to go back to the original.
 // Titles: under 60 characters, main search words first. Descriptions: under 155.
 export const titles = {
+  '/1rm-kalkulator/': "1RM kalkulator – benkpress kalkulator og markløft",
+  '/areal-kalkulator/': "Areal kalkulator og kvadratmeter kalkulator – regn ut m²",
+  '/tid-kalkulator/': "Klokkekalkulator og tidskalkulator – minutter til timer",
   '/h-bjelke-kalkulator/': "H-bjelke kalkulator – bæreevne, nedbøyning og HEB-tabell", // on-page SEO like /tabelltrekk-kalkulator/ (owner 2026-12-21)
   '/alkohol-amming-kalkulator/': "Alkohol og amming kalkulator – når er melken alkoholfri?", // Screaming Frog: title under 30 characters (2026-12-21)
   '/brutto-vs-netto/': "Brutto vs netto lønn 2026 – forskjell og eksempel", // Screaming Frog: title under 30 characters (2026-12-21)
@@ -127,7 +130,6 @@ export const titles = {
   '/aap-kalkulator/': 'AAP kalkulator: regn ut arbeidsavklaringspenger',
   '/aksjegevinst-skatt-kalkulator/': "Aksjegevinst skatt kalkulator 2026 – skatt på aksjesalg",
   '/annuitetslaan-kalkulator/': "Annuitetslån kalkulator – terminbeløp og renter",
-  '/areal-kalkulator/': 'Areal kalkulator: Areal av Rektangel, Sirkel og Trekant',
   '/barnebidrag-kalkulator/': "Barnebidrag kalkulator 2026 – bidrag etter NAVs satser",
   '/batforsikring-kalkulator/': 'Båtforsikring Kalkulator: Pris på Båtforsikring (2026)',
   '/belaningsgrad-kalkulator/': 'Belåningsgrad Kalkulator – Regn ut Belåningsgraden Din',
@@ -196,6 +198,9 @@ const matte = 'Gratis matematikk-kalkulatorer på nett: hastighet, målestokk, d
 const helse = 'Gratis kalkulatorer for helse og kropp: makspuls, 1RM, vekttap, Cooper-test, BH-størrelse og mer.';
 const author = 'Alle kalkulatorer og artikler av Sohail Shaikh på Norskalkulator.';
 export const descriptions = {
+  '/1rm-kalkulator/': "Benkpress kalkulator: beregn 1RM (maksløft) i benkpress, markløft og knebøy fra vekt og reps. Se treningsvekter og last ned som PDF.",
+  '/areal-kalkulator/': "Kvadratmeter kalkulator for rektangel, sirkel, trekant og flere figurer: 4 × 5 m = 20 m². Areal også i mål og hektar. Gratis og enkel.",
+  '/tid-kalkulator/': "Tidskalkulator og timekalkulator: gjør om minutter til timer (150 min = 2,5 timer), regn ut tid mellom to klokkeslett og desimaltid. Gratis.",
   '/hva-er-min-bolig-verdt-kalkulator/': 'Hva er min bolig verdt kalkulator: anslå boligverdien fra SSBs kvadratmeterpriser for 2025 i din kommune. 65 m² i Oslo: ca. 6,6 mill. kr.',
   '/ukekalkulator/': 'Hvor mange uker er det i et år? 52 uker og 1 dag (52,14 uker). Ukekalkulatoren viser uker, dager og hverdager mellom to datoer. Gratis.',
   '/h-bjelke-kalkulator/': "H-bjelke kalkulator: 5 m spenn med 10 kN/m gir HEB 160. Finn minste HEB for spenn og last, og se bæreevne, nedbøyning og tabell for HEB 100–400.", // on-page SEO like /tabelltrekk-kalkulator/ (owner 2026-12-21)
