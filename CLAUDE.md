@@ -56,6 +56,7 @@ The owner sends URLs one by one; each gets the keyword placement of `/tabelltrek
 
 ## Pages with a data file (audit/REPORT.md §20)
 `/tabelltrekk-kalkulator/` was rewritten at the owner's request. Content: `data/pages/tabelltrekk-kalkulator.js`; template: `components/ToolPage.jsx`; maths: `lib/tabelltrekk.js` (the page's script is built from it); calculator markup/CSS/page code: `data/calculators/`. Old address variants redirect to it through `content/site/redirect-overrides.json`.
+- Old addresses (tags, renamed pages) that used to 301 to the homepage go to their matching tool through `redirect-overrides.json` (owner approved 69 on 2026-12-24, from Search Console «Page with redirect»). `public/_redirects` was edited to match (baseline/ here cannot rebuild it).
 - Amounts in the text are calculated, never typed. Change `updated` only when the content really changes (it is the sitemap date).
 - Tests: `node tests/tabelltrekk.mjs` (maths = Skatteetaten's official tables), `node tests/tabelltrekk-page.mjs --external` (built page, preview server on).
 - **New tax year:** update `RATES`, `tests/golden/trekktabell-<year>.json` and the year in the texts.
