@@ -937,7 +937,7 @@
    [
     "#avsnitt-hva-er-min-bolig-verdt-kalkulator",
     "#avsnitt-hva-pavirker-boligens-reelle-verdi-mest",
-    "<h2 class=\"wp-block-heading\" id=\"avsnitt-hva-er-min-bolig-verdt-kalkulator\">Hva er min bolig verdt kalkulator?</h2>\n<p>En hva er min bolig verdt kalkulator gir et anslag på boligens markedsverdi. Denne boligverdi kalkulatoren tar gjennomsnittlig kvadratmeterpris for boligtypen i kommunen din og ganger den med boligens areal. Prisene er fra Statistisk sentralbyrå (SSB) for 2025.</p>\n<p>Jeg bruker denne typen kalkulator når jeg vil ha en rask pekepinn, ikke en offisiell dokumentasjon. Til det trenger jeg en verditakst fra megler eller takstmann.</p>\n<h2 class=\"wp-block-heading\" id=\"avsnitt-hva-er-bolig-verdt-kalkulator-basert-pa\">Hva er bolig verdt kalkulator basert på?</h2>\n<p>Regnestykket er kvadratmeterpris × internt bruksareal (BRA-i). Vil du ta hensyn til noe ved din egen bolig, kan du legge inn en egen justering i prosent.</p>\n<h3 class=\"wp-block-heading\">Kvadratmeterpris i kommunen</h3>\n<p>Tallet er gjennomsnittet for omsatte selveierboliger i 2025 i hele kommunen. Prisene varierer også innad i en kommune. Mangler SSB tall for din kommune, bruker kalkulatoren tallet for fylket og sier fra om det.</p>\n<h3 class=\"wp-block-heading\">Boligtype</h3>\n<p>SSB skiller mellom eneboliger, småhus og blokkleiligheter. I Oslo var snittet 101 613 kr per m² for blokkleiligheter og 68 862 kr for eneboliger.</p>\n<h3 class=\"wp-block-heading\">Standard, byggeår og beliggenhet</h3>\n<p>SSB-tallene sier ikke hva akkurat din standard, ditt byggeår eller din utsikt er verdt. Kalkulatoren legger derfor ikke til faste prosenter. Bruk feltet for egen justering hvis du har grunn til det.</p>\n<h3 class=\"wp-block-heading\">Hvordan bruke bolig verdt kalkulator</h3>\n<ol class=\"wp-block-list\"><li>Velg fylke og kommune.</li><li>Velg boligtype.</li><li>Skriv inn internt bruksareal (BRA-i). Det står i nyere salgsoppgaver.</li><li>Legg eventuelt inn din egen justering i prosent.</li><li>Last ned resultatet som PDF hvis du vil ta vare på det.</li></ol>\n<h2 class=\"wp-block-heading\" id=\"avsnitt-eksempel-slik-regner-kalkulatoren-ut-verdien\">Eksempel: Slik regner kalkulatoren ut verdien</h2>\n<p>En blokkleilighet i Trondheim på 65 m² BRA-i, uten egen justering:</p>\n<figure class=\"wp-block-table\"><table class=\"has-fixed-layout\"><thead><tr><th>Steg</th><th>Beløp</th></tr></thead><tbody><tr><td>Kvadratmeterpris 2025</td><td>59 858 kr</td></tr><tr><td>Areal</td><td>65 m²</td></tr><tr><td>Anslått boligverdi</td><td>3 890 770 kr</td></tr></tbody></table></figure>\n"
+    "<h2 class=\"wp-block-heading\" id=\"avsnitt-hva-er-min-bolig-verdt-kalkulator\">Hva er min bolig verdt kalkulator?</h2>\n<p>En hva er min bolig verdt kalkulator gir et anslag på boligens markedsverdi. Denne boligverdi kalkulatoren tar gjennomsnittlig kvadratmeterpris for boligtypen i kommunen din og ganger den med boligens areal. Prisene er fra Statistisk sentralbyrå (SSB) for 2025.</p>\n<p>Et verdiestimat for bolig er nyttig når jeg vil ha en rask pekepinn, ikke en offisiell dokumentasjon. Til det trenger jeg en verditakst fra megler eller takstmann.</p>\n<h2 class=\"wp-block-heading\" id=\"avsnitt-hva-er-bolig-verdt-kalkulator-basert-pa\">Hva er boligen min verdt? Slik regner kalkulatoren</h2>\n<p>Regnestykket er kvadratmeterpris × internt bruksareal (BRA-i). Vil du ta hensyn til noe ved din egen bolig, kan du legge inn en egen justering i prosent.</p>\n<h3 class=\"wp-block-heading\">Kvadratmeterpris i kommunen</h3>\n<p>Tallet er gjennomsnittet for omsatte selveierboliger i 2025 i hele kommunen. Prisene varierer også innad i en kommune. Mangler SSB tall for din kommune, bruker kalkulatoren tallet for fylket og sier fra om det.</p>\n<h3 class=\"wp-block-heading\">Boligtype</h3>\n<p>SSB skiller mellom eneboliger, småhus og blokkleiligheter. I Oslo var snittet 101 613 kr per m² for blokkleiligheter og 68 862 kr for eneboliger.</p>\n<h3 class=\"wp-block-heading\">Standard, byggeår og beliggenhet</h3>\n<p>SSB-tallene sier ikke hva akkurat din standard, ditt byggeår eller din utsikt er verdt. Kalkulatoren legger derfor ikke til faste prosenter. Bruk feltet for egen justering hvis du har grunn til det.</p>\n<h3 class=\"wp-block-heading\">Hvordan bruke bolig verdt kalkulator</h3>\n<ol class=\"wp-block-list\"><li>Velg fylke og kommune.</li><li>Velg boligtype.</li><li>Skriv inn internt bruksareal (BRA-i). Det står i nyere salgsoppgaver.</li><li>Legg eventuelt inn din egen justering i prosent.</li><li>Last ned resultatet som PDF hvis du vil ta vare på det.</li></ol>\n<h2 class=\"wp-block-heading\" id=\"avsnitt-eksempel-slik-regner-kalkulatoren-ut-verdien\">Eksempel: Slik regner kalkulatoren ut verdien</h2>\n<p>En blokkleilighet i Trondheim på 65 m² BRA-i, uten egen justering:</p>\n<figure class=\"wp-block-table\"><table class=\"has-fixed-layout\"><thead><tr><th>Steg</th><th>Beløp</th></tr></thead><tbody><tr><td>Kvadratmeterpris 2025</td><td>59 858 kr</td></tr><tr><td>Areal</td><td>65 m²</td></tr><tr><td>Anslått boligverdi</td><td>3 890 770 kr</td></tr></tbody></table></figure>\n"
    ],
    [
     "#avsnitt-kvadratmeterpriser-i-noen-norske-byer",
@@ -955,6 +955,22 @@
     [
      "Hva er min bolig verdt?",
      "Et grovt svar får du ved å gange kvadratmeterprisen i kommunen med arealet. Eksempel: 65 m² blokkleilighet i Trondheim gir 3 890 770 kr med SSB-tallene for 2025."
+    ],
+    [
+     "Hvor mye er boligen min verdt?",
+     "Gang gjennomsnittlig kvadratmeterpris i kommunen med boligens interne bruksareal (BRA-i). Hvor mye er min bolig verdt utover dette, avhenger av standard, beliggenhet og etterspørsel. Det kan du legge inn som egen justering."
+    ],
+    [
+     "Hvor mye er huset mitt verdt?",
+     "For et hus velger du «Enebolig» i kalkulatoren. En enebolig på 150 m² i Bergen gir 6 143 100 kr med SSB-tallene for 2025."
+    ],
+    [
+     "Hva er leiligheten min verdt?",
+     "Velg «Blokkleilighet». En leilighet på 65 m² i Oslo gir 6 604 845 kr med SSB-tallene for 2025."
+    ],
+    [
+     "Kan jeg få en verdivurdering på nett?",
+     "Kalkulatoren gir et verdiestimat på nett ut fra kvadratmeterpriser. Det er ikke det samme som en verdivurdering fra megler, som ser på selve boligen."
     ],
     [
      "Hvor kommer kvadratmeterprisene i boligverdi kalkulatoren fra?",
@@ -1005,6 +1021,12 @@
   "remove": [
    "script:contains(\"var HPI\")",
    "style:contains(\".bpk-container\")"
+  ],
+  "before": [
+   [
+    ".saboxplugin-wrap",
+    "<h2 class=\"wp-block-heading\" id=\"verdiokning-bolig\">Verdiøkning bolig: boligpriser og prisutvikling</h2>\n<p>Kalkulatoren viser verdiøkningen på bolig fra 1992 til 2025 ut fra SSBs prisindeks. Fra 2015 til 2025 steg boligprisene i hele landet med 52,5 prosent: en bolig til 3 000 000 kr i 2015 tilsvarer 4 575 000 kr i 2025.</p>\n<h3 class=\"wp-block-heading\">Boligpriser Oslo</h3>\n<p>I Oslo med Bærum steg boligprisene med 71,2 prosent i samme periode, slik at 3 000 000 kr blir 5 136 000 kr. For blokkleiligheter var økningen 75,1 prosent og for eneboliger 63,5 prosent. Velg «Oslo med Bærum» i kalkulatoren for andre år. Hva en bestemt bolig kan være verdt i dag, ser du i <a href=\"/hva-er-min-bolig-verdt-kalkulator/\">hva er min bolig verdt kalkulator</a>.</p>\n"
+   ]
   ]
  }
 }
