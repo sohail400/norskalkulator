@@ -1,0 +1,21 @@
+<div class="nkb">
+  <div class="nkb-box">
+    <h2>Hva er min bolig verdt kalkulator</h2>
+    <p>Et anslag på boligverdien: gjennomsnittlig kvadratmeterpris i kommunen din (SSB) ganger arealet.</p>
+    <div class="nkb-felt"><label for="nkb-fylke">Fylke</label><select id="nkb-fylke"></select></div>
+    <div class="nkb-felt"><label for="nkb-kommune">Kommune</label><select id="nkb-kommune"></select></div>
+    <div class="nkb-felt"><label for="nkb-type">Boligtype</label><select id="nkb-type"><option value="2">Blokkleilighet</option><option value="1">Småhus (rekkehus, tomannsbolig)</option><option value="0">Enebolig</option></select></div>
+    <div class="nkb-felt"><label for="nkb-areal">Internt bruksareal, BRA-i (m²)</label><input type="text" id="nkb-areal" inputmode="numeric" autocomplete="off"></div>
+    <div class="nkb-felt"><label for="nkb-just">Din egen justering i prosent (valgfritt)</label><input type="text" id="nkb-just" inputmode="text" autocomplete="off" placeholder="0, f.eks. 5 eller -10"></div>
+    <div class="nkb-knapper"><button type="button" id="nkb-beregn" class="nkb-primary">Beregn</button><button type="button" id="nkb-nullstill">Nullstill</button></div>
+  </div>
+  <div class="nkb-box nkb-resultat" id="nkb-ut">
+    <p class="nkb-feil" id="nkb-feil" role="alert"></p>
+    <p>Anslått boligverdi</p>
+    <output class="nkb-tall" id="nkb-main" aria-live="polite">–</output>
+    <table><tbody id="nkb-rader"></tbody></table>
+    <p id="nkb-note"></p>
+    <div class="nkb-knapper"><button type="button" id="nkb-pdf">Last ned PDF</button></div>
+    <p class="nkb-kilde">Kilde: SSB tabell 14545, gjennomsnittlig kvadratmeterpris for omsatte selveierboliger. Anslaget er ikke en takst og tar ikke hensyn til beliggenhet i kommunen, standard eller fellesgjeld.</p>
+  </div>
+</div>

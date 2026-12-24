@@ -196,6 +196,7 @@ const matte = 'Gratis matematikk-kalkulatorer på nett: hastighet, målestokk, d
 const helse = 'Gratis kalkulatorer for helse og kropp: makspuls, 1RM, vekttap, Cooper-test, BH-størrelse og mer.';
 const author = 'Alle kalkulatorer og artikler av Sohail Shaikh på Norskalkulator.';
 export const descriptions = {
+  '/hva-er-min-bolig-verdt-kalkulator/': 'Hva er min bolig verdt kalkulator: anslå boligverdien fra SSBs kvadratmeterpriser for 2025 i din kommune. 65 m² i Oslo: ca. 6,6 mill. kr.',
   '/ukekalkulator/': 'Hvor mange uker er det i et år? 52 uker og 1 dag (52,14 uker). Ukekalkulatoren viser uker, dager og hverdager mellom to datoer. Gratis.',
   '/h-bjelke-kalkulator/': "H-bjelke kalkulator: 5 m spenn med 10 kN/m gir HEB 160. Finn minste HEB for spenn og last, og se bæreevne, nedbøyning og tabell for HEB 100–400.", // on-page SEO like /tabelltrekk-kalkulator/ (owner 2026-12-21)
   '/matteregner/': "Matteregner med utregning steg for steg: 2 + 3 × 4 = 14 og (2 + 3) × 4 = 20. Regn med parenteser, potenser, kvadratrot og prosent. Gratis.", // on-page SEO like /tabelltrekk-kalkulator/ (owner 2026-12-21): example answers first

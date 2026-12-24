@@ -132,7 +132,15 @@ export function applySeo(html, p, entry) {
     const one = (sel, what) => { const e = $('main').find(sel).first()[0]; if (!e) throw new Error(`page-tweaks: ${what} ${sel} not found on ${p}`); return e; };
     for (const [sel, h] of tw.before || []) { const e = one(sel, 'before'); edits.push([loc(e).startOffset, loc(e).startOffset, h]); }
     for (const [sel, h] of tw.replace || []) cut(one(sel, 'replace'), h);
+    if (tw.widget) { // a rebuilt calculator from source files (2026-12-24): replaces the old markup; its old <style>/<script> go in `remove`
+      const { at, css, html: markup, js, data } = tw.widget;
+      const read = (f) => fs.readFileSync(f, 'utf8');
+      const code = `var NK_DATA=${JSON.stringify(JSON.parse(read(data))).replace(/</g, '\\u003c')};\n${read('data/snippets/nk-pdf.js')}\n${read(js)}`;
+      cut(one(at, 'widget'), `<style>${read(css)}</style>\n${read(markup)}<script>(function(){\n${code}\n})();</script>`);
+    }
     for (const sel of tw.remove || []) cut(one(sel, 'remove'));
+    // range: everything from `from` up to (not including) `to` becomes this HTML
+    for (const [from, to, h] of tw.range || []) edits.push([loc(one(from, 'range')).startOffset, loc(one(to, 'range')).startOffset, h]);
     // a page's own FAQ replaces the old one (WordPress plugin block); the same words become its FAQ schema below
     if (tw.faq) cut(one(tw.faq.at, 'faq'), tw.faq.qa.map(([q, x]) => `<h3 class="wp-block-heading">${esc(q)}</h3>\n<p>${esc(x)}</p>\n`).join(''));
     if (tw.modified) { // a real content change: the visible date and the schema dates follow it

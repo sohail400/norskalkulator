@@ -1,0 +1,21 @@
+<div class="nkb">
+  <div class="nkb-box">
+    <h2>Boligpriskalkulator</h2>
+    <p>Regn ut hvordan boligprisen har utviklet seg fra ett år til et annet, med tall fra SSB.</p>
+    <div class="nkb-felt"><label for="nkb-verdi">Boligverdi i «fra»-året (kr)</label><input type="text" id="nkb-verdi" inputmode="numeric" autocomplete="off"></div>
+    <div class="nkb-felt"><label for="nkb-region">Region</label><select id="nkb-region"></select></div>
+    <div class="nkb-felt"><label for="nkb-type">Boligtype</label><select id="nkb-type"><option value="00">Alle boligtyper</option><option value="01">Eneboliger</option><option value="02">Småhus</option><option value="03">Blokkleiligheter</option></select></div>
+    <div class="nkb-felt"><label for="nkb-fra">Fra år</label><select id="nkb-fra"></select></div>
+    <div class="nkb-felt"><label for="nkb-til">Til år</label><select id="nkb-til"></select></div>
+    <label class="nkb-sjekk" for="nkb-kpi"><input type="checkbox" id="nkb-kpi"> Juster for inflasjon (KPI)</label>
+    <div class="nkb-knapper"><button type="button" id="nkb-beregn" class="nkb-primary">Beregn</button><button type="button" id="nkb-nullstill">Nullstill</button></div>
+  </div>
+  <div class="nkb-box nkb-resultat" id="nkb-ut">
+    <p class="nkb-feil" id="nkb-feil" role="alert"></p>
+    <p id="nkb-label">Verdi i «til»-året</p>
+    <output class="nkb-tall" id="nkb-main" aria-live="polite">–</output>
+    <table><tbody id="nkb-rader"></tbody></table>
+    <div class="nkb-knapper"><button type="button" id="nkb-pdf">Last ned PDF</button></div>
+    <p class="nkb-kilde">Kilde: SSB tabell 07221 (prisindeks for brukte boliger, 2015=100, årsgjennomsnitt) og tabell 08184 (konsumprisindeks). Tallene viser gjennomsnittet for regionen, ikke verdien av én bestemt bolig.</p>
+  </div>
+</div>

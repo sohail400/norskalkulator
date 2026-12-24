@@ -1,0 +1,25 @@
+.nkb, .nkb * { box-sizing: border-box; }
+.nkb { max-width: 640px; margin: 0 auto 28px; color: #3d3d3a; }
+.nkb .nkb-box { border: 1px solid #e6e4dd; border-radius: 16px; padding: 20px; background: #fff; margin: 0 0 16px; }
+.nkb h2 { margin: 0 0 8px; font-size: 20px; font-weight: 800; line-height: 1.3; color: #141414; }
+.nkb p { margin: 0 0 14px; font-size: 15px; line-height: 1.5; }
+.nkb label { display: block; margin: 0 0 6px; font-size: 15px; font-weight: 600; color: #141414; }
+.nkb .nkb-felt { margin: 0 0 16px; }
+.nkb :is(input:not([type="checkbox"]), select) { width: 100%; min-height: 52px; margin: 0; padding: 0 16px; border: 1px solid #8e8e93; border-radius: 12px; background: #fff; color: #141414; font: inherit; font-size: 17px; font-weight: 600; }
+.nkb :is(input, select):focus { outline: 3px solid rgb(20 20 20 / 0.25); border-color: #141414; }
+.nkb .nkb-sjekk { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.nkb .nkb-sjekk input { width: 22px; height: 22px; accent-color: #141414; }
+.nkb .nkb-knapper { display: flex; flex-wrap: wrap; gap: 8px; }
+.nkb button { flex: 1 1 0; min-width: 120px; min-height: 52px; margin: 0; padding: 0 16px; border: 1px solid #d1d1d6; border-radius: 12px; background: #fff; color: #141414; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.nkb button.nkb-primary { background: #141414; border-color: #141414; color: #fff; }
+.nkb button:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }
+.nkb .nkb-resultat { background: #f5f4f0; }
+.nkb .nkb-tall { display: block; margin: 4px 0; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: #141414; overflow-wrap: anywhere; }
+.nkb table { width: 100%; margin: 12px 0 16px; border-collapse: collapse; font-size: 15px; }
+.nkb :is(th, td) { padding: 10px 0; border: 0; border-top: 1px solid #d9d7d0; background: none; font-weight: 400; text-align: left; color: #3d3d3a; }
+.nkb td { text-align: right; padding-left: 12px; font-weight: 600; color: #141414; }
+.nkb .nkb-feil { color: #b00020; }
+.nkb .nkb-feil:empty { display: none; }
+.nkb .nkb-kilde { margin: 0; font-size: 13px; color: #6b6a65; }
+.entry-content ul.nk-sources a { display: inline-block; padding: 10px 0; }
+.nkb .nkb-resultat .nkb-knapper { margin-bottom: 12px; }
